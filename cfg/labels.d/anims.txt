@@ -291,3 +291,7 @@ B9BEFC XSpeed0 ; anims_scenes.c
 B9BEFF XSpeed180 ; anims_scenes.c
 B9BF05 GoOnByChance ; anims_scenes.c
 B9BF37 GoOnByChance2 ; anims_scenes.c
+# the jumps for other banks and what was still without a name (c/anims_entries.c and beside the routines)
+B9A595 ShowLandingFarJ ; -> show_landing_far
+B9A598 ShowStandingFarJ ; -> show_standing_far
+B9B1C3 AnimateMount ; no caller found

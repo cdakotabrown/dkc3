@@ -43,6 +43,9 @@ NATIVE(0xB9B3B3, asks_looks_unlike_5e, RTS, C) { cpu.c = asks_looks_unlike_5e(sc
 
 /* ---- after each step ---- */
 
+/* $B9B1C3: animation A for the animal that is ridden, if there is one. No caller and no script that names it was found. */
+NATIVE(0xB9B1C3, animate_mount, RTS, 0) { if (Mount != 0) set_mount_animation(cpu.a); }
+
 /* $B9B1D1 (Kong 1's animation $41), $B9B1CC (Kong 2's): when the active Kong wants a speed in x, the script of the object being run
  * goes on at $2C43 ($2CE7) and the routine ends */
 static void go_on_when_active_moves(u16 at) { if (OBJ_XTARGET(active_kong()) != 0) go_on_at(run_object(), at); }
@@ -189,6 +192,17 @@ NATIVE(0xB9B1FE, stand_or_state_6c, RTS, 0) { stand_or_state_6c(); }
  * surface is less than $38 above its feet and the ground 20 pixels ahead lies under water; in levels whose ground asks for priority
  * (LevelFlags $200) instead when the place 32 pixels ahead lies in one of the stretches of the lists at $18B7 (begins) and $18C1
  * (ends): at $31DC with priority 3, else at $3211. */
+bool drink_places_end(u16 o)
+{
+    /* The loader ($BB9C7F, load_walls() in c/world_load.c) fills what is left of the five with a number from $8000 up, which no place in a level
+     * reaches, and only for levels with such lists; without them all ten words are 0, and the original looks on through memory and the hardware's
+     * registers until some word is larger. Only the elephant's scripts call this, and only those levels have LevelFlags $200 (probably). The
+     * reader asks this, too (c/engine_anim.c): it runs $B9B22F as the original's, where the ASSUME below does not act. */
+    if (!(LevelFlags2 & 0x0020) || SprayPower >= 7 || !(LevelFlags & 0x0200)) return true;
+    u16 ahead = OBJ_X(o) + (looks_left(o) ? 0xFFE0 : 0x0020);
+    for (u16 i = 0; i < 10; i += 2) if (ahead < W16(0x18B7 + i) || ahead < W16(0x18C1 + i)) return true;
+    return false;
+}
 static void drink_at_water(u16 o)
 {
     if (!(LevelFlags2 & 0x0020) || SprayPower >= 7) return;

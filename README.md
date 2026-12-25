@@ -12,7 +12,7 @@ either, which `make disasm` writes from your ROM. The ROM that fits has the SHA-
 |---|---|
 | ROM rebuilt byte for byte | `make`: "OK: build/game.sfc matches" |
 | the game's code in readable C (`c/`) | 3024 routines, 98.3 % of the code's bytes; the rest still runs as translated machine code |
-| C against the original | each routine is compared with the original's code while the game is played; whole plays with and without the C are compared too. No difference is known in a state the game itself makes; a last run of everything on this state of the C has not been made |
+| C against the original | each routine is compared with the original's code while the game is played; whole plays with and without the C are compared too. No difference is known in a state the game itself makes. Last run of everything (2026-12-25, 13:30): all levels with two seeds "323 of 323 plays identical", all replays "247 of 248"; the one writes a state into memory that the game probably cannot make. C changed after that run was checked on a sample only |
 | PC program against the emulator (Mesen2) | logic and pictures identical in every play that was compared; the sound's echo buffer still differs |
 | the window program | passes its scripted tests; **nobody has played it yet** |
 | assets as files | the program can start from a folder extracted from your ROM (`tools/assets_extract.py`) |

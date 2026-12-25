@@ -679,7 +679,9 @@ static void send_greys(u16 darker, u16 first, u16 a, u16 b, u16 c)      /* three
 /* $B39BEA */
 static void change_weather(void)
 {
-    ASSUME(SceneNow < 6 && SceneWanted < 6 && SceneTime < 0x0100);
+    ASSUME(SceneNow < 6 && SceneWanted < 6 && SceneTime < 0x0200);     /* the time: the colours' changes end below $100, but the line of
+        * the weather that comes down the screen (move_weather_line()) counts to $FE lines, two frames each: from 2 to 3 it starts at line $34 and the time ends at $194,
+        * to 1 it ends at $1FC (seen: level 45 with the vehicle, the replay k_vehicle45, 2 to 3, times $100 to $193) */
     split_weather();
     u16 from = SceneNow, to = SceneWanted;
     if (from == to) return;

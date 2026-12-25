@@ -96,5 +96,6 @@ time is filed ($80805D) and the mode $80805A follows. The first C had `ASSUME(Ti
 The original adds the place in the list to the full address, so a place past the bank's end would read the next bank's low memory and registers; the C asks for a place inside the bank (ASSUME in text_byte), because a register that does not answer gives the byte the processor fetched last.
 
 ## Not in C
+- The jumps for other banks at $B28000-$B28029 and $B284D0 are C since 2026-12-25: c/sound_entries.c.
 - In C: c/sound_window.c, $B29BCA (others call $B284D3): a circle of radius A around 128, 128 into the window table $7EA45A, called from $80B68C.
 - $B29578-$B296EC, $B29800-$B29BC9, $B29CED-$B2A126: decoded on 2026-12-24 from the tours of the map (the lead's private copy); only looked at: $B29578 sets up a screen (level header, text list $1D93), $B29CED-$B29D40 places the two Kongs. No sound; probably the map's screens (area scene).

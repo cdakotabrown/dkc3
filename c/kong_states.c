@@ -24,9 +24,7 @@ NATIVE(0xB8A0C5, remember_height, RTS, X) { remember_height(); cpu.x = CurObject
 static void call_level_hook(void)
 {
     if (!(LevelFlags & 0x0004)) return;
-    LevelHookArg = CurObject == ActiveKong ? 0 : 0x8000;
-    cpu.a = LevelHookArg;
-    original(level_hook_routine(), RTL);
+    level_hook(this_object() == ActiveKong ? 0 : 0x8000);
 }
 NATIVE(0xB8A0A7, call_level_hook, RTS, 0) { call_level_hook(); }
 
@@ -137,8 +135,14 @@ static void fall_by_buttons(u16 buttons) { read_buttons(buttons); face_goal(); g
 
 /* ---- on foot ------------------------------------------------------------------------------------------------------------- */
 
-/* 00 ($B8A37E) is left over from development: the pad moves the Kong about freely until Start. Not C: it calls $B8E3A3 with jsr, but that one ends with rtl, so it
- * comes back to a wrong place. Nothing in the game sets it (docs/kongs.md). */
+/* $B8A37E: 00, left over from development: flies about with the pad until Start is pressed */
+static void state_free_flight(void)
+{
+    if (Pad1New & PAD_START) { land(); PlaceFlags &= ~PLACE_FREE_FLIGHT; }
+    else free_flight();
+    end_turn();
+}
+NATIVE(0xB8A37E, state_free_flight, OBJ, 0) { y_is_this(); state_free_flight(); }
 
 /* $B8A39C: 01 */
 static void state_walk(void) { read_buttons(0x02); check_edge(); fall_and_move(); enter_water(); end_turn(); }
@@ -203,13 +207,13 @@ static void state_bounce(void) { fall_by_buttons(0x03); grab_handles(); enter_wa
 NATIVE(0xB8A676, state_bounce, OBJ, 0) { y_is_this(); state_bounce(); }
 
 /* $B8A68E: 10, 11 */
-static void state_carry(void) { read_buttons(0x0A); fall_and_move(); if (state_is(STATE_CARRY)) enter_water(); end_turn(); }
+static void state_carry(void) { held_is_block(); read_buttons(0x0A); fall_and_move(); if (state_is(STATE_CARRY)) enter_water(); end_turn(); }
 NATIVE(0xB8A68E, state_carry, OBJ, 0) { y_is_this(); state_carry(); }
-static void state_carry_air(void) { fall_by_buttons(0x0B); enter_water(); end_turn(); }
+static void state_carry_air(void) { held_is_block(); fall_by_buttons(0x0B); enter_water(); end_turn(); }
 NATIVE(0xB8A6A6, state_carry_air, OBJ, 0) { y_is_this(); state_carry_air(); }
 
 /* $B8A6BB: 12: sets down what it carries (Down and Y let go) */
-static void state_set_down(void) { read_buttons(0x01); fall_and_move(); end_turn(); }
+static void state_set_down(void) { held_is_block(); read_buttons(0x01); fall_and_move(); end_turn(); }
 NATIVE(0xB8A6BB, state_set_down, OBJ, 0) { y_is_this(); state_set_down(); }
 
 static bool holds_still(void) { return Carried != 0 && !(OBJ_CONTACT_WORD(this_object()) & 0x0010); }
@@ -217,6 +221,7 @@ static bool holds_still(void) { return Carried != 0 && !(OBJ_CONTACT_WORD(this_o
 /* $B8A6C7: 13: picks something up, puts it down or throws it: with it in the hands the Kong does not move, except on an object that moves */
 static void state_throw(void)
 {
+    held_is_block();
     read_buttons(0x01);
     if (holds_still()) show_and_box(); else fall_and_move();
     end_turn();
@@ -758,8 +763,8 @@ static void ride_in_air(u16 buttons) { fall_by_buttons(buttons); enter_water(); 
 /* $B8AC29, $B8AC3E, $B8AC94, $B8ACA9, $B8ACC1: 23, 24, 26, 27, 28: the elephant */
 NATIVE(0xB8AC29, state_ride_walk, OBJ, 0)      { y_is_this(); ride_on_ground(0x10); charge_at_2f8(); end_turn(); }
 NATIVE(0xB8AC3E, state_ride_air, OBJ, 0)       { y_is_this(); ride_in_air(0x11); charge_at_2f8(); end_turn(); }
-NATIVE(0xB8AC94, state_ride_carry, OBJ, 0)     { y_is_this(); ride_on_ground(0x12); charge_at_2f8(); end_turn(); }
-NATIVE(0xB8ACA9, state_ride_carry_air, OBJ, 0) { y_is_this(); ride_in_air(0x13); charge_at_2f8(); end_turn(); }
+NATIVE(0xB8AC94, state_ride_carry, OBJ, 0)     { y_is_this(); held_is_block(); ride_on_ground(0x12); charge_at_2f8(); end_turn(); }
+NATIVE(0xB8ACA9, state_ride_carry_air, OBJ, 0) { y_is_this(); held_is_block(); ride_in_air(0x13); charge_at_2f8(); end_turn(); }
 NATIVE(0xB8ACC1, state_ride_duck, OBJ, 0)      { y_is_this(); ride_on_ground(0x01); charge_at_2f8(); end_turn(); }
 
 /* $B8AC56: 25: swims */
@@ -772,7 +777,7 @@ static void state_ride_surface(void)
 NATIVE(0xB8AC56, state_ride_surface, OBJ, 0) { y_is_this(); state_ride_surface(); }
 
 /* $B8ACD6: 29: takes something up or throws it */
-static void state_ride_throw(void) { if (holds_still()) show_and_box(); else fall_and_move(); charge_at_2f8(); end_turn(); }
+static void state_ride_throw(void) { held_is_block(); if (holds_still()) show_and_box(); else fall_and_move(); charge_at_2f8(); end_turn(); }
 NATIVE(0xB8ACD6, state_ride_throw, OBJ, 0) { y_is_this(); state_ride_throw(); }
 
 void suck(void);                                /* $B8C663 */

@@ -145,8 +145,8 @@ static void count_swap(void)
     CurObject = Kong2Object;
 }
 NATIVE(0xB8C483, count_swap, RTS, 0) { count_swap(); }
-NATIVE(0xB8C469, state_swap_water_1, OBJ, 0) { y_is_this(); move_freely(); run_animation(); count_swap(); end_turn(); }
-NATIVE(0xB8C476, state_swap_water_2, OBJ, 0) { y_is_this(); move_freely(); run_animation(); count_swap(); end_turn_short(); }
+NATIVE(0xB8C469, state_swap_water_1, OBJ, 0) { y_is_this(); move_freely(); run_animation_of_swap(); count_swap(); end_turn(); }
+NATIVE(0xB8C476, state_swap_water_2, OBJ, 0) { y_is_this(); move_freely(); run_animation_of_swap(); count_swap(); end_turn_short(); }
 
 /* ---- the swordfish: 63-66 ------------------------------------------------------------------------------------------------------------------------------ */
 
@@ -245,7 +245,7 @@ static void state_dive_pick(void)
 NATIVE(0xB8C28B, state_dive_pick, OBJ, 0) { y_is_this(); state_dive_pick(); }
 
 /* $B8C328, $B8C334: 65, 66 */
-NATIVE(0xB8C328, state_dive_carry, OBJ, 0) { y_is_this(); read_buttons(0x1E); dive(); end_turn(); }
+NATIVE(0xB8C328, state_dive_carry, OBJ, 0) { y_is_this(); held_is_block(); read_buttons(0x1E); dive(); end_turn(); }
 NATIVE(0xB8C334, state_dive_turn, OBJ, 0)  { y_is_this(); dive(); end_turn(); }
 
 /* ---- the rest: 67 and 68 with the spider, on the ground and in the air ------------------------------------------------------------------------------------- */

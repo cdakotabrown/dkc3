@@ -365,6 +365,10 @@ NATIVE(0xB7ED26, banana_from_object, RTL, 0) { banana_from_object(cpu.x); }
 void show_banana_counter(void) { if (CounterTime <= 0x78) CounterTime = 0x78; }
 NATIVE(0xB7EDCE, show_banana_counter, RTL, Y) { show_banana_counter(); }
 
+/* `lda $EEC9,x` (BD C9 EE) with an index that a box of any size gives: behind the table and behind the bank, in $B80000 and on, lies the main memory's lower part
+ * (a box from $44E0 pixels high on), then from $B82000 addresses where nothing answers: there the original gets the operand's upper byte $EE from the bus (docs/runtime.md). */
+static u16 rows_to(u16 pixels) { snes.open_bus = ROWS_TO >> 8 & 0xFF; return mem16(ROWS_TO + (pixels >> 3) * 2); }
+
 /* $B7EB9A: a box takes the bananas of a group: first the columns, then the rows, 8 pixels each */
 static void take_from_group(u16 g, u16 taker)
 {
@@ -393,11 +397,11 @@ static void take_from_group(u16 g, u16 taker)
     if (top & 0x8000 || top < 8) {
         u16 bottom = top - 1 + TAKER_HEIGHT(taker);
         if (bottom & 0x8000) return;
-        T28 = mem16(ROWS_TO + (bottom >> 3) * 2);
+        T28 = rows_to(bottom);
     } else {
         if (top - 8 >= 0x80) return;
         T28 = rom16(ROWS_FROM + ((top - 8) >> 3) * 2);
-        T28 &= mem16(ROWS_TO + ((u16)(top - 1 + TAKER_HEIGHT(taker)) >> 3) * 2);
+        T28 &= rows_to(top - 1 + TAKER_HEIGHT(taker));
     }
     /* The loop tests at its end, and taking a banana cuts the column's offset to a byte (the original's index registers go to 8 bits for it). Both show only with a
      * box whose right edge lies left of its left one (seen: invented, $1814): the count is then negative, one column far behind the group is looked at, and if a banana

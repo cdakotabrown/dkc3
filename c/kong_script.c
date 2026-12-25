@@ -206,8 +206,13 @@ static u16 step_fall(u16 a, u16 b)                                              
     partner_follows_now();
     return 4;
 }
-static u16 step_box(u16 a, u16 b)         { body_box(ScriptTime); return 4 | ON; }                          /* $B8F9F0 */
-static u16 step_poke(u16 a, u16 b)        { W16(a) = b; return 8 | ON; }                                    /* $B8F9FA: a word of memory */
+static u16 step_box(u16 a, u16 b)         { box_as_is(); return 4 | ON; }                                   /* $B8F9F0: A is still the time, see begin_steps_too() */
+static u16 step_poke(u16 a, u16 b)                                                                          /* $B8F9FA: a word of memory */
+{
+    ASSUME(a >= 0x0200 && a < 0x1FFF);          /* the scripts have $044A and $194F */
+    W16(a) = b;
+    return 8 | ON;
+}
 static u16 step_wait_for(u16 a, u16 b)                                                                      /* $B8FA09: until somebody sets one of the bits a in $194F */
 {
     if (!(a & W16(0x194F))) return STAY;
@@ -223,25 +228,69 @@ static const struct { u16 address; u16 (*run)(u16 a, u16 b); } steps[] = {
     {0xF9F0, step_box}, {0xF9FA, step_poke}, {0xFA09, step_wait_for},
 };
 
-/* $B8F3A4: begins the step at ScriptPos, and those behind it as long as they say so */
-static void begin_steps(void)
+/* $B8F3C3, $B8F3CB: the end of a step's routine: how far it is to the next one. true: that one begins now, too */
+static bool step_done(u16 result)
 {
-    cpu.db = 0xB8;
-    ScriptTime = 0;
-    for (;;) {
+    ScriptPos += result & ~ON;
+    return result & ON;
+}
+/* $B8F3A4, $B8F3D2: begins the step at ScriptPos, and those behind it as long as they say so; their times are added up */
+static void begin_steps_too(void)
+{
+    u16 result;
+    do {
+        cpu.db = 0xB8;
         u32 step = 0xB80000 | (u16)(rom16(SCRIPTS + ScriptNumber * 2) + ScriptPos);
-        ScriptTime += rom16(step);
+        cpu.a = ScriptTime += rom16(step);                  /* step_box() needs A */
         ScriptGoalX = 0;
         ScriptUntilLanded = 0;
-        u16 address = rom16(step + 2), result = STAY;
+        u16 address = rom16(step + 2);
         unsigned i = 0;
         while (i < sizeof steps / sizeof steps[0] && steps[i].address != address) i++;
         ASSUME(i < sizeof steps / sizeof steps[0]);         /* all 15 scripts use only these */
         result = steps[i].run(rom16(step + 4), rom16(step + 6));
-        ScriptPos += result & ~ON;
-        if (!(result & ON)) return;
-    }
+    } while (step_done(result));
 }
+static void begin_steps(void) { ScriptTime = 0; begin_steps_too(); }
+
+/* The routines of the steps as the original has them: entered by `jmp ($0002,x)` with X = the step, whose end goes on with the next one or back to who began it. */
+static void take_step(u16 (*run)(u16 a, u16 b))
+{
+    ASSUME(cpu.x >= 0x8000 && cpu.x < 0xFFF8);              /* the scripts lie at $B8F413-$B8F5B8 */
+    if (step_done(run(rom16(0xB80004 + cpu.x), rom16(0xB80006 + cpu.x)))) begin_steps_too();
+}
+NATIVE(0xB8F5B9, take_step_music, RTS, 0)             { take_step(step_music); }
+NATIVE(0xB8F5C6, take_step_load_music, RTS, 0)        { take_step(step_load_music); }
+NATIVE(0xB8F5D3, take_step_state, RTS, 0)             { take_step(step_state); }
+NATIVE(0xB8F5E2, take_step_place, RTS, 0)             { take_step(step_place); }
+NATIVE(0xB8F615, take_step_event, RTS, 0)             { take_step(step_event); }
+NATIVE(0xB8F624, take_step_leave, RTS, 0)             { take_step(step_leave); }
+NATIVE(0xB8F641, take_step_wait_standing, RTS, 0)     { take_step(step_wait_standing); }
+NATIVE(0xB8F64F, take_step_stop, RTS, 0)              { take_step(step_stop); }
+NATIVE(0xB8F66E, take_step_until_landed, RTS, 0)      { take_step(step_until_landed); }
+NATIVE(0xB8F67A, take_step_stand, RTS, 0)             { take_step(step_stand); }
+NATIVE(0xB8F6DB, take_step_turn_right, RTS, 0)        { take_step(step_turn_right); }
+NATIVE(0xB8F6F9, take_step_cheer, RTS, 0)             { take_step(step_cheer); }
+NATIVE(0xB8F712, take_step_walk_left, RTS, 0)         { take_step(step_walk_left); }
+NATIVE(0xB8F724, take_step_walk_right, RTS, 0)        { take_step(step_walk_right); }
+NATIVE(0xB8F788, take_step_walk_to, RTS, 0)           { take_step(step_walk_to); }
+NATIVE(0xB8F7DE, take_step_jump, RTS, 0)              { take_step(step_jump); }
+NATIVE(0xB8F80B, take_step_end, RTS, 0)               { take_step(step_end); }
+NATIVE(0xB8F822, take_step_both_behind, RTS, 0)       { take_step(step_both_behind); }
+NATIVE(0xB8F842, take_step_front, RTS, 0)             { take_step(step_front); }
+NATIVE(0xB8F852, take_step_partner_front, RTS, 0)     { take_step(step_partner_front); }
+NATIVE(0xB8F862, take_step_partner_comes, RTS, 0)     { take_step(step_partner_comes); }
+NATIVE(0xB8F8B7, take_step_078f, RTS, 0)              { take_step(step_078f); }
+NATIVE(0xB8F8C3, take_step_make_three, RTS, 0)        { take_step(step_make_three); }
+NATIVE(0xB8F8E5, take_step_make, RTS, 0)              { take_step(step_make); }
+NATIVE(0xB8F8F2, take_step_partner_floats, RTS, 0)    { take_step(step_partner_floats); }
+NATIVE(0xB8F91C, take_step_float_left, RTS, 0)        { take_step(step_float_left); }
+NATIVE(0xB8F942, take_step_drift_together, RTS, 0)    { take_step(step_drift_together); }
+NATIVE(0xB8F9A4, take_step_float_right, RTS, 0)       { take_step(step_float_right); }
+NATIVE(0xB8F9CD, take_step_fall, RTS, 0)              { take_step(step_fall); }
+NATIVE(0xB8F9F0, take_step_box, RTS, 0)               { take_step(step_box); }
+NATIVE(0xB8F9FA, take_step_poke, RTS, 0)              { take_step(step_poke); }
+NATIVE(0xB8FA09, take_step_wait_for, RTS, 0)          { take_step(step_wait_for); }
 
 /* $B8F39B */
 void start_script(u16 number)

@@ -935,6 +935,7 @@ NATIVE(0xB5C04C, machine_waits_for_counter, OBJ, 0) { STATE(40); }
 /* $B5CC2D: a part moves along with the machine */
 static void move_along(void) { u16 o = this_object(); OBJ_X(o) += StepX; OBJ_Y(o) += StepY; }
 NATIVE(0xB5CC2D, move_along, RTS, Y) { ASSUME(cpu.y == CurObject); move_along(); }
+NATIVE(0xB5CC29, move_along_far, RTL, Y) { native_move_along(); }                   /* for another bank; no caller found */
 
 /* $B5CC42: the Kong who jumped on it is thrown up and to the side */
 static void throw_up(u16 kong)

@@ -469,28 +469,12 @@ static bool next_kong(u16 *left)
     return touched;
 }
 
-/* $BEC341: a Kong (OtherObject) touches the object being run: what follows. *left: A when the answer is KONG_NOT_TOUCHED. */
-static int kong_touched(u16 *left)
+/* $BEC379: what follows from the answer about the Kong in OtherObject; ANSWER_MESSAGE is not for here (kong_touched). *left: A when the answer is
+ * KONG_NOT_TOUCHED; ANSWER_NONE leaves it as it is. */
+static int answer_follows(u16 *left)
 {
-    u16 o = this_object(), kong;
-    for (;;) {
-        do if (!kong_cannot_be_touched()) goto touched; while (next_kong(left));
-        return KONG_NOT_TOUCHED;
-touched:
-        found_is_kongs_whole_box();
-        want_search_box();
-        kong = OtherObject;
-        ASSUME(kong < 0x1F00);
-        Answer = read_answers(kong);
-        if (MessageMask & 0x8000) return KONG_ASKED_ONLY;
-        if (Answer != ANSWER_MESSAGE) break;
-        if ((MessageMask & 0x0300) != 0x0300) {  /* the Kong passes it on: the object gets message $80 from the object being run */
-            ASSUME(OtherObject < 0x1F00);
-            OBJ_MESSAGE(OtherObject) |= 0x0080;
-            OBJ_SENDER(OtherObject) = CurObject;
-        }
-        if (!next_kong(left)) return KONG_NOT_TOUCHED;
-    }
+    u16 o = this_object(), kong = OtherObject;
+    ASSUME(kong < 0x1F00);
     switch (Answer) {
     case ANSWER_HURT:
         if (OBJ_COLLIDES(kong) & 0x0100) { *left = OBJ_COLLIDES(kong); return KONG_NOT_TOUCHED; }
@@ -516,8 +500,35 @@ touched:
         W16(0x007A) = 0;
         return KONG_HURT;
     }
-    default: *left = 0; return KONG_NOT_TOUCHED;
+    default: return KONG_NOT_TOUCHED;
     }
+}
+
+/* $BEC317: the Kong passes it on: it gets message $80 from the object being run. True: the other Kong touches it, too. */
+static bool pass_message_on(u16 *left)
+{
+    if ((MessageMask & 0x0300) != 0x0300) {
+        ASSUME(OtherObject < 0x1F00);
+        OBJ_MESSAGE(OtherObject) |= 0x0080;
+        OBJ_SENDER(OtherObject) = CurObject;
+    }
+    return next_kong(left);
+}
+
+/* $BEC338: a Kong (OtherObject) touches the object being run: what follows. *left: A when the answer is KONG_NOT_TOUCHED. */
+static int kong_touched(u16 *left)
+{
+    do {
+        while (kong_cannot_be_touched()) if (!next_kong(left)) return KONG_NOT_TOUCHED;
+        found_is_kongs_whole_box();
+        want_search_box();
+        ASSUME(OtherObject < 0x1F00);
+        Answer = read_answers(OtherObject);
+        if (MessageMask & 0x8000) return KONG_ASKED_ONLY;
+        *left = 0;
+        if (Answer != ANSWER_MESSAGE) return answer_follows(left);
+    } while (pass_message_on(left));
+    return KONG_NOT_TOUCHED;
 }
 
 /* $BEC2FB: does a Kong touch the object being run (mask $20), and what happens? The arguments say it for each kind of attack, two bits each
@@ -534,16 +545,29 @@ static int kong_contact_left(u16 first, u16 second, u16 others, u16 *left)
 int kong_contact_3(u16 first, u16 second, u16 others) { u16 left; return kong_contact_left(first, second, others, &left); }
 int kong_contact_2(u16 first, u16 others) { return kong_contact_3(first, others, others); }
 int kong_contact(u16 how) { return kong_contact_3(how, how, how); }
-static void leave_kong_contact(u16 first, u16 second, u16 others)
+static void leave_contact(int result, u16 left)
 {
-    u16 left;
-    int result = kong_contact_left(first, second, others, &left);
     cpu.x = CurObject;
     cpu.c = result != KONG_NOT_TOUCHED;
     cpu.y = !cpu.c ? CurObject : result == KONG_HURT && Answer == ANSWER_SPECIAL ? left : OtherObject;
     cpu.a = cpu.c ? result : left;
     cpu.z = !cpu.c ? CurObject == 0 : result == KONG_ASKED_ONLY ? OtherObject == 0 : result == KONG_HURT;      /* from the last register loaded */
 }
+static void leave_kong_contact(u16 first, u16 second, u16 others)
+{
+    u16 left;
+    int result = kong_contact_left(first, second, others, &left);
+    leave_contact(result, left);
+}
 NATIVE(0xBEC2FB, kong_contact_3, RTL, A | X | Y | C | Z) { leave_kong_contact(cpu.a, cpu.x, cpu.y); }
 NATIVE(0xBEC2FA, kong_contact_2, RTL, A | X | Y | C | Z) { leave_kong_contact(cpu.a, cpu.x, cpu.x); }
 NATIVE(0xBEC2F9, kong_contact, RTL, A | X | Y | C | Z) { leave_kong_contact(cpu.a, cpu.a, cpu.a); }
+/* $BEC379 (others call $BEC027): for a caller that only asked (bit 15 of the arguments): now what follows from the answer that was given */
+NATIVE(0xBEC379, contact_follows, RTL, A | X | Y | C | Z)
+{
+    ASSUME(Answer <= 0x000E && !(Answer & 1));             /* an entry of the table $BEC37F; read_answers() gives no other */
+    u16 left = cpu.a;
+    int result = Answer != ANSWER_MESSAGE ? answer_follows(&left) : pass_message_on(&left) ? kong_touched(&left) : KONG_NOT_TOUCHED;
+    leave_contact(result, left);
+}
+NATIVE(0xBEC027, enter_contact_follows, RTL, A | X | Y | C | Z) { native_contact_follows(); }

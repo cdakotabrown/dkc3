@@ -36,15 +36,18 @@ static bool queue_letter(u16 o, u16 letter)
 /* ---- the effects ---- */
 static void text_priority(u16 o, u16 priority) { OBJ_ATTR(o) = (OBJ_ATTR(o) & ~0x3000) | priority; }
 
+/* a palette's number in a list of this bank: `lda $0000,y`. Where nothing answers (an invented place), the operand's upper byte is read, 0 */
+static u16 palette_at(u16 at) { return word_after(0x00, 0xB60000 | at); }
+
 /* $B6EF90: goes through the palettes of the list at +62 (-1 ends it), each for +66 frames */
 static void text_cycles(u16 o)
 {
     if (--OBJ_68(o) != 0) return;
     OBJ_68(o) = OBJ_66(o);
     u16 at = OBJ_64(o);
-    if (minus(b6w(at))) { at = OBJ_62(o); ASSUME(!minus(b6w(at))); }
+    if (minus(palette_at(at))) { at = OBJ_62(o); ASSUME(!minus(palette_at(at))); }
     OBJ_64(o) = at + 2;
-    set_palette_of(o, b6w(at));
+    set_palette_of(o, palette_at(at));
 }
 /* $B6EFCB: +64 = brightness; from 256 on the palette as it is, and the effect is over. That one does not count PaletteAdded up: the next one takes its place in the queue */
 static void text_brightness(u16 o, u16 brightness)
@@ -76,7 +79,7 @@ static void text_effect(u16 o)
     case 4: text_fades(o, 0);                               /* $B6F05E */
         /* fall through */
     case 5: text_brighter(o); return;
-    case 6: OBJ_60(o) = 0; set_palette_of(o, b6w(OBJ_62(o))); return;                       /* $B6F07A */
+    case 6: OBJ_60(o) = 0; set_palette_of(o, palette_at(OBJ_62(o))); return;                       /* $B6F07A */
     case 7: if (OBJ_6C(o) != 0 && OBJ_6C(o) < 8 && minus(OBJ_Y(o) - 0xF0)) OBJ_Y(o) += 4; return;      /* $B6F087: down and out at the end of its time */
     case 8: if ((u8)(y - 8) & 0x80) W8(o + 0x16) = y + 2; return;                                        /* $B6F09F: in from above */
     case 9: if ((u8)(y - 0xF0) & 0x80) remove_object(); else W8(o + 0x16) = y - 2; return;              /* $B6F0AF: up and out */

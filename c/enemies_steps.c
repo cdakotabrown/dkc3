@@ -590,7 +590,7 @@ static void step_replaced_at_place(u16 o)
     W16(0x44) = W16(0x6C);
     for (int i = 0; ; i += 4) {
         u16 x = mem16(list + i);
-        if (x == 0) { cpu.a = 0; return; }
+        if (x == 0) { cpu.a = 0; cpu.x = o; return; }
         cpu.c = x >= OBJ_X(o) || (u16)(x + 0x90) >= OBJ_X(o);
         if (x >= OBJ_X(o) || (u16)(x + 0x90) < OBJ_X(o)) continue;
         u16 y = mem16(list + i + 2);
@@ -605,7 +605,6 @@ NATIVE(0xB6FE46, step_85_replaced_at_place, RTL, A | X | C)
 {
     ASSUME(ConstantsBank == 0xFF); entered_object();            /* the loop at $BBB8CE sets the bank */
     step_replaced_at_place(CurObject);
-    cpu.x = CurObject;
 }
 
 /* $B6FE95: number 87: so many times (+64), the last one with another sound */

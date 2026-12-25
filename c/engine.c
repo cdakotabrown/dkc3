@@ -225,6 +225,8 @@ static u16 renew_palette(u16 object, u16 number)
     else release_palette(index);
     return OBJ_ATTR(object) = (OBJ_ATTR(object) & ~0x0E00) | (take_palette(number) & 0x0E00);
 }
+NATIVE(0xBB9785, renew_palette, RTL, A | X | Y) { u16 object = cpu.x; cpu.a = renew_palette(object, cpu.a); cpu.x = cpu.y = object; }
+NATIVE(0xBB85A0, enter_renew_palette, RTL, A | X | Y) { native_renew_palette(); }
 static u16 palette_of(u16 object) { ASSUME(in_low_memory(object)); return W16(PALETTE_LOADED + (OBJ_ATTR(object) >> 8 & 0x000E)); }
 
 /* $BB975F (others call $BB860F), $BB9776 ($BB8600), $BB9772 ($BB85FD): the colours of the other Kong, of the active Kong, of both are sent again */

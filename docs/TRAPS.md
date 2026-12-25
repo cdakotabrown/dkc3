@@ -156,3 +156,13 @@ Real play shows it only where that path runs: here water with a current ($0507),
 ## INTERPRET=1 plays nothing (release, 2026-12-25)
 "no frame of logic since video frame 0": the interpreter never calls hook_logic_done; only translated code does. Adding the hook by live address still loses the first logic frame, because after reset the game runs in bank $00
 and the hook addresses are $80xxxx: compare by rom_key() or the canonical address. Also: build/disasm.json can be older than cfg/; a fresh `make disasm` gives the present count.
+
+## mem16 is not enough where nothing answers (world, 2026-12-25)
+Symptom: one difference at `--fuzz 60` with an invented pointer or index, often a loop that ends at once in the original and runs on in the C.
+Cause: the original gets the last byte its instruction put on the bus: the operand's upper byte for `lda abs,x`, the pointer's bank byte for `lda [dp],y`, and that byte twice for a word.
+What to do: the C sets `snes.open_bus` to that byte before the read (c/world_leave.c, wall_word() in c/world_load.c, word_after() in c/object.h).
+
+## Mesen2 runs with its defaults and nobody notices (tests, 2026-12-25)
+Symptom: on a computer where Mesen2 was never started, tools/mesen.py stops ("no Mesen settings yet"); with a small settings file the battery memory differed from run to run.
+Cause: tools/mesen.py wrote "RecentFiles": [] when the key was absent; Mesen2 then drops the whole settings file silently (leaves settings.<date>.bak) and runs with its defaults.
+What to do: mesen.py starts from {"Snes": {"Port1": {}, "Port2": {}}} when there are no settings and touches RecentFiles only if it is there. On the board for the sisters.

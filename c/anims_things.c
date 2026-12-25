@@ -47,7 +47,7 @@ NATIVE(0xB9B8B1, turn_to_near_kong, RTS, 0) { turn_to_kong(script_object(), cpu.
  * +5C is another object; this one shows the picture `first` + 5 * that one's animation number. */
 
 /* $B9B6DC: 5 * the animation number of the object in +5C (the carry of the shifts is added as the original does: 0 for any number of an animation) */
-static u16 five_times_its_animation(u16 o)
+u16 five_times_its_animation(u16 o)
 {
     u16 number = OBJ_ANIMATION(kept_object(OBJ_5C(o)));
     return (number << 2) + number + (number >> 14 & 1);

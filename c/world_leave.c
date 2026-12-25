@@ -5,7 +5,18 @@
 #define LeaveReason      W16(0x195B)   /* 0 = done, 1, 2, ... = through this exit, $80 | n = again, at entrance n; $FFFE, $FFFF below */
 #define LIFE_LOST        0xFFFF
 #define TO_THE_MAP       0xFFFE
-#define EXIT(n)          mem16(0xBB0785 + (u16)(((n) - 1) * 2))        /* of the level's header: level, and entrance in the high byte */
+/* The level's exits, from its header: level at $0785 + 2 * (n - 1), entrance in the byte behind it. The original reads them by `lda $0786,x` ($BBA2E5) and `lda $0785,x`
+ * ($BBA2F3), X = 2 * (n - 1), 16 bits wide, and keeps the low byte. With a reason the game does not make (invented: $95FF) the address is one where nothing answers; the
+ * original then gets the last byte on the bus, the operand's upper one, $07 (the instructions are BD 86 07 and BD 85 07). So the bus is set to that before each read, and
+ * both bytes are read, in the original's order (docs/runtime.md, "open bus"; found by kongs). */
+static u8 exit_byte(u32 operand, u16 exit)
+{
+    u32 at = 0xBB0000 + operand + (u16)((exit - 1) * 2);    /* goes on into the next bank */
+    snes.open_bus = operand >> 8;
+    u8 low = mem8(at);
+    mem8(at + 1);
+    return low;
+}
 #define Entrance         W16(0x05B7)
 #define KongInFront      W16(0x05B5)
 #define FoundLetters     W16(0x05D7)
@@ -89,9 +100,9 @@ static void leave_through_exit(void)
     W16(0x0538) = W16(0x0535);
     keep_things();
     u16 exit = ExitTaken = LeaveReason;
-    EntranceOutside = EXIT(exit) >> 8;
+    EntranceOutside = exit_byte(0x0786, exit);
     LevelOutside = LevelNumber;
-    LevelNumber = EXIT(exit) & 0xFF;
+    LevelNumber = exit_byte(0x0785, exit);
     Entrance = 0;
     if (exit < 4) { go_to(0xB2, 0x9578); return; }
     if (exit >= 0x80) { Entrance = exit & 0x7F; LevelNumber = LevelOutside; }

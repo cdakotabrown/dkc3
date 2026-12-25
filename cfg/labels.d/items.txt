@@ -76,3 +76,21 @@ BEE58C FallingThing ; type $2DC
 BEE5D7 FallingThingRiders ; deferred
 BEE60E OutOfFrame
 BEE919 KongPlatform ; others call $BEC048
+# the jumps for other banks and what was still without a name (c/items_entries.c and beside the routines)
+BBC815 KongLetterJ ; -> $BBCCEB
+BBC818 BananaBunchJ ; -> $BBD015
+BBC81B CountedItemJ ; -> $BBD24E
+BBC81E RoomPrizeJ ; -> $BBD2CB
+BBC824 CountedItemThatStaysJ ; -> $BBD26A
+BEC02D FollowHandsFarJ ; -> $BEDBB8
+BEC030 BarrelPiecesJ ; -> $BEDAF7
+BEC033 PickedUpFarJ ; -> $BEDB73
+BEC036 CarriedMessageFarJ ; -> $BED903
+BEC039 CarriedHitsFarJ ; -> $BEDB1B
+BEC03C CarriedHitsFar2J ; -> $BEDB37
+BEC045 WayToStopFarJ ; -> $BECDAD
+BEC048 KongPlatformJ ; -> $BEE919
+BFF000 LevelSoundJ ; -> $BFF00C
+BFF003 PlayLevelSoundAtOnceJ ; -> $BFF02E
+BFF006 PlayLevelSoundJ ; -> $BFF053
+BFF009 HoldLevelSoundJ ; -> $BFF078

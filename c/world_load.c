@@ -245,7 +245,9 @@ NATIVE(0xBB9F88, hook_by_y, RTL, Y | C) { answer(hook_by_y(cpu.y)); }
 #define WallFlags        W16(0x18B5)   /* 8000 ground is asked for, 4000 openings everywhere, 2000 does not hold the Kong */
 #define WALL_LEFT(i)     W16(0x18B7 + (i) * 2)
 #define WALL_RIGHT(i)    W16(0x18C1 + (i) * 2)
-static u16 wall_word(u16 at) { return mem16(((u32)W8(0x44) << 16 | W16(0x42)) + at); }
+/* `lda [$42],y`: the last byte on the bus before the data is the pointer's bank byte from $44. With a list where nothing answers (invented: $B646xx) the original reads
+ * that byte twice, here $B6B6, which ends the list (docs/runtime.md, open bus) */
+static u16 wall_word(u16 at) { snes.open_bus = W8(0x44); return mem16(((u32)W8(0x44) << 16 | W16(0x42)) + at); }
 
 /* the height at which openings are looked for; false: none. *left: Y and the carry flag as the original leaves them, here and below. */
 static bool opening_height(u16 o, u16 *y, HookAnswer *left)

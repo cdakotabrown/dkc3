@@ -231,14 +231,6 @@ static inline u32 handle_box_routine(u16 code, u16 bank)
     ASSUME((code == 0xC161 && (bank & 0xFF) == 0xBE) || (code == 0xDD25 && (bank & 0xFF) == 0xBB));
     return (u32)(bank & 0xFF) << 16 | code;
 }
-/* LevelHook when LevelFlags has 0004: one of four, set when the level is loaded */
-static inline u32 level_hook_routine(void)
-{
-    u16 code = W16(0x18B1), bank = W16(0x18B3) & 0xFF;
-    ASSUME(bank == 0xBB && (code == 0x9A86 || code == 0x9FAF || code == 0x9F88 || code == 0x9F1F));
-    return (u32)bank << 16 | code;
-}
-
 /* the map's routine that says where the ground is (docs/world.md), set when a level is loaded ($B7F28D): one of the table $B7B01B (21 layouts, its first record
  * follows it at $B7B06F), or one of two others */
 static inline bool ground_routine_known(void)
@@ -369,6 +361,8 @@ void leave_after_glide(void);                 /* $B883E9 */
 void leave_swim_or_walk(void);                /* $B8845C */
 void apply_stomp_speed(void);                 /* $B89071 */
 void after_boss(void);                        /* $B89BC3 */
+void hide_kong_and_mount(void);               /* $B88A0A */
+void hang_with_camera(void);                  /* on a hook or handle: the camera and GF_ROPE */
 
 /* ---- c/kong_team.c ---- */
 void send_catch_up(void);                     /* $B8B946 */
@@ -376,6 +370,9 @@ bool glide(u16 object, u16 to);               /* $B8BA01: true = there */
 
 /* ---- c/kong_things.c ---- */
 void make_thing(u16 type);                    /* $B8EF45: -> NewObject */
+void free_flight(void);                       /* $B8E3A3 */
+enum { PLACE_FREE_FLIGHT = 0x0200 };          /* PlaceFlags: state 00 is on */
+#define PlaceFlags       W16(0x059B)          /* 0180: the Kongs are at a place that place_marker() and its kin show (probably) */
 void place_mount(u16 mount);                  /* $B8E78F */
 void show_mount_icon(void);                   /* $B8ED11 */
 

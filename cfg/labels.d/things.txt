@@ -709,3 +709,19 @@ B5FC49 Clear64 ; c/things_anim.c
 B5FC4D Count64 ; c/things_anim.c
 B5FC51 NextState ; c/things_anim.c
 B5FC59 MachinesOff ; c/things_anim.c
+# the jumps for other banks and what was still without a name (c/things_entries.c and beside the routines)
+B58000 BareRtlJ ; -> $B5F182
+B58006 RandomBelowJ ; -> $B5F2B9
+B58009 RandomStepJ ; -> $B5F2F6
+B58015 DivideFixedJ ; -> $B5F31C
+B58018 TmpTimesJ ; -> $B5F1E4
+B5801B DirectionToJ ; -> $B5F1F8
+B58027 MoveHiddenPlaceJ ; -> $B5F183
+B5802A SetCollidesBitJ ; -> $B5F14A
+B5802D ClearCollidesBitJ ; -> $B5F152
+B5803F LabSwapPaletteJ ; -> $B5E98A
+B58042 LabSetBarrelWaitJ ; -> $B5E40B
+B5B3BC SpawnSplashFar
+B5CC29 MoveAlongFar
+B5F0F7 LeaveWhenDarkFar
+B5F182 BareRtl

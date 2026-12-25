@@ -121,6 +121,7 @@ bool leave_when_dark(void)                      /* true: left */
     return false;
 }
 NATIVE(0xB5F0FB, leave_when_dark, RTS, 0) { leave_when_dark(); }
+NATIVE(0xB5F0F7, leave_when_dark_far, RTL, 0) { cpu.s -= 2; leave_when_dark(); cpu.s += 2; }       /* for another bank ($B58045); the `jsr`'s two bytes are on the stack */
 
 /* $B680C9 (area enemies) and $B5F172, which moves it first */
 void fall_out_and_end(void) { original(0xB680C9, OBJ); }

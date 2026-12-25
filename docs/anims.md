@@ -1,5 +1,5 @@
 # The routines that animation scripts name: $B9A641-$B9BF68
-C: c/anims.h, c/anims_walk.c, anims_kong.c, anims_carry.c, anims_hurt.c, anims_animals.c, anims_things.c, anims_enemies.c, anims_scenes.c
+C: c/anims.h, c/anims_walk.c, anims_kong.c, anims_carry.c, anims_hurt.c, anims_animals.c, anims_things.c, anims_enemies.c, anims_scenes.c, anims_waits.c
 (published), c/anims_steps.c (held back, see "Not in C").
 An animation is a script in bank $F9 (docs/objects.md, "Animation"; c/engine_anim.c runs it). Besides pictures and times a script can
 name routines of bank $B9: questions that decide where the script goes on, calls, and a routine that runs after every step for as long
@@ -57,9 +57,14 @@ spider: states 23, 2D, 63, 67. "The animal's n" is animation n of the row of tha
 - `show_moving` $B9A8B0 picks standing, walking or running; `show_landing` $B9A8A7 is the common end of actions: on the ground (now
   or in the frame before) `show_moving`, else `show_falling`. Other banks reach these as $B9A595 (land) and $B9A598 (stand).
 
-## Not in C: the waits (command $80)
-They jump back into the script's reader and so cannot be compared as routines (docs/objects.md, "Not in C, and why"). c/engine_anim.c
-runs the rest of such a step as the original's code. What each asks (read; names in cfg/labels.d/anims.txt):
+## The waits (command $80; c/anims_waits.c)
+They jump back into the script's reader ($B9A1B0 goes on, $B9A1B7 asks again at the next step) and never return, so none has a NATIVE of its own.
+In C each is a case of `wait_is_over()`, which the reader (`run_script()` in c/engine_anim.c) asks; they are compared as a part of `animate`
+$B9A101. A wait that goes on waiting leaves the carry flag of its last comparison to whoever called `animate`; `WaitAnswer.carry` is that.
+Checked on 2026-12-25 with the script's place (+46) planted on each wait, `--fuzz 60`: 22 of the 23 routines run in the comparison, 0 differences;
+the answer turned round and the carry turned round, one at a time, were found for all 22 (44 of 44). $B9B883 is named by no script and only read.
+A run of the original's instructions is no proof: three waits (partner, state 6B) showed every instruction run while the C threw all those states away as
+impossible, until a second Kong was planted, too. What each asks:
 
 | address | the script goes on when | else |
 |---|---|---|
@@ -143,20 +148,18 @@ The code ends at $B9BF68. Behind it, up to $B9BFFF, lies a copy of older code of
   script calls `show_part` at once: +68 is still 0, and the routine works on "object 0" (bit 14 of the word at $1E follows the
   owner, the word at $26 becomes 0). Seen in plain play: the hungry fish (type $384, animation $1B9), level 54, seeds 1, 3 and 4,
   logic frame 1339. The C does the same; its ASSUME allows 0 or an object.
-- **Wait $B9BA29** falls into `remove_and_tell` ($B9BA37), which ends with `rts`, not with one of the two jumps of a wait: with
-  +5C = 0 the processor returns to the address that the reader left on the stack for something else. Read only; no animation was
-  seen doing it. Open.
+- **Wait $B9BA29** (animation $180) falls into `remove_and_tell` ($B9BA37), which ends with `rts`, not with one of the two jumps of a wait: with
+  +5C = 0 the processor returns to the address that the reader left on the stack for something else. No animation was
+  seen doing it; the C has an ASSUME there (+5C is not 0).
 
 ## Never used (no script names them, no code calls them)
-$B9A966 `asks_not_rising`, $B9AA94 `asks_roll_hit`, $B9B1C3 (the ridden animal's animation A; not in C, 9 bytes), $B9B883 (a wait),
+$B9A966 `asks_not_rising`, $B9AA94 `asks_roll_hit`, $B9B1C3 (`animate_mount`, the ridden animal's animation A), $B9B883 (a wait),
 $B9BBE5, $B9BC12, $B9BC2B, $B9BC56, $B9BC65 (`enemy_step_58`, `_29`, `_1f`, `_12`, `_18`), $B9BCB4 `state_0`, $B9BE74
-`asks_scene_start_200`. They are in C all the same (except the two named) and are compared with invented values only.
+`asks_scene_start_200`. They are in C all the same and are compared with invented values only.
 "No script names them" is from reading every script of the table $F90100 from its start to the next one's start
 (`tools/anim_sweep.py`; the engine's list of the routines of command $85 was made the same way and agrees).
 
 ## Not in C, and why
-- The 24 waits (above): they do not return.
-- $B9B1C3: never reached, see above.
 - **$B9BC42 and $B9BCA0 were not in C at first**: the two doors with the number in the script's word (`jsl $B6F54C : rts`, `jsl $B5F358 : rts`; command
   $84, the animations $353-$355 and others). Their C would be one call of `original()`. It was written and compared: of 34447 and
   5088 real calls 17626 and 1543 were compared, and of 536689 and 100656 calls with invented values 33 and 2 differed
@@ -629,7 +632,7 @@ Results as the tools printed them. The program was built with `make pc PCB=build
     places where the game itself breaks an ASSUME". Replays an_visit109, an_visit38, an_visit69, an_animal69: "4 of 4 plays
     identical, 8674 fingerprints, 127673 calls of C, 0 places ...". Everybody's C, levels 33, 86, 90, 54, 38 and attract: "6 of 6
     plays identical, 2900 fingerprints, 506666 calls of C, 0 places where the game itself breaks an ASSUME".
-- Not reached by anything: the waits (not in C) are only read.
+- Not reached by anything: the wait $B9B883 is only read.
 
 ## Open
 - **127 routines that no play enters** (`tools/anim_map.py --list <outputs of ccheck>` prints each with the animations that name

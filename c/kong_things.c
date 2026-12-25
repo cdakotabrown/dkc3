@@ -514,6 +514,8 @@ NATIVE(0xB8EE58, animal_to_be, OBJ, 0)
 void make_thing(u16 type) { make_object(((u16)(type - TYPE_ELEPHANT) >> 1) + 0x60); }
 NATIVE(0xB8EF45, make_thing, RTS, 0) { ASSUME(cpu.a >= TYPE_ELEPHANT && cpu.a <= TYPE_COMPANION && cpu.a % 4 == 0); make_thing(cpu.a); }
 
+void native_kong_takes(void);                   /* $BEC176, $BEC2F9: engine's, which know the two tests that $1864 can hold */
+void native_kong_contact(void);
 /* $B8EE88: type $250: the crate with an animal's picture. OBJ_60: 1 = that animal is about already */
 static void crate_stays(void)
 {
@@ -521,7 +523,8 @@ static void crate_stays(void)
     bool open = was_struck(0x0038) != NOT_STRUCK;
     if (!open) {
         load_own_box();
-        call_with(OBJ_5E(o) != 0 ? 0xBEC012 : 0xBEC009, OBJ_5E(o) != 0 ? OBJ_5E(o) : 0x08FB);          /* has a Kong got into it? */
+        cpu.a = OBJ_5E(o) != 0 ? OBJ_5E(o) : 0x08FB;          /* has a Kong got into it? */
+        if (OBJ_5E(o) != 0) native_kong_takes(); else native_kong_contact();
         open = cpu.c;
     }
     if (!open) { leave(); return; }
@@ -557,7 +560,6 @@ NATIVE(0xB8EE88, animal_crate, OBJ, 0) { y_is_this(); RUN_STATE(crate_states); }
 
 /* ---- the place where a level begins or ends ($B8E2E8-$B8E368), and level $49's walk ($B8F299) ------------------------------------------------------------ */
 
-#define PlaceFlags W16(0x059B)                  /* 0180: the Kongs are at such a place (probably) */
 NATIVE(0xB8E2E8, place_marker, OBJ, 0) { y_is_this(); if (PlaceFlags & 0x0180) leave(); else original(0xBB85A3, RTL); }
 
 /* $B8E334: blinks when it is the one that is meant ($05A3) */
@@ -579,10 +581,12 @@ NATIVE(0xB8E2FE, blinking_place, OBJ, 0)
 static bool group_known(void)
 {
     u16 table = W16(0x1780), group = OBJ_5C(me()) - 1;
-    return table >= 0x2000 && table < 0xFFC0 && group < 32 && W16(table + group * 2) != 0;
+    return table >= 0x2000 && table < 0xFFC0 && group < 32 && W16(table + group * 2) >= 0x2000;          /* the list, in $7E, too: an invented one lies in the stack */
 }
-static void place_b(void) { ASSUME(group_known()); original(0xBB85B2, RTL); }
-NATIVE(0xB8E31E, place_a, OBJ, 0) { y_is_this(); if (PlaceFlags & 0x0180) place_b(); else { ASSUME(group_known()); original(0xBB85AF, RTL); } }
+bool leave_group_if_away(void);                 /* $BBAC47, $BBAC30: engine's, c/engine_away.c */
+void leave_group(void);
+static void place_b(void) { ASSUME(group_known()); leave_group_if_away(); }
+NATIVE(0xB8E31E, place_a, OBJ, 0) { y_is_this(); if (PlaceFlags & 0x0180) place_b(); else { ASSUME(group_known()); leave_group(); } }
 NATIVE(0xB8E32D, place_b, OBJ, 0) { y_is_this(); place_b(); }
 
 /* $B8F299: type $13C: who comes past it is carried away */
@@ -597,7 +601,7 @@ NATIVE(0xB8F299, carries_away, OBJ, 0)
 /* $B8E369: the active Kong flies about, state 00 */
 NATIVE(0xB8E369, begin_free_flight, RTL, 0)
 {
-    PlaceFlags = 0x0200;
+    PlaceFlags = PLACE_FREE_FLIGHT;
     u16 k = CurObject = active_kong();
     AnimKong = ActiveKongData;
     OBJ_STATE(k) = OBJ_XSPEED(k) = OBJ_XTARGET(k) = OBJ_YSPEED(k) = OBJ_YTARGET(k) = 0;
@@ -607,7 +611,7 @@ NATIVE(0xB8E369, begin_free_flight, RTL, 0)
 }
 
 /* $B8E3A3: with B held it moves by whole pixels through everything, else with a speed; Y: fast, X: one step for each press */
-NATIVE(0xB8E3A3, free_flight, RTL, 0)
+void free_flight(void)
 {
     u16 k = me(), pad = Pad1Held, speed = 2;
     if (pad & (PAD_X | PAD_Y)) { speed = 7; if (!(pad & PAD_Y)) { speed = 1; pad = Pad1New; } }
@@ -623,3 +627,4 @@ NATIVE(0xB8E3A3, free_flight, RTL, 0)
     OBJ_YSPEED(k) = !(pad & (PAD_UP | PAD_DOWN)) ? 0 : pad & PAD_UP ? -speed : speed;
     walk_move();
 }
+NATIVE(0xB8E3A3, free_flight, RTL, 0) { free_flight(); }

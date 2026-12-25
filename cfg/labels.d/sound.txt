@@ -91,3 +91,5 @@ B294D3 WriteEndLine
 8086C9 RunFlash
 8087F9 SendFlashPalette
 80882A SetupFlashScreen
+# the jumps for other banks and what was still without a name (c/sound_entries.c and beside the routines)
+B284D0 QueenModeJ ; -> $B29952

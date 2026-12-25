@@ -826,6 +826,7 @@ bool animation_known(void)
 {
     u16 k = CurObject;
     if (!is_kong(k)) return is_object(k);
+    if (OBJ_ANIM_ROUTINE(k) == 0xBD33 && OBJ_MESSAGE(k) > 877 - 5) return false;     /* animate_by_angle() of anims takes +3C as a row of animations, of which there are 877 */
     u16 speed = DeepWater != 0 ? OBJ_ANIM_SPEED(k) - (OBJ_ANIM_SPEED(k) >> 2) : OBJ_ANIM_SPEED(k), left = OBJ_ANIM_TIME(k) - speed;
     if (left != 0 && !(left & 0x8000)) return true;                             /* no step in this frame: the place is not read */
     return in_a_script(OBJ_ANIM_SCRIPT(k));

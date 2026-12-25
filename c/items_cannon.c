@@ -25,6 +25,8 @@ enum { DIRECTION_PICTURES = 0xB9B598, FLIPS = 0xBECFD0, FLIPS_SECOND = 0xBECFF0,
 /* an address of bank 0 that is an object's field in the game, but may be anything when a spawn has failed (see carry_part()) */
 static u16 word_at(u16 a) { return a < 0x1FFF ? W16(a) : mem16(a); }
 static void set_word_at(u16 a, u16 v) { if (a < 0x1FFF) W16(a) = v; else reg16(a, v); }
+/* `lda f:table,x`: the last byte on the bus before the read is the operand's bank; where nothing answers, that is what is read */
+static u16 far_word(u32 table, u16 x) { return word_after(table >> 16, table + x); }
 
 /* ---- type $030: makes a partner from the script at +6C, moves by its program and gives the partner its place ---- */
 #define PARTNER(o)  OBJ_6C(o)
@@ -62,7 +64,7 @@ static void show_direction(u16 o)
 {
     u16 direction = ((W16(o + 0x49) + 8) >> 3) & 0x001E, row = FIRST_PICTURE(o);
     if (!(row & 0x007F)) OBJ_ATTR(o) ^= (rom16((row >= 0x0080 ? FLIPS_SECOND : FLIPS) + direction) ^ OBJ_ATTR(o)) & 0xC000;
-    OBJ_FRAME(o) = mem16(DIRECTION_PICTURES + (u16)(direction + row));        /* a row that is none reads past the bank's end: no ROM there */
+    OBJ_FRAME(o) = far_word(DIRECTION_PICTURES, direction + row);     /* a row that is none reads past the bank's end: no ROM there */
 }
 NATIVE(0xBECF8F, show_direction, RTS, Y) { show_direction(this_object()); cpu.y = CurObject; }
 
@@ -402,7 +404,7 @@ static void cannon(u16 o, u16 state)
             PART(o) = part;
             PART(part) = o;
             OBJ_VISIBLE(part) = OBJ_VISIBLE(o);
-            if (OBJ_ANIMATION(part) == 0) OBJ_FRAME(part) = mem16(PART_PICTURES + OBJ_FRAME(part));
+            if (OBJ_ANIMATION(part) == 0) OBJ_FRAME(part) = far_word(PART_PICTURES, OBJ_FRAME(part));
             OBJ_ATTR(part) ^= (OBJ_ATTR(o) ^ OBJ_ATTR(part)) & ATTR_PRIORITY;
             OBJ_ORDER(part) ^= (OBJ_ORDER(o) ^ OBJ_ORDER(part)) & 0x0040;
         }
@@ -449,7 +451,7 @@ static void cannon(u16 o, u16 state)
         moves_with_kong(o);
         /* `lda $0002,y` through the data bank with Y = ActiveKongData: with an address that is none (invented $FFxx) that is the next
          * bank's low memory, not the Kong's data */
-        if (mem16((((u32)cpu.db << 16 | 0x0002) + ActiveKongData) & 0xFFFFFF) & 0x8000) { o = this_object(); OBJ_STATE(o)++; TIMER(o) = 2; }
+        if (word_after(0x00, ((u32)cpu.db << 16 | 0x0002) + ActiveKongData) & 0x8000) { o = this_object(); OBJ_STATE(o)++; TIMER(o) = 2; }
         carry_part();
         return;
     case 5:                                                             /* $BECA4E: the shot, as soon as it is aligned */

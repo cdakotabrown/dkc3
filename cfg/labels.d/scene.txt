@@ -543,3 +543,8 @@ BCF9CB PutKongsInLayer
 BCF9D7 PutInLayer ; priority = bits $3000
 BCF9E6 OrderKongs
 BCFA04 KongsComeBack ; they come back from the throwing game
+# the jumps for other banks and what was still without a name (c/scene_entries.c and beside the routines)
+B3800F MultiplyFarJ ; -> $B3DBC7
+B48000 LoadScreenJ ; -> $B4807B
+B48003 FillInNamesFarJ ; -> $B4A0DF
+B48006 DrawLinesFarJ ; -> $B4A656

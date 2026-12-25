@@ -225,6 +225,7 @@ static void spawn_splash(u16 at)
     OBJ_ORDER(NewObject) = 0xF8;
 }
 NATIVE(0xB5B3C0, spawn_splash, RTS, X | Y) { u16 at = held(cpu.y); spawn_splash(at); cpu.x = NewObject; cpu.y = at; }
+NATIVE(0xB5B3BC, spawn_splash_far, RTL, X | Y) { native_spawn_splash(); }           /* for another bank; no caller found */
 static bool splash_in_mouth(u16 object)         /* the three lines that every state has */
 {
     if (!is_in_mouth(object)) return false;

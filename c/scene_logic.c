@@ -344,7 +344,9 @@ static void move_weather_line(void)     /* SceneLine: where the new weather has 
 
 void run_snow(bool carry)
 {
-    ASSUME(SceneNow < 6 && SceneWanted < 6 && SceneStart < 6 && SceneTime < 0x0100);
+    ASSUME(SceneNow < 6 && SceneWanted < 6 && SceneStart < 6 && SceneTime < 0x0200);     /* the time: the colours' changes end below $100, but the line of
+        * the weather that comes down the screen (move_weather_line()) counts to $FE lines, two frames each: from 2 to 3 it starts at line $34 and the time ends at $194,
+        * to 1 it ends at $1FC (seen: level 45 with the vehicle, the replay k_vehicle45, 2 to 3, times $100 to $193) */
     if (SceneTask != 0) {               /* the map of layer 3 in four pieces: from memory (falling snow) or from ROM (storm) */
         bool from_memory = SceneTask & 0x8000;
         u16 piece = SceneTask - 1;

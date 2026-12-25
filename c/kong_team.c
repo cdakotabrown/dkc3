@@ -269,9 +269,8 @@ static void state_catch_up(void)
     u16 k = this_object();
     if (trail_is_over()) set_state(k, STATE_FOLLOW);
     if (!(LevelFlags & 0x0200)) { end_turn_short(); return; }
-    LevelHookArg = (OBJ_ORDER(active_kong()) ^ OBJ_ORDER(k)) & 0x0040 ? 0xE000 : 0xA000;
-    cpu.a = (OBJ_ORDER(ActiveKong) ^ OBJ_ORDER(k)) & 0x0040; cpu.x = k; cpu.y = LevelHookArg;
-    original(level_hook_routine(), RTL);
+    cpu.y = (OBJ_ORDER(active_kong()) ^ OBJ_ORDER(k)) & 0x0040 ? 0xE000 : 0xA000;
+    level_hook(cpu.y);
 }
 NATIVE(0xB8B97C, state_catch_up, OBJ, 0) { y_is_this(); state_catch_up(); }
 
@@ -329,8 +328,88 @@ static void state_thrown_fetched(void)
 }
 NATIVE(0xB8B9C6, state_thrown_fetched, OBJ, 0) { y_is_this(); state_thrown_fetched(); }
 
-/* $B8BAB2: 4D: waits there for the active Kong, state 4E. That one ($B8BAB8) is not C: two of its four ends are rtl, see docs/kongs.md. */
+/* $B8BAB2: 4D: waits there for the active Kong, state 4E */
 NATIVE(0xB8BAB2, state_thrown_stands, OBJ, 0) { y_is_this(); fall_and_move(); end_turn_short(); }
+
+/* The end of a turn on the way through the air to the partner ($B8BAD3, $B8BF33): the level's routine is asked, but with 0200 only when one of the two is behind the front
+ * and the other before it */
+static void fly_on(u16 k, u16 partner)
+{
+    run_animation_keep_state();
+    if (!(LevelFlags & 0x0004)) return;
+    if ((LevelFlags & 0x0200) && !((OBJ_ORDER(k) ^ OBJ_ORDER(partner)) & 0x0040)) return;
+    level_hook(0);
+}
+
+/* A bug of the original: two ends of state 4E are `rtl` and not the jump back to the objects' loop. An object's routine is not called, so this takes the return address of
+ * the loop itself: the frame's logic goes on behind its `jsl` to the loop. For one frame the objects behind this Kong have no turn, no request is carried out, no deferred
+ * call and no step of the trail is made. original() runs that rtl and what the frame still does, up to its end. */
+static void end_all_turns(void) { original(0xB8BBCB, OBJ); }
+
+/* the active Kong takes over the partner's hold on the handle, and the partner follows again */
+static void take_the_handle(void)
+{
+    u16 k = active_kong(), partner = other_kong();
+    OBJ_X(k) = OBJ_X(partner);
+    OBJ_Y(k) = OBJ_Y(partner);
+    OBJ_4C(k) = OBJ_4C(partner);
+    set_state(k, STATE_HOOK);
+    stop(k);
+    OBJ_YSPEED(k) = 0;
+    OBJ_YTARGET(k) = 0;
+    kong_animation(0x16);
+    hang_with_camera();
+    set_state(partner, STATE_FOLLOW);
+    new_trail(1, 0x16, 0, 0);
+}
+/* the partner is in a barrel: the active Kong is in it, too */
+static void join_in_barrel(void)
+{
+    u16 k = active_kong();
+    set_state(k, STATE_IN_BARREL);
+    OBJ_MESSAGE(k) = 0;
+    stop(k);
+    OBJ_YSPEED(k) = 0;
+    OBJ_CONTACT_WORD(k) = 0;
+    OBJ_ANIM_FLAGS(k) = 0;
+    hide_kong_and_mount();
+}
+/* the active Kong stands where the partner stood */
+static void stand_in_its_place(u16 k, u16 partner)
+{
+    set_order(partner, ORDER_OTHER);
+    set_order(k, ORDER_ACTIVE);
+    stop(k);
+    OBJ_COLLIDES(k) = COLLIDES_KONG;
+    OBJ_X(k) = OBJ_X(partner);
+    OBJ_X_BEFORE(k) = OBJ_X_BEFORE(partner);
+    OBJ_Y(k) = OBJ_Y(partner);
+    OBJ_Y_BEFORE(k) = OBJ_Y_BEFORE(partner);
+    OBJ_CONTACT_WORD(k) = OBJ_CONTACT_WORD(partner);
+    land();
+    end_turn_short();
+}
+
+/* $B8BAB8: 4E: the active Kong flies to where the thrown partner stands, hangs or sits, and takes its place */
+static void state_fly_to_thrown(void)
+{
+    u16 k = active_kong(), partner = other_kong();
+    GlideY = OBJ_STATE(partner) == STATE_THROWN_HOLDS ? -0x14 : -0x04;
+    GlideX = 0;
+    if (!glide(k, partner)) { fly_on(k, partner); return; }
+    switch (OBJ_STATE(partner)) {
+    case STATE_THROWN_HOLDS: take_the_handle(); end_all_turns(); return;
+    case STATE_WITH_OTHER:   join_in_barrel();  end_all_turns(); return;
+    case STATE_IN_VEHICLE_OTHER: break;                         /* it stays there */
+    default:
+        new_trail(0x1F, 2, 0, 0);
+        set_state(partner, STATE_FOLLOW);
+        OBJ_COLLIDES(partner) = 0;
+        OBJ_CONTACT_WORD(partner) &= ~0x0010;
+    }
+    stand_in_its_place(this_object(), partner);
+}
+NATIVE(0xB8BAB8, state_fly_to_thrown, OBJ, 0) { y_is_this(); state_fly_to_thrown(); }
 
 /* $B8BD29: 50: Kong 2 thrown forwards: rolls when it comes down or against a wall */
 static void state_thrown_fell(void)
@@ -462,12 +541,7 @@ static void state_fly_to_leaver(void)
     GlideX = 0;
     u16 k = active_kong(), partner = other_kong();
     if (!glide(k, partner)) {
-        run_animation_keep_state();
-        if (!(LevelFlags & 0x0004)) return;
-        if ((LevelFlags & 0x0200) && !((OBJ_ORDER(k) ^ OBJ_ORDER(partner)) & 0x0040)) return;
-        LevelHookArg = 0;
-        cpu.a = LevelFlags;
-        original(level_hook_routine(), RTL);
+        fly_on(k, partner);
         return;
     }
     OBJ_CONTACT_WORD(k) = OBJ_CONTACT_WORD(partner);

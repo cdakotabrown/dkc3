@@ -91,6 +91,37 @@ saving run's frame 1200 in place the loading run is the same in every frame. Wha
 **So no part of the machine is missing in a state.** For tests there is `DKC3_STATE_BATTERY=1`: a slot is loaded with its own battery memory.
 With it in the environment of the loading runs (a private copy of the test, one line changed): "ok states_play 72.3 s 6619 frames of logic", memory, pictures and sound.
 
+## The sound chip against Mesen2 (area `apu`, 2026-12-25)
+**The program in the tree still differs from Mesen2 as described here. The repair exists in ../dkc2 (its docs/parity.md, "Sound") and was only tried here, in a private build.** It rewrites the vendored
+chip (pc/3rd/lakesnes/dsp.c); whether its knowledge of the chip's timing may go into a published program is the user's decision, open as ../dkc2/docs/DECISIONS.md 7. Until then nothing of it is in this tree.
+
+What differs, measured with the tree's program, the repaired one and Mesen2's memory (`APU_DUMP`):
+- **The echo buffer.** In attract, seed 1, looked at in every video frame, the first difference is in frame 326: `$FB00-$FB03` (the buffer has only these 4 bytes then, EDL = 0) hold `96 FB 96 FB`, ours `02 FC 02 FC`.
+  Several causes, all in LakeSnes's chip:
+  1. Its counter for envelopes and noise has 30721 states instead of 30720, so an envelope's steps come one sample later with every round. First echo value that is wrong by it: sample 173314 since
+     power-on, -356 in the repaired chip, -354 in ours (voice 0's envelope 640 against 608). With only this put right 3588 of the last 85823 samples of that run still differ, the first at 199163:
+  2. a note is keyed on two samples too early there (voice 2);
+  3. LakeSnes works out a whole sample at one instant every 32 cycles of the sound CPU; the chip spreads it over them, so what has been written when somebody looks differs.
+- **boss29's register at video frame 4320 is `$7C` (ENDX): `$80` in Mesen2, `$88` here**, voice 3's bit "the sample has ended". It is cause 3: the frame's start falls on sound CPU cycle 73696386; ours had set the
+  bit at 73696384, the repaired chip sets it at 73696395. Beside it ENVX and OUTX of some voices differ, which the tool leaves out because they change with every sample.
+- **How far the sound CPU is when it is looked at.** Mesen2 lets it catch up at the start of line 225 and once more when its CPU is done with the instruction it was in; pc/src/timing.c does only the first.
+  The game cannot tell. With the repaired chip alone, frames 449 and 469 of attract's first 2400 still differ in the echo buffer; with ../dkc2's second catch-up as well, none.
+
+What the repaired private program gave (`tools/pclockstep.py --apu 60 --frames 3400`, seed 1; every column "identical"; in brackets the tree's program, docs/parity.md section 13):
+
+| run | samples | registers | RAM without the present echo buffer | echo buffer | RAM that was never echo buffer |
+|---|---|---|---|---|---|
+| attract | 56 | 56 (56) | 56 (56) | 56 (25) | 56 (56) |
+| level:40 | 56 | 56 (56) | 56 (37) | 56 (24) | 56 (56) |
+| level:100 | 56 | 56 (56) | 56 (45) | 56 (26) | 56 (56) |
+| areasa | 123 | 123 (123) | 123 (102) | 123 (69) | 123 (123) |
+| boss29 | 158 | 158 (157) | 158 (37) | 158 (29) | 158 (158) |
+| m_music | 57 | 57 (57) | 57 (55) | 57 (29) | 57 (57) |
+
+"6 of 6 runs identical". Denser: attract, each of 2399 frames, and level:40, every 7th of 3400 frames: all four columns identical. Its logic: "12 of 12 runs identical" (level:1, 40, 58, 100, 125, 77, areasa, attract,
+boss31, m_save, two_team:40, bear3sale); `NATIVE_POISON=1 tools/playcheck.py --levels 1,40,58,100,125,9 --seeds 3`: "7 of 7 plays identical, 3300 fingerprints, 496725 calls of C, 0 places where the game itself breaks an ASSUME".
+Taking it changes the sound chip's part of a saved state and adds a field: states of version 3 would no longer load. Not compared: noise and pitch modulation, the finished sound samples themselves, Mesen2 against a console.
+
 ## The jump into a level (LEVEL, DKC3_LEVEL)
 pc/src/main.c, pc/src/sdl_main.c and tools/lua/random_input.lua must do the same. Rooms have no song of their own (the music byte of the records of levels 26-28 is 0) and keep
 the one that plays, `$08`. Entered from the map they have the map's song $25, which has one tune and no table of tunes. Measured (replays in parity mode, `DUMP_AT`, `APU_DUMP`;

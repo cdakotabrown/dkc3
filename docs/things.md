@@ -224,8 +224,8 @@ Found with invented calls (--fuzz 60) and repaired in the C:
 Not counted as C by tools/progress.py although they are (the tool does not follow these jumps; the lines belong into cfg/computed_jumps.txt or cfg/jump_tables.txt, the lead's):
 $B2B737-$B2B7A1 and $B2B7F5-$B2B812 (behind `pea $B736; jml [$1864]`), $B2C64C-$B2C68A (behind `pea $C64B; jmp ($001A)`), the snowman's $B59F74-$B59F9A, $B59FAF-$B59FE7,
 $B59FFF-$B5A073, $B5A0B8-$B5A10F (tables by HitsLeft with empty entries: $B59CA3, $B59FA1, $B59FF1, $B5A0AA), $B58E40-$B58E57 and $B58354-$B5835D (routines of the games' table:
-show_game, time_blinks_begin), $B5EEE2-$B5EF18 (choose_next_2 with 10 hits left, table $B5ED49). Not in C, with the reason: the 14 jumps of the list $B58000 and the three `jsr; rtl` at $B5B3BC, $B5CC29, $B5F0F7 (ways in for other banks; the C calls
-the function), $B58541 and $B58685 (jumps to $B581E3 of the unfinished variant with two tents, which is no code).
+show_game, time_blinks_begin), $B5EEE2-$B5EF18 (choose_next_2 with 10 hits left, table $B5ED49). The jumps of the list $B58000 are in c/things_entries.c since 2026-12-25, the three `jsr; rtl` at $B5B3BC, $B5CC29, $B5F0F7 beside their routines.
+Not in C, with the reason: $B58541 and $B58685 (jumps to $B581E3 of the unfinished variant with two tents, which is no code).
 
 ## Second round, 2026-12-25 from 04:30 (results: build/scratch/things/w_all.txt, f_all.txt, c2_all.txt, c3_all.txt, pushsites.txt)
 

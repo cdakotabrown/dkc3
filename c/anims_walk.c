@@ -32,6 +32,7 @@ void show_standing(void) { static const Gait g = { 0x01, 0x11, STATE_TEAM_WALK, 
 NATIVE(0xB9A6F2, show_standing, RTS, A | X | Y) { show_standing(); }
 /* $B9A6EE: the same for other banks (through $B9A598) */
 NATIVE(0xB9A6EE, show_standing_far, RTL, A | X | Y) { show_standing(); }
+NATIVE(0xB9A598, enter_show_standing_far, RTL, A | X | Y) { show_standing(); }          /* where other banks call it */
 
 /* $B9A763: it walks */
 void show_walking(void) { static const Gait g = { 0x02, 0x12, STATE_TEAM_WALK, 0x2C, 0xB9A7C4, 1 }; show_gait(&g); }
@@ -106,6 +107,7 @@ void show_landing(void)
 NATIVE(0xB9A8A7, show_landing, RTS, A | X | Y) { show_landing(); }
 /* $B9A8A3: the same for other banks (through $B9A595) */
 NATIVE(0xB9A8A3, show_landing_far, RTL, A | X | Y) { show_landing(); }
+NATIVE(0xB9A595, enter_show_landing_far, RTL, A | X | Y) { show_landing(); }
 
 /* $B9A65D, after each step of standing: as soon as a speed is wanted the Kong walks or runs */
 void walk_when_wanted(void)

@@ -355,7 +355,11 @@ static void fish_stroke(bool carry)
     if (!(OBJ_ANIM_FLAGS(k) & BUSY_NO_STROKE)) OBJ_ANIM_SPEED(k) = (DeepWater == 0 ? 0x0340 : 0x0200) + Tmp1A + carry;
     sound_effect(0x0727);
 }
-static void dive_stroke(void) { fish_stroke(true); }
+static void dive_stroke(void)
+{
+    ASSUME(MountType == TYPE_SWORDFISH);                 /* the states 63-66 are the swordfish's; without it nothing is compared and the carry is some older one */
+    fish_stroke(true);
+}
 NATIVE(0xB8DED8, dive_stroke, RTS, 0) { fish_stroke(cpu.c); }
 
 /* $B8D96C, $B8D971: B is not held: falls faster than while it rises with B */

@@ -213,3 +213,46 @@ BEC2DD ActiveKongIsOutOfReach ; never seen running
 B9F136 GroundBelowFar ; leaves the data bank at $B7
 B9F7CA PutBesideKong ; X = object; leaves the data bank at $B7
 BBB9B0 RunObjectOnce ; Y = object, outside the loop
+# the jumps for other banks and what was still without a name (c/engine_entries.c and beside the routines)
+B9A01B SetOtherKongAnimationJ ; -> $B9A091
+B9E009 SineOfJ ; -> sine_of
+B9E00C CosineOfJ ; -> cosine_of
+B9E021 PutBesideKongJ ; -> $B9F7CA
+B9F260 SineOf ; A = angle -> A = word of $B9F278
+B9F26A CosineOf ; A = angle; $40 further
+BB859A TakePaletteFarJ ; -> $BB95C4
+BB85A0 RenewPaletteJ ; -> renew_palette
+BB85A3 RemoveToComeBackJ ; -> $BBAB04
+BB85A6 IsAwayWithHomeJ ; -> $BBAB3B
+BB85A9 MarkPlaceJ ; -> $BBADC1
+BB85AF LeaveGroupJ ; -> $BBAC30
+BB85B2 LeaveGroupIfAwayJ ; -> $BBAC47
+BB85CA SpawnNoSlotFromJ ; -> spawn_no_slot_from
+BB85CD SpawnFromJ ; -> spawn_from
+BB85EB FreeSpriteSlotFarJ ; -> $BB9573
+BB85EE TakeSpriteSlotFarJ ; -> $BB9503
+BB85FD RenewKongPalettesJ ; -> $BB9772
+BB8600 RenewActiveKongPaletteJ ; -> $BB9776
+BB8603 SpawnHiddenFromJ ; -> spawn_hidden_from
+BB8609 TakeTwoPalettesFarJ ; -> $BB9144
+BB860F RenewOtherKongPaletteJ ; -> $BB975F
+BB8612 SpawnHiddenKindJ ; -> $BB8F2C
+BB8F18 SpawnNoSlotFrom ; Y = the script's address in bank $FF
+BB8F3A SpawnHiddenFrom ; Y = the script's address
+BB8F67 SpawnFrom ; Y = the script's address
+BB9785 RenewPalette ; X = object, A = colours
+BCE2D1 KongFixedFirstBoxJ ; -> $BCE343
+BCE2DA FoundIsKongsSecondBoxJ ; -> $BCE82F
+BCE2E3 WantOwnSecondBoxJ ; -> $BCE847
+BCE2EC BoxAtJ ; -> $BCE8A3
+BCE905 FindNextObjectInBox
+BEC000 StrikeJ ; -> $BEC1B1
+BEC003 TouchesObjectJ ; -> $BEC25E
+BEC012 KongTakesJ ; -> $BEC176
+BEC018 StandOnBoxJ ; -> $BEC04E
+BEC021 ContactPuffFarJ ; -> $BEC1E0
+BEC024 KongContactJ2 ; -> $BEC2FB
+BEC027 ContactFollowsJ ; -> contact_follows
+BEC042 CarryRiderFarJ ; -> $BEC0CB
+BEC04B ActiveKongIsOutOfReachJ ; -> $BEC2DD
+BEC379 ContactFollows ; what follows from ContactKind

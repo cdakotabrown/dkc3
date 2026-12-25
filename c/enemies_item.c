@@ -71,7 +71,14 @@ NATIVE(0xB6C70A, item_moves, RTS, A | X | Y)
 }
 
 /* $B6C6FC: type 464, $B6C703: type 468: what they are is in bank BB */
-NATIVE(0xB6C6FC, item_464, OBJ, 0) { u16 o = entered_object(), state = entered_state(); ASSUME(state <= 4); item_moves(o); go_on_as(0xBBC81E, o, state); }
+NATIVE(0xB6C6FC, item_464, OBJ, 0) 
+{
+    u16 o = entered_object(), state = entered_state();
+    ASSUME(state <= 4);
+    if (state != 2) test_is_known();                        /* the prize of a bonus room looks for a Kong or a thrown thing in every state but 2 */
+    item_moves(o);
+    go_on_as(0xBBC81E, o, state);
+}
 NATIVE(0xB6C703, item_468, OBJ, 0) { u16 o = entered_object(), state = entered_state(); item_moves(o); go_on_as(0xBBC824, o, state); }
 
 /* $B6C7F3: type 0E4: when it is taken it flies to its place in the row at the edge of the picture: +62, +64 where, +66, +6A the speeds (probably), +68 what is won */

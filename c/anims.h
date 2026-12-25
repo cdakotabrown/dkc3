@@ -5,7 +5,7 @@
  *   $86 a call before another animation begins;
  *   $85 the routine is kept in OBJ_ANIM_ROUTINE and runs after every step of the animation, each frame;
  *   $80 a wait: the routine does not return but jumps back into the reader ($B9A1B0 go on, $B9A1B7 ask again at the next step).
- *       These cannot be compared one by one (they throw their return away) and stay the original's; docs/anims.md says what each asks.
+ *       In C they are questions with an answer (c/anims_waits.c), compared as a part of the reader.
  * All are entered with the object in X and the data bank $B9. Many load X again from CurObject, some do not: after SetAnimationOfNew
  * ($B9A078) X is the new object while CurObject is its maker, so each routine here says which of the two it works on.
  * What they leave in A, X and Y the reader does not use (it loads X again and takes the carry of a question only); a routine after a step
@@ -93,4 +93,5 @@ void turn_to_wanted(u16 o, u16 animation);       /* $B9B867: the animation of tu
 void turn_to_kong(u16 o, u16 animation);         /* $B9B8B1: ... if the active Kong is 8 pixels or more behind it */
 void turn_to_far_kong(u16 o, u16 animation);     /* $B9B88D: ... if the active Kong is farther behind it than +68 */
 void remove_and_end_script(void);                /* $B9B84C */
+u16  five_times_its_animation(u16 o);            /* $B9B6DC: 5 * the animation number of the object in +5C: pictures that follow it */
 #endif

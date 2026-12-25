@@ -1,6 +1,39 @@
 # The Kongs, $B88000-$B8FA1C. Names as in c/kong*.c; docs/kongs.md
 B88000 KongRequestTable ; 45 routines, for the requests $01-$2D
+B8805A SetActiveKongJ ; -> SetActiveKong
+B8805D StartKongsJ ; -> StartKongs
+B88060 NormalFallMaxJ ; -> NormalFallMax
+B88063 BeginFreeFlightJ ; -> BeginFreeFlight
+B88066 FreeFlightJ ; -> FreeFlight
+B88069 FileRequestJ ; -> FileRequest
+B8806C RunRequestJ ; -> $B882E6
+B8806F MakeKongs1J ; -> MakeKongs1
+B88072 MakeKongs2J ; -> MakeKongs2
+B88075 GravityRisingJ ; -> GravityRising
+B88078 GravityFallingJ ; -> GravityFalling
+B8807B OtherObjectHasFlagJ ; -> OtherObjectHasFlag
+B8807E LeaveLevelJ ; -> LeaveLevel
+B88081 AddLivesJ ; -> AddLives
+B88084 AddLivesShownJ ; -> AddLivesShown
+B88087 TakeFromLivesShownJ ; -> TakeFromLivesShown
+B8808A LoseLifeJ ; -> LoseLife
+B8808D TakeLifeJ ; -> TakeLife
+B88090 LoseLifeWithMusicJ ; -> LoseLifeWithMusic
+B88093 ApplyStompSpeedFarJ ; -> ApplyStompSpeedFar
+B88096 StartBobJ ; -> StartBob
+B88099 BobJ ; -> Bob
 B8809C FreePartnerToo ; a barrel sets the partner free: it jumps out of the object being run in an arc to the active Kong
+B8809F SelectActiveKongJ ; -> SelectActiveKong
+B880A2 CarryPartnerJ ; -> CarryPartner
+B880A5 NoTagNowJ ; -> NoTagNow
+B880A8 LeaveAtOnceJ ; -> LeaveAtOnce
+B880AB EnterBarrelAtOnceJ ; -> EnterBarrelAtOnce
+B880AE EndBobJ ; -> EndBob
+B880B1 HeightAtFarJ ; -> HeightAtFar
+B880B4 ActiveLeavesJ ; -> ActiveLeaves
+B880B7 NotThePartnerJ ; -> NotThePartner
+B880BA LandOnFootJ ; -> LandOnFoot
+B880BD LandRidingJ ; -> LandRiding
 B880C0 TakeFromLivesShown
 B880CE AddLivesShown
 B880DB AddLives ; more lives, without the display counting
@@ -108,6 +141,8 @@ B89EC6 MakeKongs1 ; both Kongs as they stand about elsewhere: on the map of the 
 B89EFB MakeKongs2 ; both Kongs as they stand about elsewhere: on the map of the world and in a scene (probably)
 B89F1E AbsentThis
 B89F20 Absent ; not in the level
+B89F2C Kong1Turn ; type $22C: the state does the whole turn
+B89F34 Kong2Turn ; type $230
 B89F50 FlyMove ; the bird: it does not come out of the water at the top
 B89F76 SwimMove ; swims; walks when it has come out on ground
 B89FAE FallAndMove
@@ -128,7 +163,7 @@ B8A0C5 RememberHeight ; heights that the camera goes by: of the active Kong whil
 B8A0F7 MoveWithCurrent ; with the ground, and in a current the more of it is felt the slower the Kong swims
 B8A191 KongStateTable ; 120 states: routine, flags
 B8A371 FlagsOfActive
-B8A37E KongStateFreeFlight ; left over from development; broken (jsr to an rtl)
+B8A37E KongStateFreeFlight ; 00: free flight until Start; left over from development
 B8A39C StateWalk ; 01
 B8A3AE StateAir ; 02, 07
 B8A3C6 StateRoll ; 03, 04, 0E
@@ -237,7 +272,8 @@ B8BA01 Glide ; `object` a step nearer to `to` (+ GlideX, GlideY)
 B8BA5B PartOfGlide
 B8BA6A PartOfWay ; way * step / steps, on the calculator of the console: the way is halved until it fits 8 bits, and the result doubled as often
 B8BAB2 StateThrownStands ; 4D: waits there for the active Kong, state 4E
-B8BAB8 KongStateFlyToThrown ; state 4E: two of its ends are rtl instead of jml [$04F5]
+B8BAB8 KongStateFlyToThrown ; 4E: flies to the partner, whose state says what comes of it; two of its ends are rtl instead of jml [$04F5]
+B8BBCB EndAllTurns ; the rtl of state 4E: it takes the return address of the objects' loop, so the objects behind this Kong get no turn in this frame
 B8BBE4 StateThrownHeavy ; 4F: Kong 2 is heavy: falls twice as fast, shakes the ground when it comes down, and comes back by itself
 B8BD06 ActiveNearToo ; the active Kong is near
 B8BD29 StateThrownFell ; 50: Kong 2 thrown forwards: rolls when it comes down or against a wall
@@ -532,5 +568,37 @@ B8F348 StateScriptCheer
 B8F35B RunScript ; a step lasts until the goal is reached or passed, until the Kong stands on the ground, or some frames
 B8F39B StartScript
 B8F3F5 WalkScripts ; addresses of 15 scripts
+B8F5B9 StepMusic
+B8F5C6 StepLoadMusic
+B8F5D3 StepState
+B8F5E2 StepPlace
+B8F615 StepEvent
+B8F624 StepLeave
 B8F62C PartnerFollowsNow
+B8F641 StepWaitStanding
+B8F64F StepStop
+B8F66E StepUntilLanded
+B8F67A StepStand
+B8F6DB StepTurnRight
+B8F6F9 StepCheer
+B8F712 StepWalkLeft
+B8F724 StepWalkRight
+B8F788 StepWalkTo
+B8F7DE StepJump
+B8F80B StepEnd
+B8F822 StepBothBehind
+B8F842 StepFront
+B8F852 StepPartnerFront
+B8F862 StepPartnerComes
+B8F8B7 Step078f
+B8F8C3 StepMakeThree
+B8F8E5 StepMake
+B8F8F2 StepPartnerFloats
+B8F91C StepFloatLeft
+B8F942 StepDriftTogether
 B8F994 OwnPalette
+B8F9A4 StepFloatRight
+B8F9CD StepFall
+B8F9F0 StepBox
+B8F9FA StepPoke
+B8FA09 StepWaitFor

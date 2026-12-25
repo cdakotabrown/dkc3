@@ -108,9 +108,8 @@ $BBA211-$BBA3D5 leaves a level (c/world_leave.c). Every way out changes the mode
 $BB8000-$BB8083 are tables, not code: x and a `jmp` for each of the unpacker's 2 x 16 commands.
 
 ## Not in C, and why
-49 `jmp`s, 147 bytes: the entry tables at the heads of the banks ($B78003-$B78030: 11, $B7B015, $B7B018, $B7E4A8, and 35 of $BB8564-$BB8612). Each is one jump to a routine that is in C
-(30 to world's and engine's routines with a NATIVE at the target; five, $BB858E, $BB85A0, $BB85CA, $BB85CD, $BB8603, to routines of engine that are not in C). A NATIVE stands at the routine, not at the jump before it;
-the original's code that calls such an entry runs the jump and arrives in the C. Nothing else of the ranges is the original's (`tools/progress.py --tree --banks`, read with build/scratch/world/left3.py, 2026-12-25).
+The entry tables at the heads of the banks ($B78003-$B78030, $B7B015, $B7B018, $B7E4A8, $BB8564-$BB8612) are C since 2026-12-25: c/world_entries.c for the jumps to this area's routines, c/engine_entries.c
+for the engine's. Each is `SAME_AS` its routine. Nothing else of the ranges is the original's (`tools/progress.py --tree --banks`, read with build/scratch/world/left3.py, 2026-12-25).
 
 ## Checked on 2026-12-25 (strict comparison, `--fuzz 60`, one file at a time; logs build/scratch/world/c2_*.log)
 - Faults of the C found and repaired. With invented values, none seen in play:
@@ -157,6 +156,12 @@ the original's code that calls such an entry runs the jump and arrives in the C.
 - Whole plays with everybody's published C (`NATIVE_POISON=1 tools/playcheck.py`, 12-25 about 04:30, build/scratch/world/play2_a.txt to play2_c.txt): the 18 leave_*, 6 levelw_*, 7 endings, 15 tk*, 7 tn*, 16 to*,
   9 th*, 9 sc_*, 8 more of the map: 95 of 95 plays identical. Levels: all that the earlier runs had not (138 levels in eight runs, each with attract): 145 of 146 plays identical; the one is level 84 seed 1, which differs at logic
   frame 1330 through kongs' `state_swim` (with world's C alone: identical). Two ASSUMEs of other areas were broken by the game in them (enemies.h:26 in level 70, scene_upload.c:300 in level 125); none of world's.
+- Reads where nothing answers, 12-25 afternoon (docs/runtime.md, open bus: the original gets the last byte its instruction fetched; `mem8` gets what the bus held, so the C sets `snes.open_bus` first). Three places,
+  all with invented values only: the exits of the level's header in `leave_through_exit` (`lda $0786,x`, `lda $0785,x` at $BBA2E5/$BBA2F3, bytes BD 86 07 and BD 85 07: $07; found by kongs, level_left);
+  the walls' list in `hook_walls` (`lda [$42],y`: the pointer's bank byte from $44, read twice, so a list at $B646xx is $B6B6 and ends at once; found by engine, move_by "Y:0000/1990" in animal58);
+  the rows' masks of a banana box (`lda $EEC9,x`: $EE). After it: `tools/ccheck.py engine_programs --fuzz 60 --levels 35,58,48,40,47 --replays throw32,boss33,animal58`: "2 PASS ... 0 FAIL ... 161595
+  comparisons"; kong_requests "0 FAIL" (level_left PASS, 4 calls); leave_by_reason "1 PASS ... 18432 comparisons"; world_bananas "6 PASS ... 212670 comparisons". The gap in the planted faults above is
+  closed: the first read of the masks made into a read of the ROM is found over 12 levels and two replays (2 FAIL, 4 differences, plant6): from a box $44E0 pixels high on it reads the main memory behind the bank.
 
 ## Open
 $0781, $077F, $0771, $0773, $076F and $075E (upper bits); LevelFlags 0800; what `$1B57` picks; which game state $05E5 = 8 is.

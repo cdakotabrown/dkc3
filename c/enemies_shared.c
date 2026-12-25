@@ -287,7 +287,7 @@ u16 find_in_group(u16 type)
     for (u16 place; (place = W16(list)) != 0; list += 2) {
         u16 state = W16(PLACE_STATE + (u16)((place - 1) * 2));
         u16 object = state & 0x1FFF;
-        if (!minus(state) && object != 0 && OBJ_TYPE(object) == type) return object;
+        if (!minus(state) && object != 0 && word_after(0x00, object) == type) return object;      /* its OBJ_TYPE; an invented $1FFF reads past low memory */
     }
     return 0;
 }
@@ -303,6 +303,10 @@ NATIVE(0xB6F2E8, find_in_group, RTS, X | Y | Z)
 #define BIT_MASKS 0xF361
 u16 bit_of(u16 n, u16 *byte) { *byte = n >> 3; return b6w(BIT_MASKS + (n & 7) * 2); }
 NATIVE(0xB6F348, bit_of, RTS, A | X | Y | C) { u16 byte; cpu.c = cpu.a >> 2 & 1; cpu.a = bit_of(cpu.a, &byte); cpu.y = byte; }
+/* $B6F359: only the mask, for the number in Y. $B68003 leads here for the other banks, but it ends with `rts`: nobody calls it from there, and
+ * nobody could with a `jsl`. */
+NATIVE(0xB6F359, mask_of_bit, RTS, A | Y | C) { cpu.c = cpu.y >> 15; cpu.y *= 2; cpu.a = word_after(BIT_MASKS >> 8, ((u32)cpu.db << 16 | BIT_MASKS) + cpu.y); }
+NATIVE(0xB68003, enter_mask_of_bit, RTS, A | Y | C) { native_mask_of_bit(); }
 
 /* ---- something that is made again and again: so many, one every so many frames, then a pause ----
  * +5C left of this round, +5D of a round, +5E frames until the next, +5F frames between two, +60 the pause, +62 left of the pause */

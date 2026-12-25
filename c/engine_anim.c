@@ -9,8 +9,8 @@
 #include "engine.h"
 #include "engine_ground.h"
 #include "engine_anim.h"
+#include "anims_waits.h"
 
-enum { NO_ROUTINE = 0xA225 };       /* a bare `rts` in bank $B9 (the end of $B9A221) */
 enum { SCRIPTS = 0xF90000, ANIMATIONS = 0xF90100, CODE = 0xB90000, SECOND_KONGS = 0x0087, FIRST_KONG_ANIMATION = 0x1480, ANIMATION_COUNT = 877 };
 #define OBJ_ANIM_NUMBER(o)  W16((o) + 0x40)
 #define OBJ_ANIM_TIME(o)    W16((o) + 0x42)
@@ -36,6 +36,7 @@ static bool is_called_routine(u16 a);
 static u16 call_routine(u16 routine, u16 a, u16 at)
 {
     ASSUME(is_called_routine(routine));
+    if (routine == 0xB22F) ASSUME(drink_places_end(CurObject));          /* an invented place in the script: a bunch of bananas that drinks (level 40) */
     push16(at); push8(0xF9);
     cpu.db = 0xB9; cpu.a = a; cpu.x = CurObject; cpu.y = at; cpu.c = 0; set_nz(at);      /* the flags as the original has them here */
     original(CODE + routine, RTS);
@@ -43,10 +44,8 @@ static u16 call_routine(u16 routine, u16 a, u16 at)
     return pull16();
 }
 
-typedef enum { STEP_DONE, STEP_HANDED_OVER } Step;
-
-static Step set_animation_step(u16 number);
-static Step set_kong_animation_step(u16 number);
+static void set_animation_step(u16 number);
+static void set_kong_animation_step(u16 number);
 
 /* The original has no end when a Kong is carried while an animal is ridden (or MountType is no animal): the routines after a step $B9A833
  * and $B9A6F0 set an animation that calls them again, until the stack is gone (seen with invented values: the return addresses reach
@@ -124,7 +123,7 @@ static void after_step(u16 o)
 }
 
 /* $B9A13A: the end of a step */
-static Step leave_script(u16 o, u16 at, bool carry) { cpu.y = at; cpu.c = carry; cpu.db = pull8(); after_step(o); return STEP_DONE; }
+static void leave_script(u16 o, u16 at, bool carry) { cpu.y = at; cpu.c = carry; cpu.db = pull8(); after_step(o); }
 
 /* time is added; true: the entry's time has come (the time left is not negative) */
 /* Routines that scripts name ask the ground (seen: $B9ADFB puts a thing beside the Kong). The level's two pointers are what the loading
@@ -146,7 +145,7 @@ static bool add_time(u16 o, u16 at) { OBJ_ANIM_TIME(o) += first8(at) << 8; retur
 static bool time_carry(u16 o, u16 at) { return OBJ_ANIM_TIME(o) < (u16)(first8(at) << 8); }
 
 /* $B9A11A: the script from `at` until an entry or a command ends the step. The caller's data bank is on the stack (as the original has it). */
-static Step run_script(u16 o, u16 at)
+static void run_script(u16 o, u16 at)
 {
     cpu.db = 0xF9;
     for (;;) {
@@ -163,11 +162,7 @@ static Step run_script(u16 o, u16 at)
         switch (first) {
         case 0x80: {
             /* Wait: a routine decides. It does not return: it jumps to $B9A1B0 (go on behind this command) or to $B9A1B7 (the time left
-             * becomes 0 and the step ends; +46 was not moved, so the command is asked again at the next step). Until those routines are C,
-             * the rest of this step is the original's: its stack is rebuilt (the data bank that the caller had, the script's, the place).
-             * The routines (all in bank $B9, none in C yet): they end at $B9A975/78, $B9A9AD/B0, $B9A9B7, $B9A9BE, $B9A9C8, $B9A9F2,
-             * $B9AA04, $B9AA7E/81, $B9B09C/9F, $B9B58C/8F, $B9B6C5, $B9B6CE, $B9B6D9, $B9B855/58, $B9B864, $B9B880, $B9B907/0A,
-             * $B9B951/54, $B9B9CC/CF, $B9BA31/34. */
+             * becomes 0 and the step ends; +46 was not moved, so the command is asked again at the next step). In C it answers (c/anims_waits.c). */
             Pointer = script16(args);
             u16 next = args + 2;
             if (Pointer == 0xA1B7) {
@@ -179,22 +174,14 @@ static Step run_script(u16 o, u16 at)
                 return leave_script(o, next, false);
             }
             ASSUME(is_wait_routine(Pointer));                 /* seen with an invented place in the script: $3C02, no code */
-            /* The handed-over rest ends with the object's routine after the step ($B9A13B). That call is kept for the C: meanwhile the
-             * field names a bare `rts` ($B9A225), which the original calls instead. If the rest does not write the field (command $85, or a
-             * new animation, which clears it), the object's own routine is put back and called here, as after every other step. Without
-             * this an address that is no routine was run by the rest before anybody could ask (seen with an invented $A067, which sets an
-             * animation and so clears the field again; $B9EA: `adc ($18,s),y`). */
-            u16 kept = OBJ_ANIM_ROUTINE(o);
-            if (kept != 0) OBJ_ANIM_ROUTINE(o) = NO_ROUTINE;  /* without a routine the original calls nothing, and $42 stays as the rest left it */
-            u8 stack[4] = { pull8(), 0xF9, next >> 8, next & 0xFF };      /* the caller's data bank comes off and goes back above the return */
-            cpu.a = Pointer; cpu.x = o; cpu.y = next; cpu.db = 0xB9; cpu.c = 0; set_nz(next);
-            original_pushed(CODE + Pointer, RTL, stack, 4);
-            bool untouched = kept != 0 && OBJ_ANIM_ROUTINE(o) == NO_ROUTINE;
-            if (untouched) OBJ_ANIM_ROUTINE(o) = kept;
-            ASSUME(CurObject == o);                           /* the reader takes the object from there again; no wait routine was seen changing it */
-            if (untouched) after_step(o);
-            else ASSUME(OBJ_ANIM_ROUTINE(o) == 0 || is_after_step_routine(OBJ_ANIM_ROUTINE(o)));      /* set by a command $85 of the rest */
-            return STEP_HANDED_OVER;
+            WaitAnswer answer = { next, false };
+            cpu.a = Pointer; cpu.x = o; cpu.y = next; cpu.db = 0xB9;
+            bool over = wait_is_over(Pointer, o, &answer);
+            cpu.db = 0xF9;
+            o = CurObject;
+            if (over) { at = answer.at; break; }
+            OBJ_ANIM_TIME(o) = 0;
+            return leave_script(o, answer.at, answer.carry);
         }
         case 0x81:                                            /* a routine decides: carry set = go to the address, clear = go on */
             Pointer = script16(args);
@@ -365,7 +352,7 @@ static Step run_script(u16 o, u16 at)
             native_remove_object();
             ASSUME(cpu.x < 0x1F00);
             after_step(cpu.x);
-            return STEP_DONE;
+            return;
         }
         default:                                              /* $9A: from the start */
             o = CurObject;
@@ -377,7 +364,7 @@ static Step run_script(u16 o, u16 at)
 }
 
 /* $B9A0BA */
-static Step set_animation_step(u16 number)
+static void set_animation_step(u16 number)
 {
     u16 o = CurObject;
     ASSUME(o >= 0x0200 && o < 0x1F00 && number < ANIMATION_COUNT);      /* a block: lower, its fields would lie on the scratch words. Behind the table the scripts begin: an invented $31A2 ran one as a table entry */
@@ -394,7 +381,7 @@ static Step set_animation_step(u16 number)
 }
 
 /* $B9A0AC: the animation of the Kong being run: the number is noted where AnimKong points; the second Kong's animations are $87 further */
-static Step set_kong_animation_step(u16 number)
+static void set_kong_animation_step(u16 number)
 {
     ASSUME(AnimKong < 0x1F00 && (cpu.db < 0x40 || cpu.db == 0x7E || (cpu.db >= 0x80 && cpu.db < 0xC0)));      /* written through the data bank */
     W16(AnimKong) = number;
@@ -403,7 +390,7 @@ static Step set_kong_animation_step(u16 number)
 }
 
 /* $B9A101 */
-static Step animate_step(void)
+static void animate_step(void)
 {
     u16 o = CurObject;
     ASSUME(o >= 0x0200 && o < 0x1F00);
@@ -417,7 +404,7 @@ static Step animate_step(void)
         cpu.c = OBJ_ANIM_TIME(o) >= OBJ_ANIM_SPEED(o);
         OBJ_ANIM_TIME(o) -= OBJ_ANIM_SPEED(o);
     }
-    if (OBJ_ANIM_TIME(o) != 0 && !(OBJ_ANIM_TIME(o) & 0x8000)) { after_step(o); return STEP_DONE; }
+    if (OBJ_ANIM_TIME(o) != 0 && !(OBJ_ANIM_TIME(o) & 0x8000)) { after_step(o); return; }
     push8(cpu.db);
     return run_script(o, OBJ_ANIM_AT(o));
 }

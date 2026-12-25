@@ -105,7 +105,17 @@ static inline u16 other_object(u16 a) { ASSUME(a == 0 || is_object(a)); return a
 #define ConstantsBank    W8(0x006C)
 enum { CONST_GRAVITY = 0 /* added to OBJ_YSPEED each frame ($B9EE78) */, CONST_FALL_MAX = 2 /* largest falling speed */,
        CONST_TURN = 4 /* how fast OBJ_XSPEED goes to its target: index into the table of rates $B9F4F0 ($B9EE6E) */ };
-static inline u16 constant(int which) { return mem16(((u32)ConstantsBank << 16 | Constants) + which); }
+/* `lda [$6A],y`: the three bytes at $6A-$6C plus Y as a 24-bit sum (it goes on into the next bank), then two reads. The last byte on the bus
+ * before them is the pointer's bank byte, read from $6C: where nothing answers, the low byte is that bank byte and the high byte is the low
+ * byte just read. Only invented pointers get there (found by kongs: $6C = $16, level 35, "W14DA:16/42"); a real one is in bank $FF. */
+static inline u16 word_after(u8 last, u32 at)      /* a 16-bit read by the CPU after `last` was the byte on the bus */
+{
+    at &= 0xFFFFFF; snes.open_bus = last;
+    u8 lo = mem8(at);                  if ((at & 0x40F000) != 0x004000) snes.open_bus = lo;         /* as rd8() in pc/src/bus.c: not for $4000-$4FFF */
+    u8 hi = mem8((at + 1) & 0xFFFFFF); if (((at + 1) & 0x40F000) != 0x004000) snes.open_bus = hi;
+    return (u16)(lo | hi << 8);
+}
+static inline u16 constant(int which) { return word_after(ConstantsBank, ((u32)ConstantsBank << 16 | Constants) + (u16)which); }
 
 /* ---- memory of the engine (cfg/ram.d/engine.txt) ---- */
 #define AnimKong         W16(0x0072)          /* where the wanted animation of the Kong being run is kept ($B9A0AC); $1480 or $14D2 (probably one block for each Kong) */

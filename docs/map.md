@@ -1,4 +1,5 @@
 # The map and the screens in its places: $B48000-$B4CFFF (lists up to $B4FFFF)
+The jumps for other banks at $B48000-$B48020 are in c/scene_entries.c, with scene's $B3800F.
 C: `c/map_walk.c` (places, paths), `map_areas.c` (nine areas), `map_screens.c` (six screens), `map_steps.c` (what the bears say and do), `map_text.c` (text boxes, uploads), `map_kongs.c` ($BCF800-$BCFA43: how the Kongs come in and go out of a screen, a cabin's picture turned round); `map_modes.c` (how the map and a screen begin); `c/map.h` for others.
 From here the player goes into levels and into caves, shops and cabins; it also keeps what has been done and what is open.
 "probably" = a guess. The names of things in the conversations are guesses from what is done with them; no text of the game is quoted here.

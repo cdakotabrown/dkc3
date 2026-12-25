@@ -27,13 +27,12 @@ def ensure_controller():
     cfg = os.path.join(HOME, "settings.json")
     if not os.path.exists(cfg):
         old = os.path.expanduser("~/.config/Mesen2/settings.json")
-        if not os.path.exists(old):
-            sys.exit("no Mesen settings yet: start tools/mesen/Mesen once by hand")
-        d = json.load(open(old, encoding="utf-8-sig"))
+        # nobody has used Mesen on this computer: only what is set below; Mesen takes its defaults for the rest
+        d = json.load(open(old, encoding="utf-8-sig")) if os.path.exists(old) else {"Snes": {"Port1": {}, "Port2": {}}}
         for k in d.get("Preferences", {}):          # no folder of the user's, whatever they chose
             if k.startswith("Override") and k.endswith("Folder"):
                 d["Preferences"][k] = False
-        d["RecentFiles"] = {"Items": []} if isinstance(d.get("RecentFiles"), dict) else []
+        if "RecentFiles" in d: d["RecentFiles"] = {"Items": []} if isinstance(d["RecentFiles"], dict) else []     # a wrong type here: Mesen drops the whole file
     else:
         d = json.load(open(cfg, encoding="utf-8-sig"))
     before = json.dumps(d)

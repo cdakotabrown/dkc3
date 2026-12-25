@@ -43,9 +43,18 @@ static inline void kong_animation_once(u16 n) { ASSUME(animation_ends()); set_ko
 static inline void ride_animation(u16 n)   { ASSUME(MountType != 0 && animation_ends()); set_kong_animation_as_animal(n); }       /* n-th of those for this kind of animal */
 static inline void mount_animation(u16 n)  { ASSUME(MountType != 0 && animation_ends()); set_mount_animation(n); }       /* the same for the animal itself */
 static inline void run_animation(void)     { ASSUME(animation_known() && animation_ends()); animate(); }
+/* the swap in water ($B8C469, $B8C476): on its last frame the original writes ActiveKong, OtherKong and AnimKong without having read them, so the check may not read them either
+ * (a real call's comparison puts other values there first: k_swap27, 28 differences with the full ASSUME) */
+static inline void run_animation_of_swap(void) { ASSUME(animation_known() && animation_ends_at_start()); animate(); }
+/* In the states with something in the hands: the scripts call routines that write into its block ($B9AD6C, $B9AEAD, $B9ADFB, $B9AEC5: set down, dropped, thrown). It is nothing
+ * or an object's block; an invented one below $0200 lies in the stack. Asked only in these states: a script may set $186B itself before anything reads it (the Kong's animation $3C). */
+static inline void held_is_block(void)     { ASSUME(Carried == 0 || is_object(Carried)); }
 static inline void run_animation_keep_state(void) { ASSUME(animation_known() && animation_ends()); animate_keep_state(); }        /* an animation may set OBJ_STATE: not here */
-static inline void land(void)              { ASSUME(animation_ends()); original(0xB9A595, RTL); }      /* state and animation that fit the ground, what is carried and ridden */
-static inline void stand(void)             { ASSUME(animation_ends()); original(0xB9A598, RTL); }
+/* Anims' C and not original(): it says what the numbers of the held thing's kind and the places in the scripts can be. */
+void show_landing(void);
+void show_standing(void);
+static inline void land(void)              { ASSUME(animation_ends()); show_landing(); }      /* $B9A595: state and animation that fit the ground, what is carried and ridden */
+static inline void stand(void)             { ASSUME(animation_ends()); show_standing(); }      /* $B9A598 */
 
 /* ---- movement, $B9E000 ---- */
 static inline void run_movement(void)      { ASSUME((OBJ_MOVEMENT(CurObject) & 0xFF) < 83); move_by_program(); }      /* the program in OBJ_MOVEMENT */
@@ -67,7 +76,10 @@ static inline void vehicle_is_object(void)
     ASSUME(Companion == 0 || is_object(Companion));
     ASSUME(MountType == 0 || Mount == 0 || is_object(Mount));
 }
-static inline void body_box(u16 a)         { vehicle_is_object(); call_with(0xBCE2D4, a); }       /* kong_box(), through the registers: what it leaves in A and X goes up to the callers of $B89FAE-$B89FCB */
+/* Engine's kong_box() with its registers: what it leaves in A and X goes up to the callers of $B89FAE-$B89FCB. Its C and not original(): it says which shapes a box can have
+ * (shape16() in c/engine_boxes.c). With an invented picture the original finds the shape in the stack, among its own return addresses, which the C does not have (docs/kongs.md, stay). */
+void native_kong_box(void);
+static inline void body_box(u16 a)         { vehicle_is_object(); cpu.a = a; native_kong_box(); }
 static inline void other_body_box(void)    { vehicle_is_object(); other_kong_box(); }
 static inline void attack_box(u16 kind)    { vehicle_is_object(); kong_fixed_box(kind); }
 static inline void attack_box_too(u16 kind) { vehicle_is_object(); kong_second_box(kind); }
@@ -90,4 +102,15 @@ static inline void set_palette(u16 object, u16 n) { call_with_x(0xBB85A0, n, obj
 static inline void restore_palettes(void)  { original(0xBB85FD, RTL); }
 static inline bool out_of_picture(void)    { original(0xBBAB29, RTL); return cpu.c; }
 static inline void mount_camera(void)      { camera_normal(); }
+
+/* ---- the level's hook, $18B1: one of the four of c/world_load.c, called for each Kong at the end of its turn when LevelFlags has 0004. LevelHookArg tells it what is asked.
+ * World's C and not original(): it asks for the ground through $1963, $1965 and the map's pointers, and says what these can be. With invented ones the original runs
+ * bytes that are no routine, or reads its own stack (docs/kongs.md, "The three FAILs of 12:46"). ---- */
+static inline void level_hook(u16 argument)
+{
+    LevelHookArg = argument;
+    ASSUME(W8(0x18B3) == 0xBB);
+    HookAnswer left = run_level_hook(cpu.y, false);
+    cpu.y = left.y;
+}
 #endif

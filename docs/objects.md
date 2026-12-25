@@ -172,9 +172,10 @@ Spawn commands FD, F8, F4, F0 and SetType's far entry $BBB880 were not seen runn
 
 ## Not in C, and why
 - RunObjects $BBB8A5 with $BBB90A is C since 2026-12-24, 20:00 (c/engine_run.c); $BBB9B0 (one object run outside the loop, way back $BBB9DC) since 22:00.
-- Cannot be a NATIVE: $B9A1B0 and $B9A1B7 (16 bytes). They are the two ways out of a routine of command $80; they are jumped to, never called, and go on inside the script's reader with what that has on the stack. The C runs them as part of the handed-over rest of the step.
-- Counted as the original's by `tools/progress.py` though C replaces them (2026-12-24, 22:30; 1487 bytes in the area's ranges): the code behind a pushed return and a jump through a pointer: $BEC182 and $BEC311-$BEC872 (behind `jml [$1864]` at $BEC17F and $BEC30E; kong_takes(), kong_contact()), $B9A14C, $B9A1D3, $B9A212, $B9A245 (behind `jmp ($0042)`, the script reader's commands), $BBB8EC (where an object's routine comes back). And entries of the jump lists that only the original's callers use: $B9A000, $B9A01B, $B9A595, $B9E000-$B9E008, $B9E021, $B9E027, $BCE2D1, $BCE2DA, $BCE2E3, $BCE2EC, $BEC003-$BEC04D. Proposed to the lead for cfg/computed_jumps.txt: `BEC17F,BEC30E code BCE58E 2 16 returns` (the two tests lie 16 bytes apart); the reader's jumps need a form "returns" without a table.
-- Not ported (2026-12-24, 20:30, after the small ones of $B9A59B-$B9A620 were added): of the routines that animation scripts name, those from $B9A641 on (items' range); $B9A1B7 (command $80, leaves the script's reader otherwise than by `rts`); $B9A625 (runs on into $B9A641); $BCE453, $BCE464.
+- Cannot be a NATIVE: $B9A1B0 and $B9A1B7 (16 bytes), the two ways out of a routine of command $80: they are jumped to, never called. Since 2026-12-25 the waits themselves are C (c/anims_waits.c, docs/anims.md) and `run_script()` does what the two ways out do.
+- Counted as the original's by `tools/progress.py` though C replaces them: the code behind a pushed return and a jump through a pointer: $B9A14C, $B9A1D3, $B9A212, $B9A245 (behind `jmp ($0042)`, the script reader's commands), the 23 waits, $BBB8EC (where an object's routine comes back).
+- The jump lists at the heads of the banks are C since 2026-12-25: c/engine_entries.c, and beside the routine where a jump leads into the middle of one: $BB858E, $BB85CA, $BB85CD, $BB8603 (a script by its address instead of its number: engine_spawn.c), $BB85A0 (engine.c), $B9E009, $B9E00C (sine and cosine of A: engine_programs_c.c), $BEC027 (engine_contact.c).
+- $BEC379 (others call $BEC027) is for a caller that asked with bit 15 of the arguments set, "only say whether": it does what then follows from the answer in $185A. One caller, $B68603.
 - The C calls these of the original: $B9A003 SetAnimationOfNew (script command $FA), $B78009 (area world: sends the tiles for command $F7), $808027 (fault $20: no palette free), $BBA85F (reached as the second away test of tests 14 and 15, see "Away from the screen").
 
 ## Away from the screen (c/engine_away.c)
@@ -208,7 +209,6 @@ ClearHitBoxes $BCE2F5 runs once a frame before the objects. The Kongs run first 
 With LevelFlags & $0200 two objects of different priority do not touch unless one has $2000 in +3A.
 FindTouching $BCE75E (A = mask): like FindObjectInBox, but with the pictures' boxes of the others, from the third block on (not the Kongs' two); $BCE779 goes on.
 Probably a bug: with a second own box, the test against the carried thing compares two edges with the active Kong's box ($1802, $1806) instead of the carried one's ($BCE63E). Kept; never seen to run.
-Not in C: the code at $BCE343 (34 bytes) and $BCE453 (82 bytes) and three entries of the jump table ($BCE2D1, $BCE2DA, $BCE2E3): never run, not decoded.
 
 ## Contact between objects (c/engine_contact.c)
 - Strike $BEC1B1 (A = mask, Y = message): the first object found by FindTouching gets the message (bits added to +3C) and the sender in +3E; a puff (spawn $0C) appears in the middle of where the boxes meet ($BEC1E4, $BEC237 -> $1867/$1869) unless $1860 is not 0.
@@ -398,3 +398,21 @@ After 21:30 (c/engine_anim.c and c/engine_run.c taken over from a session that w
   game itself breaks an ASSUME`; 38 scenarios (tours tov, too, toa-tof, tkl, tna, thb, talka; endings end_cast, end_turns, end_again, end_contest, end_played, s_queen, s_endtext; animals, bosses, leaving,
   menu): `38 of 38 plays identical, 41563 fingerprints, 6472704 calls of C, 0 places where the game itself breaks an ASSUME`. The program before the ground routines' ASSUME: 286 plays in ten runs
   (all levels, 60 more tours and scenarios), all identical, 0 places. `tools/results.py engine`: 0 of 140. Published 2026-12-25 09:28.
+- 2026-12-25, constant() (c/object.h), found by kongs (docs/kongs.md, Third round). Read against the instruction: `lda [$6A],y` adds Y to the three bytes at $6A-$6C as one 24-bit number (into the
+  next bank, no wrap), and the last byte the processor reads before the two data bytes is the pointer's bank byte from $6C (D is 0, so no cycle lies between). Where nothing answers the low byte is
+  therefore the bank byte and the high byte the low byte just read. mem16() left the bus as some earlier read had it. constant() now reads through word_after(bank byte, address), which sets the bus
+  byte as the processor does. Only an invented pointer gets there; a real one is in bank $FF.
+  - `--fuzz 60`, levels 35, 58, 48, 40, 47, replays throw32, boss33, animal58: `engine_move: 8 PASS, 0 FORCED, 0 THIN, 0 WEAK, 0 FAIL, 0 NODATA of 8 routines; 8 runs, 0 broken; 406806 comparisons; 120 of
+    120 instructions run`; `engine_programs: 1 PASS, 0 FORCED, 0 THIN, 0 WEAK, 1 FAIL, 0 NODATA of 2 routines; 8 runs, 0 broken; 161595 comparisons` (the program before the change, same runs: `0 PASS ... 2
+    FAIL`; move_by_program "Y:0198/0000" is gone). The FAIL left, move_by 1 difference "Y:0000/1990" (replay animal58, invented calls only): program 79 with an invented WallList `$18AE/$18AF` = $46, $B6;
+    the Y comes from the level's hook, which is world's C (run_level_hook(), c/world_load.c). Probably the same kind of read, of a list where nothing answers; not looked at further, told to the lead.
+    c/engine_programs_c.c has no NATIVE line of its own; its one constant(0) runs under move_by_program.
+  - Plays with everybody's published C, `NATIVE_POISON=1 tools/playcheck.py`: levels spread `15 of 15 plays identical, 6500 fingerprints, 1038913 calls of C, 0 places where the game itself breaks an
+    ASSUME`; levels 35, 58, 48, 40, 47, 31, 71, 149, 84, 27 `11 of 11 plays identical, 4900 fingerprints, 838599 calls of C, 0 places`; 20 replays (tours, endings, animals, bosses, leaving, menu) `20 of 20
+    plays identical, 20416 fingerprints, 2923474 calls of C, 0 places`.
+  - Planted faults (private programs, build/scratch/engine/m8): (a) the Kongs' bound in run_object() 120 -> 40: found, "the C: ASSUME(W16(o + 0x38) < 40) is wrong" in real calls (18 differences) and
+    "ASSUME BROKEN in play ... first attract ... frame 2399"; (b) the loop does not stop when the request left the level: found, 14 differences ("S:01F2/01F5"), and `0 of 5 plays identical`; (c) constant()
+    with the bus byte 0 for the bank byte: found in invented calls, `engine_move: 5 PASS, 0 FORCED, 0 THIN, 0 WEAK, 3 FAIL` (apply_gravity 45, turn_to_x_target 38 differences).
+  - Other areas' files that call constant(): c/anims_animals.c, anims_carry.c, anims_hurt.c, anims_kong.c, enemies_fish.c, enemies_movers.c, enemies_steps.c, enemies_walkers.c, items_carried.c, kong.c,
+    kong_buttons.c, kong_more_states.c, kong_requests.c, kong_rocket.c, kong_states.c, kong_team.c, kong_things.c, kong.h. Not rechecked here.
+  - Published 2026-12-25 12:16.

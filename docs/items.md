@@ -431,6 +431,13 @@ Open differences, all with invented values only:
   THIN still: mix_palettes_of_map, mix_with_color (no real call in any play; 518 invented, 490 impossible), priority_gate.
 - The visit rule (build/scratch/items/rule_visit.lua) loses the Kong in level 41 at logic frame 3037 (a place at y $B74), so it reaches few places.
 
+## Repaired on 2026-12-25 after a wide run with invented values
+`tools/ccheck.py items --levels 35,58,40,84,37 --replays toa,animal58,boss33 --fuzz 60`: "30 PASS, 47 FORCED, 35 THIN, 2 WEAK, 0 FAIL, 2 NODATA of 116 routines" (it had 4 FAIL). None was seen in play:
+- `cannon`, `show_direction`: `lda f:table,x` with an index that leaves the table reaches places where nothing answers. The byte read there is the operand's bank ($B9), not the bank of the sum (`far_word()`).
+- `falling_list`: the same for the list's address ($FF) and for the list itself (the pointer's bank byte, `list_word()`).
+- `banana_bunch`: an invented place in the script made a bunch of bananas drink (the elephant's $B9B22F) in a level without water walls; the original's search has no end there and runs into the registers.
+  Not the bunch's fault: the script reader asks for it now (`drink_places_end()` in c/anims_animals.c, used in c/engine_anim.c).
+
 ## Not in C yet
 
-Nothing of `$BEC873-$BEE9D8`. `$BEE9D9-$BEE9F4` is not reached by anything. `$B9A641-$B9BFFF` is area `anims` now, not this one.
+Nothing of `$BEC873-$BEE9D8`. The jumps for other banks ($BBC809-$BBC826, $BEC02D-$BEC04A, $BFF000-$BFF00B) are in c/items_entries.c. `$BEE9D9-$BEE9F4` is not reached by anything. `$B9A641-$B9BFFF` is area `anims` now, not this one.

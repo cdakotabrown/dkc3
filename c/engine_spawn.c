@@ -351,6 +351,10 @@ NATIVE(0xBB8FF9, run_spawn_script, RTL, A | X | Y | C)
     Script s; bool ok = run_script_from(cpu.db, cpu.y, cpu.x, &s); leave(&s, ok);
 }
 
+/* $BB8FF1 (others call $BB858E): the script at Y in the scripts' bank writes the object in X */
+NATIVE(0xBB8FF1, run_spawn_script_at, RTL, A | X | Y | C) { Script s; bool ok = run_script_from(SCRIPT_BANK, cpu.y, cpu.x, &s); leave(&s, ok); }
+NATIVE(0xBB858E, enter_run_spawn_script_at, RTL, A | X | Y | C) { native_run_spawn_script_at(); }
+
 /* $BB8FE3: the script of a kind writes NewObject from the start */
 static bool write_new_object(u16 at, Script *s)
 {
@@ -380,6 +384,9 @@ static bool spawn_no_slot_at(u16 at, Script *s)
 }
 bool spawn_no_slot(u16 number) { Script s; return spawn_no_slot_at(script_of(number), &s); }
 NATIVE(0xBB8F12, spawn_no_slot, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_no_slot_at(script_of(cpu.y), &s)); }
+/* $BB8F18 (others call $BB85CA): the same with the script's place in Y instead of its number */
+NATIVE(0xBB8F18, spawn_no_slot_from, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_no_slot_at(cpu.y, &s)); }
+NATIVE(0xBB85CA, enter_spawn_no_slot_from, RTL, X | Y | C) { native_spawn_no_slot_from(); }
 
 /* $BB8F34: a new object that is not drawn and has no picture */
 static bool spawn_hidden_at(u16 at, Script *s)
@@ -392,6 +399,9 @@ static bool spawn_hidden_at(u16 at, Script *s)
 }
 bool spawn_hidden(u16 number) { Script s; return spawn_hidden_at(script_of(number), &s); }
 NATIVE(0xBB8F34, spawn_hidden, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_hidden_at(script_of(cpu.y), &s)); }
+/* $BB8F3A (others call $BB8603): by the script's place */
+NATIVE(0xBB8F3A, spawn_hidden_from, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_hidden_at(cpu.y, &s)); }
+NATIVE(0xBB8603, enter_spawn_hidden_from, RTL, X | Y | C) { native_spawn_hidden_from(); }
 /* $BB8F2C: the same by the kind of the levels' lists (never seen running) */
 NATIVE(0xBB8F2C, spawn_hidden_kind, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_hidden_at(script_of_kind(cpu.y), &s)); }
 
@@ -425,6 +435,9 @@ bool spawn(u16 number) { Script s; return spawn_at(script_of(number), &s); }
 /* the same for a caller that goes on with the original's X and Y: *x = the block that the script wrote to last, *y = where the script ended */
 bool spawn_leaving(u16 number, u16 *x, u16 *y) { Script s; bool ok = spawn_at(script_of(number), &s); *x = s.object; *y = s.at; return ok; }
 NATIVE(0xBB8F61, spawn, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_at(script_of(cpu.y), &s)); }
+/* $BB8F67 (others call $BB85CD): by the script's place */
+NATIVE(0xBB8F67, spawn_from, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_at(cpu.y, &s)); }
+NATIVE(0xBB85CD, enter_spawn_from, RTL, X | Y | C) { native_spawn_from(); }
 /* $BB8F59: the same for a kind of the levels' lists (table $FF0040) */
 bool spawn_kind(u16 kind) { Script s; return spawn_at(script_of_kind(kind), &s); }
 NATIVE(0xBB8F59, spawn_kind, RTL, X | Y | C) { Script s; leave_spawn(&s, spawn_at(script_of_kind(cpu.y), &s)); }

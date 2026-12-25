@@ -253,9 +253,16 @@ Two known differences, in invented calls only: `pursuer_moves` ($B6861C) and `sm
 of the ground is an address where no ground is, the program reads the stack, and the pushed word stands there in the original and not in the C. With the same pushes in the C
 the differences were gone (tried 2026-12-24), and the engine's C now refuses such a pointer (`ground_routines_exist`).
 
+## Repaired on 2026-12-25 after a wide run with invented values
+`tools/ccheck.py enemies --levels 35,58,40,84,37 --replays toa,animal58,boss33 --fuzz 60`. None of these was seen in play:
+- text effects ($B6EE51): a palette list where nothing answers gives the byte that the instruction fetched last ($00), not 0xB6 (`palette_at()`);
+- `find_in_group` $B6F2E8: a place that names block $1FFF reads one byte behind low memory;
+- step 85 ($B6FE46): after the replacing the original's X is what the spawning left, not the object; the C always gave the object;
+- type 464 ($B6C6FC): the pointer of the Kongs' test at $1864 is asked for (`test_is_known()`) as everywhere else, in the states that use it.
+
 ## What of the bank is not counted as C
-`tools/progress.py --tree --banks` (2026-12-24, 22:00): "$B6    191 of  30015". These 191 bytes are no code that is left to write:
-- 72 bytes: the 24 `jmp` of the table of entries at $B68003-$B68056 (three more places of it are in use by C that other banks call). Each only jumps to a routine that is in C.
+The 24 `jmp` of the table of entries at $B68003-$B68056 are C since 2026-12-25 (c/enemies_entries.c, each `SAME_AS` its routine). The first, $B68003, leads to the mask of a bit ($B6F359, in the middle of
+`bit_of`), which ends with `rts`: no `jsl` from another bank could use it, and none does. What is left is no code that is still to write:
 - $B6B35E (49 bytes): state 4 of the bomb, in `bomb()`; $B6E31A and $B6E333 (35): the two ends of type 4DC, in `flies_home()`; $B6F1C7 (35): where `jml [$1864]` at $B6F1BD comes back to, in `find_kong_in_box()`.
   The tool does not follow these three ways (a table with a hole, a table behind `jmp ($E314,x)`, a return address that is pushed), so it does not count them.
 $B6B3C6 (through $B68036; an object becomes a burst) was the last routine still called as the original's; it is `becomes_burst()` in c/enemies_carried.c since 21:40.

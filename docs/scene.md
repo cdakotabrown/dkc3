@@ -198,6 +198,13 @@ Results of 2026-12-25, 00:11, native.c of 21:10 (build/scratch/scene/):
 | logic_waterfalls_56: `$7A-$7C`, `$0479`, `$08FA/$08FB`, `$0A30`, `$0B4E`, `$A6C6/$A6C7`, `$A6FA/$A6FB` together | level 56 | Companion as above; the rest not taken apart |
 | logic_white_cliffs: `$09B0` = 8 (+5C of block `$0954`); logic_night: `$04BC/$04BD` = $016F (CameraMaxX) with `$0A68` | levels 34, 35 | not looked at |
 
+### The weather's time (2026-12-25, after the lead's note)
+A play broke `SceneTime < $100` in run_snow() and change_weather(): the replay k_vehicle45, level 45, frame 2736, weather 2 on its way to 3 (SceneStart 4), times $100 to
+$193. The bound was wrong, the C was not: the line that moves down the screen counts two frames a line up to line $FE, so the time ends at $194 (2 to 3) or $1FC (to 1).
+Now `< $200`. `tools/ccheck.py run_snow,change_weather,upload_snow,weather_has_changed --fuzz 60 --replays k_vehicle45 --levels 45,44,43`: "4 PASS, 0 FORCED, 0 THIN, 0
+WEAK, 0 FAIL, 0 NODATA of 4 routines; 4 runs, 0 broken; 87814 comparisons; 529 of 532 instructions run". Whole plays with everybody's C, k_vehicle45 and the 13 sc_ replays:
+"14 of 14 plays identical, 6491 fingerprints, 1139659 calls of C, 0 places where the game itself breaks an ASSUME".
+
 ## Open
 - scene_frames with invented values: the table of 07:15; three rows not looked at, and every run brings other samples. An object's state can only be asked in the engine's loop.
 - What the things on the screen really are: nobody has looked at each level.

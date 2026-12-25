@@ -435,3 +435,7 @@ B6FE83 Step86AnimationByState ; c/enemies_steps.c
 B6FE95 Step87CountedSound ; number 87: so many times (+64), the last one with another sound. c/enemies_steps.c
 B6FEA7 Step88Sound39 ; number 88. c/enemies_steps.c
 B6FEB4 Step89Clear4C ; c/enemies_steps.c
+# the jumps for other banks and what was still without a name (c/enemies_entries.c and beside the routines)
+B68003 MaskOfBitJ ; -> mask_of_bit
+B68036 BecomesBurstJ ; -> $B6B3C6
+B6F359 MaskOfBit ; Y = number of the bit; ends with rts

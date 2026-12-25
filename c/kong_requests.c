@@ -520,8 +520,8 @@ NATIVE(0xB88CBD, turn_into_animal, RTS, 0) { ASSUME(cpu.a >= 1 && cpu.a <= 4); t
 
 /* ---- barrels ------------------------------------------------------------------------------------------------------ */
 
-/* $B88A0A: not seen */
-static void hide_kong_and_mount(void)
+/* $B88A0A */
+void hide_kong_and_mount(void)
 {
     u16 k = active_kong();
     OBJ_FRAME(k) = 0;
@@ -762,6 +762,7 @@ static void hang(void)
     GameFlags |= GF_ROPE;
     W16(0x0474) |= CAMERA_LOCK;
 }
+void hang_with_camera(void) { end_camera_lock(); hang(); W16(0x04AC) = 0x7000; }
 static void camera_for_climbing(void)
 {
     W16(0x04A6) = W16(0x04A8) = 0x8000;
@@ -804,9 +805,7 @@ static void grab_hook(void)
     OBJ_YSPEED(k) = 0;
     OBJ_YTARGET(k) = 0;
     kong_animation(ANIM_ROPE);
-    end_camera_lock();
-    hang();
-    W16(0x04AC) = 0x7000;
+    hang_with_camera();
 }
 NATIVE(0xB88DDD, grab_hook, RTL, 0) { grab_hook(); }
 

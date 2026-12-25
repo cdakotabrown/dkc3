@@ -1,12 +1,12 @@
 # The Kongs: $B88000-$B8FA1C
 C: c/kong.h (memory, constants, states, requests), c/kong.c (shared parts), c/kong_requests.c, c/kong_states.c, c/kong_team.c, c/kong_more_states.c, c/kong_rocket.c, c/kong_buttons.c,
-c/kong_grab.c, c/kong_things.c, c/kong_start.c, c/kong_script.c; calls into other areas: c/kong_calls.h.
+c/kong_grab.c, c/kong_things.c, c/kong_start.c, c/kong_script.c, c/kong_turn.c (the turn and the table of the states), c/kong_entries.c (the jumps for other banks); calls into other areas: c/kong_calls.h.
 Everything that the two Kongs do, on foot, in water, on ropes, in barrels, with the partner on the shoulders, with the four animals and in the rocket; what the buttons mean in each case; the animals themselves.
 The meanings are read from the code; what was watched in the emulator says so. Which numbers were compared: docs/coverage.md.
 
 ## How a frame goes
 1. The object loop (docs/objects.md) runs the two Kongs like all objects. `$B89F2C` (type $22C) and `$B89F34` (type $230) set AnimKong ($72) to the block of data beside the object ($1480 or $14D2) and jump
-   through the table `$B8A191` with the state's number (OBJ_STATE). The three stay the original's: they are only jumps.
+   through the table `$B8A191` with the state's number (OBJ_STATE). c/kong_turn.c; both are jumps: the state's own end is the end of the turn.
 2. A state is a list of the same few parts: `read_buttons(set)`, look for an edge, speed, movement, animation, box, `end_turn()`. What a button does depends on the set only: 38 sets, 16 tables (`$B8CD67`).
 3. Who wants something else from the Kongs (an enemy that hurts, a barrel, a sign, the Kong itself at a rope) files a **request** (`$B882B6`). It is taken when no higher number was filed in this frame, the Kong
    is not busy (flag 0001 of the state; numbers from $2B on are taken all the same) and the level is not being left. After all objects have run `$B882E6` (run_request) jumps to the one that is left. Request $2D, and any frame in which the level is being left
@@ -76,7 +76,7 @@ places, 0080 and 0100 thrown, 0040 rides out of the picture with the level won (
 <!-- states -->
 | state | address | flags | name | C |
 |---|---|---|---|---|
-| 00 | $A37E | 0001 | FREE_FLIGHT (left over from development) | not in C |
+| 00 | $A37E | 0001 | FREE_FLIGHT (left over from development) | kong_states.c |
 | 01 | $A39C | 0000 | CHANGED | kong_states.c |
 | 02 | $A3AE | 0000 | AIR | kong_states.c |
 | 03 | $A3C6 | 0000 | ROLL | kong_states.c |
@@ -154,7 +154,7 @@ places, 0080 and 0100 thrown, 0040 rides out of the picture with the level won (
 | 4B | $B97C | 0000 | CATCH_UP | kong_team.c |
 | 4C | $B9C6 | 0100 | THROWN_FETCHED | kong_team.c |
 | 4D | $BAB2 | 0000 | THROWN_STANDS | kong_team.c |
-| 4E | $BAB8 | 0000 | FLY_TO_THROWN | not in C |
+| 4E | $BAB8 | 0000 | FLY_TO_THROWN | kong_team.c |
 | 4F | $BBE4 | 0080 | THROWN_HEAVY | kong_team.c |
 | 50 | $BD29 | 0100 | THROWN_FELL | kong_team.c |
 | 51 | $BDD7 | 0000 | THROWN_ROLLS | kong_team.c |
@@ -236,40 +236,252 @@ ever filed: $BEC161 (by $BEC122) and $BBDD25 (by $BBDD04). A new handle moves th
 List $B8F3F5: 15 addresses, number 4 is 0. A step: word of time, address of its routine, 0-2 words. The time is in frames; a step can also last until X is reached ($1941) or the Kong has landed ($1945).
 Steps and their arguments: the table `steps[]` in c/kong_script.c.
 
-## State of the checks (published 2026-12-25, 07:57; 512 routines)
-Commands and logs: build/scratch/kongs (fz2.sh with ld.txt -> r6_*.log; layers2/3/4.sh -> L1-L3; plant6.py; pk_j.txt, pw_all_j.txt; covw3.txt).
-- Each file with `--fuzz 60 --force 15 --samples 200` in its levels and replays: together 204 PASS, 204 FORCED, 58 THIN, 14 WEAK, 30 NODATA, 2 FAIL (stay and level_left, see "Second round").
-- Real comparisons of their own (helpers entered by the original's callers, layer by layer, 28 levels and 31 replays): 395 of 512 routines. The 117 without are tested with invented values only (87 FORCED),
-  hardly (18 THIN) or not at all (12 NODATA: bob_pushed climb_object companion_leaves leave_falling leave_swimming mount_beaten not_the_partner place_a rope_object_place state_still suck thrown_reaches).
-  They need plays that no scenario has: the animals met and ridden (bird, swordfish, spider; the elephant's trunk), the vehicles, the handles that are objects, skipping over water, the updraft, lives won.
-- `tools/results.py kongs`, also `--pushed`: "0 of 512 routines"; 89 notes of pushed registers; the 11 places outside this bank were read (a later routine saves the register, nobody uses it), the others not one by one.
+## State of the checks (published 2026-12-25, 12:05; 512 routines)
+Commands and logs: build/scratch/kongs (fz2.sh with lf.txt -> r8_*.log; layers2-5.sh -> L1-L5; plant6.py -> plant7.txt, plant8.txt; pk_q.txt, pw_all_q.txt; covw5.txt; push_check.log). Details: "Third round" below.
+- Each file with `--fuzz 60 --force 15 --samples 200` in its levels and replays: together 211 PASS, 199 FORCED, 56 THIN, 14 WEAK, 30 NODATA, 2 FAIL (stay and level_left with invented values: both explained and
+  proven below, neither is this area's C). The 56 THIN and 30 NODATA are listed one by one below.
+- Real comparisons of their own (helpers entered by the original's callers, layer by layer; 30 levels and about 100 replays): 428 of 512 routines. The 84 without are listed below with what would reach each.
+- `tools/results.py kongs`, also `--pushed`: "0 of 512 routines"; all 89 notes of pushed registers looked at (below).
   The 138 routines with "no caller known" are the button actions (called between `lda ActionHeld` and the next load), the requests (after them `lda DeferredEnd`), the six steps of bobbing (behind them `plb, rtl`
   of bob(), whose own results are named) and the two deferred calls (the engine loads everything anew): none hands a register on.
-- `tools/ccov.py show build/kongs kongs -w`: "370 of 4812 lines never run in a comparison; 133 of 880 lines with a condition never went every way".
+- `tools/ccov.py show build/kongs kongs -w`: "235 of 4812 lines never run in a comparison; 123 of 902 lines with a condition never went every way".
 - A fault planted in each of the 11 files was found (`--fuzz 60`).
-- `tools/playcheck.py --only kongs`, NATIVE_POISON=1, 48 levels-and-seeds, 43 replays, attract: "92 of 92 plays identical ... 0 places where the game itself breaks an ASSUME"; with everybody's C, levels 27, 32, 35, 39,
-  40, 42, 76, 84-86, seeds 1-4: "41 of 41 plays identical".
+- `tools/playcheck.py --only kongs`, NATIVE_POISON=1, 16 levels with seeds 1-3 and 50 replays (the k_ ones among them): "99 of 99 plays identical, 54122 fingerprints, 1057637 calls of C, 0 places where the game itself
+  breaks an ASSUME". With everybody's C, levels 27, 35, 39, 42, 76, 84 with seeds 1-2, the 11 k_ replays and toa: "25 of 25 plays identical, 18596 fingerprints, 2700236 calls of C, 2 places where the game itself
+  breaks an ASSUME": both are scene's (scene_logic.c:347 and scene_upload.c:682, replay k_vehicle45, frame 2736: `SceneNow < 6 && ...`), told to the lead. toa, which differed at 07:24, is identical.
 
-## What is not C, and what only the count misses (2026-12-25)
-`tools/progress.py --tree --banks` has 1794 of the 28475 bytes of bank $B8 as the original's. Of these:
-- **In C, not counted (1338 bytes):** code that goes on behind a pushed return address, which the count does not follow: $B8A7E8-$B8A804 (climb_object, behind `jml [$0042]`), $B8C7A7-$B8C873 (grab_handle),
-  $B8CB4B-$B8CBB1 (thrown_reaches), six times `lda ActionHeld` behind the buttons' tables ($B8CC88, $CC99, $CCAA, $CCBB, $CCCC, $CCDD: read_buttons); and the steps of the walk scripts
-  $B8F3C3-$B8FA1C (983 bytes), which are the functions of `steps[]` in c/kong_script.c, reached by `jmp ($0002,x)` from a script's own words. The first group could be told to the count in
-  cfg/computed_jumps.txt (the lead's file); the steps have no table at even distances.
-- **Not C (456 bytes):**
-  - $B8805A-$B880BF, the entries for other banks that no C goes through (90 bytes): each is one `jmp` to a routine that is C.
-  - $B89F2C, $B89F34 (36 bytes): the two Kongs' type routines. They set AnimKong, $74 and Constants and jump through the table of states. Not written: state 4E below can end with `rtl`, which takes the
-    objects' loop's own return address; a C routine that called it could not say where it comes back.
-  - $B8BAB8, state 4E (300 bytes): bug 1 below. $B8A37E, state 00 (30 bytes): never begun by anything found.
+## Third round (2026-12-25, from 08:10): scenarios of this area, the rest without a real comparison, the open points closed
+
+### Scenarios k_* (cfg/scenarios.json; Lua in build/scratch/kongs/k/, put together by add.py there)
+All are RULE scenarios: writes into memory at a logic frame, the pads set from the rule. Each was identical with Mesen2 before it was used (`tools/pclockstep.py --scenario ...`, results below).
+
+| scenario | what it does | reached (states of the active Kong are those of the table above) |
+|---|---|---|
+| k_bird, k_spider, k_friend, k_trunk | level 37; the crate's `$5C` (the animal's type) is written: $238, $240, $244, or left ($234). The Kong is led onto the crate, rides (buttons in turn, 20 frames each; L and R get it off, it mounts again), then is put beside each thing of the level's list, then is no longer kept alive. k_spider has no round beside the things: there the original itself stands still (no logic frame from video frame 6820 on, in Mesen2 and in the program alike; which thing does it was not looked for) | bird: 2D-2F; spider: 22, 25, 67, 68; the animal that comes along: Companion set, team states; elephant: 23, 24, 26, 27, 29, 2B, 2C, 69. Not: 28, 2A (trunk), 30-32, 5E (the animal beaten) |
+| k_swap:n | buttons in turn with Select and Start among them | level 27: 61 (swap on land), 6E/6F (swap in water), pause. Level 39: no swap (probably no partner there) |
+| k_skip:n | the level is loaded again with Kong 2 in front and the partner there (writes of `$05B5`, `$195B` = $80, `$05AF`, `$04EC`); Kong 2 is dropped along the level until it stands at the water's surface, rolls there and presses B | level 37: it stands at height $2A1 with the water at $298 and rolls (state 3); state 19 never came |
+| k_vehicle:n | beside each thing until type $220 is in sight; dropped on it; buttons in turn | levels 45, 64: 58 (in the vehicle), the crash (request 24) |
+| k_past:n | the Kongs are put just right of each thing of the list and walk right | level 73 is over after 360 frames (states 1F, 20: probably a bonus room whose time runs out); type $13C not met |
+| k_fly:n | Kong and partner stand; writes: the partner's state 53, 4D, 35 or 59 beside it, the active Kong's state 4E; $5C of the partner in 35: an object or 0; both orders of drawing | levels 29, 32, 58: every end of state 4E: 53 -> 14 (hangs), 35 -> 1C (in the barrel), 59 and 4D -> 1 |
+| k_free:n | state 00 is written; the pad's directions with B, X and Y; Start | level 35: moves by 1, 2 and 7 pixels or by speed; Start: state 7, $059B = 0 |
+| k_script:n | the walk scripts one after the other, by request $29 and by state 75; places and `$194F` are written where a script waits for something | levels 29, 32: all 14 scripts, all 32 steps |
+| k_charge | level 42, as the animal: waits until a thing of type $2F8 stands in `$18A7`-`$18A9` with `$18A1` in -$E0..$DF (what $B8AD5C asks), then charges at it | the animal's states 23, 24, 2B, 2C, 69; the moment never came in 9000 frames |
+
+Tried and taken out again: k_gate (type $148 of levels 53-55: never in sight in the blocks $0954-$1412 although entry 0 of level 53's list is of that kind) and k_away (level 73 from entry 16 on: the level ends first).
+The replays k_skip26, k_skip27, k_skip38, k_skip80 in build/lockstep are from earlier texts of the rule and are not used.
+
+### Real comparisons
+Two more passes, layer by layer as before (the original's callers enter the routine): L4 over the replays an_animal (10), an_kong37, an_visit (13), en_barrel, en_koin, m_team, m_turns, sc_* (13), two_contest and
+level 41; L5 over the k_ replays, boss30, boss32-boss36, beetle29, end_again, end_contest, end_played, end_turns, th_tent2, leave_exit2, leave_room5, leave_roomban, leave_done23 and level 37. 0 FAIL but the two
+states of the swap in water (below, repaired). Routines with real comparisons of their own: 428 of 512 (before: 395).
+- L4 brought 20: add_lives add_lives_shown bob_pushed climb_object companion companion_layer companion_speed end_bob mount_swordfish place_partner push_request rope_object_place state_handle_up state_ride_carry
+  state_ride_throw surface_left swordfish take_from_lives_shown throw_thing_riding where_to_fly.
+- L5 brought 13: bird count_swap crash_in_vehicle mount_bird mount_spider pause_button spider state_ride_carry_air state_swap_water_1 state_swap_water_2 swap_button_in_water swap_in_water swim_towards.
+- Mesen2, the final texts of the rules: k_bird, k_spider, k_friend, k_trunk, k_charge, k_swap:27, k_swap:39, k_skip:37, k_past:73, k_vehicle:45, k_vehicle:64: "11 of 11 runs identical" (build/scratch/kongs/k/lockfinal.txt).
+
+### A real call that broke an ASSUME: the swap in water
+k_swap27 was the first play with a swap in water. On its last frame `$B8C469`/`$B8C476` write ActiveKong, OtherKong and AnimKong without having read them; the checker then puts other values there before the C runs, and
+run_animation()'s ASSUME (which reads all three) was wrong: "12 differences" and "16 differences" in 1016 and 1030 compared calls. In plain play the values are there, so no play differed. The two states now use
+run_animation_of_swap() (c/kong_calls.h), which asks only what the original has read by then. After it: "0 differences" in 1031 and 1010 compared calls.
+
+### stay ($B89FCB) with an invented OBJ_FRAME: proven, the original reads its own return address
+Printed from the C in a private program (level 35 seed 1, the failing call): object $0878, OBJ_FRAME $F9EA, `$7FFFFE` = $FF60, so `$BCE526` reads the box's address at $7F794D: $01F8. The box's eight bytes are then
+read at $BC01F8, which is the stack page, and S was $01FA on entry. The original calls `$BCE2D4` from $B89FE8 by `jsl`: it pushes $B8 to $01FA and $9FEB to $01F8-$01F9. So the box's first word is the return address
+$9FEB on the original's side; the C makes no such push and found $FFFE there. Kong X = $01C0: original $01C0 + $9FEB = $A1AB, C $01C0 + $FFFE = $01BE: the printed "W1800: A1AB/01BE". The second word ($01FC) is the same on
+both sides ($53B5), which is why both box words differ by the same amount. No fault of the C: the invented frame points the box into the stack. Since 15:00 the box is made by engine's C (body_box() in c/kong_calls.h), which says
+where a shape can lie; the same call now breaks its ASSUME. state_script_start had the same picture once with OBJ_FRAME $9B5F (the program of 2026-12-24, 18:34); it does not fail with the programs since (kong_script: 0 FAIL) and was not printed: probably the same, not proven.
+
+### level_left ($B88336) with an invented LeaveReason: the cause, for world
+`$BBA2E5` is `lda $0786,x` and `$BBA2F3` is `lda $0785,x` with DB = $BB and X = (LeaveReason - 1) * 2. With an invented reason (sample: `$195B` = $95FF, X = $2BFC) the address is $BB3382, where nothing answers: the
+original gets the last byte on the bus, the operand's upper byte $07 ("W04E8: 07/83"). c/world_leave.c reads both through `EXIT(exit)` = mem16($BB0785 + x): another order of reads (the sound ports are counted) and
+whatever the bus held before. Tried in a private program (the file compiled from a copy, nothing changed in the tree): `snes.open_bus = 0x07; EntranceOutside = mem8(0xBB0786 + x);` and the same for LevelNumber with
+$BB0785: kong_requests then has "0 FAIL" (before: level_left, 1 difference). In real play the reasons are small numbers and $80 | n, the address stays in memory, both sides are equal.
+
+### constant() in c/object.h: the proposal, for engine
+The original reads a kind's number by `lda [$6A],y`: the three bytes at $6A-$6C, plus Y as a 24-bit sum (it goes on into the next bank, it does not wrap), then two reads. The last byte on the bus before the data is the
+pointer's bank byte from $6C. Where nothing answers the low byte is therefore the bank byte, and the high byte is the low byte just read. mem16() does not set the bus, so the C gets what some earlier read left.
+Sample: gravity_rising $B8E15A, level 35 seed 1, invented `$6C` = $16 (was $FF): "W14DA:16/42 W14DB:16/42" (original $1616, C $4242; build/scratch/kongs/h8.log). Proposal:
+```c
+static inline u16 word_after(u8 last, u32 at)      /* a 16-bit read by the CPU after `last` was the byte on the bus */
+{
+    at &= 0xFFFFFF; snes.open_bus = last;
+    u8 lo = mem8(at);                 if ((at & 0x40F000) != 0x004000) snes.open_bus = lo;        /* as rd8() in pc/src/bus.c: not for $4000-$4FFF */
+    u8 hi = mem8((at + 1) & 0xFFFFFF); if (((at + 1) & 0x40F000) != 0x004000) snes.open_bus = hi;
+    return (u16)(lo | hi << 8);
+}
+static inline u16 constant(int which) { return word_after(ConstantsBank, ((u32)ConstantsBank << 16 | Constants) + (u16)which); }
+```
+Tried in a private program for this area's own two readers (number_in_bank_ff() in c/kong.h and constant_of() in c/kong.c, both without their ASSUME): c/kong.c "48 PASS, 11 FORCED, 7 THIN, 4 WEAK, 0 FAIL, 9 NODATA"
+(constant_of FORCED, before THIN). The published files keep the ASSUME until c/object.h has it.
+
+### The pushed registers: all 89 notes
+`tools/results.py kongs --pushed` names 89 routines with 413 places. 396 lie in C routines of this bank (the C caller pushes nothing), 1 in the state 00 that the game never enters ($B8A388), 16 outside the bank. Check: a
+private program in which each of the 89 NATIVE lines names the noted registers too, `--fuzz 40` in levels 35, 84, 27, 76 and three replays: 39 routines leave the same value as the original anyway, 50 do not (stay among them, for its own reason). Of the routines
+with a place outside the bank, these differ, and each place was read:
+- make_kongs_2 X after $B4B6B2: both ways load X anew (`ldx KongInFront`; `ldx ActiveKong` after $B8805A, whose own `phx`/`plx` is the push).
+- active_leaves X after $B5BEF9: the way goes to $B5BB7D, whose first call (MachineTouchKong) begins with `ldx CurObject`.
+- run_request Y after $BBB8F9 and $BBB983: `tay` at $BBBA71 or `ldy ActiveKong` at $BBB9F3 come first.
+- free_partner, free_partner_too, show_mount_icon X and Y after $BEDCA9: `$B28124` saves and restores them (the push), `$BEDAF7` loads Y, the way ends in `jml [$04F5]`.
+- free_flight Y after $B8A388: the state that is never entered; `jmp EndTurn` follows.
+The others with a place outside (leave_level, make_kongs_1, height_at_far, lose_life, take_life, request, add_lives, add_lives_shown, other_object_has_flag) leave the original's value: "0 differences".
+
+### ccov and planted faults on the program to be published
+- `tools/ccov.py show build/kongs kongs -w` after each file's fuzz and one play of the whole area over 10 levels and 22 replays: "235 of 4812 lines never run in a comparison; 123 of 902 lines with a condition never went
+  every way" (before: 370 and 133). The 235: kong_requests.c 103 (the animal beaten or leaving, the hit with the swordfish, the thing of type $2D4), kong_script.c 64 (steps of walk scripts that no play ran),
+  kong_states.c 22, kong_team.c 11, kong_buttons.c 10, kong_grab.c 9 (thrown_reaches), kong.c 8, kong_things.c 7, kong_more_states.c 1. The 123 one-way conditions were read: they are the same places (bobbing in
+  kong.c 477-524, the level rope's ends, the trunk, the vehicle's second Kong, check_deadly_ground() in the team states, levels $45/$46 and $92 by number, the place markers) and guards that never fail in play
+  (make_object() without a free block, `number == REQ_LEFT`).
+- One fault in each of the 11 files (build/scratch/kongs/plants.txt, plants2.txt), `--fuzz 60`: found in all 11 (plant7.txt, plant8.txt).
+
+### THIN and NODATA of the final fuzz, one by one
+THIN and NODATA both mean: no real call in the file's own levels. "Real comparisons" are those of the layer passes (the original's callers enter the routine). The ASSUME shown is the routine's own; which one each
+invented call broke was not counted.
+
+| routine | fuzz | invented, impossible, changed | instructions | why | real comparisons |
+|---|---|---|---|---|---|
+| set_order_y $B882A9 | THIN | 1546, 816, 556 | 5 of 5 | most invented calls break an ASSUME in what it calls | 8 (pass L1) |
+| active_leaves $B88307 | NODATA | 1585, 688, 0 | 9 of 9 | writes no memory (a question or a number in a register): an invented call cannot "change something" | 173 (pass L2) |
+| not_the_partner $B8831A | NODATA | 1588, 29, 0 | 17 of 17 | writes no memory (a question or a number in a register): an invented call cannot "change something" | none: see the list below |
+| constant_of $B89C2C | THIN | 1526, 1045, 481 | 6 of 6 | most invented calls break an ASSUME (`W8(0x44) == 0xFF && (u32)Tmp42 + offset <= 0xFFFF`) | 2 (pass L2) |
+| height_at $B8C926 | THIN | 1575, 1143, 432 | 12 of 12 | most invented calls break an ASSUME in what it calls | 378 (pass L1) |
+| height_under $B8C92C | THIN | 1567, 992, 575 | 12 of 12 | most invented calls break an ASSUME in what it calls | 335 (pass L1) |
+| no_tag_now $B8E25D | NODATA | 1532, 125, 0 | 10 of 10 | writes no memory (a question or a number in a register): an invented call cannot "change something" | 53 (pass L3) |
+| set_roll_goal $B8E2B4 | THIN | 1592, 1249, 343 | 8 of 8 | most invented calls break an ASSUME in what it calls | 1 (pass L3) |
+| start_bob $B8E587 | THIN | 1584, 1556, 28 | 14 of 14 | most invented calls break an ASSUME (`cpu.x % 2 == 0 && cpu.x <= 10`) | 2 (pass L2) |
+| end_bob $B8E5A6 | THIN | 1553, 821, 429 | 6 of 6 | most invented calls break an ASSUME in what it calls | 20 (pass L4) |
+| bob_fall_in $B8E5E1 | NODATA | 1551, 1551, 0 | 26 of 26 | every invented call breaks an ASSUME (`cpu.db == 0xFF`) | 1 (pass L2) |
+| bob_sink $B8E618 | NODATA | 1555, 1555, 0 | 21 of 21 | every invented call breaks an ASSUME (`cpu.db == 0xFF`) | 7 (pass L2) |
+| bob_rise $B8E642 | NODATA | 1565, 1565, 0 | 23 of 23 | every invented call breaks an ASSUME (`cpu.db == 0xFF`) | 38 (pass L2) |
+| bob_down $B8E670 | NODATA | 1539, 1539, 0 | 22 of 22 | every invented call breaks an ASSUME (`cpu.db == 0xFF`) | 121 (pass L2) |
+| bob_up $B8E6A2 | NODATA | 1546, 1546, 0 | 25 of 25 | every invented call breaks an ASSUME (`cpu.db == 0xFF`) | 101 (pass L2) |
+| bob_pushed $B8E6D9 | NODATA | 1553, 1553, 0 | 19 of 19 | every invented call breaks an ASSUME (`cpu.db == 0xFF`) | 275 (pass L4) |
+| trail_step $B8F0AE | THIN | 1536, 1072, 464 | 23 of 23 | most invented calls break an ASSUME in what it calls | 162 (pass L1) |
+| suck $B8C663 | NODATA | 1737, 434, 0 | 13 of 13 | writes no memory (a question or a number in a register): an invented call cannot "change something" | none: see the list below |
+| rope_speed $B8D544 | NODATA | 1800, 110, 0 | 11 of 11 | writes no memory (a question or a number in a register): an invented call cannot "change something" | 35 (pass L1) |
+| upright_rope_left $B8D55C | THIN | 1763, 90, 1673 | 25 of 41 | 16 instructions lie in branches that no call of this run took | 23 (pass L2) |
+| upright_rope_right $B8D566 | THIN | 1799, 108, 1691 | 24 of 40 | 16 instructions lie in branches that no call of this run took | 46 (pass L2) |
+| turn_carried $B8D75D | THIN | 1751, 1407, 344 | 22 of 22 | most invented calls break an ASSUME in what it calls | 1 (pass L2) |
+| ride_y $B8D97C | THIN | 1769, 947, 539 | 14 of 15 | most invented calls break an ASSUME (`mount_known() && MountType != 0`) | 254 (pass L1) |
+| pick_up_riding $B8DA83 | THIN | 1746, 293, 131 | 4 of 9 | 5 instructions lie in branches that no call of this run took | 251 (pass L1) |
+| take $B8DABF | THIN | 1772, 968, 804 | 32 of 32 | most invented calls break an ASSUME in what it calls | 1 (pass L1) |
+| pick_up_in_water $B8DB0F | THIN | 1762, 15, 1747 | 12 of 28 | 16 instructions lie in branches that no call of this run took | 76 (pass L1) |
+| find_to_suck $B8DB56 | THIN | 1792, 89, 1703 | 21 of 45 | 24 instructions lie in branches that no call of this run took | 119 (pass L1) |
+| start_sucking $B8DBBC | THIN | 1746, 1600, 116 | 74 of 74 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| throw_thing_riding $B8DCBB | THIN | 1758, 1171, 449 | 20 of 20 | most invented calls break an ASSUME in what it calls | 15 (pass L4) |
+| ride_a $B8DD50 | NODATA | 1769, 1769, 0 | 40 of 42 | every invented call breaks an ASSUME in what it calls | 46 (pass L1) |
+| ride_r $B8DD6D | NODATA | 1777, 1759, 0 | 37 of 39 | most invented calls break an ASSUME in what it calls; the possible invented calls changed nothing: probably they end at its first question | 35 (pass L1) |
+| ride_air_a $B8DD82 | NODATA | 1803, 1803, 0 | 53 of 55 | every invented call breaks an ASSUME in what it calls | 172 (pass L1) |
+| ride_air_r $B8DDA3 | NODATA | 1800, 1800, 0 | 34 of 36 | every invented call breaks an ASSUME in what it calls | 203 (pass L1) |
+| dive_speed $B8DEA7 | NODATA | 1800, 99, 0 | 15 of 15 | writes no memory (a question or a number in a register): an invented call cannot "change something" | 379 (pass L1) |
+| drop_in_water $B8DF5E | THIN | 1768, 1117, 489 | 20 of 20 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| grab_handle $B8C793 | NODATA | 771, 771, 0 | 9 of 9 | every invented call breaks an ASSUME (`cpu.y == this_data()`) | 21 (pass L1) |
+| rope_at_hands $B8C959 | THIN | 779, 183, 596 | 48 of 55 | 7 instructions lie in branches that no call of this run took | 188 (pass L1) |
+| rope_at $B8CA00 | THIN | 784, 728, 56 | 6 of 6 | most invented calls break an ASSUME in what it calls | 366 (pass L1) |
+| upright_at $B8CB00 | THIN | 788, 655, 133 | 12 of 12 | most invented calls break an ASSUME in what it calls | 32 (pass L2) |
+| handle_in_reach $B8CB19 | THIN | 764, 250, 514 | 9 of 14 | 5 instructions lie in branches that no call of this run took | 442 (pass L1) |
+| thrown_reaches $B8CB37 | NODATA | 785, 785, 0 | 9 of 9 | every invented call breaks an ASSUME (`cpu.y == this_data()`) | none: see the list below |
+| mount_request $B8852A | THIN | 3228, 2902, 31 | 66 of 66 | most invented calls break an ASSUME in what it calls | 1 (pass L2) |
+| mount_animal $B88557 | THIN | 3266, 3157, 109 | 49 of 49 | most invented calls break an ASSUME in what it calls | 1 (pass L2) |
+| mount_beaten $B88660 | NODATA | 3184, 917, 0 | 22 of 22 | the possible invented calls changed nothing: probably they end at its first question | none: see the list below |
+| dismount $B88693 | NODATA | 3178, 799, 0 | 54 of 54 | the possible invented calls changed nothing: probably they end at its first question | 1 (pass L2) |
+| companion_leaves $B887A3 | NODATA | 3228, 3228, 0 | 14 of 14 | every invented call breaks an ASSUME in what it calls | none: see the list below |
+| partner_enters_barrel $B88A23 | THIN | 3239, 2934, 305 | 48 of 48 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| smoke_offset $B88B5F | NODATA | 3186, 0, 0 | 10 of 10 | writes no memory (a question or a number in a register): an invented call cannot "change something" | 18 (pass L1) |
+| turn_into_animal $B88CBD | THIN | 3249, 3190, 59 | 36 of 36 | most invented calls break an ASSUME (`cpu.a >= 1 && cpu.a <= 4`) | 7 (pass L1) |
+| grab_rope_object $B88E80 | THIN | 3249, 2591, 658 | 60 of 60 | most invented calls break an ASSUME in what it calls | 1 (pass L1) |
+| die $B892DD | THIN | 3247, 350, 2897 | 281 of 373 | 92 instructions lie in branches that no call of this run took | none: see the list below |
+| swim_towards $B89A13 | THIN | 3293, 3041, 252 | 16 of 16 | most invented calls break an ASSUME in what it calls | 62 (pass L5) |
+| walk_script $B89BEA | THIN | 3214, 2017, 1197 | 8 of 8 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| start_script $B8F39B | THIN | 778, 733, 45 | 17 of 17 | most invented calls break an ASSUME (`number < 15 && number != 4`) | 4 (pass L1) |
+| start_place $B89E83 | THIN | 792, 479, 313 | 17 of 17 | most invented calls break an ASSUME in what it calls | 48 (pass L1) |
+| turn_left $B89EBE | THIN | 762, 412, 285 | 4 of 4 | most invented calls break an ASSUME in what it calls | 2 (pass L1) |
+| leave_falling $B8A011 | NODATA | 1535, 1535, 0 | 7 of 7 | every invented call breaks an ASSUME in what it calls | none: see the list below |
+| leave_swimming $B8A027 | NODATA | 1550, 1549, 1 | 5 of 5 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| move_along_rope $B8A4C9 | THIN | 1551, 51, 1500 | 40 of 46 | 6 instructions lie in branches that no call of this run took | 188 (pass L1) |
+| state_handle_up $B8A72D | THIN | 1551, 1361, 190 | 37 of 40 | most invented calls break an ASSUME in what it calls | 14 (pass L4) |
+| climb_object $B8A763 | NODATA | 1538, 1538, 0 | 38 of 49 | every invented call breaks an ASSUME in what it calls; 11 instructions lie in branches that no call of this run took | 14 (pass L4) |
+| rope_object_place $B8A7CB | NODATA | 1515, 1515, 0 | 13 of 13 | every invented call breaks an ASSUME in what it calls | 15 (pass L4) |
+| state_handle_up_end $B8A805 | THIN | 1559, 1312, 247 | 53 of 53 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| at_way_out $B8A9DE | THIN | 1525, 1214, 311 | 21 of 21 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| state_ride_walk $B8AC29 | THIN | 1539, 850, 689 | 27 of 27 | most invented calls break an ASSUME in what it calls | 279 (pass L1) |
+| state_ride_surface $B8AC56 | THIN | 1599, 815, 784 | 32 of 32 | most invented calls break an ASSUME in what it calls | 44 (pass L2) |
+| state_ride_suck $B8ACFA | THIN | 1559, 880, 679 | 28 of 28 | most invented calls break an ASSUME in what it calls | none: see the list below |
+| state_ride_cry $B8AD12 | THIN | 1562, 839, 723 | 28 of 28 | most invented calls break an ASSUME in what it calls | 23 (pass L1) |
+| state_ride_charge $B8AD28 | THIN | 1574, 955, 619 | 26 of 26 | most invented calls break an ASSUME in what it calls | 91 (pass L1) |
+| state_fly $B8AD3A | THIN | 1559, 515, 1044 | 28 of 33 | 5 instructions lie in branches that no call of this run took | 585 (pass L1) |
+| charge_at_2f8 $B8AD5C | THIN | 1584, 0, 7 | 14 of 45 | 31 instructions lie in branches that no call of this run took | 538 (pass L1) |
+| strike_from_flight $B8ADF5 | THIN | 1554, 1232, 322 | 16 of 16 | most invented calls break an ASSUME in what it calls | 7 (pass L1) |
+| state_with_other $B8AF11 | THIN | 1586, 1297, 289 | 14 of 14 | most invented calls break an ASSUME in what it calls | 106 (pass L1) |
+| takeover_speed $B8B0A3 | NODATA | 1533, 700, 0 | 27 of 27 | writes no memory (a question or a number in a register): an invented call cannot "change something" | 27 (pass L1) |
+| state_still $B8BFB4 | NODATA | 1731, 609, 0 | 1 of 1 | writes no memory (a question or a number in a register): an invented call cannot "change something" | none: see the list below |
+| state_wait_start $B8BFDA | THIN | 1785, 521, 1264 | 46 of 55 | 9 instructions lie in branches that no call of this run took | none: see the list below |
+| place_a $B8E31E | NODATA | 1159, 1159, 0 | 7 of 7 | every invented call breaks an ASSUME (`group_known()`) | none: see the list below |
+| place_b $B8E32D | NODATA | 1141, 1132, 9 | 2 of 2 | most invented calls break an ASSUME (`group_known()`) | 4942 (pass L2) |
+| is_mounted $B8E7DF | THIN | 1146, 394, 153 | 31 of 65 | 34 instructions lie in branches that no call of this run took | 885 (pass L2) |
+| spat_ball $B8E8E6 | THIN | 1156, 954, 202 | 47 of 49 | most invented calls break an ASSUME in what it calls | 257 (pass L1) |
+| spider $B8E961 | THIN | 1171, 568, 594 | 40 of 49 | 9 instructions lie in branches that no call of this run took | 1202 (pass L5) |
+| companion $B8EB00 | THIN | 1172, 717, 455 | 62 of 62 | most invented calls break an ASSUME in what it calls | 169 (pass L4) |
+| where_to_fly $B8EC24 | THIN | 1190, 1017, 173 | 32 of 32 | most invented calls break an ASSUME in what it calls | 176 (pass L4) |
+| animal_crate $B8EE88 | THIN | 1150, 762, 388 | 72 of 72 | most invented calls break an ASSUME in what it calls | 1153 (pass L2) |
+| make_thing $B8EF45 | THIN | 1150, 1140, 10 | 8 of 8 | most invented calls break an ASSUME (`cpu.a >= TYPE_ELEPHANT && cpu.a <= TYPE_COMPANION && cpu.a % 4 == 0`) | 1 (pass L2) |
+| carries_away $B8F299 | THIN | 1176, 1020, 156 | 13 of 13 | most invented calls break an ASSUME (`cpu.x == 0`) | none: see the list below |
+
+### Without a real comparison: what would reach each
+84 routines. What files each request outside this bank is in the table of requests above. "Probably" marks where the way is read from the code and was not seen.
+- **A way out of a level that is walked through (request 1D, filed only at $BBCC3C by type $148, levels 53-55; that code never ran in any play):** leave_request, leave_through, leave_falling, leave_swimming,
+  leave_swim_or_walk, leave_after_glide, state_leave_fall, state_leave_swim, state_leave_walk, state_leaver_waits, state_fly_to_leaver, glide_other_to_active, at_way_out, at_height_of_way_out, walk_and_turn (the
+  last five probably belong here). Needs: the thing of type $148 made (k_gate did not get it into the blocks) and a Kong crossing it.
+- **The updraft (request 16, only from charge_at_2f8, `$B8AD5C`):** into_updraft, state_updraft. Needs level 42 as the animal, charging at a thing of type $2F8 while it and the Kong stand in `$18A7`-`$18A9` and
+  `$18A1` is within -$E0..$DF; k_charge waited 9000 frames for that. What sets `$18A1`-`$18A9` (bank $B3) is not read.
+- **Skipping over water (state 19):** state_skip_water, skip_again, skip_left, skip_right, skip_no_side. Needs Kong 2 with bit $1000 of its animation flags, the water's surface less than $18 above its feet, and B.
+  k_skip:37 rolls there with B pressed every 6 frames; which animation sets the bit is not known.
+- **The elephant's trunk and ducking:** suck, start_sucking, state_ride_suck, sprayed, drop_in_water, state_ride_duck. k_trunk rode for 2700 frames with every button; states 28 and 2A never came. Needs probably
+  water or a thing in the trunk's reach (find_to_suck) when the button is pressed.
+- **The animal beaten or gone:** mount_beaten (request 22), state_mount_lost, state_fly_hurt, companion_leaves (request 20). Needs an enemy that hits the ridden animal; k_bird's last part (not kept alive, beside each
+  thing) left the level without one.
+- **Vehicles (type $220; levels 45, 64, 112, 113, 123):** state_in_vehicle_other (needs the partner there when the Kong gets in), state_vehicle_out, state_vehicle_gone, state_wait_start, state_wait_start_2 (probably
+  the start and the end of the ride; the last two also for two players, `TwoPlayerMode` = 1).
+- **Team throw:** thrown_reached, thrown_reaches, state_thrown_fetched, state_thrown_holds, partner_fetched, partner_back_request, aim_at_shoulders, not_the_partner, jump_with (request 0E from $B6BF8D). Needs the
+  thrown partner to land on a handle or to lie there and be fetched; throw32 throws without that.
+- **Ropes, handles, barrels:** grab_level_rope_from_upright, grab_upright_rope_from_level (a level with both kinds of rope crossing), rope_falls (request 0D from $B6EC91), state_handle_up_end, barrel_fires_up
+  (request 1C from $BEDEB2), partner_enters_barrel (request 19 from $BED042, needs the partner).
+- **Ends of bosses and walk scripts:** after_boss (request 2A from $B6F1B7), walk_script (request 29 from $B5BF02), state_script_cheer, state_script_hidden, state_script_other, state_on_ball. The boss replays
+  (boss29-boss36, written hits) were in the passes and did not call them: needs a boss played to its end with the walk that follows, or the levels that begin with a script.
+- **Bonus rooms:** bonus_won (request 28 from $BBD821). Needs a bonus room won.
+- **Lives and falls:** die (request 25 from $B2F317, $B5DF13, $B5E204), start_fallen_in_water, fall_faster, short_jump_or_down, state_dive_turn, state_0a, state_15, state_6b, state_6c, state_6d, state_still (56:
+  one `rts`). For the five numbered states nobody was seen to set them: open.
+- **Two players as a team:** take_over_start, take_over_y. Needs pad 2 pressing Start or Y while the other plays (two_team40 presses at random and never at such a moment).
+- **The rocket (level 76):** rocket_main, rocket_lands_itself. Not compared in any pass although level 76 was played; why was not looked for: open.
+- **Places (types 004, 12C, 130, 134, 264):** place_a, place_marker, blinking_place, show_or_hide_place, own_palette. Where they are made is an open question below.
+- **Type $13C (level 73):** carries_away, carried_away (request 17). The level ends 360 frames after its start in k_past73; needs the Kong right of the thing before that.
+- **Left over from development:** begin_free_flight, free_flight (state 00). No way in the game.
+- height_at_far ($B8C91E): called from $B2F209 (things' bank); no play ran that code.
+
+## What the count misses (2026-12-25)
+All code of the bank that was found is C. `tools/progress.py --tree --banks` still has 355 bytes of $B8 as the original's: code that goes on behind a pushed return address, which is C inside the routine it belongs to:
+$B8A7E8-$B8A804 (climb_object, behind `jml [$0042]`), $B8C7A7-$B8C873 (grab_handle), $B8CB4B-$B8CBB1 (thrown_reaches), six times `lda ActionHeld` behind the buttons' tables ($B8CC88, $CC99, $CCAA, $CCBB, $CCCC,
+$CCDD: read_buttons). Lines for cfg/computed_jumps.txt (the lead's file) would tell the count.
+
+How the last 1436 bytes became C:
+- **$B8805A-$B880BF**: 34 jumps for other banks, c/kong_entries.c ($B8809C: kong_start.c). Each does what its routine does.
+- **The steps of the walk scripts**, $B8F5B9 and on: the functions of `steps[]` in c/kong_script.c, now also as the original enters them (`jmp ($0002,x)`, X = the step). $B8F9F0 hands the time in A to the box.
+- **$B89F2C, $B89F34**: c/kong_turn.c. A = X = 4 * the state, Y = the Kong when the state begins.
+- **State 00** ($B8A37E): `jsl $B8E3A3` and so on until Start; then `$059B` loses bit 0200 and the Kong lands. The earlier text here, that it is called with jsr and breaks the stack, was wrong: the bytes at $B8A388 are `22 A3 E3 B8`.
+- **State 4E** ($B8BAB8): the active Kong flies to the partner in a straight way of GlideSteps frames (glide()). When it is there, what the partner does decides: 53 (hangs on a handle): it takes over the handle; 35 (in a
+  barrel): it is in it, too; 59 (in the vehicle): the partner stays there; else (4D): the partner follows again. In the last two the active Kong stands where the partner stood.
+
+### The rtl of state 4E: what it does
+The objects' loop ($BBB8CE) reaches an object's routine with its address pushed and `rtl`, and the routine ends with `jml [$04F5]`, back into the loop. So nothing of the loop's own lies on the stack while an object runs, and
+the two `rtl` ($B8BBCB and $B8BBE3, with 53 and with 35) take the return address of the loop: the frame goes on behind the `jsl` to the loop. For that one frame the objects behind the Kong get no turn, no request is carried out,
+no deferred call is made and the trail gets no entry. Watched in Mesen2 by scenario k_fly. The C runs the original's `rtl` (end_all_turns()), because what follows is the rest of the frame.
 
 ## Dead code
 $B8A003-$B8A010, $B8A570, $B8D64E, $B8E2C4, $B8A8D2 (does nothing), $B8E1FA (one rts), the script steps $B8F692, $B8F6BD, $B8F74D, $B8F75F, $B8F796, $B8F7E8 (no script has them), everything from $B8FA1D (not looked at).
 State 00 with $B8E369 and $B8E3A3: free flight of the Kong with the pad, left over from development; nothing in this bank begins it but the entry $B88063, whose callers were not found.
 
 ## Bugs of the original (kept)
-1. `$B8BAB8`, state 4E: two of its ways out ($B8BBCB, $B8BBE3) are `rtl` instead of the jump to the object loop. An object's routine is reached with the loop's address pushed for rtl, so it depends on the stack what
-   happens (open: not watched). The routine stays the original's.
-2. State 00 calls `$B8E3A3` with jsr, which ends with rtl: takes a byte too many from the stack. Stays the original's.
+1. `$B8BAB8`, state 4E: two of its ways out ($B8BBCB, $B8BBE3) are `rtl` instead of the jump to the object loop: the objects behind the Kong have no turn in that frame ("The rtl of state 4E").
+2. (Taken back: state 00 has no fault in its call.)
 3. `$B8C793`, `$B8CB37`: for the second of two handles the box is asked from the routine of the first.
 4. `$B88B6F` clears $6E and $70 instead of +$62 and +$64 of the Kong: the index register holds $0C.
 5. `$B8AAF2` reads `$2E,x` after a call that has changed X when the Kong was hit.
@@ -297,6 +509,19 @@ State 00 with $B8E369 and $B8E3A3: free flight of the Kong with the pad, left ov
 - **$7A invented as $01E2**: Companion then lies in the stack, whose leftovers differ between original and C; shows as 8 different bytes at $1848-$184F. This was the
   open difference of state_carry (level 35).
 - **$04FB/$04FF invented**: the original then reads the pad from its own scratch words ($42, $44). active_data(), other_data() in kong.h.
+
+## The three FAILs of 12:46, and what they had in common
+The lead's run of `kongs` (levels 35, 58, 40, 84, 37, replays toa, animal58, boss33, `--fuzz 60`) had FAIL in end_turn, end_turn_short and state_absent, all with invented values. All three end in the level's hook ($B8A0A7); level 58 has
+the one for its walls ($BB9FAF), which asks for the ground. Printed with NATIVE_STATE=1: `$8C`-`$93` (the map's and the terrain's pointers) = $FFF0 and the like, `$1966` = $B7 instead of $CB (upper byte of the ground routine: bytes
+that are no routine, `brk` at $B73337), `$71` = $01 (CurObject in the stack page). The C called the hook by original(), so the original ran without the ASSUMEs that world's and engine's C has for the same routines. Now
+level_hook() in c/kong_calls.h calls world's run_level_hook().
+
+**The rule from it:** another area's routine that is C is called as C, not by original(): original() leaves out what its C says about the values. The same was done with the Kong's box (stay, fall_and_move, state_updraft), the landing
+(land(), stand()), the crate's test ($1864 can hold two addresses) and the groups ($1780). Three more conditions came from longer fuzz: what the states with something in the hands hold is an object or nothing (state_carry: Carried =
+$01E6 in the stack); a Kong whose animation's routine is $B9BD33 has a row of animations in +3C (state_thrown_fetched: $14xx, no animation); the stroke of the swordfish takes its carry from `cmp #$023C`, so it needs the
+swordfish (state 63 without one: animation speed $F4 against $F5).
+
+Of the "2 broken" runs both lines were one run, the replay boss33: ccheck's time limit of 100 s for each run (`--timeout`); with `--timeout 1400` it ends.
 
 ## The sign that takes the animal ($258): scenario sign42
 cfg/scenarios.json, level 42. A barrel turns the Kongs into the elephant by itself; 60 frames later the rule makes a free object into the sign, with the fields that
@@ -341,11 +566,7 @@ reads it before it writes it, so the checker may not fill it with junk. That is 
 - The Kongs' numbers: constant() and constant_of() say that the pointer stays in bank $FF (c/kong.h, number_in_bank_ff). From 2026-12-25 the checker invents the bank byte $6C and pointers that leave the bank; the
   original then reads where nothing answers, and c/object.h's mem16 gives something else there (49 of 56 printed differences of one run). apply_stomp_speed(): MountType is 0 or one of the four animals (found by anims).
 - The Kong's box (body_box): Companion and Mount are 0 or an object (state_team_wait with Companion = $01E0, state_dive with Mount = $01E2: 8 bytes of the box at $1848, the stack's leftovers).
-- **Open, probably the stack again:** stay ($B89FCB, level 35 seed 1) and state_script_start with an invented OBJ_FRAME that has bit 15 ($F910, $9B5F): `$BCE526` then takes the box's address from a table in
-  bank $7F, and both words of the box differ by the same amount ($9FED) between original and C, so one word of the box's data was not the same on the two sides. All of that code is the original's on both
-  sides; the stack page is the only memory that may differ. Not proven: the address was not printed.
-- **Not the Kongs':** level_left ($B88336 = `cpu.s -= 3; leave_by_reason()`) differs in invented calls inside world's leave_by_reason() (LeaveReason $FFFF/$FFFE with other invented bytes: "$04E8: 07/83",
-  "the C reads the sound ports more often"). All real calls are equal.
+- stay ($B89FCB) and level_left ($B88336) with invented values: both explained in "Third round" (the original reads its own return address as a box; a read where nothing answers in world's leave_through_exit()).
 - `$B882E6` (run_request) and `$B88336` are C now (kong_requests.c): the table of the 44 request functions in the order of $B88000; the 45th and the dark picture while leaving end in world's leave_by_reason().
 
 ## Watched in Mesen2
@@ -363,5 +584,7 @@ Buttons pressed by a rule, every change of the two Kongs' states printed (build/
 | in water (level 27) | state 18, animation $28; gravity word $0A, 0 after B |
 
 ## Open questions
+- Which thing of level 37 makes the game stand still when the spider is ridden beside it (scenario k_spider's first form, 2026-12-25: no logic frame any more, in Mesen2 and in the program alike).
+- Which animation sets bit $1000 of the animation flags that skipping over water asks for (jump(), $B8D65E; k_skip:37 rolls at the water without it).
 - Animals' and objects' meaning is read from the code, only few were seen. Names with "probably" are guesses.
 - $B8E31E and its kin (types 004, 12C, 130, 134, 264): where they are made.

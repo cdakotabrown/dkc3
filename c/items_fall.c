@@ -115,12 +115,8 @@ enum { GROUP_LEFT = 0x9882, GROUP_RIGHT = 0x9898, GROUP_TOP = 0x98AE, GROUP_BOTT
 #define GROUP(o)   OBJ_5C(o)            /* the chosen group's index (2 a group); $FFFF none */
 #define COUNT(o)   OBJ_5E(o)            /* its number of things */
 #define ROW(row, x)  W16((row) + (u32)(x))
-/* `lda [TextAt],y`: the sum and the second byte's address wrap at 24 bits */
-static u16 list_word(u16 y)
-{
-    u32 a = ((u32)W8(0x0044) << 16 | TextAt) + y;
-    return mem8(a & 0xFFFFFF) | mem8((a + 1) & 0xFFFFFF) << 8;
-}
+/* `lda [TextAt],y`: the sum and the second byte's address wrap at 24 bits; where nothing answers the pointer's bank byte is read */
+static u16 list_word(u16 y) { return word_after(W8(0x0044), ((u32)W8(0x0044) << 16 | TextAt) + y); }
 
 /* $BEE31C: the group at TextAt becomes entry x; it is moved down while the one before has no smaller left edge */
 static void note_group(u16 x)
@@ -235,7 +231,7 @@ static void falling_list(u16 o, u16 state)
     switch (state) {
     case 0: {
         TextBank = 0x00FF;
-        TextAt = mem16(FALL_LISTS + (u32)W16(0x0793));
+        TextAt = word_after(FALL_LISTS >> 16, FALL_LISTS + (u32)W16(0x0793));       /* `lda f:$FF5F52,x`: behind the bank's end comes bank 0 */
         u16 x = 0;
         for (;; x += 2) {
             u16 count = list_word(0);
