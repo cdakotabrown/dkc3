@@ -1,0 +1,215 @@
+# Names of the object engine. Owner: engine. docs/objects.md
+# <CPU address> <UniqueName> ; comment
+BB8084 TypeTable ; 312 types of 4 bytes: routine - 1, bank, flags
+BB8585 SpawnJ ; Y = spawn number (offset into $FF218C) -> carry clear, NewObject
+BB85B8 SpawnNoSlotJ
+BB85B5 SpawnHiddenJ
+BB8588 SpawnTwoSlotsJ
+BB85F7 SpawnSlotsJ
+BB860C SpawnByKindJ
+BB8582 SpawnFromLevelJ
+BB85C1 RunObjectsJ
+BB85C4 SetTypeJ
+BB85D0 FreezeJ
+BB85D3 UnfreezeJ
+BB85D6 DeferCallJ
+BB8591 RemoveObjectJ
+BB85AC ForgetPlaceJ
+BB857F ClearOrderListJ
+BB8EFD ClearOrderList
+BB8F12 SpawnNoSlot ; Y = spawn number; no place in VRAM is taken
+BB8F34 SpawnHidden ; the same, not drawn
+BB8F59 SpawnByKind ; Y = offset into $FF0040
+BB8F61 Spawn ; Y = spawn number: a free block, a place in VRAM, then its script
+BB8F78 FindObjectWithSlot
+BB8F8B FindFreeObject ; -> X and NewObject, carry set = none
+BB8FA4 SpawnSlots ; A = places in VRAM, Y = spawn number
+BB8FAE SpawnTwoSlots
+BB8FC8 FindObjectWithSlots
+BB8FDD RunSpawnScriptByNumber
+BB8FF1 RunSpawnScriptFF ; Y = address in bank $FF
+BB8FF9 RunSpawnScript ; Y = address in the present data bank
+BB9005 SpawnScriptNext
+BB90BC InsertInOrder ; keeps OrderList sorted by +$0E
+BB9482 RemoveObject ; the object being run: gives back VRAM and palette, type = 0
+BB948D RemoveObjectOneSlot ; without looking at the type
+BB9497 FreeObject
+BB9507 TakeSpriteSlot
+BB9529 TakeSpriteSlots
+BB9577 FreeSpriteSlot
+BB9596 FreeSpriteSlots
+BB95C8 TakePalette ; A = palette number -> A = bits for +$1E
+BB9726 GivePaletteBack
+BBA647 SpawnFromLevel ; makes the things of the level's list that come near the screen
+BBAB52 RemoveIfAway ; -> carry set: it is gone
+BBAD15 ForgetPlace ; marks its place in the level's list as gone for good
+BBB884 SetType ; A = type, X = object: +0, +2, +4 from TypeTable
+BBB8A5 RunObjects ; once per logic frame
+BBB8CE RunObjectsNext
+BBB8EC ObjectDone ; jml [$04F5] comes here
+BBB90A RunObjectsFrozen
+BBB976 ObjectDoneFrozen
+BBB9DD Freeze ; A = flags, Y = frames
+BBB9E4 Unfreeze
+BBB9EB RecordTrail ; where the active Kong is, for the one who follows
+BBBA8F RunDeferredCalls
+BBBA95 DeferCall ; A = address, bank from the caller's return address
+B9A000 SetAnimationJ
+B9A003 SetAnimationOfNewJ
+B9A006 AnimateJ
+B9A009 SetKongAnimationJ
+B9A00C AnimateKeepStateJ
+B9A078 SetAnimationOfNew
+B9A0AC SetKongAnimation ; A = animation; the second Kong's are $87 further
+B9A0BA SetAnimation ; A = number
+B9A0E2 AnimateKeepState
+B9A101 Animate ; once per frame
+B9A11A AnimScriptNext
+B9A15A AnimCommands ; $80-$9A
+B9E000 MoveByProgramJ
+B9E003 MoveByProgramAJ
+B9E006 MoveWithGroundJ
+B9E00F ApproachXTargetJ
+B9E02A MoveByProgram ; low byte of +$5A picks it, table MovementPrograms
+B9E042 MovementPrograms
+B9E0E9 AddSpeeds
+B9E0EC AddXSpeed
+B9E108 AddYSpeed
+B9EE6E TurnToXTarget ; rate = constant 4
+B9EE78 ApplyGravity ; constants 0 and 2
+B9EEA0 MoveWithGround
+B9F13A GroundBelow
+B9F478 ApproachYTarget ; A = rate
+B9F4B0 ApproachXTarget ; A = rate
+B9F4F0 ApproachRates
+B9F62E SlopePush
+BCE2CB ClearHitBoxesJ
+BCE2F5 ClearHitBoxes
+BCE425 LoadOwnHitBox
+BCE535 HitBoxOfFrame
+BCE8EA FindObjectInBox ; A = mask for +$3A -> carry set, OtherObject
+BEC006 WasStruckJ
+BEC009 KongContactJ
+BEC2A3 WasStruck ; A = mask of messages -> carry set
+BEC2FB KongContact
+BB9644 PaletteSource ; -> $04F1/$04F3
+BB9148 TakeTwoPalettes
+BB9441 Sixteenth
+BB9474 RemoveOtherObject ; X = object
+BBAAD4 InRange ; X = offset into AwayMargins, point at $88/$8A; carry set = inside
+BBA8BE AwayMargins
+BBA958 AwayTests
+BBA978 SleepTests
+BBAA06 ObjectInRange
+BBAA32 HomeInRange
+BBAA53 HeldInRange
+BBAB2D IsAway
+BCE321 KongFixedBox ; A = number of a fixed box
+BCE365 KongSecondBox
+BCE376 KongBox ; A = bits of $1804
+BCE3B7 CarriedBox ; X = object
+BCE3FC OtherKongBox
+BCE43C FixedHitBox ; A = number
+BCE4C7 JoinBoxes
+BCE519 FixedBoxOf
+BCE58E TouchesAKong ; through the pointer at $1864
+BCE59E TouchesActiveKong
+BCE5AE TouchesKongOnly
+BCE682 TouchesKong
+BCE75E FindTouching ; A = mask
+BCE779 FindNextTouching
+BCE8A3 BoxAt ; A = picture, X, Y = place, carry = mirrored -> $D8
+BCE14B FixedBoxes
+B9F181 StopAtWall
+B9F1E0 MoveX
+B9F226 MoveY
+B9F126 LandingSpeeds
+BEC04E StandOnBox ; the object being run is a platform: riders of kind 4 on its box -> carry, A
+BEC05C StandOnFixedBox ; A = number of the fixed box
+BEC0CF CarryRider ; OtherObject stands on the object being run -> A = $FFFF not, else its contact bit $1000
+BEC122 HandBoxToKong
+BEC161 BoxAtOwnPoint
+BEC176 KongTakes ; a Kong touches with mask $20 -> carry
+BEC1B1 Strike ; A = mask, Y = message -> carry, OtherObject
+BEC1E4 ContactPuff
+BEC237 ContactPoint ; -> $1867, $1869
+BEC25E TouchesObject ; Y = other object -> carry
+BEC2F9 KongContactOne ; A = answers for every Kong
+BEC2FA KongContactTwo ; A = for the Kongs, X = for everything else
+BEC59C NotFromAbove
+BEC774 KongBeatIt
+BEC7FD BounceApart
+BCE5BC TouchesNextKong
+BBA6B2 LookAtPlace ; A = place of the level's list
+BBA786 MakeThingNoTiles
+BBA7E7 MakeThingCleared
+BBA85F MakeLevelThing
+BBA93E SpawnTests
+BBA992 SpawnWays
+BBA9AE PlaceInRange
+B9A13B AfterAnimStep
+B9A1B0 AnimWaitOver ; where a routine of command $80 jumps: go on
+B9A1B7 AnimWaitStays ; ... or: ask again at the next step
+B9A221 AnimMoveTo ; for a routine of command $83: A = the new place in the script
+B9E02E MoveBy ; A = program and step
+B9E14E TurnXAtEnds
+B9E1A4 TurnYAtEnds
+B9EE64 TurnToYTarget
+B9A5BC TurnRound
+B9A5F7 KindConstant ; X = object, Y = which -> A
+B9F65E PlainSlopePush
+B9F6C1 LimitedSpeed
+B9E548 KeepInLevel
+B9EC09 MoveInWater
+B9EBF8 FallAndWalk
+B9EBFB Walk
+B9EC62 PaceOnGroundStart
+B9EC72 PaceOnGround
+B9F612 CurrentPush
+B9A01E SetAnimationOfKind
+B9A035 SetMountAnimation
+B9A067 SetKongAnimationAsAnimal
+B9A089 SetKongAnimationIfNew
+B9A091 SetOtherKongAnimation
+B9E4EE PlaceOnCircle
+B9E711 AimThrow
+B9E773 AimThrowX
+B9E883 AimThrowDown
+B9E406 SlopeSpeed
+B9E2A8 NextPathPoint
+B9E251 FollowPath
+B9E520 TimesRadius
+B9A59B ScriptLevelSound ; A = number; items' PlayLevelSound
+B9A5A0 ScriptLevelSoundSent
+B9A5A9 CameraAsOnLand
+B9A5B4 TurnOver
+B9A5D5 NormalAnimationSpeed
+B9A5DB Stop2E
+B9A5E0 Stop30
+B9A602 ScriptKongs90 ; kongs' $B88090
+B9A607 CarryNothing
+B9A60B ScriptNextMovement
+B9A620 ScriptAnimationAsAnimal
+B9A625 SpeedAgainstWanted ; X = object -> A = 0, 2, 4, 6, 8, $A
+BBB880 SetTypeFar ; `jsr SetType; rtl`
+BB9503 TakeSpriteSlotFar
+BB9573 FreeSpriteSlotFar
+BB975F RenewOtherKongPalette ; the Kong gives its palette back and takes its colours again
+BB9772 RenewKongPalettes ; the other Kong's, then the active Kong's
+BB9776 RenewActiveKongPalette
+BB95C4 TakePaletteFar
+BB9144 TakeTwoPalettesFar
+BB8F2C SpawnHiddenKind ; Y = kind of the levels' lists
+BBAB29 IsAwayFar
+BBAB3B IsAwayWithHome ; never seen running
+BBAB04 RemoveToComeBack ; carry clear: a member of a group, it stays
+BBADC1 MarkPlace ; $2000 into the place's word of the level's list
+BBAC47 LeaveGroupIfAway ; the holder of a group, once a frame
+BBAC30 LeaveGroup ; never seen running
+BBABFC Sleeper ; type $260
+BEC1E0 ContactPuffFar
+BEC0CB CarryRiderFar
+BEC2DD ActiveKongIsOutOfReach ; never seen running
+B9F136 GroundBelowFar ; leaves the data bank at $B7
+B9F7CA PutBesideKong ; X = object; leaves the data bank at $B7
+BBB9B0 RunObjectOnce ; Y = object, outside the loop

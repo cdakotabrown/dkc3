@@ -1,0 +1,220 @@
+# The packed blocks that the game's tables and code name. Written by tools/assets_map.py; no contents.
+# address, form (docs/compression.md), packed bytes, unpacked bytes, kind ; name ; who loads it
+C1FC3C blocks    19051  20096  packed tiles ; tiles/set_48_2 ; load_tiles $BB8CF6, set 48
+C2CA91 blocks    19873  26178  packed pictures ; sprites/packed_067C ; load_picture_set $BBBAAE, picture $067C
+C3E412 blocks    14159  21324  packed pictures ; sprites/packed_071C ; load_picture_set $BBBAAE, picture $071C
+C4F05F blocks    17238  19840  packed tiles ; tiles/set_45_4 ; load_tiles $BB8CF6, set 45
+C5E4A9 blocks    12039  18258  packed pictures ; sprites/packed_09EC ; load_picture_set $BBBAAE, picture $09EC
+C6FEFE blocks    17764  20928  packed tiles ; tiles/set_35_2 ; load_tiles $BB8CF6, set 35
+C7FD8A blocks    18361  22304  packed tiles ; tiles/set_37_2 ; load_tiles $BB8CF6, set 37
+C8FE75 blocks    10608  14688  packed tiles ; tiles/set_23_0 ; load_tiles $BB8CF6, set 23; load_tiles $BB8CF6, set 59
+CA0000 blocks      289    416  packed tiles ; tiles/set_23_1 ; load_tiles $BB8CF6, set 23; load_tiles $BB8CF6, set 59
+CAFDB5 blocks    20074  22464  packed tiles ; tiles/set_38_3 ; load_tiles $BB8CF6, set 38
+CBFE6D blocks    15234  21216  packed tiles ; tiles/set_15_1 ; load_tiles $BB8CF6, set 15; load_tiles $BB8CF6, set 16; load_tiles $BB8CF6, set 17; load_tiles $BB8CF6, set 40
+CCFE3D blocks    16277  20448  packed tiles ; tiles/set_66_0 ; load_tiles $BB8CF6, set 66
+CDFED2 blocks    15379  20000  packed tiles ; tiles/set_31_1 ; load_tiles $BB8CF6, set 31
+CEFD21 blocks    17365  21056  packed tiles ; tiles/set_32_10 ; load_tiles $BB8CF6, set 32
+CFFF7E blocks    20451  22240  packed tiles ; tiles/set_41_2 ; load_tiles $BB8CF6, set 41
+D0FE01 blocks      768   1712  packed tiles ; tiles/set_41_4 ; load_tiles $BB8CF6, set 41
+D1FF7D blocks      917   1680  packed tiles ; tiles/set_38_1 ; load_tiles $BB8CF6, set 38
+D2FF14 blocks     7220  12192  packed tiles ; tiles/set_42_1 ; load_tiles $BB8CF6, set 42
+D3FE2A blocks     8118  12864  packed tiles ; tiles/set_33_8 ; load_tiles $BB8CF6, set 33
+D4FFD7 blocks    20678  23424  packed tiles ; tiles/set_46_4 ; load_tiles $BB8CF6, set 46
+D5F349 blocks    22548  30084  packed pictures ; sprites/packed_0AB9 ; load_picture_set $BBBAAE, picture $0AB9
+D6DC47 blocks    22236  28684  packed pictures ; sprites/packed_0A2D ; load_picture_set $BBBAAE, picture $0A2D
+D7E01B blocks    20052  31096  packed pictures ; sprites/packed_0A73 ; load_picture_set $BBBAAE, picture $0A73
+D8D441 blocks     3071   3646  packed pictures ; sprites/packed_07CB ; load_picture_set $BBBAAE, picture $07CB
+D8E040 blocks     4119   4928  packed pictures ; sprites/packed_080C ; load_picture_set $BBBAAE, picture $080C
+D8F057 blocks    14818  20686  packed pictures ; sprites/packed_082A ; load_picture_set $BBBAAE, picture $082A
+D9F3D9 blocks    14149  19518  packed pictures ; sprites/packed_08C0 ; load_picture_set $BBBAAE, picture $08C0
+DAF85E blocks     9511  12538  packed pictures ; sprites/packed_0974 ; load_picture_set $BBBAAE, picture $0974
+DB1D85 blocks     3881   4882  packed pictures ; sprites/packed_09D3 ; load_picture_set $BBBAAE, picture $09D3
+DBFE0E blocks    19555  21568  packed tiles ; tiles/set_49_6 ; load_tiles $BB8CF6, set 49
+DCFECD tilemap     169    384  packed tile map ; tiles/set_10_6 ; load_tiles $BB8CF6, set 10; load_tiles $BB8CF6, set 61
+DCFF76 blocks      969   1424  packed tiles ; tiles/set_10_5 ; load_tiles $BB8CF6, set 10; load_tiles $BB8CF6, set 61
+DDF873 blocks     1564   2048  packed tiles ; tiles/set_06_2 ; load_tiles $BB8CF6, set 6; load_tiles $BB8CF6, set 14
+DDFE8F blocks     7475   8832  packed tiles ; tiles/set_06_1 ; load_tiles $BB8CF6, set 6; load_tiles $BB8CF6, set 14
+DFFE80 tilemap     690   1792  packed tile map ; tiles/set_15_0 ; load_tiles $BB8CF6, set 15; load_tiles $BB8CF6, set 16; load_tiles $BB8CF6, set 17; load_tiles $BB8CF6, set 40
+E05BC3 blocks     7171  33792  packed map of blocks ; levels/layout_00_map ; set_up_scene $B3D87A, layout 0
+E077C6 blocks     5402   8768  packed blocks of tiles ; levels/layout_00_blocks ; place_blocks $B3DAD3, layout 0; place_blocks $B3DAD3, layout 18
+E08E80 blocks    25004  28288  packed tiles ; tiles/set_01_0 ; load_tiles $BB8CF6, set 1
+E0F035 blocks     7690  42944  packed map of blocks ; levels/layout_18_map ; set_up_scene $B3D87A, layout 18
+E10E48 blocks     5423  18752  packed map of blocks ; levels/layout_01_map ; set_up_scene $B3D87A, layout 1
+E12377 blocks    10689  16192  packed blocks of tiles ; levels/layout_01_blocks ; place_blocks $B3DAD3, layout 1; place_blocks $B3DAD3, layout 15
+E15058 blocks    19575  21728  packed tiles ; tiles/set_02_0 ; load_tiles $BB8CF6, set 2; load_tiles $BB8CF6, set 19; load_tiles $BB8CF6, set 27
+E19CD8 blocks     8661  23040  packed map of blocks ; levels/layout_15_map ; set_up_scene $B3D87A, layout 15
+E1BEB6 blocks    11365  44976  packed map of blocks ; levels/layout_02_map ; set_up_scene $B3D87A, layout 2
+E1EB1B blocks    10461  20320  packed blocks of tiles ; levels/layout_02_blocks ; place_blocks $B3DAD3, layout 2; place_blocks $B3DAD3, layout 17
+E21914 blocks    23724  26400  packed tiles ; tiles/set_03_1 ; load_tiles $BB8CF6, set 3
+E275C9 blocks     3785  20480  packed map of blocks ; levels/layout_17_map ; set_up_scene $B3D87A, layout 17
+E2849B blocks    10834  39008  packed map of blocks ; levels/layout_03_map ; set_up_scene $B3D87A, layout 3
+E2AEED blocks    10519  21536  packed blocks of tiles ; levels/layout_03_blocks ; place_blocks $B3DAD3, layout 3
+E2D9E8 blocks    25570  27872  packed tiles ; tiles/set_04_0 ; load_tiles $BB8CF6, set 4
+E33DD3 blocks    13871  45920  packed map of blocks ; levels/layout_04_map ; set_up_scene $B3D87A, layout 4
+E37402 blocks     5780  11744  packed blocks of tiles ; levels/layout_04_blocks ; place_blocks $B3DAD3, layout 4
+E38D56 blocks    22106  28800  packed tiles ; tiles/set_05_0 ; load_tiles $BB8CF6, set 5; load_tiles $BB8CF6, set 29
+E3E3B9 blocks    11663  38720  packed map of blocks ; levels/layout_05_map ; set_up_scene $B3D87A, layout 5
+E41148 blocks     8237  17408  packed blocks of tiles ; levels/layout_05_blocks ; place_blocks $B3DAD3, layout 5
+E43549 blocks    21433  28960  packed tiles ; tiles/set_06_0 ; load_tiles $BB8CF6, set 6; load_tiles $BB8CF6, set 14; load_tiles $BB8CF6, set 26
+E4890B blocks     9704  36768  packed map of blocks ; levels/layout_06_map ; set_up_scene $B3D87A, layout 6
+E4AEF3 blocks     8636  15264  packed blocks of tiles ; levels/layout_06_blocks ; place_blocks $B3DAD3, layout 6
+E4D25F blocks    21424  23904  packed tiles ; tiles/set_07_0 ; load_tiles $BB8CF6, set 7
+E52618 blocks     5216  27232  packed map of blocks ; levels/layout_09_map ; set_up_scene $B3D87A, layout 9
+E53A78 blocks     3977   8064  packed blocks of tiles ; levels/layout_09_blocks ; place_blocks $B3DAD3, layout 9
+E54C41 blocks    17800  23904  packed tiles ; tiles/set_10_0 ; load_tiles $BB8CF6, set 10
+E591C9 tilemap     729   2048  packed tile map ; tiles/set_10_2 ; load_tiles $BB8CF6, set 10; load_tiles $BB8CF6, set 61
+E594A2 blocks      145    384  packed tiles ; tiles/set_10_3 ; load_tiles $BB8CF6, set 10; load_tiles $BB8CF6, set 61
+E59533 blocks      343    704  packed tiles ; tiles/set_10_4 ; load_tiles $BB8CF6, set 10; load_tiles $BB8CF6, set 61
+E5968A blocks     7195  11424  packed tiles ; tiles/set_10_1 ; load_tiles $BB8CF6, set 10; load_tiles $BB8CF6, set 61
+E5B2AE blocks     7831  42528  packed map of blocks ; levels/layout_08_map ; set_up_scene $B3D87A, layout 8
+E5D145 blocks     8879  15776  packed blocks of tiles ; levels/layout_08_blocks ; place_blocks $B3DAD3, layout 8
+E5F598 blocks    21865  27776  packed tiles ; tiles/set_09_1 ; load_tiles $BB8CF6, set 9
+E64B0A blocks    12527  53856  packed map of blocks ; levels/layout_10_map ; set_up_scene $B3D87A, layout 10
+E67BF9 blocks     7622  14144  packed blocks of tiles ; levels/layout_10_blocks ; place_blocks $B3DAD3, layout 10
+E69DCF blocks    24347  26912  packed tiles ; tiles/set_11_0 ; load_tiles $BB8CF6, set 11; load_tiles $BB8CF6, set 25
+E6FCEA blocks     1799   2048  packed tiles ; tiles/set_11_2 ; load_tiles $BB8CF6, set 11; load_tiles $BB8CF6, set 25
+E703F1 blocks     3783   3808  packed tiles ; tiles/set_11_3 ; load_tiles $BB8CF6, set 11; load_tiles $BB8CF6, set 25
+E712B8 tilemap    1262   2240  packed tile map ; tiles/set_11_4 ; load_tiles $BB8CF6, set 11
+E717A6 blocks     8018   9248  packed tiles ; tiles/set_11_1 ; load_tiles $BB8CF6, set 11
+E73701 blocks     3089  20672  packed map of blocks ; levels/layout_14_map ; set_up_scene $B3D87A, layout 14
+E74312 blocks     5080   8544  packed blocks of tiles ; levels/layout_07_blocks ; place_blocks $B3DAD3, layout 7; place_blocks $B3DAD3, layout 11; place_blocks $B3DAD3, layout 14
+E7588E blocks    23649  31584  packed tiles ; tiles/set_12_0 ; load_tiles $BB8CF6, set 12
+E7B4F8 blocks     3491  20800  packed map of blocks ; levels/layout_11_map ; set_up_scene $B3D87A, layout 11
+E7C2A4 blocks     2295  12672  packed map of blocks ; levels/layout_07_map ; set_up_scene $B3D87A, layout 7
+E7CBA4 blocks     2758  14224  packed map of blocks ; levels/layout_12_map ; set_up_scene $B3D87A, layout 12
+E7D66A blocks     6876  10432  packed blocks of tiles ; levels/layout_12_blocks ; place_blocks $B3DAD3, layout 12; place_blocks $B3DAD3, layout 16
+E7F2F2 blocks    23542  23968  packed tiles ; tiles/set_13_0 ; load_tiles $BB8CF6, set 13
+E84EF1 blocks     5403  29120  packed map of blocks ; levels/layout_16_map ; set_up_scene $B3D87A, layout 16
+E8640C tilemap     724   1792  packed tile map ; tiles/set_23_2 ; load_tiles $BB8CF6, set 23; load_tiles $BB8CF6, set 59
+E866E0 tilemap     248   2048  packed tile map ; tiles/set_23_3 ; load_tiles $BB8CF6, set 23; load_tiles $BB8CF6, set 59
+E867D8 tilemap     935   1792  packed tile map ; tiles/set_35_1 ; load_tiles $BB8CF6, set 35
+E86B7F tilemap     940   1920  packed tile map ; tiles/set_38_4 ; load_tiles $BB8CF6, set 38
+E86F2B tilemap     683   1792  packed tile map ; tiles/set_41_1 ; load_tiles $BB8CF6, set 41
+E871D7 tilemap     375   1792  packed tile map ; tiles/set_41_3 ; load_tiles $BB8CF6, set 41
+E8734F blocks      562   1856  packed tiles ; tiles/set_38_2 ; load_tiles $BB8CF6, set 38
+E87581 tilemap     587   1792  packed tile map ; tiles/set_66_1 ; load_tiles $BB8CF6, set 66
+E877CC tilemap     727   1792  packed tile map ; tiles/set_37_1 ; load_tiles $BB8CF6, set 37
+E87AA3 tilemap     642   1792  packed tile map ; tiles/set_31_0 ; load_tiles $BB8CF6, set 31
+E87D26 tilemap     812   1792  packed tile map ; tiles/set_32_9 ; load_tiles $BB8CF6, set 32
+E88052 tilemap     822   1792  packed tile map ; tiles/set_42_6 ; load_tiles $BB8CF6, set 42
+E88388 tilemap     659   1152  packed tile map ; tiles/set_07_1 ; load_tiles $BB8CF6, set 7
+E8861B blocks     7671   8064  packed tiles ; tiles/set_07_3 ; load_tiles $BB8CF6, set 7
+E8A412 blocks      546   1664  packed tiles ; tiles/set_07_4 ; load_tiles $BB8CF6, set 7
+E8A874 blocks     2632   4448  packed tiles ; tiles/set_01_3 ; load_tiles $BB8CF6, set 1; load_tiles $BB8CF6, set 7
+E8B5AE tilemap     987   1856  packed tile map ; tiles/set_28_4 ; load_tiles $BB8CF6, set 28
+E8B989 tilemap    1123   1856  packed tile map ; tiles/set_28_5 ; load_tiles $BB8CF6, set 28
+E8BDEC blocks    25886  32768  packed tiles ; tiles/set_28_0 ; load_tiles $BB8CF6, set 28
+E9230A blocks     1009   4096  packed tiles ; packed/E9230A ; the call at $B4C979
+E926FB blocks      155   1024  packed tiles ; packed/E926FB ; the call at $B4CAFF
+E92796 blocks      129   1024  packed tiles ; packed/E92796 ; the call at $B4CB0D
+E92817 blocks      124   1024  packed tiles ; packed/E92817 ; the call at $B4CB1B
+E92893 blocks      128   1024  packed tiles ; packed/E92893 ; the call at $B4CB29
+E93013 blocks       71    224  packed tiles ; tiles/set_40_4 ; load_tiles $BB8CF6, set 40
+E9305A tilemap     835   1856  packed tile map ; tiles/set_34_6 ; load_tiles $BB8CF6, set 34
+E9339E tilemap     144    768  packed tile map ; tiles/set_54_1 ; load_tiles $BB8CF6, set 54; load_tiles $BB8CF6, set 56; load_tiles $BB8CF6, set 66
+E9342E blocks     4494   5984  packed tiles ; tiles/set_54_0 ; load_tiles $BB8CF6, set 54; load_tiles $BB8CF6, set 56; load_tiles $BB8CF6, set 66
+E945BC tilemap     454   1792  packed tile map ; tiles/set_18_0 ; load_tiles $BB8CF6, set 18
+E94782 tilemap     154    576  packed tile map ; tiles/set_18_1 ; load_tiles $BB8CF6, set 18
+E9481D blocks    14227  20640  packed tiles ; tiles/set_18_2 ; load_tiles $BB8CF6, set 18
+E99AB2 tilemap     329   1344  packed tile map ; tiles/set_26_1 ; load_tiles $BB8CF6, set 26
+E99BFB blocks     5314   8640  packed tiles ; tiles/set_26_2 ; load_tiles $BB8CF6, set 26
+E9B0BD tilemap    1539   2048  packed tile map ; tiles/set_05_1 ; load_tiles $BB8CF6, set 5; load_tiles $BB8CF6, set 26; load_tiles $BB8CF6, set 29
+E9B6C0 blocks     2030   3056  packed tiles ; tiles/set_05_2 ; load_tiles $BB8CF6, set 5; load_tiles $BB8CF6, set 26; load_tiles $BB8CF6, set 29
+E9BEAE tilemap     270   1536  packed tile map ; tiles/set_27_1 ; load_tiles $BB8CF6, set 27
+E9BFBC blocks     6090   7136  packed tiles ; tiles/set_27_2 ; load_tiles $BB8CF6, set 27
+E9F346 blocks     1234   2048  packed tiles ; tiles/set_02_1 ; load_tiles $BB8CF6, set 2; load_tiles $BB8CF6, set 19; load_tiles $BB8CF6, set 27
+EA0488 tilemap     524   1948  packed tile map ; tiles/set_33_7 ; load_tiles $BB8CF6, set 33
+EA0730 tilemap      75    320  packed tile map ; tiles/set_33_9 ; load_tiles $BB8CF6, set 33
+EA077B blocks      781   2080  packed tiles ; tiles/set_33_10 ; load_tiles $BB8CF6, set 33
+EA0A88 blocks      177    576  packed tiles ; tiles/set_42_4 ; load_tiles $BB8CF6, set 42
+EA0B39 blocks      211    416  packed tiles ; tiles/set_42_3 ; load_tiles $BB8CF6, set 42
+EA0C0C tilemap    1853   2048  packed tile map ; tiles/set_13_2 ; load_tiles $BB8CF6, set 13
+EA1349 blocks      706    768  packed tiles ; tiles/set_13_4 ; load_tiles $BB8CF6, set 13
+EA21AB blocks     4572   6880  packed tiles ; tiles/set_13_5 ; load_tiles $BB8CF6, set 13
+EA3387 blocks     3811   3824  packed tiles ; tiles/set_03_2 ; load_tiles $BB8CF6, set 3
+EA426A blocks     6377   8128  packed tiles ; tiles/set_03_3 ; load_tiles $BB8CF6, set 3
+EA5B53 tilemap     969   2048  packed tile map ; tiles/set_03_4 ; load_tiles $BB8CF6, set 3
+EA5F1C blocks     2038   4096  packed tiles ; tiles/set_03_5 ; load_tiles $BB8CF6, set 3
+EA6712 blocks      441    640  packed tiles ; tiles/set_12_2 ; load_tiles $BB8CF6, set 12
+EA68CB tilemap      39    192  packed tile map ; tiles/set_12_3 ; load_tiles $BB8CF6, set 12
+EA68F2 blocks     5272   7456  packed tiles ; tiles/set_12_1 ; load_tiles $BB8CF6, set 12
+EA858A tilemap     235   2048  packed tile map ; tiles/set_52_2 ; load_tiles $BB8CF6, set 52
+EA8675 blocks     3400   4384  packed tiles ; tiles/set_52_1 ; load_tiles $BB8CF6, set 52
+EA93BD tilemap     635   1792  packed tile map ; tiles/set_46_3 ; load_tiles $BB8CF6, set 46
+EA9638 tilemap     673   1792  packed tile map ; tiles/set_49_5 ; load_tiles $BB8CF6, set 49
+EA9AD9 tilemap     511   1792  packed tile map ; tiles/set_43_2 ; load_tiles $BB8CF6, set 43
+EA9CD8 tilemap     244   1792  packed tile map ; tiles/set_44_2 ; load_tiles $BB8CF6, set 44
+EA9DCC blocks     2636   3488  packed tiles ; tiles/set_44_1 ; load_tiles $BB8CF6, set 44
+EAA818 tilemap     196   1792  packed tile map ; tiles/set_50_2 ; load_tiles $BB8CF6, set 50
+EAA8DC blocks     2829   3488  packed tiles ; tiles/set_50_1 ; load_tiles $BB8CF6, set 50
+EAB3E9 tilemap     245   1792  packed tile map ; tiles/set_51_2 ; load_tiles $BB8CF6, set 51
+EAB4DE blocks     3250   3968  packed tiles ; tiles/set_51_1 ; load_tiles $BB8CF6, set 51
+EAC190 tilemap     259   1792  packed tile map ; tiles/set_53_1 ; load_tiles $BB8CF6, set 53
+EAC294 blocks    15383  20768  packed tiles ; tiles/set_53_0 ; load_tiles $BB8CF6, set 53
+EAFEAB tilemap     721   1792  packed tile map ; tiles/set_45_3 ; load_tiles $BB8CF6, set 45
+EB017D tilemap     777   1792  packed tile map ; tiles/set_48_1 ; load_tiles $BB8CF6, set 48
+EB0486 tilemap      42    320  packed tile map ; tiles/set_43_3 ; load_tiles $BB8CF6, set 43
+EB04B0 blocks      318    480  packed tiles ; tiles/set_43_4 ; load_tiles $BB8CF6, set 43
+EB05EE blocks      174    453  packed tiles ; packed/EB05EE ; the call at $B4CC3D
+EB081C blocks      797   2048  packed tiles ; tiles/set_35_3 ; load_tiles $BB8CF6, set 35; load_tiles $BB8CF6, set 38; load_tiles $BB8CF6, set 41; load_tiles $BB8CF6, set 45; load_tiles $BB8CF6, set 46; load_tiles $BB8CF6, set 47; load_tiles $BB8CF6, set 48; load_tiles $BB8CF6, set 49; the call at $B4C944
+EB0B39 blocks     1961   2272  packed tiles ; tiles/set_35_5 ; load_tiles $BB8CF6, set 35; load_tiles $BB8CF6, set 38; load_tiles $BB8CF6, set 39; load_tiles $BB8CF6, set 41; load_tiles $BB8CF6, set 45; load_tiles $BB8CF6, set 46; load_tiles $BB8CF6, set 47; load_tiles $BB8CF6, set 48; load_tiles $BB8CF6, set 49
+EB12E2 tilemap     209    840  packed tile map ; packed/EB12E2 ; the call at $B3DFB9
+EB13B3 tilemap     302   1536  packed tile map ; tiles/set_19_3 ; load_tiles $BB8CF6, set 19
+EB14E2 blocks     1241   4128  packed tiles ; tiles/set_19_4 ; load_tiles $BB8CF6, set 19
+EB19BB tilemap     520   2016  packed tile map ; packed/EB19BB ; the call at $B3DFEB
+EB1BC4 blocks    26171  31616  packed tiles ; tiles/set_60_0 ; load_tiles $BB8CF6, set 60
+EB81FF tilemap     824   2112  packed tile map ; tiles/set_55_8 ; load_tiles $BB8CF6, set 55
+EB8538 blocks     9602  15456  packed tiles ; tiles/set_55_9 ; load_tiles $BB8CF6, set 55
+EBAABA tilemap     157   1792  packed tile map ; tiles/set_61_0 ; load_tiles $BB8CF6, set 61
+EBAB57 blocks     3323   4096  packed tiles ; tiles/set_61_1 ; load_tiles $BB8CF6, set 61
+EBD1D2 blocks     2648   3120  packed tiles ; tiles/set_20_1 ; load_tiles $BB8CF6, set 20
+EBDC2A blocks    23547  29632  packed tiles ; tiles/set_20_0 ; load_tiles $BB8CF6, set 20
+EC3825 blocks     1677   1856  packed tiles ; tiles/set_20_5 ; load_tiles $BB8CF6, set 20
+EC3EB2 blocks     1642   1856  packed tiles ; tiles/set_20_4 ; load_tiles $BB8CF6, set 20
+EC7D4C tilemap     180   1792  packed tile map ; tiles/set_62_0 ; load_tiles $BB8CF6, set 62
+EC7E00 blocks     2744   3360  packed tiles ; tiles/set_62_1 ; load_tiles $BB8CF6, set 62
+EC9B78 tilemap     186   1792  packed tile map ; tiles/set_63_0 ; load_tiles $BB8CF6, set 63
+EC9C32 blocks     2414   3104  packed tiles ; tiles/set_63_1 ; load_tiles $BB8CF6, set 63
+ECA5A9 blocks      231    768  packed tiles ; tiles/set_15_3 ; load_tiles $BB8CF6, set 15
+ECA690 blocks      279    896  packed tiles ; tiles/set_16_3 ; load_tiles $BB8CF6, set 16
+ECA7A7 blocks      244    896  packed tiles ; tiles/set_17_3 ; load_tiles $BB8CF6, set 17
+F20000 blocks     5545   8552  packed tiles ; packed/F20000 ; the call at $B4C96C
+F215A9 blocks     2043   8192  packed tiles ; packed/F215A9 ; the call at $B4C9D8
+F21DA4 blocks     2488   5424  packed tiles ; tiles/set_39_9 ; load_tiles $BB8CF6, set 39
+F2275C blocks     6676   7584  packed tiles ; tiles/set_04_1 ; load_tiles $BB8CF6, set 4
+F24170 blocks     1434   2048  packed tiles ; tiles/set_04_2 ; load_tiles $BB8CF6, set 4
+F2470A blocks     3373   4016  packed tiles ; tiles/set_04_3 ; load_tiles $BB8CF6, set 4
+F25437 tilemap    1093   2048  packed tile map ; tiles/set_04_4 ; load_tiles $BB8CF6, set 4
+F2587C blocks     7513   8160  packed tiles ; tiles/set_01_1 ; load_tiles $BB8CF6, set 1
+F275D5 tilemap    1705   2048  packed tile map ; tiles/set_01_2 ; load_tiles $BB8CF6, set 1
+F30000 tilemap     512   1600  packed tile map ; tiles/set_64_1 ; load_tiles $BB8CF6, set 64; load_tiles $BB8CF6, set 65
+F30200 blocks     5062   7616  packed tiles ; tiles/set_64_0 ; load_tiles $BB8CF6, set 64; load_tiles $BB8CF6, set 65
+F315C6 tilemap     298   4096  packed tile map ; packed/F315C6 ; the call at $B289C5
+F316F0 blocks     1096   1696  packed tiles ; tiles/set_64_2 ; load_tiles $BB8CF6, set 64; load_tiles $BB8CF6, set 65
+F31B38 tilemap     693   1792  packed tile map ; tiles/set_55_6 ; load_tiles $BB8CF6, set 55
+F31DED blocks    10781  16256  packed tiles ; tiles/set_55_7 ; load_tiles $BB8CF6, set 55
+F3480A tilemap    1047   1792  packed tile map ; tiles/set_56_1 ; load_tiles $BB8CF6, set 56
+F34C21 blocks      908   1792  packed tiles ; tiles/set_57_1 ; load_tiles $BB8CF6, set 57
+F34FAD blocks     3702   4320  packed tiles ; tiles/set_56_2 ; load_tiles $BB8CF6, set 56; load_tiles $BB8CF6, set 57
+F47B15 blocks      586   1920  packed tiles ; tiles/set_55_1 ; load_tiles $BB8CF6, set 55
+F50000 blocks    28718  32704  packed tiles ; tiles/set_39_10 ; load_tiles $BB8CF6, set 39
+F6008E blocks     2691   7616  packed tiles ; packed/F6008E ; the call at $B28657
+F60B11 blocks     5845   9760  packed tiles ; tiles/set_64_3 ; load_tiles $BB8CF6, set 64; load_tiles $BB8CF6, set 65
+F621E6 tilemap     613   2048  packed tile map ; tiles/set_64_4 ; load_tiles $BB8CF6, set 64; load_tiles $BB8CF6, set 65
+F666BB tilemap     462   1792  packed tile map ; tiles/set_45_1 ; load_tiles $BB8CF6, set 45
+F6688A blocks     1623   2912  packed tiles ; tiles/set_45_2 ; load_tiles $BB8CF6, set 45
+F66EE1 blocks      328   1792  packed tiles ; tiles/set_46_1 ; load_tiles $BB8CF6, set 46
+F67029 blocks      687   1232  packed tiles ; tiles/set_46_2 ; load_tiles $BB8CF6, set 46
+F672D8 tilemap     253   1792  packed tile map ; tiles/set_47_1 ; load_tiles $BB8CF6, set 47
+F673D5 blocks      782   1152  packed tiles ; tiles/set_47_2 ; load_tiles $BB8CF6, set 47
+F676E3 tilemap     307   1792  packed tile map ; tiles/set_48_3 ; load_tiles $BB8CF6, set 48
+F67816 blocks      638   1024  packed tiles ; tiles/set_48_4 ; load_tiles $BB8CF6, set 48
+F67A94 blocks      262   1792  packed tiles ; tiles/set_49_3 ; load_tiles $BB8CF6, set 49
+F67B9A blocks      449    784  packed tiles ; tiles/set_49_4 ; load_tiles $BB8CF6, set 49
+F70000 blocks     9043  11968  packed tiles ; tiles/set_09_0 ; load_tiles $BB8CF6, set 9; load_tiles $BB8CF6, set 18
+F72353 tilemap     791   1792  packed tile map ; tiles/set_47_3 ; load_tiles $BB8CF6, set 47
+F7266A blocks    21375  22624  packed tiles ; tiles/set_47_4 ; load_tiles $BB8CF6, set 47
+F80000 blocks    11926  13472  packed tiles ; tiles/set_58_0 ; load_tiles $BB8CF6, set 58
+F82E96 blocks    20223  23904  packed tiles ; tiles/set_43_1 ; load_tiles $BB8CF6, set 43
+FB0000 blocks    26775  32736  packed tiles ; tiles/set_34_3 ; load_tiles $BB8CF6, set 34
+FB6897 blocks     4304   5248  packed tiles ; tiles/set_34_4 ; load_tiles $BB8CF6, set 34

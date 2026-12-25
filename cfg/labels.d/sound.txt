@@ -1,0 +1,93 @@
+# Names of the sound calls and of the console's start. Owner: sound. docs/sound.md, docs/boot.md
+# <CPU address> <UniqueName> ; comment
+B28000 InitSoundJ ; c/sound.c
+B28003 LoadSongJ ; never seen running
+B28006 StartSongJ ; never seen running
+B28009 PlaySongJ ; A = song
+B2800C PlaySongPartJ ; A = part << 8 | song
+B2800F ChangeSongPartJ ; A = part
+B28012 QueueEffectJ ; A = voice << 8 | effect
+B28015 RunEffectQueueJ
+B28018 PlayEffectIfFreeJ ; A = voice << 8 | effect
+B2801B PlayEffectJ ; A = voice << 8 | effect; holds the voice
+B2801E SetSoundVolumeJ ; never seen running
+B28021 SetSoundPitchJ ; never seen running
+B28024 HoldEffectJ ; A = voice << 8 | effect
+B28027 SendToApuFarJ ; A = the word
+B2802A ResetEffectsJ
+B2802D InitSound
+B2804B LoadSong
+B28064 StartSong
+B2807D PlaySong
+B280AA PlaySongPart
+B280E5 ChangeSongPart
+B28104 ResetEffects
+B28124 QueueEffect
+B2814E HoldEffect
+B28172 PlayEffect
+B28196 RunEffectQueue
+B281F3 VoiceBits ; 1, 2, 4 ... 128
+B281FB SendToApuFar
+B28207 PlayEffectIfFree
+B28235 SetSoundPitch
+B28249 SetSoundVolume
+B2825D SendXToApu
+B2825E SendToApu
+B28273 UploadSoundLoader
+B282B5 UploadSongData
+B282CD UploadSongEffects
+B282E5 UploadSoundProgram
+B282FD UploadCommonSamples
+B28325 UploadSongSamples
+B28349 UploadSamples
+B2846C UploadBlock
+B2847E StartSoundProgram
+B28485 UploadToApu
+B284D6 TitleMode ; the screens before the game: TitlePart picks one
+8081C5 ResetRegisters ; c/boot.c
+808258 ResetRegistersFar
+80825E ClearVram
+808282 ClearVramFar
+8082EC Restart
+808337 ShowBrightness
+808411 NewGame
+808493 LoadLevelMode
+808669 SpawnScreenKong
+808C77 ClearMostMemory
+808DFA RecordDemoPad
+8084C7 BeginLevelMode
+808769 FadeTimedPlay
+B29BCA WindowCircleFar
+B29BCE WindowCircle
+B28F5C SwayWithPicture
+B28FC6 TitleIdle
+B28FC9 OnlyAnimate
+B28FD0 FallAndLand
+B2903B StepX
+B29057 StepY
+B290AC HangBelow
+B290F8 FirstRider
+B29167 SecondRider
+B292BE ComeFromLeft
+B29305 FallIn
+808550 BeginFlash
+80865A CopyColourRow
+B29578 BonusIntroMode
+B29800 CopyTaskText
+B29816 DrawWavyTexts
+B298BA BonusIntroFrame
+B29952 QueenMode
+B29AEF QueenFrame
+B29CED PlaceCaveKongs
+B29D64 RunWall
+B29F44 ShowCaveText
+B29F7E PutNumber
+B29FD4 TellStory
+B2A024 SayHowManyLeft
+B2A067 SayAllFound
+B2A0C6 SayGoodbye
+B293EF FrameEndText
+B294D3 WriteEndLine
+8086C9 RunFlash
+8087F9 SendFlashPalette
+80882A SetupFlashScreen

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# taken over from https://github.com/cdakotabrown/umihara-kawase, commit b417c6f (MIT, licences/umihara-kawase.txt)
+# Wrapper: Mesen2 built from source (prebuilt 2.1.1 crashes with std::bad_cast on Ubuntu 26.04).
+here="$(cd "$(dirname "$0")/.." && pwd)"
+export DOTNET_ROOT="$here/dotnet" DOTNET_CLI_TELEMETRY_OPTOUT=1
+exec "$here/src/Mesen2/bin/linux-x64/Release/Mesen" "$@"

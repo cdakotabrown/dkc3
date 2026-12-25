@@ -1,0 +1,9 @@
+# Entry points in $B28000-$B29CED and in the kernel that only jump lists reach and no play has run. Owner: sound. docs/sound.md, docs/boot.md
+# <CPU address> [m8|m16] [x8|x16]
+B28003 m16 x16 ; -> $B2804B LoadSong
+B28006 m16 x16 ; -> $B28064 StartSong
+B284CD m16 x16 ; -> $B29816, not read yet
+B284D0 m16 x16 ; -> $B29952, not read yet
+808039 m16 x16 ; -> $8084C7: sets the level's two programs from A and goes to the level's frame
+B293EF m16 x16 ; the frame of TitlePart 4 (set up at $B2935C); runs in the replay end_cast. Read with tools/lin.py: a text that scrolls
+B294D3 m16 x16 ; called from $B29417

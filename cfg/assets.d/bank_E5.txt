@@ -1,0 +1,16 @@
+# What lies in bank $E5 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+E5260F       9  list ; levels/layout_09_head ; set_layout $B7F28D, layout 9
+E52618    5216  packed map of blocks ; levels/layout_09_map ; set_up_scene $B3D87A, layout 9
+E53A78    3977  packed blocks of tiles ; levels/layout_09_blocks ; place_blocks $B3DAD3, layout 9
+E54A01     576  what is solid in the blocks ; levels/layout_09_terrain ; ground_below $B7C766, layout 9
+E54C41   17800  packed tiles ; tiles/set_10_0 ; load_tiles $BB8CF6, set 10
+E591C9     729  packed tile map ; tiles/set_10_2 ; load_tiles $BB8CF6, set 10
+E594A2     145  packed tiles ; tiles/set_10_3 ; load_tiles $BB8CF6, set 10
+E59533     343  packed tiles ; tiles/set_10_4 ; load_tiles $BB8CF6, set 10
+E5968A    7195  packed tiles ; tiles/set_10_1 ; load_tiles $BB8CF6, set 10
+E5B2A5       9  list ; levels/layout_08_head ; set_layout $B7F28D, layout 8
+E5B2AE    7831  packed map of blocks ; levels/layout_08_map ; set_up_scene $B3D87A, layout 8
+E5D145    8879  packed blocks of tiles ; levels/layout_08_blocks ; place_blocks $B3DAD3, layout 8
+E5F3F4     420  what is solid in the blocks ; levels/layout_08_terrain ; ground_below $B7C766, layout 8
+E5F598   21865  packed tiles ; tiles/set_09_1 ; load_tiles $BB8CF6, set 9

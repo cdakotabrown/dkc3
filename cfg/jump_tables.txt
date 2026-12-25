@@ -1,0 +1,8 @@
+# Jump tables the disassembler does not find by itself; format in tools/disasm.py, "Pass 1c (configured)": first entry, count, dispatcher, widths
+BBA93E 13 BBA6E1 m16 x16   # SpawnFromLevel: may the thing be made (also used at $BBA707)
+BBA992 13 BBA6E8 m16 x16   # SpawnFromLevel: ways of making (also at $BBA778)
+BEC369 8 BEC356 m16 x16    # KongContact: how the answers are read
+BEC37F 8 BEC37C m16 x16    # KongContact: what follows from the answer
+B9E13E 2 B9E135 m16 x16    # steps of program 5
+B9E194 2 B9E18B m16 x16    # steps of program 6
+B9E1EF 2 B9E1E3 m16 x16    # steps of program 7

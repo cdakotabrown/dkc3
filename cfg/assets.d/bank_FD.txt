@@ -1,0 +1,757 @@
+# What lies in bank $FD of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+FD0000    1024  table ; levels/header_list ; read_level_header $BB97AE
+FD0400      43  level: header ; levels/headers ; read_level_header $BB97AE, level 0
+FD042B       2  open ; unknown/bank_FD ; 
+FD042D      14  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD043B      21  level: header ; levels/headers ; read_level_header $BB97AE, level 8
+FD0450       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0451       1  open ; unknown/bank_FD ; 
+FD0452      21  level: header ; levels/headers ; read_level_header $BB97AE, level 9
+FD0467       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0468       1  open ; unknown/bank_FD ; 
+FD0469      21  level: header ; levels/headers ; read_level_header $BB97AE, level 10
+FD047E       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD047F       1  open ; unknown/bank_FD ; 
+FD0480      21  level: header ; levels/headers ; read_level_header $BB97AE, level 11
+FD0495       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0496       1  open ; unknown/bank_FD ; 
+FD0497      21  level: header ; levels/headers ; read_level_header $BB97AE, level 12
+FD04AC       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD04AD       1  open ; unknown/bank_FD ; 
+FD04AE      21  level: header ; levels/headers ; read_level_header $BB97AE, level 13
+FD04C3       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD04C4       1  open ; unknown/bank_FD ; 
+FD04C5      21  level: header ; levels/headers ; read_level_header $BB97AE, level 14
+FD04DA       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD04DB       1  open ; unknown/bank_FD ; 
+FD04DC      21  level: header ; levels/headers ; read_level_header $BB97AE, level 15
+FD04F1       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD04F2       1  open ; unknown/bank_FD ; 
+FD04F3      21  level: header ; levels/headers ; read_level_header $BB97AE, level 16
+FD0508       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0509       1  open ; unknown/bank_FD ; 
+FD050A      21  level: header ; levels/headers ; read_level_header $BB97AE, level 17
+FD051F       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0520       1  open ; unknown/bank_FD ; 
+FD0521      23  level: header ; levels/headers ; read_level_header $BB97AE, level 18
+FD0538      21  level: header ; levels/headers ; read_level_header $BB97AE, level 19
+FD054D       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD054E       1  open ; unknown/bank_FD ; 
+FD054F      23  level: header ; levels/headers ; read_level_header $BB97AE, level 20
+FD0566      21  level: header ; levels/headers ; read_level_header $BB97AE, level 21
+FD057B       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD057C      21  level: header ; levels/headers ; read_level_header $BB97AE, level 22
+FD0591       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0592       1  not read: between bytes that are read ; read/world ; data read by the code
+FD0593       6  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0599      21  level: header ; levels/headers ; read_level_header $BB97AE, level 26
+FD05AE       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD05AF       1  open ; unknown/bank_FD ; 
+FD05B0      21  level: header ; levels/headers ; read_level_header $BB97AE, level 27
+FD05C5       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD05C6       1  open ; unknown/bank_FD ; 
+FD05C7      21  level: header ; levels/headers ; read_level_header $BB97AE, level 28
+FD05DC       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD05DD       1  open ; unknown/bank_FD ; 
+FD05DE      31  level: header ; levels/headers ; read_level_header $BB97AE, level 29
+FD05FD       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD05FE       1  open ; unknown/bank_FD ; 
+FD05FF      21  level: header ; levels/headers ; read_level_header $BB97AE, level 30
+FD0614       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0615       1  open ; unknown/bank_FD ; 
+FD0616      21  level: header ; levels/headers ; read_level_header $BB97AE, level 31
+FD062B       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD062C       1  open ; unknown/bank_FD ; 
+FD062D      26  level: header ; levels/headers ; read_level_header $BB97AE, level 32
+FD0647       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0648       1  open ; unknown/bank_FD ; 
+FD0649      21  level: header ; levels/headers ; read_level_header $BB97AE, level 33
+FD065E       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD065F       1  open ; unknown/bank_FD ; 
+FD0660      26  level: header ; levels/headers ; read_level_header $BB97AE, level 34
+FD067A       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD067B       1  open ; unknown/bank_FD ; 
+FD067C      26  level: header ; levels/headers ; read_level_header $BB97AE, level 35
+FD0696       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0697       1  open ; unknown/bank_FD ; 
+FD0698      21  level: header ; levels/headers ; read_level_header $BB97AE, level 36
+FD06AD       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD06AE       1  open ; unknown/bank_FD ; 
+FD06AF      52  level: header ; levels/headers ; read_level_header $BB97AE, level 37
+FD06E3       2  not read: between bytes that are read ; levels/headers ; level: header
+FD06E5      52  level: header ; levels/headers ; read_level_header $BB97AE, level 38
+FD0719       2  not read: between bytes that are read ; levels/headers ; level: header
+FD071B      52  level: header ; levels/headers ; read_level_header $BB97AE, level 39
+FD074F       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0751      57  level: header ; levels/headers ; read_level_header $BB97AE, level 40
+FD078A       2  not read: between bytes that are read ; levels/headers ; level: header
+FD078C      52  level: header ; levels/headers ; read_level_header $BB97AE, level 41
+FD07C0       2  not read: between bytes that are read ; levels/headers ; level: header
+FD07C2      52  level: header ; levels/headers ; read_level_header $BB97AE, level 42
+FD07F6       2  not read: between bytes that are read ; levels/headers ; level: header
+FD07F8      52  level: header ; levels/headers ; read_level_header $BB97AE, level 43
+FD082C       2  not read: between bytes that are read ; levels/headers ; level: header
+FD082E      52  level: header ; levels/headers ; read_level_header $BB97AE, level 44
+FD0862       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0864      47  level: header ; levels/headers ; read_level_header $BB97AE, level 45
+FD0893       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0895      52  level: header ; levels/headers ; read_level_header $BB97AE, level 46
+FD08C9       2  not read: between bytes that are read ; levels/headers ; level: header
+FD08CB      47  level: header ; levels/headers ; read_level_header $BB97AE, level 47
+FD08FA       2  not read: between bytes that are read ; levels/headers ; level: header
+FD08FC      52  level: header ; levels/headers ; read_level_header $BB97AE, level 48
+FD0930       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0932      54  level: header ; levels/headers ; read_level_header $BB97AE, level 49
+FD0968       2  not read: between bytes that are read ; levels/headers ; level: header
+FD096A      62  level: header ; levels/headers ; read_level_header $BB97AE, level 50
+FD09A8       2  not read: between bytes that are read ; levels/headers ; level: header
+FD09AA      47  level: header ; levels/headers ; read_level_header $BB97AE, level 51
+FD09D9       2  not read: between bytes that are read ; levels/headers ; level: header
+FD09DB      47  level: header ; levels/headers ; read_level_header $BB97AE, level 52
+FD0A0A       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0A0C      53  level: header ; levels/headers ; read_level_header $BB97AE, level 53
+FD0A41       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0A43      53  level: header ; levels/headers ; read_level_header $BB97AE, level 54
+FD0A78       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0A7A      53  level: header ; levels/headers ; read_level_header $BB97AE, level 55
+FD0AAF       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0AB1      47  level: header ; levels/headers ; read_level_header $BB97AE, level 56
+FD0AE0       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0AE2      47  level: header ; levels/headers ; read_level_header $BB97AE, level 57
+FD0B11       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0B13      47  level: header ; levels/headers ; read_level_header $BB97AE, level 58
+FD0B42       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0B44      47  level: header ; levels/headers ; read_level_header $BB97AE, level 59
+FD0B73       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0B75      47  level: header ; levels/headers ; read_level_header $BB97AE, level 60
+FD0BA4       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0BA6      47  level: header ; levels/headers ; read_level_header $BB97AE, level 61
+FD0BD5       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0BD7      52  level: header ; levels/headers ; read_level_header $BB97AE, level 62
+FD0C0B       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0C0D      47  level: header ; levels/headers ; read_level_header $BB97AE, level 63
+FD0C3C       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0C3E      47  level: header ; levels/headers ; read_level_header $BB97AE, level 64
+FD0C6D       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0C6F      47  level: header ; levels/headers ; read_level_header $BB97AE, level 65
+FD0C9E       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0CA0      47  level: header ; levels/headers ; read_level_header $BB97AE, level 66
+FD0CCF       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0CD1      47  level: header ; levels/headers ; read_level_header $BB97AE, level 67
+FD0D00       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0D02      47  level: header ; levels/headers ; read_level_header $BB97AE, level 68
+FD0D31       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0D33      47  level: header ; levels/headers ; read_level_header $BB97AE, level 69
+FD0D62       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0D64      47  level: header ; levels/headers ; read_level_header $BB97AE, level 70
+FD0D93       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0D95      47  level: header ; levels/headers ; read_level_header $BB97AE, level 71
+FD0DC4       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0DC6      47  level: header ; levels/headers ; read_level_header $BB97AE, level 72
+FD0DF5       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0DF7      54  level: header ; levels/headers ; read_level_header $BB97AE, level 73
+FD0E2D       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0E2F      47  level: header ; levels/headers ; read_level_header $BB97AE, level 74
+FD0E5E       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0E60      54  level: header ; levels/headers ; read_level_header $BB97AE, level 75
+FD0E96       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0E98      33  level: header ; levels/headers ; read_level_header $BB97AE, level 76
+FD0EB9       2  not read: between bytes that are read ; levels/headers ; level: header
+FD0EBB      21  level: header ; levels/headers ; read_level_header $BB97AE, level 77
+FD0ED0       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0ED1       3  not read: between bytes that are read ; read/world ; data read by the code
+FD0ED4       4  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0ED8      23  level: header ; levels/headers ; read_level_header $BB97AE, level 80
+FD0EEF       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0EF0       1  open ; unknown/bank_FD ; 
+FD0EF1      23  level: header ; levels/headers ; read_level_header $BB97AE, level 81
+FD0F08       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0F09       1  open ; unknown/bank_FD ; 
+FD0F0A      23  level: header ; levels/headers ; read_level_header $BB97AE, level 82
+FD0F21       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0F22       1  open ; unknown/bank_FD ; 
+FD0F23      23  level: header ; levels/headers ; read_level_header $BB97AE, level 83
+FD0F3A       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0F3B       1  open ; unknown/bank_FD ; 
+FD0F3C      23  level: header ; levels/headers ; read_level_header $BB97AE, level 84
+FD0F53       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0F54       1  open ; unknown/bank_FD ; 
+FD0F55      23  level: header ; levels/headers ; read_level_header $BB97AE, level 85
+FD0F6C       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0F6D       1  open ; unknown/bank_FD ; 
+FD0F6E      23  level: header ; levels/headers ; read_level_header $BB97AE, level 86
+FD0F85       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0F86       1  open ; unknown/bank_FD ; 
+FD0F87      23  level: header ; levels/headers ; read_level_header $BB97AE, level 87
+FD0F9E       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0F9F       1  open ; unknown/bank_FD ; 
+FD0FA0      23  level: header ; levels/headers ; read_level_header $BB97AE, level 88
+FD0FB7       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0FB8       1  open ; unknown/bank_FD ; 
+FD0FB9      23  level: header ; levels/headers ; read_level_header $BB97AE, level 89
+FD0FD0       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0FD1       1  open ; unknown/bank_FD ; 
+FD0FD2      23  level: header ; levels/headers ; read_level_header $BB97AE, level 90
+FD0FE9       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD0FEA       1  open ; unknown/bank_FD ; 
+FD0FEB      23  level: header ; levels/headers ; read_level_header $BB97AE, level 91
+FD1002       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1003       1  open ; unknown/bank_FD ; 
+FD1004      23  level: header ; levels/headers ; read_level_header $BB97AE, level 92
+FD101B       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD101C       1  open ; unknown/bank_FD ; 
+FD101D      23  level: header ; levels/headers ; read_level_header $BB97AE, level 93
+FD1034       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1035       1  open ; unknown/bank_FD ; 
+FD1036      23  level: header ; levels/headers ; read_level_header $BB97AE, level 94
+FD104D       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD104E       1  open ; unknown/bank_FD ; 
+FD104F      23  level: header ; levels/headers ; read_level_header $BB97AE, level 95
+FD1066       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1067       1  open ; unknown/bank_FD ; 
+FD1068      23  level: header ; levels/headers ; read_level_header $BB97AE, level 96
+FD107F       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1080       1  open ; unknown/bank_FD ; 
+FD1081      23  level: header ; levels/headers ; read_level_header $BB97AE, level 97
+FD1098       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1099       1  open ; unknown/bank_FD ; 
+FD109A      23  level: header ; levels/headers ; read_level_header $BB97AE, level 98
+FD10B1       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD10B2       1  open ; unknown/bank_FD ; 
+FD10B3      23  level: header ; levels/headers ; read_level_header $BB97AE, level 99
+FD10CA       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD10CB       1  open ; unknown/bank_FD ; 
+FD10CC      23  level: header ; levels/headers ; read_level_header $BB97AE, level 100
+FD10E3       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD10E4       1  open ; unknown/bank_FD ; 
+FD10E5      23  level: header ; levels/headers ; read_level_header $BB97AE, level 101
+FD10FC       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD10FD       1  open ; unknown/bank_FD ; 
+FD10FE      23  level: header ; levels/headers ; read_level_header $BB97AE, level 102
+FD1115       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1116       1  open ; unknown/bank_FD ; 
+FD1117      23  level: header ; levels/headers ; read_level_header $BB97AE, level 103
+FD112E       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD112F       1  open ; unknown/bank_FD ; 
+FD1130      23  level: header ; levels/headers ; read_level_header $BB97AE, level 104
+FD1147       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1148       1  open ; unknown/bank_FD ; 
+FD1149      23  level: header ; levels/headers ; read_level_header $BB97AE, level 105
+FD1160       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1161       1  open ; unknown/bank_FD ; 
+FD1162      23  level: header ; levels/headers ; read_level_header $BB97AE, level 106
+FD1179       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD117A       1  open ; unknown/bank_FD ; 
+FD117B      23  level: header ; levels/headers ; read_level_header $BB97AE, level 107
+FD1192       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1193       1  open ; unknown/bank_FD ; 
+FD1194      23  level: header ; levels/headers ; read_level_header $BB97AE, level 108
+FD11AB       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD11AC       1  open ; unknown/bank_FD ; 
+FD11AD      23  level: header ; levels/headers ; read_level_header $BB97AE, level 109
+FD11C4       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD11C5       1  open ; unknown/bank_FD ; 
+FD11C6      23  level: header ; levels/headers ; read_level_header $BB97AE, level 110
+FD11DD       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD11DE       1  open ; unknown/bank_FD ; 
+FD11DF      23  level: header ; levels/headers ; read_level_header $BB97AE, level 111
+FD11F6       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD11F7       1  open ; unknown/bank_FD ; 
+FD11F8      23  level: header ; levels/headers ; read_level_header $BB97AE, level 112
+FD120F       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1210       1  open ; unknown/bank_FD ; 
+FD1211      23  level: header ; levels/headers ; read_level_header $BB97AE, level 113
+FD1228       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1229       1  open ; unknown/bank_FD ; 
+FD122A      23  level: header ; levels/headers ; read_level_header $BB97AE, level 114
+FD1241       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1242       1  open ; unknown/bank_FD ; 
+FD1243      23  level: header ; levels/headers ; read_level_header $BB97AE, level 115
+FD125A       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD125B       1  open ; unknown/bank_FD ; 
+FD125C      23  level: header ; levels/headers ; read_level_header $BB97AE, level 116
+FD1273       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1274       1  open ; unknown/bank_FD ; 
+FD1275      23  level: header ; levels/headers ; read_level_header $BB97AE, level 117
+FD128C       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD128D       1  open ; unknown/bank_FD ; 
+FD128E      23  level: header ; levels/headers ; read_level_header $BB97AE, level 118
+FD12A5       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD12A6       1  open ; unknown/bank_FD ; 
+FD12A7      23  level: header ; levels/headers ; read_level_header $BB97AE, level 119
+FD12BE       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD12BF       1  open ; unknown/bank_FD ; 
+FD12C0      23  level: header ; levels/headers ; read_level_header $BB97AE, level 120
+FD12D7       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD12D8       1  open ; unknown/bank_FD ; 
+FD12D9      23  level: header ; levels/headers ; read_level_header $BB97AE, level 121
+FD12F0       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD12F1       1  open ; unknown/bank_FD ; 
+FD12F2      23  level: header ; levels/headers ; read_level_header $BB97AE, level 122
+FD1309       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD130A       1  open ; unknown/bank_FD ; 
+FD130B      23  level: header ; levels/headers ; read_level_header $BB97AE, level 123
+FD1322       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1323       1  open ; unknown/bank_FD ; 
+FD1324      23  level: header ; levels/headers ; read_level_header $BB97AE, level 124
+FD133B       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD133C       1  open ; unknown/bank_FD ; 
+FD133D      23  level: header ; levels/headers ; read_level_header $BB97AE, level 125
+FD1354       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1355       1  open ; unknown/bank_FD ; 
+FD1356      23  level: header ; levels/headers ; read_level_header $BB97AE, level 126
+FD136D       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD136E       1  open ; unknown/bank_FD ; 
+FD136F      23  level: header ; levels/headers ; read_level_header $BB97AE, level 127
+FD1386       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1387       1  open ; unknown/bank_FD ; 
+FD1388      23  level: header ; levels/headers ; read_level_header $BB97AE, level 128
+FD139F       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD13A0       1  open ; unknown/bank_FD ; 
+FD13A1      23  level: header ; levels/headers ; read_level_header $BB97AE, level 129
+FD13B8       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD13B9       1  open ; unknown/bank_FD ; 
+FD13BA      23  level: header ; levels/headers ; read_level_header $BB97AE, level 130
+FD13D1       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD13D2       1  open ; unknown/bank_FD ; 
+FD13D3      23  level: header ; levels/headers ; read_level_header $BB97AE, level 131
+FD13EA       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD13EB       1  open ; unknown/bank_FD ; 
+FD13EC      23  level: header ; levels/headers ; read_level_header $BB97AE, level 132
+FD1403       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1404       1  open ; unknown/bank_FD ; 
+FD1405      23  level: header ; levels/headers ; read_level_header $BB97AE, level 133
+FD141C       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD141D       1  open ; unknown/bank_FD ; 
+FD141E      23  level: header ; levels/headers ; read_level_header $BB97AE, level 134
+FD1435       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1436       1  open ; unknown/bank_FD ; 
+FD1437      23  level: header ; levels/headers ; read_level_header $BB97AE, level 135
+FD144E       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD144F       1  open ; unknown/bank_FD ; 
+FD1450      23  level: header ; levels/headers ; read_level_header $BB97AE, level 136
+FD1467       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1468       1  open ; unknown/bank_FD ; 
+FD1469      23  level: header ; levels/headers ; read_level_header $BB97AE, level 137
+FD1480       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1481       1  open ; unknown/bank_FD ; 
+FD1482      23  level: header ; levels/headers ; read_level_header $BB97AE, level 138
+FD1499       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD149A       1  open ; unknown/bank_FD ; 
+FD149B      23  level: header ; levels/headers ; read_level_header $BB97AE, level 139
+FD14B2       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD14B3       1  open ; unknown/bank_FD ; 
+FD14B4      23  level: header ; levels/headers ; read_level_header $BB97AE, level 140
+FD14CB       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD14CC       1  open ; unknown/bank_FD ; 
+FD14CD      23  level: header ; levels/headers ; read_level_header $BB97AE, level 141
+FD14E4       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD14E5       1  open ; unknown/bank_FD ; 
+FD14E6      23  level: header ; levels/headers ; read_level_header $BB97AE, level 142
+FD14FD       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD14FE       1  open ; unknown/bank_FD ; 
+FD14FF      23  level: header ; levels/headers ; read_level_header $BB97AE, level 143
+FD1516       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1517       1  open ; unknown/bank_FD ; 
+FD1518      23  level: header ; levels/headers ; read_level_header $BB97AE, level 144
+FD152F       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1530       1  open ; unknown/bank_FD ; 
+FD1531      23  level: header ; levels/headers ; read_level_header $BB97AE, level 145
+FD1548       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1549       1  open ; unknown/bank_FD ; 
+FD154A      23  level: header ; levels/headers ; read_level_header $BB97AE, level 146
+FD1561       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1562       1  open ; unknown/bank_FD ; 
+FD1563      23  level: header ; levels/headers ; read_level_header $BB97AE, level 147
+FD157A       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD157B       1  open ; unknown/bank_FD ; 
+FD157C      23  level: header ; levels/headers ; read_level_header $BB97AE, level 148
+FD1593       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1594       1  open ; unknown/bank_FD ; 
+FD1595      23  level: header ; levels/headers ; read_level_header $BB97AE, level 149
+FD15AC       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD15AD       1  open ; unknown/bank_FD ; 
+FD15AE      23  level: header ; levels/headers ; read_level_header $BB97AE, level 150
+FD15C5       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD15C6       1  open ; unknown/bank_FD ; 
+FD15C7      23  level: header ; levels/headers ; read_level_header $BB97AE, level 151
+FD15DE       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD15DF       1  open ; unknown/bank_FD ; 
+FD15E0      23  level: header ; levels/headers ; read_level_header $BB97AE, level 152
+FD15F7       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD15F8       1  open ; unknown/bank_FD ; 
+FD15F9      23  level: header ; levels/headers ; read_level_header $BB97AE, level 153
+FD1610       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1611       1  open ; unknown/bank_FD ; 
+FD1612      23  level: header ; levels/headers ; read_level_header $BB97AE, level 154
+FD1629       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD162A       1  open ; unknown/bank_FD ; 
+FD162B      23  level: header ; levels/headers ; read_level_header $BB97AE, level 155
+FD1642       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1643       1  open ; unknown/bank_FD ; 
+FD1644      23  level: header ; levels/headers ; read_level_header $BB97AE, level 156
+FD165B       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD165C       1  open ; unknown/bank_FD ; 
+FD165D      23  level: header ; levels/headers ; read_level_header $BB97AE, level 157
+FD1674       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD1675       1  open ; unknown/bank_FD ; 
+FD1676      23  level: header ; levels/headers ; read_level_header $BB97AE, level 158
+FD168D       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD168E       1  open ; unknown/bank_FD ; 
+FD168F      23  level: header ; levels/headers ; read_level_header $BB97AE, level 159
+FD16A6       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD16A7       1  open ; unknown/bank_FD ; 
+FD16A8      23  level: header ; levels/headers ; read_level_header $BB97AE, level 160
+FD16BF       1  data read by the code ; read/world ; ReadLevelHeaderTo $BB97B1 (world)
+FD16C0       1  not read: between bytes that are read ; read/world ; data read by the code
+FD16C1       4  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD16C5       2  not read: between bytes that are read ; read/world ; data read by the code
+FD16C7       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD16C9       4  not read: between bytes that are read ; read/world ; data read by the code
+FD16CD       4  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD16D1       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD16D3       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD16D5       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD16D7       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD16D9       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD16DB       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD16DD       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD16DF       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD16E1       4  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD16E5      16  not read: between bytes that are read ; read/world ; data read by the code
+FD16F5       4  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD16F9      14  not read: between bytes that are read ; read/world ; data read by the code
+FD1707       4  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD170B      10  not read: between bytes that are read ; read/world ; data read by the code
+FD1715       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD1717      12  not read: between bytes that are read ; read/world ; data read by the code
+FD1723       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1725       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD1727       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1729       2  not read: between bytes that are read ; read/world ; data read by the code
+FD172B       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD172D       2  not read: between bytes that are read ; read/world ; data read by the code
+FD172F       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1731       2  not read: between bytes that are read ; read/world ; data read by the code
+FD1733       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1735       2  not read: between bytes that are read ; read/world ; data read by the code
+FD1737       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1739       2  not read: between bytes that are read ; read/world ; data read by the code
+FD173B       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD173D       2  not read: between bytes that are read ; read/world ; data read by the code
+FD173F       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1741       2  not read: between bytes that are read ; read/world ; data read by the code
+FD1743       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1745       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD1747      50  open ; unknown/bank_FD ; 
+FD1779       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD177B       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD177D       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD177F       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD1781       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1783       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD1785       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1787       2  not read: between bytes that are read ; read/world ; data read by the code
+FD1789       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD178B       2  not read: between bytes that are read ; read/world ; data read by the code
+FD178D       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD178F       2  not read: between bytes that are read ; read/world ; data read by the code
+FD1791       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1793       2  not read: between bytes that are read ; read/world ; data read by the code
+FD1795       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD1797       2  not read: between bytes that are read ; read/world ; data read by the code
+FD1799       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD179B       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD179D       4  not read: between bytes that are read ; read/world ; data read by the code
+FD17A1       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD17A3       4  not read: between bytes that are read ; read/world ; data read by the code
+FD17A7       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD17A9      32  open ; unknown/bank_FD ; 
+FD17C9       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD17CB       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD17CD       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD17CF       2  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD17D1       2  data read by the code ; read/world ; func_BB9C75 $BB9C75 (world)
+FD17D3       4  data read by the code ; read/world ; HookWalls $BB9FAF (world)
+FD17D7       3  not read: between bytes that are read ; read/world ; data read by the code
+FD17DA     170  data read by the code ; read/world ; CameraNormal $B7D7FB (world)
+FD1884       6  not read: between bytes that are read ; read/world ; data read by the code
+FD188A      18  data read by the code ; read/world ; CameraNormal $B7D7FB (world)
+FD189C      22  open ; unknown/bank_FD ; 
+FD18B2      26  data read by the code ; read/world ; CameraNormal $B7D7FB (world)
+FD18CC       6  not read: between bytes that are read ; read/world ; data read by the code
+FD18D2      15  data read by the code ; read/world ; CameraNormal $B7D7FB (world)
+FD18E1       6  not read: between bytes that are read ; read/world ; data read by the code
+FD18E7       2  data read by the code ; read/world ; CameraNormal $B7D7FB (world)
+FD18E9       8  not read: between bytes that are read ; read/world ; data read by the code
+FD18F1       2  data read by the code ; read/world ; CameraNormal $B7D7FB (world)
+FD18F3      33  level: shared header ; levels/headers ; read_level_header $BB97AE
+FD1914      11  not read: between bytes that are read ; levels/headers ; level: shared header
+FD191F     253  level: shared header ; levels/headers ; read_level_header $BB97AE
+FD1A1C      11  not read: between bytes that are read ; levels/headers ; level: shared header
+FD1A27     220  level: shared header ; levels/headers ; read_level_header $BB97AE
+FD1B03     136  table ; tiles/set_list ; load_tiles $BB8CF6
+FD1B8B     959  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD1F4A     128  tiles or tile map, as it is ; tiles/set_30_2 ; load_tiles $BB8CF6, set 30
+FD1FCA      57  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD2003      16  not read: zeros ; unknown/bank_FD ; 
+FD2013      16  not read: filled with $FF ; unknown/bank_FD ; 
+FD2023      16  tiles or tile map, as it is ; tiles/set_31_5 ; load_tiles $BB8CF6, set 31
+FD2033      32  tiles or tile map, as it is ; tiles/set_31_6 ; load_tiles $BB8CF6, set 31
+FD2053     106  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD20BD      32  tiles or tile map, as it is ; tiles/set_32_5 ; load_tiles $BB8CF6, set 32
+FD20DD      16  tiles or tile map, as it is ; tiles/set_32_13 ; load_tiles $BB8CF6, set 32
+FD20ED      32  tiles or tile map, as it is ; tiles/set_32_14 ; load_tiles $BB8CF6, set 32
+FD210D      78  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD215B      32  tiles or tile map, as it is ; tiles/set_33_5 ; load_tiles $BB8CF6, set 33
+FD217B      32  tiles or tile map, as it is ; tiles/set_33_2 ; load_tiles $BB8CF6, set 33
+FD219B      32  tiles or tile map, as it is ; tiles/set_33_3 ; load_tiles $BB8CF6, set 33
+FD21BB      32  tiles or tile map, as it is ; tiles/set_33_4 ; load_tiles $BB8CF6, set 33
+FD21DB       2  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+FD21DD      30  open ; unknown/bank_FD ; 
+FD21FB      50  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD222D      32  tiles or tile map, as it is ; tiles/set_34_2 ; load_tiles $BB8CF6, set 34
+FD224D      79  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD229C      64  tiles or tile map, as it is ; tiles/set_36_4 ; load_tiles $BB8CF6, set 36
+FD22DC      36  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD2300      32  tiles or tile map, as it is ; tiles/set_37_4 ; load_tiles $BB8CF6, set 37
+FD2320     128  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD23A0      64  tiles or tile map, as it is ; tiles/set_39_2 ; load_tiles $BB8CF6, set 39
+FD23E0      64  tiles or tile map, as it is ; tiles/set_39_3 ; load_tiles $BB8CF6, set 39
+FD2420      64  tiles or tile map, as it is ; tiles/set_39_4 ; load_tiles $BB8CF6, set 39
+FD2460      64  tiles or tile map, as it is ; tiles/set_39_5 ; load_tiles $BB8CF6, set 39
+FD24A0      32  tiles or tile map, as it is ; tiles/set_39_1 ; load_tiles $BB8CF6, set 39
+FD24C0     251  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD25BB     160  tiles or tile map, as it is ; tiles/set_45_7 ; load_tiles $BB8CF6, set 45
+FD265B      57  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD2694      32  tiles or tile map, as it is ; tiles/set_46_7 ; load_tiles $BB8CF6, set 46
+FD26B4     666  list ; tiles/set_list ; load_tiles $BB8CF6: 7 bytes a block
+FD294E     114  table ; tables/registers ; load_registers $BB8CC4
+FD29C0    2113  list ; tables/registers ; load_registers $BB8CC4
+FD3201       4  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3205       6  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD320B       2  data read by the code ; read/items ; MixOwnPalette $BBCA6F (items)
+FD320D       2  open ; unknown/bank_FD ; 
+FD320F       8  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3217       4  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD321B       4  open ; unknown/bank_FD ; 
+FD321F      10  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3229       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD322B       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD322D      10  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3237       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3239       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD323B       6  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3241       2  not read: between bytes that are read ; read/engine ; colours of objects
+FD3243       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3247       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3249      16  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3259       2  not read: between bytes that are read ; read/engine ; colours of objects
+FD325B       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD325F       4  not read: between bytes that are read ; read/engine ; colours of objects
+FD3263       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3265      12  not read: between bytes that are read ; read/engine ; colours of objects
+FD3271       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3273       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3275       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3277       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3279       2  open ; unknown/bank_FD ; 
+FD327B      30  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3299       2  open ; unknown/bank_FD ; 
+FD329B       8  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32A3       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32A5      16  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32B5       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32B7       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32B9       2  open ; unknown/bank_FD ; 
+FD32BB       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32BD       2  not read: between bytes that are read ; read/engine ; colours of objects
+FD32BF       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32C3       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32C5       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32C7       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32C9       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32CB       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32CD       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32CF       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32D1       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32D3       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32D5       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32D7       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32D9       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32DB       4  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32DF       2  open ; unknown/bank_FD ; 
+FD32E1       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32E5       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32E7       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32E9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32EB       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32EF       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32F1       6  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32F7       4  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD32FB       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD32FF       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3301       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3303       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3305       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3307       2  data read by the code ; read/enemies ; PaletteBegins $B6F0C6 (enemies)
+FD3309       6  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD330F       2  not read: between bytes that are read ; read/engine ; colours of objects
+FD3311       6  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3317       4  open ; unknown/bank_FD ; 
+FD331B       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD331D       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD331F       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3321       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3323       2  not read: between bytes that are read ; read/engine ; colours of objects
+FD3325       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3329       4  data read by the code ; read/world ; LoadPalette2 $BB8DF4 (world)
+FD332D      12  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3339       2  not read: between bytes that are read ; read/engine ; colours of objects
+FD333B       8  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3343       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3345      28  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3361       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3363      38  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3389       2  not read: between bytes that are read ; read/engine ; colours of objects
+FD338B      34  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD33AD       4  data read by the code ; read/things ; MapFindColors $B2DF5D (things)
+FD33B1       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD33B3       4  data read by the code ; read/things ; MapFindColors $B2DF5D (things)
+FD33B7       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD33B9       2  data read by the code ; read/things ; MapFindColors $B2DF5D (things)
+FD33BB      32  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD33DB       2  data read by the code ; read/things ; HuntingSight $B2EE75 (things)
+FD33DD      14  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD33EB       2  data read by the code ; read/things ; MapFindColors $B2DF5D (things)
+FD33ED       6  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD33F3       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD33F5       4  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD33F9       6  not read: between bytes that are read ; read/engine ; colours of objects
+FD33FF       2  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3401       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+FD3403      16  colours of objects ; read/engine ; PaletteSource $BB9644 (engine)
+FD3413       8  open ; unknown/bank_FD ; 
+FD341B      90  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3475      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3493      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD34B1      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD34CF     120  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3547      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3565      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3583      60  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD35BF     720  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD388F      60  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD38CB      60  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3907      60  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3943      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3961      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD397F      90  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD39D9     120  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3A51     210  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3B23      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3B41     480  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3D21      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3D3F      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3D5D      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3D7B     270  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3E89      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3EA7     270  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD3FB5      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD3FD3     240  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD40C3      30  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD40E1     244  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD41D5     174  data read by the code ; read/world ; func_BB8E6E $BB8E6E (world)
+FD4283       4  data read by the code ; read/world ; func_BBBCBA $BBBCBA (world)
+FD4287      12  data read by the code ; read/world ; func_BB8EAB $BB8EAB (world)
+FD4293      94  open ; unknown/bank_FD ; 
+FD42F1      60  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD432D      30  open ; unknown/bank_FD ; 
+FD434B      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD4369      30  open ; unknown/bank_FD ; 
+FD4387     150  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD441D      30  open ; unknown/bank_FD ; 
+FD443B      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD4459      30  open ; unknown/bank_FD ; 
+FD4477     360  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD45DF      30  open ; unknown/bank_FD ; 
+FD45FD     150  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD4693      30  open ; unknown/bank_FD ; 
+FD46B1     390  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD4837       2  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD4839      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD4857      32  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD4877     270  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD4985      30  open ; unknown/bank_FD ; 
+FD49A3      60  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD49DF      30  open ; unknown/bank_FD ; 
+FD49FD     810  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD4D27      60  open ; unknown/bank_FD ; 
+FD4D63    1080  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD519B      30  open ; unknown/bank_FD ; 
+FD51B9     630  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD542F      30  data read by the code ; read/kernel ; CopyColourRow $80865A (kernel)
+FD544D      30  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD546B      30  open ; unknown/bank_FD ; 
+FD5489      60  colours ; read/kernel ; func_808799 $808799 (kernel)
+FD54C5      36  open ; unknown/bank_FD ; 
+FD54E9      12  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD54F5       2  not read: between bytes that are read ; read/world ; data read by the code
+FD54F7      42  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD5521       2  not read: between bytes that are read ; read/world ; data read by the code
+FD5523       4  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD5527       2  not read: between bytes that are read ; read/world ; data read by the code
+FD5529      10  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD5533       2  not read: between bytes that are read ; read/world ; data read by the code
+FD5535       8  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD553D       4  not read: between bytes that are read ; read/world ; data read by the code
+FD5541       8  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD5549       2  data read by the code ; read/scene ; SendWaterPalette $B4C6C9 (scene)
+FD554B       6  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD5551       4  not read: between bytes that are read ; read/world ; data read by the code
+FD5555      50  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD5587       8  not read: between bytes that are read ; read/world ; data read by the code
+FD558F      44  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD55BB       2  not read: between bytes that are read ; read/world ; data read by the code
+FD55BD      14  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD55CB       2  not read: between bytes that are read ; read/world ; data read by the code
+FD55CD      18  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD55DF       6  not read: between bytes that are read ; read/world ; data read by the code
+FD55E5      10  data read by the code ; read/world ; LoadPalette $BB8DE8 (world)
+FD55EF       2  open ; unknown/bank_FD ; 
+FD55F1    1552  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD5C01     256  open ; unknown/bank_FD ; 
+FD5D01     256  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD5E01     192  open ; unknown/bank_FD ; 
+FD5EC1    7776  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD7D21      32  open ; unknown/bank_FD ; 
+FD7D41    3072  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD8941     224  open ; unknown/bank_FD ; 
+FD8A21     224  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD8B01     224  open ; unknown/bank_FD ; 
+FD8BE1    1816  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD92F9     256  open ; unknown/bank_FD ; 
+FD93F9    2368  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FD9D39     256  open ; unknown/bank_FD ; 
+FD9E39    2304  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FDA739     256  open ; unknown/bank_FD ; 
+FDA839    1632  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FDAE99     672  open ; unknown/bank_FD ; 
+FDB139    4128  colours ; read/world ; LoadPaletteFrom $BB8DFE (world)
+FDC159     256  open ; unknown/bank_FD ; 
+FDC259     324  camera zones ; read/world ; SetUpCamera $B7D4B1 (world)
+FDC39D      92  open ; unknown/bank_FD ; 
+FDC3F9    8220  camera zones ; read/world ; SetUpCamera $B7D4B1 (world)
+FDE415    1024  tiles or tile map, as it is ; tiles/set_22_0 ; load_tiles $BB8CF6, set 22
+FDE815     247  open ; unknown/bank_FD ; 
+FDE90C      16  not read: zeros ; unknown/bank_FD ; 
+FDE91C      16  open ; unknown/bank_FD ; 
+FDE92C      16  not read: zeros ; unknown/bank_FD ; 
+FDE93C      16  open ; unknown/bank_FD ; 
+FDE94C      16  not read: zeros ; unknown/bank_FD ; 
+FDE95C     856  open ; unknown/bank_FD ; 
+FDECB4      16  not read: zeros ; unknown/bank_FD ; 
+FDECC4    1152  open ; unknown/bank_FD ; 
+FDF144      16  not read: zeros ; unknown/bank_FD ; 
+FDF154    3756  open ; unknown/bank_FD ; 

@@ -1,0 +1,58 @@
+# <hex address> <hex size> <name> ; meaning. Owner: scene. Addresses from 1C35 on are the map's; a screen may use them for something else
+0042 2 TextAt ; 24-bit pointer to the next tile
+0044 1 TextBank
+005A 1 NmiCount
+04E4 2 DmaAndHdma ; goes to $420B and $420C: channel 0 starts the sprites' DMA, the others are HDMA
+05C9 2 BearCoins ; (probably)
+05CB 2 BonusCoins ; 85 in all: 15 levels' worth of 4 and 25 more (probably)
+05CD 2 BirdsFound ; 15 in all (probably)
+05CF 2 DkCoins ; 41 in all (probably)
+05E3 2 ScreenNumber ; low byte: which screen * 2, high byte: which bear
+05E7 2 MapPlace ; place on it that the Kongs stand on, 0 = under way
+05E9 2 AreaPlace ; the place on the big map that this area is
+05EB 2 WholeMapPart ; 0..3: which vehicle (probably)
+05F1 2 MapKongX ; while a level is played: where they stood, eight bytes, then the path
+05FB 2 MapFlags
+05FD 2 MapFlags2
+05FF 2 OpenPlaces ; up to which number places of area 8 are open
+0603 2 Wheels ; high byte: how many are in the machine (probably)
+0605 2 Belongings ; what is carried from bear to bear, a bit for each
+0611 2 BoatFlags ; the workshop
+0613 2 BoothFlags
+0761 2 SetupProgram ; index into $B38012
+0763 2 HdmaProgram ; index into $B38044
+15E2 2 SceneTime
+15E4 2 SceneNow
+15E6 2 SceneWanted
+15E8 2 SceneStart
+15EA 2 SceneTask
+15EC 2 SceneLine
+1B77 2 BackX ; place of the layer that moves by itself
+1B79 2 BackY
+1C35 2 ScreenFlags
+1C39 2 ScreenWait ; frames until the next step, 0 = none comes
+1C3B 2 ScreenStep ; the next one, negative = none
+1C3D 2 Speaker ; the object that talks
+1C3F 2 AreaRecord ; $B4CFB9: +0 pictures, +2 registers, +4 palette, +6 places, +8 paths
+1C41 2 KongWasX
+1C45 2 MenuRight ; an object
+1C47 2 ButtonTime
+1C49 2 Choice
+1C4B 2 LastChoice
+1C4D 2 ChoiceTexts
+1C4F 2 BigLetterTiles
+1C55 2 PathBefore
+1C57 2 KongWasY
+1C59 2 PathTaken ; number of the path, bit 6: backwards
+1C5F 2 BearNumber
+1C61 2 ScreenRecord ; of this screen: table $B4F638 of 6 addresses, for a bear afterwards one of 16 bytes at $B4F6AA
+1C65 2 ShownPlace ; flags of the place the Kongs go to
+1C67 2 HiddenPath
+1C6F 2 CoinObject ; the object that shows how many coins there are
+1C73 2 ScreenTexts ; the screen's list of texts
+1C7F 2 ScreenSteps
+1C8B 2 ShakeStep
+1C8D 2 JustDone ; the place whose level has just been done
+1C95 2 Emerges ; land that comes out of the lake: step 1-6
+1D39 2 ErupTime
+A171 2 TextSlide ; negative: the lines are still that many away from their place

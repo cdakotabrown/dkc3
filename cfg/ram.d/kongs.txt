@@ -1,0 +1,135 @@
+# Memory of the Kongs: made from c/kong.h, where the same names are used
+007A 2 Companion ; object of the bird that flies with the Kongs (type $244), or 0
+007C 2 Mount ; object of the animal that is ridden, or 0
+007E 2 MountType ; its type, or 0; without Mount: the Kongs have been turned into it
+00A0 2 TileHere ; what the last look at the map found: at the place
+00A2 2 TileBelow ; and in the tile that gives the height (probably)
+00AC 2 SteepestSlope
+00CA 2 ShockTime ; frames that the Kong flashes
+00F8 2 DeepWater ; not 0: slower (docs/objects.md)
+04AA 2 PushX ; speeds of the picture ahead of the Kong (probably)
+04AE 2 PushY
+04DE 2 ActionSet ; set of button actions * 2
+04E0 2 ActionHeld ; copies of the pad for the actions; they may take buttons away
+04E2 2 ActionNew
+04FF 2 OtherKongData
+0501 2 Kong1Object ; blocks of Kong 1 and Kong 2
+0503 2 Kong2Object
+0507 2 Current ; speed of a current, added to the Kong's
+050F 2 WaterY ; height of the water, negative = none
+0517 2 SpeedOfWater
+0519 2 RopeLeft ; where a rope's tile begins and ends, relative to it
+051B 2 RopeRight
+05B5 2 KongInFront ; 0 = Kong 1 is the active one, 1 = Kong 2
+05D5 2 Lives
+05D7 2 FoundLetters ; bits
+075C 2 LevelKind ; 2 = a bonus level
+1480 2 KongAnimation_1 ; Kong 1, KD_ in c/kong.h
+1482 2 KongPressed_1 ; Kong 1, KD_ in c/kong.h
+1484 2 KongHeld_1 ; Kong 1, KD_ in c/kong.h
+1486 2 KongDataFlags_1 ; Kong 1, KD_ in c/kong.h
+1488 2 KongGravity_1 ; Kong 1, KD_ in c/kong.h
+148A 2 KongFallMax_1 ; Kong 1, KD_ in c/kong.h
+148E 2 KongRollSpeed_1 ; Kong 1, KD_ in c/kong.h
+1490 2 KongRollStart_1 ; Kong 1, KD_ in c/kong.h
+1492 2 KongJumpStart_1 ; Kong 1, KD_ in c/kong.h
+1494 2 KongBlink_1 ; Kong 1, KD_ in c/kong.h
+1496 2 KongProtected_1 ; Kong 1, KD_ in c/kong.h
+1498 2 KongYBefore_1 ; Kong 1, KD_ in c/kong.h
+149A 2 KongYPressed_1 ; Kong 1, KD_ in c/kong.h
+149C 2 KongYPressed2_1 ; Kong 1, KD_ in c/kong.h
+149E 2 KongYReleased_1 ; Kong 1, KD_ in c/kong.h
+14A0 2 KongYReleased2_1 ; Kong 1, KD_ in c/kong.h
+14A2 2 KongBPressed_1 ; Kong 1, KD_ in c/kong.h
+14A4 2 KongXPressed_1 ; Kong 1, KD_ in c/kong.h
+14A6 2 KongRollTime_1 ; Kong 1, KD_ in c/kong.h
+14A8 6 KongHandle0_1 ; Kong 1, KD_ in c/kong.h
+14AE 6 KongHandle1_1 ; Kong 1, KD_ in c/kong.h
+14D2 2 KongAnimation_2 ; Kong 2, KD_ in c/kong.h
+14D4 2 KongPressed_2 ; Kong 2, KD_ in c/kong.h
+14D6 2 KongHeld_2 ; Kong 2, KD_ in c/kong.h
+14D8 2 KongDataFlags_2 ; Kong 2, KD_ in c/kong.h
+14DA 2 KongGravity_2 ; Kong 2, KD_ in c/kong.h
+14DC 2 KongFallMax_2 ; Kong 2, KD_ in c/kong.h
+14E0 2 KongRollSpeed_2 ; Kong 2, KD_ in c/kong.h
+14E2 2 KongRollStart_2 ; Kong 2, KD_ in c/kong.h
+14E4 2 KongJumpStart_2 ; Kong 2, KD_ in c/kong.h
+14E6 2 KongBlink_2 ; Kong 2, KD_ in c/kong.h
+14E8 2 KongProtected_2 ; Kong 2, KD_ in c/kong.h
+14EA 2 KongYBefore_2 ; Kong 2, KD_ in c/kong.h
+14EC 2 KongYPressed_2 ; Kong 2, KD_ in c/kong.h
+14EE 2 KongYPressed2_2 ; Kong 2, KD_ in c/kong.h
+14F0 2 KongYReleased_2 ; Kong 2, KD_ in c/kong.h
+14F2 2 KongYReleased2_2 ; Kong 2, KD_ in c/kong.h
+14F4 2 KongBPressed_2 ; Kong 2, KD_ in c/kong.h
+14F6 2 KongXPressed_2 ; Kong 2, KD_ in c/kong.h
+14F8 2 KongRollTime_2 ; Kong 2, KD_ in c/kong.h
+14FA 6 KongHandle0_2 ; Kong 2, KD_ in c/kong.h
+1500 6 KongHandle1_2 ; Kong 2, KD_ in c/kong.h
+17C6 2 Request ; 0 = none
+17C8 2 RequestObject ; who filed it
+17CA C RequestArg0 ; six words for the request
+186B 2 Carried ; object in the hands; the other Kong when it sits on the shoulders; 0
+186D 2 CarryX ; its place relative to the Kong's, mirrored when that looks left
+186F 2 CarryY
+1871 2 CarryOrder ; its drawing order relative to the Kong's
+1873 2 CarriedOrder ; what the object had before it was picked up
+1875 2 CarriedCollides
+1877 2 CarryFlags
+1879 2 SuckTarget ; object that the elephant draws near
+187B 2 SuckTime ; frames it has stood still with Y held
+187D 2 CameraGroundY ; where the Kong stood last, for the camera (probably)
+187F 2 MountGroundY
+1881 2 CarriedGroundY
+1883 2 LastGroundY
+1885 2 RiderX ; where the Kong that steers sits on the animal, from the table $B88783;
+1887 2 PartnerX ; where the partner sits, relative to that Kong
+1889 2 RiderY
+188B 2 PartnerY
+188D 2 MountX ; begins as RiderX, RiderY; the animations change it (probably)
+188F 2 MountY
+1891 2 SprayPower
+1893 2 ShotTime ; FrameCount of the spider's last shot
+1895 2 WebTime
+1897 2 ShotsOut ; the spider's shots that are out
+1899 2 MountWait ; frames in which no animal can be mounted
+189B 2 MountIcon
+189D 2 StateBeforeWait
+18B1 2 LevelHook ; routine that the level wants called for each Kong at the end of its turn; bank in $18B3
+18B5 2 LevelHookArg
+18D3 1 LivesShown ; what the display of the lives still has to add (probably)
+18D4 1 LivesLost ; to take away
+18D5 2 LivesTime ; and how long it is seen
+1917 2 TrailLastX
+191B 2 TrailAnimation ; what the present step of the trail says
+191D 2 TrailFacing
+191F 2 GlideX ; glide_to(): added to the goal
+1921 2 GlideY
+1923 2 TrailHead
+1925 2 TrailTail
+1927 2 TrailFlags ; 0001 go on in any case, 0002 the same and two steps, 0004 turn round, 0008 stop
+1929 2 GlideStep ; also a time
+192B 2 GlideSteps
+192D 2 GlideFromX
+192F 2 GlideFromY
+1931 2 SavedX ; places to go to: the hurt Kong's, or the active one's for the change of places
+1933 2 SavedX2
+1935 2 SavedY
+1937 2 SavedY2
+1939 2 SavedXSpeed
+193B 2 ScriptNumber ; the walk scripts, c/kong_script.c
+193D 2 ScriptPos
+193F 2 ScriptTime
+1941 2 ScriptGoalX
+1943 2 ScriptFromX
+1945 2 ScriptUntilLanded
+1955 2 GrabWait ; frames in which nothing is grabbed
+1957 2 KongFlags ; 0001 cry of protest asked for, 0002/0004 webs, 2000 has stomped, 4000 in an updraft
+195B 2 LeaveReason
+195D 2 LeaveHasPlace
+195F 2 LeaveX
+1961 2 LeaveY
+196D 2 CameraX
+1973 2 CameraY
+1B55 2 CollidesInBarrel
+1B63 2 KongsVehicle ; the vehicle (type $220, "the ride" in c/things_ride.c) once all Kongs have got in, else 0

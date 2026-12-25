@@ -1,0 +1,54 @@
+# The whole ROM by kind. Written by tools/assets_map.py from 745 watched plays.
+code and its tables                                    240512    5.73 %
+    code                                               141758
+    code, never seen running                            93588
+    table of routines                                    5166
+data that is accounted for                            3780839   90.14 %
+    picture: tiles                                    1562828
+    packed tiles                                       936752
+    sound: sample                                      234368
+    packed pictures                                    160456
+    packed map of blocks                               132777
+    sent to VRAM as it is: tiles or tile map           101491
+    packed blocks of tiles                              92158
+    picture: head and places                            74608
+    sound: song                                         67559
+    packed text                                         60998
+    tiles or tile map, as it is                         57720
+    data read by the code                               39367
+    spawn scripts                                       35455
+    packed tile map                                     34989
+    things of the levels                                32770
+    colours                                             32276
+    animation scripts                                   28490
+    table                                               28334
+    bananas                                              9700
+    camera zones                                         8600
+    what is solid in the blocks                          8008
+    sound: effects                                       7994
+    list                                                 7156
+    sound: what an upload reads behind its block         5784
+    HDMA table                                           5228
+    level: header                                        4482
+    sound: program                                       3326
+    tree of characters                                   2471
+    hit boxes                                            2464
+    types of objects                                      825
+    colours of objects                                    683
+    level: shared header                                  506
+    sound: loader                                         136
+    cartridge header and vectors                           80
+unused space, as far as can be told                     87159    2.08 %
+    not read: zeros                                                  5527
+    not read: filled with $FF                                        6365
+    not read: filled with one other value                           10652
+    not read: the same bytes as DKC2's ROM has at the same place    52879
+    not read: bytes that DKC2's ROM has at another place            11736
+not identified                                          85794    2.05 %
+    not read: between bytes that are read                5857
+    open                                                79937
+all                                                   4194304
+of the 3953792 bytes that are not code, 3780839 are accounted for as data: 95.63 %; 87159 are unused space: 2.20 %; 85794 are not identified: 2.17 %
+# bytes two readers claim: 4160
+# code read as data: 863
+# known by a reader, never read in a play: 337778

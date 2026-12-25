@@ -1,0 +1,66 @@
+# What lies in bank $ED of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+ED0000     136  sound: loader ; sound/loader ; init_sound $B28000
+ED0088    3326  sound: program ; sound/program ; init_sound $B28000
+ED0D86     432  table ; sound/song_list ; load_song $B28003: data, samples, effects
+ED0F36      46  list ; sound/common_samples ; init_sound $B28000
+ED0F64     106  sound: song ; sound/song_00 ; load_song $B28003, song 0
+ED0FCE       2  list ; sound/song_samples ; load_song $B28003, song 0
+ED0FD0    2861  sound: song ; sound/song_01 ; load_song $B28003, song 1
+ED1AFD      56  list ; sound/song_samples ; load_song $B28003, song 1
+ED1B35    1048  sound: song ; sound/song_34 ; load_song $B28003, song 34
+ED1F4D      28  list ; sound/song_samples ; load_song $B28003, song 34
+ED1F69      56  list ; sound/song_samples ; load_song $B28003, song 2
+ED1FA1    1074  sound: song ; sound/song_04 ; load_song $B28003, song 4
+ED23D3      34  list ; sound/song_samples ; load_song $B28003, song 4
+ED23F5    1786  sound: song ; sound/song_05 ; load_song $B28003, song 5
+ED2AEF      74  list ; sound/song_samples ; load_song $B28003, song 5
+ED2B39    3124  sound: song ; sound/song_06 ; load_song $B28003, song 6
+ED376D      60  list ; sound/song_samples ; load_song $B28003, song 6
+ED37A9    2746  sound: song ; sound/song_07 ; load_song $B28003, song 7
+ED4263      66  list ; sound/song_samples ; load_song $B28003, song 7
+ED42A5    2492  sound: song ; sound/song_08 ; load_song $B28003, song 8
+ED4C61      54  list ; sound/song_samples ; load_song $B28003, song 8
+ED4C97    3053  sound: song ; sound/song_09 ; load_song $B28003, song 9
+ED5884      48  list ; sound/song_samples ; load_song $B28003, song 9
+ED58B4    2756  sound: song ; sound/song_10 ; load_song $B28003, song 10
+ED6378      98  list ; sound/song_samples ; load_song $B28003, song 10
+ED63DA    1895  sound: song ; sound/song_11 ; load_song $B28003, song 11
+ED6B41      60  list ; sound/song_samples ; load_song $B28003, song 11
+ED6B7D    2444  sound: song ; sound/song_12 ; load_song $B28003, song 12
+ED7509      44  list ; sound/song_samples ; load_song $B28003, song 12
+ED7535    2161  sound: song ; sound/song_13 ; load_song $B28003, song 13
+ED7DA6      44  list ; sound/song_samples ; load_song $B28003, song 13
+ED7DD2    2959  sound: song ; sound/song_14 ; load_song $B28003, song 14
+ED8961      54  list ; sound/song_samples ; load_song $B28003, song 14
+ED8997    2669  sound: song ; sound/song_15 ; load_song $B28003, song 15
+ED9404      56  list ; sound/song_samples ; load_song $B28003, song 15
+ED943C    3323  sound: song ; sound/song_16 ; load_song $B28003, song 16
+EDA137      62  list ; sound/song_samples ; load_song $B28003, song 16
+EDA175    1321  sound: song ; sound/song_17 ; load_song $B28003, song 17
+EDA69E      30  list ; sound/song_samples ; load_song $B28003, song 17
+EDA6BC     870  sound: song ; sound/song_18 ; load_song $B28003, song 18
+EDAA22      28  list ; sound/song_samples ; load_song $B28003, song 18
+EDAA3E    1200  sound: song ; sound/song_19 ; load_song $B28003, song 19
+EDAEEE      42  list ; sound/song_samples ; load_song $B28003, song 19
+EDAF18     222  sound: song ; sound/song_20 ; load_song $B28003, song 20
+EDAFF6      10  list ; sound/song_samples ; load_song $B28003, song 20
+EDB000     996  sound: song ; sound/song_21 ; load_song $B28003, song 21
+EDB3E4      38  list ; sound/song_samples ; load_song $B28003, song 21
+EDB40A    1399  sound: song ; sound/song_22 ; load_song $B28003, song 22
+EDB981      30  list ; sound/song_samples ; load_song $B28003, song 22
+EDB99F    1822  sound: song ; sound/song_23 ; load_song $B28003, song 23
+EDC0BD      50  list ; sound/song_samples ; load_song $B28003, song 23
+EDC0EF    2048  sound: song ; sound/song_24 ; load_song $B28003, song 24
+EDC8EF      36  list ; sound/song_samples ; load_song $B28003, song 24
+EDC913    2654  sound: song ; sound/song_25 ; load_song $B28003, song 25
+EDD371      62  list ; sound/song_samples ; load_song $B28003, song 25
+EDD3AF    1876  sound: song ; sound/song_26 ; load_song $B28003, song 26
+EDDB03      46  list ; sound/song_samples ; load_song $B28003, song 26
+EDDB31    1687  sound: song ; sound/song_27 ; load_song $B28003, song 27
+EDE1C8      30  list ; sound/song_samples ; load_song $B28003, song 27
+EDE1E6    3122  sound: song ; sound/song_28 ; load_song $B28003, song 28
+EDEE18      42  list ; sound/song_samples ; load_song $B28003, song 28
+EDEE42    2903  sound: song ; sound/song_29 ; load_song $B28003, song 29
+EDF999      52  list ; sound/song_samples ; load_song $B28003, song 29
+EDF9CD    2403  sound: song ; sound/song_30 ; load_song $B28003, song 30

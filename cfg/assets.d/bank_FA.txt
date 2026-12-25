@@ -1,0 +1,213 @@
+# What lies in bank $FA of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+FA0000    2134  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 19
+FA0856    1972  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 18
+FA100A    1876  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 17
+FA175E    1426  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 16
+FA1CF0     474  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 15
+FA1ECA    1262  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 14
+FA23B8    1666  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 13
+FA2A3A     806  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 12
+FA2D60     684  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 11
+FA300C     996  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 10
+FA33F0     562  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 9
+FA3622     860  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 8
+FA397E     508  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 7
+FA3B7A     700  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 6
+FA3E36     512  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 5
+FA4036     958  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 4
+FA43F4     884  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 3
+FA4768    1244  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 2
+FA4C44     996  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 1
+FA5028     872  packed text ; texts/language_0 ; unpack_texts $B79D35, language 0 group 20
+FA5390       3  not read: between bytes that are read ; texts/language_0 ; packed text
+FA5393    2038  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 19
+FA5B89    1760  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 18
+FA6269    1766  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 17
+FA694F    1266  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 16
+FA6E41     494  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 15
+FA702F    1240  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 14
+FA7507    1486  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 13
+FA7AD5     648  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 12
+FA7D5D     664  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 11
+FA7FF5     944  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 10
+FA83A5     552  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 9
+FA85CD     860  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 8
+FA8929     442  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 7
+FA8AE3     656  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 6
+FA8D73     508  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 5
+FA8F6F     934  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 4
+FA9315     812  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 3
+FA9641    1072  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 2
+FA9A71    1010  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 1
+FA9E63     848  packed text ; texts/language_1 ; unpack_texts $B79D35, language 1 group 20
+FAA1B3       3  not read: between bytes that are read ; texts/language_1 ; packed text
+FAA1B6    1908  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 19
+FAA92A       6  open ; unknown/bank_FA ; 
+FAA930      27  not read: zeros ; unknown/bank_FA ; 
+FAA94B       5  open ; unknown/bank_FA ; 
+FAA950      25  not read: zeros ; unknown/bank_FA ; 
+FAA969       7  open ; unknown/bank_FA ; 
+FAA970      25  not read: zeros ; unknown/bank_FA ; 
+FAA989       7  open ; unknown/bank_FA ; 
+FAA990      27  not read: zeros ; unknown/bank_FA ; 
+FAA9AB       5  open ; unknown/bank_FA ; 
+FAA9B0      27  not read: zeros ; unknown/bank_FA ; 
+FAA9CB       5  open ; unknown/bank_FA ; 
+FAA9D0      25  not read: zeros ; unknown/bank_FA ; 
+FAA9E9       7  open ; unknown/bank_FA ; 
+FAA9F0      16  not read: zeros ; unknown/bank_FA ; 
+FAAA00      16  open ; unknown/bank_FA ; 
+FAAA10      16  not read: zeros ; unknown/bank_FA ; 
+FAAA20      16  open ; unknown/bank_FA ; 
+FAAA30      16  not read: zeros ; unknown/bank_FA ; 
+FAAA40      16  open ; unknown/bank_FA ; 
+FAAA50      16  not read: zeros ; unknown/bank_FA ; 
+FAAA60       8  open ; unknown/bank_FA ; 
+FAAA68    1806  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 18
+FAB176      15  not read: zeros ; unknown/bank_FA ; 
+FAB185      11  open ; unknown/bank_FA ; 
+FAB190      21  not read: zeros ; unknown/bank_FA ; 
+FAB1A5      11  open ; unknown/bank_FA ; 
+FAB1B0      21  not read: zeros ; unknown/bank_FA ; 
+FAB1C5      11  open ; unknown/bank_FA ; 
+FAB1D0      21  not read: zeros ; unknown/bank_FA ; 
+FAB1E5      11  open ; unknown/bank_FA ; 
+FAB1F0      16  not read: zeros ; unknown/bank_FA ; 
+FAB200      16  open ; unknown/bank_FA ; 
+FAB210      16  not read: zeros ; unknown/bank_FA ; 
+FAB220      16  open ; unknown/bank_FA ; 
+FAB230      16  not read: zeros ; unknown/bank_FA ; 
+FAB240      16  open ; unknown/bank_FA ; 
+FAB250      16  not read: zeros ; unknown/bank_FA ; 
+FAB260      16  open ; unknown/bank_FA ; 
+FAB270      16  not read: zeros ; unknown/bank_FA ; 
+FAB280      16  open ; unknown/bank_FA ; 
+FAB290      16  not read: zeros ; unknown/bank_FA ; 
+FAB2A0      16  open ; unknown/bank_FA ; 
+FAB2B0       4  not read: zeros ; unknown/bank_FA ; 
+FAB2B4    1638  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 17
+FAB91A      11  not read: zeros ; unknown/bank_FA ; 
+FAB925      11  open ; unknown/bank_FA ; 
+FAB930      25  not read: zeros ; unknown/bank_FA ; 
+FAB949       7  open ; unknown/bank_FA ; 
+FAB950      25  not read: zeros ; unknown/bank_FA ; 
+FAB969       7  open ; unknown/bank_FA ; 
+FAB970      25  not read: zeros ; unknown/bank_FA ; 
+FAB989       7  open ; unknown/bank_FA ; 
+FAB990      25  not read: zeros ; unknown/bank_FA ; 
+FAB9A9       7  open ; unknown/bank_FA ; 
+FAB9B0      25  not read: zeros ; unknown/bank_FA ; 
+FAB9C9       7  open ; unknown/bank_FA ; 
+FAB9D0      25  not read: zeros ; unknown/bank_FA ; 
+FAB9E9       7  open ; unknown/bank_FA ; 
+FAB9F0      17  not read: zeros ; unknown/bank_FA ; 
+FABA01      15  open ; unknown/bank_FA ; 
+FABA10      17  not read: zeros ; unknown/bank_FA ; 
+FABA21      15  open ; unknown/bank_FA ; 
+FABA30      16  not read: zeros ; unknown/bank_FA ; 
+FABA40      10  open ; unknown/bank_FA ; 
+FABA4A    1244  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 16
+FABF26      10  open ; unknown/bank_FA ; 
+FABF30      16  not read: zeros ; unknown/bank_FA ; 
+FABF40      16  open ; unknown/bank_FA ; 
+FABF50      16  not read: zeros ; unknown/bank_FA ; 
+FABF60      16  open ; unknown/bank_FA ; 
+FABF70      16  not read: zeros ; unknown/bank_FA ; 
+FABF80      16  open ; unknown/bank_FA ; 
+FABF90      17  not read: zeros ; unknown/bank_FA ; 
+FABFA1      11  open ; unknown/bank_FA ; 
+FABFAC      20  not read: zeros ; unknown/bank_FA ; 
+FABFC0      16  open ; unknown/bank_FA ; 
+FABFD0      16  not read: zeros ; unknown/bank_FA ; 
+FABFE0       2  open ; unknown/bank_FA ; 
+FABFE2     314  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 15
+FAC11C       9  not read: zeros ; unknown/bank_FA ; 
+FAC125      11  open ; unknown/bank_FA ; 
+FAC130      21  not read: zeros ; unknown/bank_FA ; 
+FAC145      11  open ; unknown/bank_FA ; 
+FAC150      21  not read: zeros ; unknown/bank_FA ; 
+FAC165      11  open ; unknown/bank_FA ; 
+FAC170      21  not read: zeros ; unknown/bank_FA ; 
+FAC185      11  open ; unknown/bank_FA ; 
+FAC190      21  not read: zeros ; unknown/bank_FA ; 
+FAC1A5      11  open ; unknown/bank_FA ; 
+FAC1B0      21  not read: zeros ; unknown/bank_FA ; 
+FAC1C5      11  open ; unknown/bank_FA ; 
+FAC1D0      21  not read: zeros ; unknown/bank_FA ; 
+FAC1E5      11  open ; unknown/bank_FA ; 
+FAC1F0       4  not read: zeros ; unknown/bank_FA ; 
+FAC1F4     700  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 14
+FAC4B0      21  not read: zeros ; unknown/bank_FA ; 
+FAC4C5      11  open ; unknown/bank_FA ; 
+FAC4D0      21  not read: zeros ; unknown/bank_FA ; 
+FAC4E5      11  open ; unknown/bank_FA ; 
+FAC4F0      21  not read: zeros ; unknown/bank_FA ; 
+FAC505      11  open ; unknown/bank_FA ; 
+FAC510      23  not read: zeros ; unknown/bank_FA ; 
+FAC527       9  open ; unknown/bank_FA ; 
+FAC530      21  not read: zeros ; unknown/bank_FA ; 
+FAC545      11  open ; unknown/bank_FA ; 
+FAC550      21  not read: zeros ; unknown/bank_FA ; 
+FAC565      11  open ; unknown/bank_FA ; 
+FAC570      21  not read: zeros ; unknown/bank_FA ; 
+FAC585      11  open ; unknown/bank_FA ; 
+FAC590      21  not read: zeros ; unknown/bank_FA ; 
+FAC5A5      11  open ; unknown/bank_FA ; 
+FAC5B0      21  not read: zeros ; unknown/bank_FA ; 
+FAC5C5      11  open ; unknown/bank_FA ; 
+FAC5D0      21  not read: zeros ; unknown/bank_FA ; 
+FAC5E5      11  open ; unknown/bank_FA ; 
+FAC5F0      16  not read: zeros ; unknown/bank_FA ; 
+FAC600      16  open ; unknown/bank_FA ; 
+FAC610      16  not read: zeros ; unknown/bank_FA ; 
+FAC620      16  open ; unknown/bank_FA ; 
+FAC630      16  not read: zeros ; unknown/bank_FA ; 
+FAC640      16  open ; unknown/bank_FA ; 
+FAC650      16  not read: zeros ; unknown/bank_FA ; 
+FAC660      16  open ; unknown/bank_FA ; 
+FAC670      16  not read: zeros ; unknown/bank_FA ; 
+FAC680      16  open ; unknown/bank_FA ; 
+FAC690      16  not read: zeros ; unknown/bank_FA ; 
+FAC6A0      12  open ; unknown/bank_FA ; 
+FAC6AC    1464  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 13
+FACC64       3  not read: zeros ; unknown/bank_FA ; 
+FACC67       9  open ; unknown/bank_FA ; 
+FACC70      21  not read: zeros ; unknown/bank_FA ; 
+FACC85      11  open ; unknown/bank_FA ; 
+FACC90      21  not read: zeros ; unknown/bank_FA ; 
+FACCA5      11  open ; unknown/bank_FA ; 
+FACCB0      23  not read: zeros ; unknown/bank_FA ; 
+FACCC7       9  open ; unknown/bank_FA ; 
+FACCD0      23  not read: zeros ; unknown/bank_FA ; 
+FACCE7       9  open ; unknown/bank_FA ; 
+FACCF0      23  not read: zeros ; unknown/bank_FA ; 
+FACD07       9  open ; unknown/bank_FA ; 
+FACD10      21  not read: zeros ; unknown/bank_FA ; 
+FACD25      11  open ; unknown/bank_FA ; 
+FACD30     722  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 12
+FAD002      94  open ; unknown/bank_FA ; 
+FAD060     680  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 11
+FAD308      40  open ; unknown/bank_FA ; 
+FAD330    1040  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 10
+FAD740       6  not read: between bytes that are read ; texts/language_2 ; packed text
+FAD746     594  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 9
+FAD998     808  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 8
+FADCC0      32  open ; unknown/bank_FA ; 
+FADCE0     512  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 7
+FADEE0       8  not read: between bytes that are read ; texts/language_2 ; packed text
+FADEE8     658  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 6
+FAE17A      18  open ; unknown/bank_FA ; 
+FAE18C     544  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 5
+FAE3AC      10  not read: between bytes that are read ; texts/language_2 ; packed text
+FAE3B6     968  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 4
+FAE77E      18  open ; unknown/bank_FA ; 
+FAE790     914  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 3
+FAEB22    1256  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 2
+FAF00A      48  open ; unknown/bank_FA ; 
+FAF03A     974  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 1
+FAF408      40  open ; unknown/bank_FA ; 
+FAF430     862  packed text ; texts/language_2 ; unpack_texts $B79D35, language 2 group 20
+FAF78E    1392  open ; unknown/bank_FA ; 
+FAFCFE      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FA ; 
+FAFD16     746  open ; unknown/bank_FA ; 

@@ -1,0 +1,114 @@
+# What lies in bank $EC of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+EC3825    1677  packed tiles ; tiles/set_20_5 ; load_tiles $BB8CF6, set 20
+EC3EB2    1642  packed tiles ; tiles/set_20_4 ; load_tiles $BB8CF6, set 20
+EC451C     576  tiles or tile map, as it is ; tiles/set_28_3 ; load_tiles $BB8CF6, set 28
+EC475C    2208  tiles or tile map, as it is ; tiles/set_28_2 ; load_tiles $BB8CF6, set 28
+EC4FFC    1904  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+EC576C    8032  tiles or tile map, as it is ; tiles/set_05_3 ; load_tiles $BB8CF6, set 5
+EC76CC    1536  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+EC7CCC      64  tiles or tile map, as it is ; tiles/set_20_6 ; load_tiles $BB8CF6, set 20
+EC7D0C      64  tiles or tile map, as it is ; tiles/set_20_3 ; load_tiles $BB8CF6, set 20
+EC7D4C     180  packed tile map ; tiles/set_62_0 ; load_tiles $BB8CF6, set 62
+EC7E00    2744  packed tiles ; tiles/set_62_1 ; load_tiles $BB8CF6, set 62
+AC88B8     192  data read by the code ; read/scene ; MakeArea7 $B4C263 (scene)
+AC8978    4608  sent to VRAM as it is: tiles or tile map ; read/scene ; UploadArea7 $B4C81A (scene)
+AC9B78     186  packed tile map ; tiles/set_63_0 ; load_tiles $BB8CF6, set 63
+AC9C32    2414  packed tiles ; tiles/set_63_1 ; load_tiles $BB8CF6, set 63
+ACA5A0       9  not read: between bytes that are read ; tiles/set_63_1 ; packed tiles
+ACA5A9     231  packed tiles ; tiles/set_15_3 ; load_tiles $BB8CF6, set 15
+ACA690     279  packed tiles ; tiles/set_16_3 ; load_tiles $BB8CF6, set 16
+ACA7A7     244  packed tiles ; tiles/set_17_3 ; load_tiles $BB8CF6, set 17
+ACA89B     168  open ; unknown/bank_EC ; 
+ACA943     720  not read: bytes that DKC2's ROM has at another place ; unknown/bank_EC ; 
+ACAC13     417  open ; unknown/bank_EC ; 
+ACADB4     588  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_EC ; 
+ACB000       3  code, never seen running ; code/bank_AC ; build/disasm.json
+ACB003       4  table of routines ; code/tables ; build/disasm.json
+ACB007     108  code, never seen running ; code/bank_AC ; build/disasm.json
+ACB073      46  data read by the code ; read/things ; MapColorsGoRound $ACB000 (things)
+ACB0A1       3  code, never seen running ; code/bank_AC ; build/disasm.json
+ACB0A4       8  table of routines ; code/tables ; build/disasm.json
+ACB0AC     136  code, never seen running ; code/bank_AC ; build/disasm.json
+ACB134       3  code ; code/bank_AC ; build/disasm.json
+ACB137       6  table of routines ; code/tables ; build/disasm.json
+ACB13D     149  code ; code/bank_AC ; build/disasm.json
+ACB1D2      31  code, never seen running ; code/bank_AC ; build/disasm.json
+ACB1F1     126  code ; code/bank_AC ; build/disasm.json
+ACB26F      22  data read by the code ; read/things ; SitOnBoss $ACB1F2 (things)
+ACB285      24  code, never seen running ; code/bank_AC ; build/disasm.json
+ACB29D    2520  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_EC ; 
+ACBC75       4  open ; unknown/bank_EC ; 
+ACBC79     172  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_EC ; 
+ACBD25       2  open ; unknown/bank_EC ; 
+ACBD27     729  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_EC ; 
+ACC000       3  open ; unknown/bank_EC ; 
+ACC003    4093  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_EC ; 
+ACD000     326  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACD146      92  open ; unknown/bank_EC ; 
+ACD1A2    8340  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF236       2  not read: between bytes that are read ; read/world ; bananas
+ACF238      56  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF270       4  not read: between bytes that are read ; read/world ; bananas
+ACF274      14  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF282       2  not read: between bytes that are read ; read/world ; bananas
+ACF284      12  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF290       4  not read: between bytes that are read ; read/world ; bananas
+ACF294       2  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF296       2  not read: between bytes that are read ; read/world ; bananas
+ACF298       6  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF29E       2  not read: between bytes that are read ; read/world ; bananas
+ACF2A0       6  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF2A6       2  not read: between bytes that are read ; read/world ; bananas
+ACF2A8      12  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF2B4       4  not read: between bytes that are read ; read/world ; bananas
+ACF2B8      22  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF2CE       4  not read: between bytes that are read ; read/world ; bananas
+ACF2D2       4  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF2D6       4  not read: between bytes that are read ; read/world ; bananas
+ACF2DA       4  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF2DE       2  not read: between bytes that are read ; read/world ; bananas
+ACF2E0      18  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF2F2       2  not read: between bytes that are read ; read/world ; bananas
+ACF2F4      22  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF30A       2  not read: between bytes that are read ; read/world ; bananas
+ACF30C       4  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF310       2  not read: between bytes that are read ; read/world ; bananas
+ACF312       2  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF314       6  not read: between bytes that are read ; read/world ; bananas
+ACF31A       4  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF31E       5  not read: between bytes that are read ; read/world ; bananas
+ACF323     101  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF388      10  not read: between bytes that are read ; read/world ; bananas
+ACF392      34  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF3B4       6  not read: between bytes that are read ; read/world ; bananas
+ACF3BA      48  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF3EA      19  open ; unknown/bank_EC ; 
+ACF3FD       4  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF401       8  not read: between bytes that are read ; read/world ; bananas
+ACF409      12  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF415       6  not read: between bytes that are read ; read/world ; bananas
+ACF41B      24  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF433       8  not read: between bytes that are read ; read/world ; bananas
+ACF43B      61  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF478      31  open ; unknown/bank_EC ; 
+ACF497      82  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF4E9      18  open ; unknown/bank_EC ; 
+ACF4FB      27  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF516      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_EC ; 
+ACF52E       5  open ; unknown/bank_EC ; 
+ACF533      31  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF552      18  open ; unknown/bank_EC ; 
+ACF564      93  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF5C1      21  open ; unknown/bank_EC ; 
+ACF5D6     177  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF687      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_EC ; 
+ACF69F       2  open ; unknown/bank_EC ; 
+ACF6A1      11  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF6AC      15  not read: between bytes that are read ; read/world ; bananas
+ACF6BB      18  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF6CD      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_EC ; 
+ACF715      35  open ; unknown/bank_EC ; 
+ACF738      55  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+ACF76F      16  open ; unknown/bank_EC ; 
+ACF77F    2177  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_EC ; 

@@ -1,0 +1,609 @@
+# What lies in bank $F3 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+F30000     512  packed tile map ; tiles/set_64_1 ; load_tiles $BB8CF6, set 64
+F30200    5062  packed tiles ; tiles/set_64_0 ; load_tiles $BB8CF6, set 64
+F315C6     298  packed tile map ; packed/F315C6 ; the call at $B289C5
+F316F0    1096  packed tiles ; tiles/set_64_2 ; load_tiles $BB8CF6, set 64
+F31B38     693  packed tile map ; tiles/set_55_6 ; load_tiles $BB8CF6, set 55
+F31DED   10781  packed tiles ; tiles/set_55_7 ; load_tiles $BB8CF6, set 55
+F3480A    1047  packed tile map ; tiles/set_56_1 ; load_tiles $BB8CF6, set 56
+F34C21     908  packed tiles ; tiles/set_57_1 ; load_tiles $BB8CF6, set 57
+F34FAD    3702  packed tiles ; tiles/set_56_2 ; load_tiles $BB8CF6, set 56
+F35E23     512  tiles or tile map, as it is ; tiles/set_35_4 ; load_tiles $BB8CF6, set 35
+F36023      16  data read by the code ; read/scene ; UploadArea5 $B4C7D2 (scene)
+F36033    5632  sent to VRAM as it is: tiles or tile map ; read/scene ; UploadArea5 $B4C7D2 (scene)
+F37633       5  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37638      16  not read: zeros ; unknown/bank_F3 ; 
+F37648      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37657      17  not read: zeros ; unknown/bank_F3 ; 
+F37668      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37677      18  not read: zeros ; unknown/bank_F3 ; 
+F37689      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37698      18  not read: zeros ; unknown/bank_F3 ; 
+F376AA      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F376B8      17  not read: zeros ; unknown/bank_F3 ; 
+F376C9      10  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F376D3      22  not read: zeros ; unknown/bank_F3 ; 
+F376E9      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F376F7      19  not read: zeros ; unknown/bank_F3 ; 
+F3770A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37717      17  not read: zeros ; unknown/bank_F3 ; 
+F37728      10  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37732      23  not read: zeros ; unknown/bank_F3 ; 
+F37749      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37758      22  not read: zeros ; unknown/bank_F3 ; 
+F3776E       9  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37777      17  not read: zeros ; unknown/bank_F3 ; 
+F37788      12  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37794      22  not read: zeros ; unknown/bank_F3 ; 
+F377AA      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F377B7      17  not read: zeros ; unknown/bank_F3 ; 
+F377C8      16  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F377D8      16  not read: zeros ; unknown/bank_F3 ; 
+F377E8      10  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F377F2      26  not read: zeros ; unknown/bank_F3 ; 
+F3780C      12  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37818      17  not read: zeros ; unknown/bank_F3 ; 
+F37829      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37837      19  not read: zeros ; unknown/bank_F3 ; 
+F3784A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37857      19  not read: zeros ; unknown/bank_F3 ; 
+F3786A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37877      17  not read: zeros ; unknown/bank_F3 ; 
+F37888      16  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37898      16  not read: zeros ; unknown/bank_F3 ; 
+F378A8      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F378B7      17  not read: zeros ; unknown/bank_F3 ; 
+F378C8      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F378D7      17  not read: zeros ; unknown/bank_F3 ; 
+F378E8      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F378F7      18  not read: zeros ; unknown/bank_F3 ; 
+F37909      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37918      16  not read: zeros ; unknown/bank_F3 ; 
+F37928      12  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37934      20  not read: zeros ; unknown/bank_F3 ; 
+F37948      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37955      24  not read: zeros ; unknown/bank_F3 ; 
+F3796D      10  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37977      17  not read: zeros ; unknown/bank_F3 ; 
+F37988      16  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37998      18  not read: zeros ; unknown/bank_F3 ; 
+F379AA      10  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F379B4      20  not read: zeros ; unknown/bank_F3 ; 
+F379C8      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F379D7      17  not read: zeros ; unknown/bank_F3 ; 
+F379E8      12  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F379F4      26  not read: zeros ; unknown/bank_F3 ; 
+F37A0E       7  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37A15      19  not read: zeros ; unknown/bank_F3 ; 
+F37A28      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37A37      18  not read: zeros ; unknown/bank_F3 ; 
+F37A49      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37A58      18  not read: zeros ; unknown/bank_F3 ; 
+F37A6A      10  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37A74      20  not read: zeros ; unknown/bank_F3 ; 
+F37A88      16  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37A98      16  not read: zeros ; unknown/bank_F3 ; 
+F37AA8      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37AB7      17  not read: zeros ; unknown/bank_F3 ; 
+F37AC8      16  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37AD8      16  not read: zeros ; unknown/bank_F3 ; 
+F37AE8      11  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37AF3      21  not read: zeros ; unknown/bank_F3 ; 
+F37B08      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37B17      19  not read: zeros ; unknown/bank_F3 ; 
+F37B2A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37B37      18  not read: zeros ; unknown/bank_F3 ; 
+F37B49      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37B58      17  not read: zeros ; unknown/bank_F3 ; 
+F37B69      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37B77      19  not read: zeros ; unknown/bank_F3 ; 
+F37B8A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37B97      18  not read: zeros ; unknown/bank_F3 ; 
+F37BA9      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37BB8      16  not read: zeros ; unknown/bank_F3 ; 
+F37BC8      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37BD7      18  not read: zeros ; unknown/bank_F3 ; 
+F37BE9      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37BF6      19  not read: zeros ; unknown/bank_F3 ; 
+F37C09      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37C18      16  not read: zeros ; unknown/bank_F3 ; 
+F37C28      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37C36      20  not read: zeros ; unknown/bank_F3 ; 
+F37C4A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37C57      23  not read: zeros ; unknown/bank_F3 ; 
+F37C6E      10  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37C78      16  not read: zeros ; unknown/bank_F3 ; 
+F37C88      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37C97      18  not read: zeros ; unknown/bank_F3 ; 
+F37CA9       7  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37CB0      26  not read: zeros ; unknown/bank_F3 ; 
+F37CCA      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37CD7      18  not read: zeros ; unknown/bank_F3 ; 
+F37CE9      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37CF8      16  not read: zeros ; unknown/bank_F3 ; 
+F37D08      16  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37D18      18  not read: zeros ; unknown/bank_F3 ; 
+F37D2A      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37D38      18  not read: zeros ; unknown/bank_F3 ; 
+F37D4A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37D57      19  not read: zeros ; unknown/bank_F3 ; 
+F37D6A      11  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37D75      29  not read: zeros ; unknown/bank_F3 ; 
+F37D92       6  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37D98      16  not read: zeros ; unknown/bank_F3 ; 
+F37DA8      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37DB7      18  not read: zeros ; unknown/bank_F3 ; 
+F37DC9       7  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37DD0      24  not read: zeros ; unknown/bank_F3 ; 
+F37DE8      16  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37DF8      18  not read: zeros ; unknown/bank_F3 ; 
+F37E0A      13  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37E17      18  not read: zeros ; unknown/bank_F3 ; 
+F37E29      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37E37      19  not read: zeros ; unknown/bank_F3 ; 
+F37E4A      14  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37E58      24  not read: zeros ; unknown/bank_F3 ; 
+F37E70       7  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37E77      17  not read: zeros ; unknown/bank_F3 ; 
+F37E88      15  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37E97      19  not read: zeros ; unknown/bank_F3 ; 
+F37EAA       8  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37EB2      32  not read: zeros ; unknown/bank_F3 ; 
+F37ED2       6  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F3 ; 
+F37ED8      18  not read: zeros ; unknown/bank_F3 ; 
+F37EEA     278  open ; unknown/bank_F3 ; 
+B38000      15  code ; code/bank_B3 ; build/disasm.json
+B3800F       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B38012     100  table of routines ; code/tables ; build/disasm.json
+B38076      54  code ; code/bank_B3 ; build/disasm.json
+B380AC      72  table of routines ; code/tables ; build/disasm.json
+B380F4     617  code ; code/bank_B3 ; build/disasm.json
+B3835D      16  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3836D      27  code ; code/bank_B3 ; build/disasm.json
+B38388      32  code, never seen running ; code/bank_B3 ; build/disasm.json
+B383A8     265  code ; code/bank_B3 ; build/disasm.json
+B384B1       4  data read by the code ; read/scene ; BendWoods $B3ACF8 (scene)
+B384B5     486  code ; code/bank_B3 ; build/disasm.json
+B3869B      19  data read by the code ; read/world ; SendNewColumns $B7F415 (world)
+B386AE      45  data read by the code ; read/scene ; SendWaterfallColumn $B38609 (scene)
+B386DB      61  open ; unknown/bank_F3 ; 
+B38718      16  data read by the code ; read/scene ; SendWaterfallColumn $B38609 (scene)
+B38728       8  not read: between bytes that are read ; read/scene ; data read by the code
+B38730      85  data read by the code ; read/scene ; SendWaterfallColumn $B38609 (scene)
+B38785      37  open ; unknown/bank_F3 ; 
+B387AA      12  data read by the code ; read/scene ; SendWaterfallColumn $B38609 (scene)
+B387B6    1856  sent to VRAM as it is: tiles or tile map ; read/scene ; SendWaterfallColumn $B38609 (scene)
+B38EF6      99  code ; code/bank_B3 ; build/disasm.json
+B38F59      32  data read by the code ; read/scene ; UploadDarkReef $B38EFC (scene)
+B38F79     992  open ; unknown/bank_F3 ; 
+B39359     176  code ; code/bank_B3 ; build/disasm.json
+B39409      20  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3941D     136  code ; code/bank_B3 ; build/disasm.json
+B394A5       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B394A8     173  code ; code/bank_B3 ; build/disasm.json
+B39555     220  data read by the code ; read/scene ; SendLightColors $B39520 (scene)
+B39631      99  code ; code/bank_B3 ; build/disasm.json
+B39694       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39697     196  code ; code/bank_B3 ; build/disasm.json
+B3975B       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3975E      22  code ; code/bank_B3 ; build/disasm.json
+B39774       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39777     452  code ; code/bank_B3 ; build/disasm.json
+B3993B       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3993E     135  code ; code/bank_B3 ; build/disasm.json
+B399C5     161  data read by the code ; read/scene ; ChangeWeather $B39BEA (scene)
+B39A66     319  open ; unknown/bank_F3 ; 
+B39BA5      96  code ; code/bank_B3 ; build/disasm.json
+B39C05      16  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39C15      32  code ; code/bank_B3 ; build/disasm.json
+B39C35       6  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39C3B       8  code ; code/bank_B3 ; build/disasm.json
+B39C43       6  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39C49      38  code ; code/bank_B3 ; build/disasm.json
+B39C6F       5  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39C74       5  code ; code/bank_B3 ; build/disasm.json
+B39C79      65  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39CBA      23  code ; code/bank_B3 ; build/disasm.json
+B39CD1       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39CD4      97  code ; code/bank_B3 ; build/disasm.json
+B39D35      22  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39D4B      30  code ; code/bank_B3 ; build/disasm.json
+B39D69      59  code, never seen running ; code/bank_B3 ; build/disasm.json
+B39DA4     877  code ; code/bank_B3 ; build/disasm.json
+B3A111      36  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A135       8  code ; code/bank_B3 ; build/disasm.json
+B3A13D      45  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A16A      74  code ; code/bank_B3 ; build/disasm.json
+B3A1B4     106  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A21E     108  code ; code/bank_B3 ; build/disasm.json
+B3A28A      28  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A2A6     153  code ; code/bank_B3 ; build/disasm.json
+B3A33F      24  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A357     199  code ; code/bank_B3 ; build/disasm.json
+B3A41E      22  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A434      23  code ; code/bank_B3 ; build/disasm.json
+B3A44B     121  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A4C4     183  code ; code/bank_B3 ; build/disasm.json
+B3A57B       9  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A584      23  code ; code/bank_B3 ; build/disasm.json
+B3A59B      12  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A5A7     135  code ; code/bank_B3 ; build/disasm.json
+B3A62E      74  table of routines ; code/tables ; build/disasm.json
+B3A678      51  code ; code/bank_B3 ; build/disasm.json
+B3A6AB      22  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A6C1      59  code ; code/bank_B3 ; build/disasm.json
+B3A6FC      98  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A75E       1  code ; code/bank_B3 ; build/disasm.json
+B3A75F      97  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3A7C0     292  open ; unknown/bank_F3 ; 
+B3A8E4     784  code ; code/bank_B3 ; build/disasm.json
+B3ABF4      64  data read by the code ; read/scene ; RippleLake $B3A8E4 (scene)
+B3AC34       2  not read: between bytes that are read ; read/scene ; data read by the code
+B3AC36      32  data read by the code ; read/scene ; RippleLake $B3A8E4 (scene)
+B3AC56       2  not read: between bytes that are read ; read/scene ; data read by the code
+B3AC58      44  data read by the code ; read/scene ; RippleLake $B3A8E4 (scene)
+B3AC84      18  open ; unknown/bank_F3 ; 
+B3AC96    1424  code ; code/bank_B3 ; build/disasm.json
+B3B226      45  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B253     379  code ; code/bank_B3 ; build/disasm.json
+B3B3CE       5  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B3D3      31  code ; code/bank_B3 ; build/disasm.json
+B3B3F2      16  data read by the code ; read/scene ; RunBelts $B3B36F (scene)
+B3B402     279  code ; code/bank_B3 ; build/disasm.json
+B3B519      14  data read by the code ; read/scene ; RunPipes $B3B42E (scene)
+B3B527       2  not read: between bytes that are read ; read/scene ; data read by the code
+B3B529      14  data read by the code ; read/scene ; RunPipes $B3B42E (scene)
+B3B537       2  not read: between bytes that are read ; read/scene ; data read by the code
+B3B539      14  data read by the code ; read/scene ; RunPipes $B3B42E (scene)
+B3B547       2  not read: between bytes that are read ; read/scene ; data read by the code
+B3B549      12  data read by the code ; read/scene ; RunPipes $B3B42E (scene)
+B3B555      58  code ; code/bank_B3 ; build/disasm.json
+B3B58F      11  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B59A       1  code ; code/bank_B3 ; build/disasm.json
+B3B59B     131  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B61E      36  open ; unknown/bank_F3 ; 
+B3B642       8  data read by the code ; read/scene ; OpenDoor $B3B58A (scene)
+B3B64A      12  open ; unknown/bank_F3 ; 
+B3B656      64  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+B3B696      64  open ; unknown/bank_F3 ; 
+B3B6D6      10  code ; code/bank_B3 ; build/disasm.json
+B3B6E0      29  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B6FD      99  code ; code/bank_B3 ; build/disasm.json
+B3B760      34  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B782      11  code ; code/bank_B3 ; build/disasm.json
+B3B78D       4  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B791       5  code ; code/bank_B3 ; build/disasm.json
+B3B796       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3B799      27  code ; code/bank_B3 ; build/disasm.json
+B3B7B4       8  data read by the code ; read/scene ; HdmaMill $B3EA73 (scene)
+B3B7BC       8  data read by the code ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B7C4       8  data read by the code ; read/scene ; HdmaMill $B3EA73 (scene)
+B3B7CC       8  data read by the code ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B7D4       8  data read by the code ; read/scene ; HdmaMill $B3EA73 (scene)
+B3B7DC       8  data read by the code ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B7E4       8  data read by the code ; read/scene ; HdmaMill $B3EA73 (scene)
+B3B7EC       8  data read by the code ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B7F4       8  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+B3B7FC       8  sent to VRAM as it is: tiles or tile map ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B804       8  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+B3B80C       8  sent to VRAM as it is: tiles or tile map ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B814     136  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+B3B89C       8  sent to VRAM as it is: tiles or tile map ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B8A4       8  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+B3B8AC       8  sent to VRAM as it is: tiles or tile map ; read/scene ; FadeMill $B3B6D6 (scene)
+B3B8B4     128  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+B3B934     892  code ; code/bank_B3 ; build/disasm.json
+B3BCB0      32  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BCD0      23  code ; code/bank_B3 ; build/disasm.json
+B3BCE7      16  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BCF7      11  code ; code/bank_B3 ; build/disasm.json
+B3BD02       8  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BD0A      44  code ; code/bank_B3 ; build/disasm.json
+B3BD36      11  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BD41     348  code ; code/bank_B3 ; build/disasm.json
+B3BE9D       8  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BEA5      55  code ; code/bank_B3 ; build/disasm.json
+B3BEDC       1  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BEDD      22  code ; code/bank_B3 ; build/disasm.json
+B3BEF3      13  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BF00      18  code ; code/bank_B3 ; build/disasm.json
+B3BF12      23  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3BF29      41  code ; code/bank_B3 ; build/disasm.json
+B3BF52      48  data read by the code ; read/scene ; RunSnow $B3BC7C (scene)
+B3BF82      52  code ; code/bank_B3 ; build/disasm.json
+B3BFB6     113  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3C027       1  code ; code/bank_B3 ; build/disasm.json
+B3C028     104  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3C090     100  open ; unknown/bank_F3 ; 
+B3C0F4     139  code ; code/bank_B3 ; build/disasm.json
+B3C17F       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3C182      15  code ; code/bank_B3 ; build/disasm.json
+B3C191       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3C194      81  code ; code/bank_B3 ; build/disasm.json
+B3C1E5       7  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3C1EC     709  code ; code/bank_B3 ; build/disasm.json
+B3C4B1       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3C4B4     107  code ; code/bank_B3 ; build/disasm.json
+B3C51F       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3C522     271  code ; code/bank_B3 ; build/disasm.json
+B3C631       8  data read by the code ; read/scene ; BendStem $B3C4E0 (scene)
+B3C639     177  code ; code/bank_B3 ; build/disasm.json
+B3C6EA       8  data read by the code ; read/scene ; ChooseLamp $B3C66B (scene)
+B3C6F2      14  not read: between bytes that are read ; read/scene ; data read by the code
+B3C700       8  data read by the code ; read/scene ; ChooseLamp $B3C66B (scene)
+B3C708      14  open ; unknown/bank_F3 ; 
+B3C716    1132  code ; code/bank_B3 ; build/disasm.json
+B3CB82       2  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CB84      97  code ; code/bank_B3 ; build/disasm.json
+B3CBE5      12  data read by the code ; read/scene ; RunLiquid $B3CB76 (scene)
+B3CBF1     306  code ; code/bank_B3 ; build/disasm.json
+B3CD23      71  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CD6A       6  code ; code/bank_B3 ; build/disasm.json
+B3CD70      71  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CDB7       6  code ; code/bank_B3 ; build/disasm.json
+B3CDBD      31  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CDDC       6  code ; code/bank_B3 ; build/disasm.json
+B3CDE2      71  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CE29       8  code ; code/bank_B3 ; build/disasm.json
+B3CE31      18  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CE43       8  code ; code/bank_B3 ; build/disasm.json
+B3CE4B      18  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CE5D       5  code ; code/bank_B3 ; build/disasm.json
+B3CE62      28  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CE7E       8  code ; code/bank_B3 ; build/disasm.json
+B3CE86      23  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CE9D      13  code ; code/bank_B3 ; build/disasm.json
+B3CEAA      15  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CEB9      27  code ; code/bank_B3 ; build/disasm.json
+B3CED4      12  data read by the code ; read/scene ; RunLaboratory $B3CBF1 (scene)
+B3CEE0       4  open ; unknown/bank_F3 ; 
+B3CEE4      60  colours ; read/kernel ; func_808799 $808799 (kernel)
+B3CF20      26  code ; code/bank_B3 ; build/disasm.json
+B3CF3A      81  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3CF8B      57  code ; code/bank_B3 ; build/disasm.json
+B3CFC4     432  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D174     101  code ; code/bank_B3 ; build/disasm.json
+B3D1D9       8  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D1E1       5  code ; code/bank_B3 ; build/disasm.json
+B3D1E6      30  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D204      22  code ; code/bank_B3 ; build/disasm.json
+B3D21A       6  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D220     129  code ; code/bank_B3 ; build/disasm.json
+B3D2A1       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D2A4     164  code ; code/bank_B3 ; build/disasm.json
+B3D348      28  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D364     193  code ; code/bank_B3 ; build/disasm.json
+B3D425      31  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D444      83  code ; code/bank_B3 ; build/disasm.json
+B3D497       4  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D49B     103  code ; code/bank_B3 ; build/disasm.json
+B3D502       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D503       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D506       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D507       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D50A       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D50B       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D50E       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D50F       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D512       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D513       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D516       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D517       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D51A       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D51B       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D51E       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D51F       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D522       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D523       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D526       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D527       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D52A       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D52B       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D52E       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D52F       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D532       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D533       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D536       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D537       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D53A       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D53B       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D53E       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D53F       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D542       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D543       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D546       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D547       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D54A       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D54B       3  not read: between bytes that are read ; read/scene ; data read by the code
+B3D54E       1  data read by the code ; read/scene ; DrawReefBoss $B3D305 (scene)
+B3D54F       3  open ; unknown/bank_F3 ; 
+B3D552      28  code ; code/bank_B3 ; build/disasm.json
+B3D56E       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D571      61  code ; code/bank_B3 ; build/disasm.json
+B3D5AE       3  open ; unknown/bank_F3 ; 
+B3D5B1      76  code ; code/bank_B3 ; build/disasm.json
+B3D5FD       9  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D606       3  code ; code/bank_B3 ; build/disasm.json
+B3D609      13  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D616     271  code ; code/bank_B3 ; build/disasm.json
+B3D725       6  data read by the code ; read/scene ; RunCastle $B3D5DC (scene)
+B3D72B      48  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+B3D75B       9  code ; code/bank_B3 ; build/disasm.json
+B3D764       4  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D768       5  code ; code/bank_B3 ; build/disasm.json
+B3D76D       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D770      11  code ; code/bank_B3 ; build/disasm.json
+B3D77B      13  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D788     184  code ; code/bank_B3 ; build/disasm.json
+B3D840       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D843     103  code ; code/bank_B3 ; build/disasm.json
+B3D8AA       5  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D8AF      11  code ; code/bank_B3 ; build/disasm.json
+B3D8BA       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D8BD      79  code ; code/bank_B3 ; build/disasm.json
+B3D90C      10  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3D916      19  code ; code/bank_B3 ; build/disasm.json
+B3D929     112  open ; unknown/bank_F3 ; 
+B3D999     363  code ; code/bank_B3 ; build/disasm.json
+B3DB04      17  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3DB15      28  code ; code/bank_B3 ; build/disasm.json
+B3DB31       8  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B3DB39       8  not read: between bytes that are read ; read/scene ; data read by the code
+B3DB41       4  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B3DB45       4  not read: between bytes that are read ; read/scene ; data read by the code
+B3DB49      16  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B3DB59      20  table of routines ; code/tables ; build/disasm.json
+B3DB6D      90  code ; code/bank_B3 ; build/disasm.json
+B3DBC7       4  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3DBCB     475  code ; code/bank_B3 ; build/disasm.json
+B3DDA6      13  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3DDB3      16  code ; code/bank_B3 ; build/disasm.json
+B3DDC3       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3DDC6       8  code ; code/bank_B3 ; build/disasm.json
+B3DDCE       3  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3DDD1     522  code ; code/bank_B3 ; build/disasm.json
+B3DFDB      29  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3DFF8      69  code ; code/bank_B3 ; build/disasm.json
+B3E03D      12  data read by the code ; read/scene ; DrawTwoParts $B3DFF8 (scene)
+B3E049      27  code, never seen running ; code/bank_B3 ; build/disasm.json
+B3E064      12  data read by the code ; read/scene ; DrawOnePart $B3E049 (scene)
+B3E070       2  open ; unknown/bank_F3 ; 
+B3E072     688  code ; code/bank_B3 ; build/disasm.json
+B3E322      15  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E331       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E332       7  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E339       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E33D       1  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E33E       5  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E343       1  HDMA table ; read/kernel ; $808006 (kernel)
+B3E344       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E345       1  HDMA table ; read/kernel ; $808006 (kernel)
+B3E346       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E347       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E348       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E349       2  HDMA table ; read/kernel ; $808006 (kernel)
+B3E34B       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E34C       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3E350       1  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E351       2  HDMA table ; read/kernel ; $808006 (kernel)
+B3E353       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E354       3  HDMA table ; read/kernel ; $808006 (kernel)
+B3E357       5  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E35C      40  HDMA table ; read/kernel ; $808006 (kernel)
+B3E384       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E385      14  HDMA table ; read/kernel ; $808006 (kernel)
+B3E393       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E394       3  HDMA table ; read/kernel ; $808006 (kernel)
+B3E397       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E398       3  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E39B       1  HDMA table ; read/kernel ; $808006 (kernel)
+B3E39C       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E39D       1  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E39E       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E39F       1  HDMA table ; read/kernel ; $808006 (kernel)
+B3E3A0       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E3A1       1  HDMA table ; read/kernel ; $808006 (kernel)
+B3E3A2       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E3A3       2  HDMA table ; read/kernel ; $808006 (kernel)
+B3E3A5       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E3A6       1  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E3A7       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E3A8       2  HDMA table ; read/kernel ; $808006 (kernel)
+B3E3AA       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E3AC       1  HDMA table ; read/kernel ; $808006 (kernel)
+B3E3AD       1  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E3AE       1  HDMA table ; read/kernel ; $808006 (kernel)
+B3E3AF       1  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E3B0       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E3B1       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E3B4       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E3B5       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E3B6       2  HDMA table ; read/kernel ; $808006 (kernel)
+B3E3B8     124  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E434       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E435     102  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E49B       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E49C      31  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E4BB       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E4BC     146  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E54E      44  not read: filled with one other value ; unknown/bank_F3 ; 
+B3E57A      52  data read by the code ; read/scene ; HdmaFactoryBoss $B3E233 (scene)
+B3E5AE     292  code ; code/bank_B3 ; build/disasm.json
+B3E6D2       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E6D6       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E6DA       8  HDMA table ; read/kernel ; $808006 (kernel)
+B3E6E2       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B3E6E6       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3E6EA       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E6EE       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E6F6       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3E6FA       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3E6FE       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E702       8  HDMA table ; read/kernel ; $808006 (kernel)
+B3E70A       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E70E      12  HDMA table ; read/kernel ; $808006 (kernel)
+B3E71A       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E71E      20  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E732       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E736       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3E73A       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E742       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3E746       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3E74A     526  code ; code/bank_B3 ; build/disasm.json
+B3E958     168  data read by the code ; read/scene ; HdmaPool $B3E84E (scene)
+B3EA00     607  code ; code/bank_B3 ; build/disasm.json
+B3EC5F      32  data read by the code ; read/scene ; HdmaNight $B3EAEB (scene)
+B3EC7F       2  not read: between bytes that are read ; read/scene ; data read by the code
+B3EC81      32  data read by the code ; read/scene ; HdmaNight $B3EAEB (scene)
+B3ECA1       2  not read: between bytes that are read ; read/scene ; data read by the code
+B3ECA3      16  data read by the code ; read/scene ; HdmaNight $B3EAEB (scene)
+B3ECB3     474  code ; code/bank_B3 ; build/disasm.json
+B3EE8D      66  data read by the code ; read/scene ; HdmaLake $B3ECBF (scene)
+B3EECF     693  code ; code/bank_B3 ; build/disasm.json
+B3F184      32  data read by the code ; read/scene ; HdmaGarden $B3F071 (scene)
+B3F1A4       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F1A7       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3F1A8       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F1AA       3  HDMA table ; read/kernel ; $808006 (kernel)
+B3F1AD     146  code ; code/bank_B3 ; build/disasm.json
+B3F23F       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F243       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3F247       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3F24B     240  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F33B       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3F33F      16  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F34F       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3F353       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F357       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3F35B      60  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F397       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3F39B      76  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F3E7       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3F3EB     116  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F45F       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3F463     104  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F4CB       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3F4CF      92  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F52B       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3F52F       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3F533     240  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F623       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3F627      16  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F637       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3F63B       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F63F       4  HDMA table ; read/kernel ; $808006 (kernel)
+B3F643      60  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F67F       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3F683      76  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F6CF       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3F6D3     116  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F747       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B3F74B     104  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F7B3       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B3F7B7      88  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B3F80F     297  code ; code/bank_B3 ; build/disasm.json
+B3F938      31  open ; unknown/bank_F3 ; 
+B3F957    1591  not read: filled with $FF ; unknown/bank_F3 ; 
+B3FF8E       2  open ; unknown/bank_F3 ; 
+B3FF90     112  not read: filled with $FF ; unknown/bank_F3 ; 

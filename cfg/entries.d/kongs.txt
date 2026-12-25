@@ -1,0 +1,214 @@
+# Entry points of area kongs that only tables reach. Owner: kongs. docs/kongs.md
+# <CPU address> [m8|m16] [x8|x16]
+#
+# The states of the Kongs: table $B8A191 (4 bytes a state: address, flags), 120 states, entered by RunKong $B89F3A with jmp ($A191,x), 16-bit A and index.
+B8A37E m16 x16 ; state 00
+B8A39C m16 x16 ; state 01
+B8A3AE m16 x16 ; state 02
+B8A3C6 m16 x16 ; state 03 04 0E
+B8A43A m16 x16 ; state 05
+B8A44C m16 x16 ; state 06
+B8A44F m16 x16 ; state 07
+B8A452 m16 x16 ; state 08
+B8A53B m16 x16 ; state 09
+B8A57C m16 x16 ; state 0A
+B8A591 m16 x16 ; state 0B
+B8A613 m16 x16 ; state 0C
+B8A669 m16 x16 ; state 0D
+B8A676 m16 x16 ; state 0F
+B8A68E m16 x16 ; state 10
+B8A6A6 m16 x16 ; state 11
+B8A6BB m16 x16 ; state 12
+B8A6C7 m16 x16 ; state 13
+B8A6EB m16 x16 ; state 14
+B8A724 m16 x16 ; state 15
+B8A72D m16 x16 ; state 16
+B8A805 m16 x16 ; state 17
+B8A85F m16 x16 ; state 18
+B8A874 m16 x16 ; state 19
+B8A8E0 m16 x16 ; state 1A
+B8A903 m16 x16 ; state 1B
+B8A955 m16 x16 ; state 1E
+B8AA07 m16 x16 ; state 1C
+B8AA2F m16 x16 ; state 1D
+B8AB80 m16 x16 ; state 1F
+B8AB97 m16 x16 ; state 20
+B8ABB3 m16 x16 ; state 21
+B8ABCF m16 x16 ; state 22
+B8AC29 m16 x16 ; state 23
+B8AC3E m16 x16 ; state 24
+B8AC56 m16 x16 ; state 25
+B8AC94 m16 x16 ; state 26
+B8ACA9 m16 x16 ; state 27
+B8ACC1 m16 x16 ; state 28
+B8ACD6 m16 x16 ; state 29
+B8ACFA m16 x16 ; state 2A
+B8AD12 m16 x16 ; state 2B
+B8AD28 m16 x16 ; state 2C
+B8AD3A m16 x16 ; state 2D
+B8AE19 m16 x16 ; state 2E
+B8AE2C m16 x16 ; state 2F
+B8AE4E m16 x16 ; state 30
+B8AE81 m16 x16 ; state 31
+B8AE94 m16 x16 ; state 32
+B8AEB5 m16 x16 ; state 33
+B8AEDB m16 x16 ; state 34
+B8AF11 m16 x16 ; state 35
+B8AF27 m16 x16 ; state 36
+B8AF3D m16 x16 ; state 37
+B8AFBF m16 x16 ; state 38
+B8AFD8 m16 x16 ; state 39
+B8AFEF m16 x16 ; state 3A
+B8B0D3 m16 x16 ; state 3B
+B8B115 m16 x16 ; state 3C
+B8B5D5 m16 x16 ; state 3D
+B8B5F0 m16 x16 ; state 3E
+B8B614 m16 x16 ; state 3F
+B8B627 m16 x16 ; state 40
+B8B62A m16 x16 ; state 41
+B8B630 m16 x16 ; state 42
+B8B67B m16 x16 ; state 43
+B8B694 m16 x16 ; state 44
+B8B6AD m16 x16 ; state 45
+B8B6C0 m16 x16 ; state 46
+B8B6CC m16 x16 ; state 47
+B8B75D m16 x16 ; state 48
+B8B76F m16 x16 ; state 49
+B8B8C0 m16 x16 ; state 4A
+B8B97C m16 x16 ; state 4B
+B8B9C6 m16 x16 ; state 4C
+B8BAB2 m16 x16 ; state 4D
+B8BAB8 m16 x16 ; state 4E
+B8BBE4 m16 x16 ; state 4F
+B8BD29 m16 x16 ; state 50
+B8BDD7 m16 x16 ; state 51
+B8BEAC m16 x16 ; state 52 57
+B8BF19 m16 x16 ; state 53
+B8BF20 m16 x16 ; state 54
+B8BF97 m16 x16 ; state 55
+B8BFB4 m16 x16 ; state 56
+B8BFB7 m16 x16 ; state 58
+B8BFD3 m16 x16 ; state 59
+B8BFDA m16 x16 ; state 5A
+B8C037 m16 x16 ; state 5B
+B8C04A m16 x16 ; state 5C
+B8C06E m16 x16 ; state 5D
+B8C07C m16 x16 ; state 5E
+B8C09D m16 x16 ; state 5F
+B8C0A4 m16 x16 ; state 60
+B8C0D4 m16 x16 ; state 61
+B8C181 m16 x16 ; state 62
+B8C265 m16 x16 ; state 63
+B8C28B m16 x16 ; state 64
+B8C328 m16 x16 ; state 65
+B8C334 m16 x16 ; state 66
+B8C3FA m16 x16 ; state 67
+B8C40C m16 x16 ; state 68
+B8C421 m16 x16 ; state 69
+B8C433 m16 x16 ; state 6A
+B8C442 m16 x16 ; state 6B
+B8C451 m16 x16 ; state 6C
+B8C45D m16 x16 ; state 6D
+B8C469 m16 x16 ; state 6E
+B8C476 m16 x16 ; state 6F
+B8F2BB m16 x16 ; state 70
+B8F2C1 m16 x16 ; state 71
+B8F2CB m16 x16 ; state 76
+B8F2CE m16 x16 ; state 72
+B8F2E2 m16 x16 ; state 73
+B8F2F6 m16 x16 ; state 74
+B8F339 m16 x16 ; state 75
+B8F348 m16 x16 ; state 77
+# Requests: table $B88000, 45 words, entered by $B88304 with jmp ($8000,x)
+B88336 m16 x16 ; request 2D
+B8833B m16 x16 ; request 2B
+B8833C m16 x16 ; request 27
+B8838A m16 x16 ; request 28
+B884C1 m16 x16 ; request 1D
+B884F8 m16 x16 ; request 2C
+B8852A m16 x16 ; request 1E
+B88660 m16 x16 ; request 22
+B88693 m16 x16 ; request 1F
+B887A3 m16 x16 ; request 20
+B887CC m16 x16 ; request 21
+B88978 m16 x16 ; request 1A
+B88A23 m16 x16 ; request 19
+B88AD4 m16 x16 ; request 1B
+B88B6F m16 x16 ; request 1C
+B88D94 m16 x16 ; request 0B
+B88DA1 m16 x16 ; request 09
+B88DDD m16 x16 ; request 07
+B88E1E m16 x16 ; request 0C
+B88E3A m16 x16 ; request 0A
+B88E80 m16 x16 ; request 08
+B88F10 m16 x16 ; request 0D
+B88F2F m16 x16 ; request 0F
+B88FB7 m16 x16 ; request 0E
+B89001 m16 x16 ; request 11
+B8909A m16 x16 ; request 12
+B890F2 m16 x16 ; request 14
+B89107 m16 x16 ; request 15
+B8910F m16 x16 ; request 13
+B89256 m16 x16 ; request 10
+B8926B m16 x16 ; request 26
+B892DD m16 x16 ; request 25
+B89302 m16 x16 ; request 23
+B8967C m16 x16 ; request 24
+B8972D m16 x16 ; request 01
+B8979C m16 x16 ; request 03
+B89812 m16 x16 ; request 02
+B8985A m16 x16 ; request 04
+B898ED m16 x16 ; request 18
+B8995F m16 x16 ; request 16
+B89995 m16 x16 ; request 17
+B899B3 m16 x16 ; request 06
+B89A2C m16 x16 ; request 05
+B89BC3 m16 x16 ; request 2A
+B89BEA m16 x16 ; request 29
+# Steps of the walk scripts (list of scripts $B8F3F5): word 1 of each step, entered by jmp ($0002,x) at $B8F3C0 and $B8F3F2
+B8F5B9 m16 x16
+B8F5C6 m16 x16
+B8F5D3 m16 x16
+B8F5E2 m16 x16
+B8F615 m16 x16
+B8F624 m16 x16
+B8F641 m16 x16
+B8F64F m16 x16
+B8F66E m16 x16
+B8F67A m16 x16
+B8F6DB m16 x16
+B8F6F9 m16 x16
+B8F712 m16 x16
+B8F724 m16 x16
+B8F788 m16 x16
+B8F7DE m16 x16
+B8F80B m16 x16
+B8F822 m16 x16
+B8F842 m16 x16
+B8F852 m16 x16
+B8F862 m16 x16
+B8F8B7 m16 x16
+B8F8C3 m16 x16
+B8F8E5 m16 x16
+B8F8F2 m16 x16
+B8F91C m16 x16
+B8F942 m16 x16
+B8F9A4 m16 x16
+B8F9CD m16 x16
+B8F9F0 m16 x16
+B8F9FA m16 x16
+B8FA09 m16 x16
+# Return points behind pea/jmp (table,x) of the buttons R, Select, L ($B8CCAD, $B8CCBE, $B8CCCF)
+B8CCAA m16 x16
+B8CCBB m16 x16
+B8CCCC m16 x16
+# put off with DeferCall by $B8EAE5
+B8EAEC m16 x16
+# jumps at the start of the bank
+B88063 m16 x16 ; jmp $E369
+B88066 m16 x16 ; jmp $E3A3
+B88078 m16 x16 ; jmp $E179
+B8808D m16 x16 ; jmp $80FA
+# behind a plp in state 62
+B8C2CA m16 x16
+B8CB4B m16 x16 ; $B8CB37 pushes $CB4A and jumps through $42: it comes back here

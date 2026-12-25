@@ -1,0 +1,1092 @@
+# What lies in bank $FB of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+FB0000   26775  packed tiles ; tiles/set_34_3 ; load_tiles $BB8CF6, set 34
+FB6897    4304  packed tiles ; tiles/set_34_4 ; load_tiles $BB8CF6, set 34
+FB7967      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FB ; 
+FB797F       6  open ; unknown/bank_FB ; 
+FB7985     142  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+FB7A13      23  open ; unknown/bank_FB ; 
+FB7A2A      51  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+FB7A5D       1  open ; unknown/bank_FB ; 
+FB7A5E      50  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+FB7A90      34  open ; unknown/bank_FB ; 
+FB7AB2      80  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+FB7B02       2  open ; unknown/bank_FB ; 
+FB7B04      17  not read: filled with one other value ; unknown/bank_FB ; 
+FB7B15     231  open ; unknown/bank_FB ; 
+FB7BFC     215  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+FB7CD3      23  open ; unknown/bank_FB ; 
+FB7CEA     120  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+FB7D62      23  open ; unknown/bank_FB ; 
+FB7D79     120  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+FB7DF1     528  open ; unknown/bank_FB ; 
+BB8001       3  code ; code/bank_BB ; build/disasm.json
+BB8004       1  open ; unknown/bank_FB ; 
+BB8005       3  code ; code/bank_BB ; build/disasm.json
+BB8008       1  open ; unknown/bank_FB ; 
+BB8009       3  code ; code/bank_BB ; build/disasm.json
+BB800C       1  open ; unknown/bank_FB ; 
+BB800D       3  code ; code/bank_BB ; build/disasm.json
+BB8010       1  open ; unknown/bank_FB ; 
+BB8011       3  code ; code/bank_BB ; build/disasm.json
+BB8014       1  open ; unknown/bank_FB ; 
+BB8015       3  code ; code/bank_BB ; build/disasm.json
+BB8018       1  open ; unknown/bank_FB ; 
+BB8019       3  code ; code/bank_BB ; build/disasm.json
+BB801C       1  open ; unknown/bank_FB ; 
+BB801D       3  code ; code/bank_BB ; build/disasm.json
+BB8020       1  open ; unknown/bank_FB ; 
+BB8021       3  code ; code/bank_BB ; build/disasm.json
+BB8024       1  open ; unknown/bank_FB ; 
+BB8025       3  code ; code/bank_BB ; build/disasm.json
+BB8028       1  open ; unknown/bank_FB ; 
+BB8029       3  code ; code/bank_BB ; build/disasm.json
+BB802C       1  open ; unknown/bank_FB ; 
+BB802D       3  code ; code/bank_BB ; build/disasm.json
+BB8030       1  open ; unknown/bank_FB ; 
+BB8031       3  code ; code/bank_BB ; build/disasm.json
+BB8034       1  open ; unknown/bank_FB ; 
+BB8035       3  code ; code/bank_BB ; build/disasm.json
+BB8038       1  open ; unknown/bank_FB ; 
+BB8039       3  code ; code/bank_BB ; build/disasm.json
+BB803C       1  open ; unknown/bank_FB ; 
+BB803D       6  code ; code/bank_BB ; build/disasm.json
+BB8043       1  open ; unknown/bank_FB ; 
+BB8044       3  code ; code/bank_BB ; build/disasm.json
+BB8047       1  open ; unknown/bank_FB ; 
+BB8048       3  code ; code/bank_BB ; build/disasm.json
+BB804B       1  open ; unknown/bank_FB ; 
+BB804C       3  code ; code/bank_BB ; build/disasm.json
+BB804F       1  open ; unknown/bank_FB ; 
+BB8050       3  code ; code/bank_BB ; build/disasm.json
+BB8053       1  open ; unknown/bank_FB ; 
+BB8054       3  code ; code/bank_BB ; build/disasm.json
+BB8057       1  open ; unknown/bank_FB ; 
+BB8058       3  code ; code/bank_BB ; build/disasm.json
+BB805B       1  open ; unknown/bank_FB ; 
+BB805C       3  code ; code/bank_BB ; build/disasm.json
+BB805F       1  open ; unknown/bank_FB ; 
+BB8060       3  code ; code/bank_BB ; build/disasm.json
+BB8063       1  open ; unknown/bank_FB ; 
+BB8064       3  code ; code/bank_BB ; build/disasm.json
+BB8067       1  open ; unknown/bank_FB ; 
+BB8068       3  code ; code/bank_BB ; build/disasm.json
+BB806B       1  open ; unknown/bank_FB ; 
+BB806C       3  code ; code/bank_BB ; build/disasm.json
+BB806F       1  open ; unknown/bank_FB ; 
+BB8070       3  code ; code/bank_BB ; build/disasm.json
+BB8073       1  open ; unknown/bank_FB ; 
+BB8074       3  code ; code/bank_BB ; build/disasm.json
+BB8077       1  open ; unknown/bank_FB ; 
+BB8078       3  code ; code/bank_BB ; build/disasm.json
+BB807B       1  open ; unknown/bank_FB ; 
+BB807C       3  code ; code/bank_BB ; build/disasm.json
+BB807F      13  open ; unknown/bank_FB ; 
+BB808C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB808F       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8091       3  open ; unknown/bank_FB ; 
+BB8094       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8097       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8098       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB809B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB809C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB809F       5  not read: between bytes that are read ; read/engine ; types of objects
+BB80A4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80A7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80A8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80AB       5  not read: between bytes that are read ; read/engine ; types of objects
+BB80B0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80B3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80B4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80B7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80B8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80BB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB80BC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80BF       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80C0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80C3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80C4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80C7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB80C8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80CB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80CC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80CF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB80D0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80D3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80D4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80D7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80D8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80DB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB80DC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80DF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB80E0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80E3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80E4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80E7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80E8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80EB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80EC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80EF       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80F0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80F3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80F4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80F7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB80F8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB80FB       9  not read: between bytes that are read ; read/engine ; types of objects
+BB8104       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8107       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8108       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB810B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB810C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB810F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8110       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8113       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8114       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8117       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8118       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB811B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB811C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB811F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8120       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8123       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8124       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8127       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8128       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB812B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB812C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB812F       5  not read: between bytes that are read ; read/engine ; types of objects
+BB8134       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8137       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8138       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB813B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB813C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB813F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8140       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8143       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8144       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8147       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8148       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB814B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB814C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB814F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8150       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8153       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8154       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8157       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8158       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB815B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB815C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB815F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8160       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8163       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8164       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8167       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8168       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB816B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB816C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB816F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8170       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8173       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8174       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8177       5  not read: between bytes that are read ; read/engine ; types of objects
+BB817C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB817F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8180       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8183       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8184       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8187       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8188       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB818B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB818C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB818F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8190       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8193       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8194       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8197       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8198       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB819B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB819C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB819F       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81A1       3  open ; unknown/bank_FB ; 
+BB81A4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81A7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB81A8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81AB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81AC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81AF       5  not read: between bytes that are read ; read/engine ; types of objects
+BB81B4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81B7       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81B9       3  open ; unknown/bank_FB ; 
+BB81BC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81BF       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81C1       7  open ; unknown/bank_FB ; 
+BB81C8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81CB       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81CD       7  open ; unknown/bank_FB ; 
+BB81D4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81D7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81D8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81DB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81DC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81DF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81E0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81E3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81E4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81E7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81E8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81EB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB81EC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81EF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81F0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81F3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81F4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81F7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81F8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81FB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB81FC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB81FF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8200       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8203       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8204       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8207       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8208       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB820B       5  not read: between bytes that are read ; read/engine ; types of objects
+BB8210       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8213       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8214       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8217       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8218       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB821B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB821C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB821F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8220       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8223       5  not read: between bytes that are read ; read/engine ; types of objects
+BB8228       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB822B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB822C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB822F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8230       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8233       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8234       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8237       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8238       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB823B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB823C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB823F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8240       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8243       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8244       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8247       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8248       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB824B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB824C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB824F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8250       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8253       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8254       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8257       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8258       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB825B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB825C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB825F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8260       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8263       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8264       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8267       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8268       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB826B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB826C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB826F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8270       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8273       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8274       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8277       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8278       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB827B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB827C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB827F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8280       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8283       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8284       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8287       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8288       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB828B       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB828D       7  open ; unknown/bank_FB ; 
+BB8294       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8297       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8298       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB829B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB829C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB829F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB82A0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82A3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB82A4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82A7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82A8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82AB       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82AD       3  open ; unknown/bank_FB ; 
+BB82B0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82B3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB82B4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82B7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB82B8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82BB       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82BD       3  open ; unknown/bank_FB ; 
+BB82C0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82C3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82C4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82C7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82C8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82CB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82CC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82CF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82D0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82D3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82D4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82D7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82D8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82DB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82DC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82DF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82E0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82E3       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82E5       7  open ; unknown/bank_FB ; 
+BB82EC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82EF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82F0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82F3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82F4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82F7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB82F8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB82FB       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB82FD       3  open ; unknown/bank_FB ; 
+BB8300       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8303       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8304       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8307       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8308       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB830B       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB830D       3  open ; unknown/bank_FB ; 
+BB8310       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8313       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8314       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8317       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8318       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB831B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB831C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB831F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8320       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8323       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8324       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8327       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8329       3  open ; unknown/bank_FB ; 
+BB832C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB832F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8330       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8333       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8334       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8337       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8338       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB833B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB833C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB833F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8340       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8343       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8344       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8347       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8348       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB834B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB834C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB834F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8350       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8353       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8355       3  open ; unknown/bank_FB ; 
+BB8358       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB835B       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB835D       3  open ; unknown/bank_FB ; 
+BB8360       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8363       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8364       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8367       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8368       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB836B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB836C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB836F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8370       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8373       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8374       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8377       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8378       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB837B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB837C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB837F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8380       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8383       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8384       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8387       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8388       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB838B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB838C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB838F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8390       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8393       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8394       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8397       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8398       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB839B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB839C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB839F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83A0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83A3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83A4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83A7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83A8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83AB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83AC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83AF       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83B0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83B3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83B4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83B7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83B8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83BB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83BC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83BF       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83C0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83C3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83C4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83C7       5  not read: between bytes that are read ; read/engine ; types of objects
+BB83CC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83CF       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83D0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83D3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83D4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83D7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83D8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83DB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83DC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83DF       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83E0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83E3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83E4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83E7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83E8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83EB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83EC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83EF       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83F0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83F3       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83F4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83F7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB83F8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83FB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB83FC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB83FF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8400       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8403       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8404       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8407       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8408       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB840B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB840C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB840F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8410       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8413       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8414       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8417       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8418       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB841B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB841C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB841F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8420       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8423       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8424       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8427       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8428       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB842B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB842C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB842F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8430       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8433       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8435       3  open ; unknown/bank_FB ; 
+BB8438       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB843B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB843C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB843F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8440       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8443       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8444       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8447       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8448       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB844B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB844C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB844F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8450       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8453       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8454       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8457       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8458       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB845B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB845C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB845F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8460       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8463       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8464       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8467       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8468       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB846B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB846C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB846F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8470       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8473       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8474       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8477       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8478       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB847B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB847C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB847F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8480       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8483       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8484       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8487       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8488       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB848B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB848C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB848F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8490       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8493       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8494       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8497       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8498       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB849B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB849C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB849F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84A0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84A3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84A4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84A7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84A8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84AB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84AC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84AF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84B0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84B3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84B4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84B7       1  not read: between bytes that are read ; read/engine ; types of objects
+BB84B8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84BB       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84BD      11  open ; unknown/bank_FB ; 
+BB84C8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84CB       1  not read: between bytes that are read ; read/engine ; types of objects
+BB84CC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84CF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84D0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84D3       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84D5       3  open ; unknown/bank_FB ; 
+BB84D8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84DB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84DC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84DF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84E0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84E3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84E4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84E7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84E8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84EB       5  not read: between bytes that are read ; read/engine ; types of objects
+BB84F0       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84F3       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84F4       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84F7       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84F8       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84FB       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB84FC       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB84FF       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8500       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8503       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8504       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8507       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8508       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB850B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB850C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB850F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8510       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8513       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8514       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8517       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8518       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB851B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB851C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB851F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8520       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8523       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8524       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8527       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8528       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB852B       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB852C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB852F       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8530       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8533       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8534       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8537       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8538       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB853B       2  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB853D       3  open ; unknown/bank_FB ; 
+BB8540       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8543       1  data read by the code ; read/engine ; RunObjectsFrozen $BBB90A (engine)
+BB8544       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8547       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8548       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB854B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB854C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB854F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8550       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8553       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8554       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8557       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8558       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB855B       1  not read: between bytes that are read ; read/engine ; types of objects
+BB855C       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB855F       1  not read: between bytes that are read ; read/engine ; types of objects
+BB8560       3  types of objects ; read/engine ; SetType $BBB884 (engine)
+BB8563       1  open ; unknown/bank_FB ; 
+BB8564      15  code ; code/bank_BB ; build/disasm.json
+BB8573       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8576       3  code ; code/bank_BB ; build/disasm.json
+BB8579       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB857C      15  code ; code/bank_BB ; build/disasm.json
+BB858B       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8591      21  code ; code/bank_BB ; build/disasm.json
+BB85A6       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB85A9       6  code ; code/bank_BB ; build/disasm.json
+BB85AF       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB85B2      24  code ; code/bank_BB ; build/disasm.json
+BB85CA       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB85CD      12  code ; code/bank_BB ; build/disasm.json
+BB85D9       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BB85DF      15  code ; code/bank_BB ; build/disasm.json
+BB85EE       9  code, never seen running ; code/bank_BB ; build/disasm.json
+BB85F7      18  code ; code/bank_BB ; build/disasm.json
+BB8609       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB860C       6  code ; code/bank_BB ; build/disasm.json
+BB8612       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8615      18  code ; code/bank_BB ; build/disasm.json
+BB8627       8  open ; unknown/bank_FB ; 
+BB862F     174  code ; code/bank_BB ; build/disasm.json
+BB86DD      33  code, never seen running ; code/bank_BB ; build/disasm.json
+BB86FE    1447  code ; code/bank_BB ; build/disasm.json
+BB8CA5       2  not read: filled with one other value ; unknown/bank_FB ; 
+BB8CA7      21  code ; code/bank_BB ; build/disasm.json
+BB8CBC       8  data read by the code ; read/world ; BitShifts $BB8CA5 (world)
+BB8CC4     196  code ; code/bank_BB ; build/disasm.json
+BB8D88       8  table of routines ; code/tables ; build/disasm.json
+BB8D90      84  code ; code/bank_BB ; build/disasm.json
+BB8DE4       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8DE8     323  code ; code/bank_BB ; build/disasm.json
+BB8F2B       9  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8F34      36  code ; code/bank_BB ; build/disasm.json
+BB8F58       1  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8F59      30  code ; code/bank_BB ; build/disasm.json
+BB8F77       1  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8F78      37  code ; code/bank_BB ; build/disasm.json
+BB8F9D       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8FA1      38  code ; code/bank_BB ; build/disasm.json
+BB8FC7       1  code, never seen running ; code/bank_BB ; build/disasm.json
+BB8FC8      80  code ; code/bank_BB ; build/disasm.json
+BB9018      34  table of routines ; code/tables ; build/disasm.json
+BB903A       7  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9041     212  code ; code/bank_BB ; build/disasm.json
+BB9115       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9119      43  code ; code/bank_BB ; build/disasm.json
+BB9144       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9148     293  code ; code/bank_BB ; build/disasm.json
+BB926D      47  code, never seen running ; code/bank_BB ; build/disasm.json
+BB929C      93  code ; code/bank_BB ; build/disasm.json
+BB92F9       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB92FD     354  code ; code/bank_BB ; build/disasm.json
+BB945F       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9463     140  code ; code/bank_BB ; build/disasm.json
+BB94EF       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB94F3      32  code ; code/bank_BB ; build/disasm.json
+BB9513       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9515      45  code ; code/bank_BB ; build/disasm.json
+BB9542       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9544      68  code ; code/bank_BB ; build/disasm.json
+BB9588      10  open ; unknown/bank_FB ; 
+BB9592       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9596      23  code ; code/bank_BB ; build/disasm.json
+BB95AD       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BB95B3      10  code ; code/bank_BB ; build/disasm.json
+BB95BD       7  code, never seen running ; code/bank_BB ; build/disasm.json
+BB95C4      27  code ; code/bank_BB ; build/disasm.json
+BB95DF      22  code, never seen running ; code/bank_BB ; build/disasm.json
+BB95F5     160  code ; code/bank_BB ; build/disasm.json
+BB9695      10  code, never seen running ; code/bank_BB ; build/disasm.json
+BB969F       8  code ; code/bank_BB ; build/disasm.json
+BB96A7       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB96AA     236  code ; code/bank_BB ; build/disasm.json
+BB9796       5  code, never seen running ; code/bank_BB ; build/disasm.json
+BB979B      71  code ; code/bank_BB ; build/disasm.json
+BB97E2      43  code, never seen running ; code/bank_BB ; build/disasm.json
+BB980D      33  code ; code/bank_BB ; build/disasm.json
+BB982E      10  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9838     444  code ; code/bank_BB ; build/disasm.json
+BB99F4       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BB99FA     170  code ; code/bank_BB ; build/disasm.json
+BB9AA4       5  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9AA9      11  code ; code/bank_BB ; build/disasm.json
+BB9AB4       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9AB7     169  code ; code/bank_BB ; build/disasm.json
+BB9B60      18  table of routines ; code/tables ; build/disasm.json
+BB9B72     148  code ; code/bank_BB ; build/disasm.json
+BB9C06      44  table of routines ; code/tables ; build/disasm.json
+BB9C32     265  code ; code/bank_BB ; build/disasm.json
+BB9D3B       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9D41      55  code ; code/bank_BB ; build/disasm.json
+BB9D78      26  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9D92     109  code ; code/bank_BB ; build/disasm.json
+BB9DFF       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9E02     122  code ; code/bank_BB ; build/disasm.json
+BB9E7C       8  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9E84     145  code ; code/bank_BB ; build/disasm.json
+BB9F15      10  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9F1F      21  code ; code/bank_BB ; build/disasm.json
+BB9F34      11  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9F3F      41  code ; code/bank_BB ; build/disasm.json
+BB9F68       8  data read by the code ; read/world ; HookByX $BB9F1F (world)
+BB9F70       2  not read: between bytes that are read ; read/world ; data read by the code
+BB9F72       8  data read by the code ; read/world ; HookByX $BB9F1F (world)
+BB9F7A      14  open ; unknown/bank_FB ; 
+BB9F88      20  code ; code/bank_BB ; build/disasm.json
+BB9F9C       8  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9FA4      33  code ; code/bank_BB ; build/disasm.json
+BB9FC5       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BB9FC7     123  code ; code/bank_BB ; build/disasm.json
+BBA042       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA046     108  code ; code/bank_BB ; build/disasm.json
+BBA0B2       7  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA0B9      10  code ; code/bank_BB ; build/disasm.json
+BBA0C3      13  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA0D0      71  code ; code/bank_BB ; build/disasm.json
+BBA117      10  table of routines ; code/tables ; build/disasm.json
+BBA121     180  code ; code/bank_BB ; build/disasm.json
+BBA1D5      15  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA1E4      39  code ; code/bank_BB ; build/disasm.json
+BBA20B       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA211      47  code ; code/bank_BB ; build/disasm.json
+BBA240      16  table of routines ; code/tables ; build/disasm.json
+BBA250      29  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA26D      11  code ; code/bank_BB ; build/disasm.json
+BBA278      33  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA299       5  code ; code/bank_BB ; build/disasm.json
+BBA29E      19  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA2B1      23  code ; code/bank_BB ; build/disasm.json
+BBA2C8     164  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA36C      55  code ; code/bank_BB ; build/disasm.json
+BBA3A3      51  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA3D6     161  code ; code/bank_BB ; build/disasm.json
+BBA477       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA479     505  code ; code/bank_BB ; build/disasm.json
+BBA672       1  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA673      14  code ; code/bank_BB ; build/disasm.json
+BBA681       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA685     146  code ; code/bank_BB ; build/disasm.json
+BBA717       1  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA718      16  code ; code/bank_BB ; build/disasm.json
+BBA728       8  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA730     181  code ; code/bank_BB ; build/disasm.json
+BBA7E5       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA7E7     106  code ; code/bank_BB ; build/disasm.json
+BBA851       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA853     105  code ; code/bank_BB ; build/disasm.json
+BBA8BC       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA8BE       8  data read by the code ; read/world ; func_BBA47A $BBA47A (world)
+BBA8C6       8  data read by the code ; read/engine ; InRange $BBAAD4 (engine)
+BBA8CE       6  data read by the code ; read/world ; func_BBA47A $BBA47A (world)
+BBA8D4      10  data read by the code ; read/engine ; InRange $BBAAD4 (engine)
+BBA8DE       6  data read by the code ; read/world ; func_BBA47A $BBA47A (world)
+BBA8E4      10  data read by the code ; read/engine ; InRange $BBAAD4 (engine)
+BBA8EE      16  not read: between bytes that are read ; read/engine ; data read by the code
+BBA8FE       6  data read by the code ; read/world ; func_BBA47A $BBA47A (world)
+BBA904      10  data read by the code ; read/engine ; InRange $BBAAD4 (engine)
+BBA90E      16  not read: between bytes that are read ; read/engine ; data read by the code
+BBA91E       6  data read by the code ; read/world ; func_BBA47A $BBA47A (world)
+BBA924       2  data read by the code ; read/engine ; InRange $BBAAD4 (engine)
+BBA926      24  open ; unknown/bank_FB ; 
+BBA93E     110  table of routines ; code/tables ; build/disasm.json
+BBA9AC      30  code ; code/bank_BB ; build/disasm.json
+BBA9CA      16  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA9DA       9  code ; code/bank_BB ; build/disasm.json
+BBA9E3       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA9E5      20  code ; code/bank_BB ; build/disasm.json
+BBA9F9       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBA9FB      33  code ; code/bank_BB ; build/disasm.json
+BBAA1C      16  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAA2C     156  code ; code/bank_BB ; build/disasm.json
+BBAAC8       7  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAACF      66  code ; code/bank_BB ; build/disasm.json
+BBAB11       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAB13      40  code ; code/bank_BB ; build/disasm.json
+BBAB3B      11  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAB46     101  code ; code/bank_BB ; build/disasm.json
+BBABAB       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BBABAF      16  code ; code/bank_BB ; build/disasm.json
+BBABBF       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBABC1      35  code ; code/bank_BB ; build/disasm.json
+BBABE4      99  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAC47      30  code ; code/bank_BB ; build/disasm.json
+BBAC65      12  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAC71     162  code ; code/bank_BB ; build/disasm.json
+BBAD13       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAD15      70  code ; code/bank_BB ; build/disasm.json
+BBAD5B       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAD61       3  code ; code/bank_BB ; build/disasm.json
+BBAD64       6  open ; unknown/bank_FB ; 
+BBAD6A       4  data read by the code ; read/engine ; HeldInRange $BBAA53 (engine)
+BBAD6E       2  not read: between bytes that are read ; read/engine ; data read by the code
+BBAD70       6  data read by the code ; read/engine ; HeldInRange $BBAA53 (engine)
+BBAD76      40  open ; unknown/bank_FB ; 
+BBAD9E      19  code, never seen running ; code/bank_BB ; build/disasm.json
+BBADB1      16  open ; unknown/bank_FB ; 
+BBADC1     123  code ; code/bank_BB ; build/disasm.json
+BBAE3C       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAE3F     263  code ; code/bank_BB ; build/disasm.json
+BBAF46      16  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAF56      82  code ; code/bank_BB ; build/disasm.json
+BBAFA8      16  code, never seen running ; code/bank_BB ; build/disasm.json
+BBAFB8      71  code ; code/bank_BB ; build/disasm.json
+BBAFFF      67  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB042     175  code ; code/bank_BB ; build/disasm.json
+BBB0F1       8  data read by the code ; read/world ; DrawStore $BBB069 (world)
+BBB0F9      92  open ; unknown/bank_FB ; 
+BBB155     186  code ; code/bank_BB ; build/disasm.json
+BBB20F      16  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB21F      10  code ; code/bank_BB ; build/disasm.json
+BBB229       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB22C      32  code ; code/bank_BB ; build/disasm.json
+BBB24C      12  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB258     103  code ; code/bank_BB ; build/disasm.json
+BBB2BF      34  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB2E1      95  code ; code/bank_BB ; build/disasm.json
+BBB340       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB343      99  code ; code/bank_BB ; build/disasm.json
+BBB3A6      42  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB3D0      27  code ; code/bank_BB ; build/disasm.json
+BBB3EB       2  data read by the code ; read/world ; MarkLarge $BBB3D0 (world)
+BBB3ED       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB3EF       2  data read by the code ; read/world ; MarkLarge $BBB3D0 (world)
+BBB3F1       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB3F3       2  data read by the code ; read/world ; MarkLarge $BBB3D0 (world)
+BBB3F5       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB3F7       2  data read by the code ; read/world ; MarkLarge $BBB3D0 (world)
+BBB3F9       2  open ; unknown/bank_FB ; 
+BBB3FB      27  code ; code/bank_BB ; build/disasm.json
+BBB416       2  data read by the code ; read/world ; MarkLeftOfScreen $BBB3FB (world)
+BBB418       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB41A       2  data read by the code ; read/world ; MarkLeftOfScreen $BBB3FB (world)
+BBB41C       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB41E       2  data read by the code ; read/world ; MarkLeftOfScreen $BBB3FB (world)
+BBB420       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB422       2  data read by the code ; read/world ; MarkLeftOfScreen $BBB3FB (world)
+BBB424       2  open ; unknown/bank_FB ; 
+BBB426     116  code ; code/bank_BB ; build/disasm.json
+BBB49A      42  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB4C4      66  code ; code/bank_BB ; build/disasm.json
+BBB506       1  data read by the code ; read/world ; func_BBB440 $BBB440 (world)
+BBB507       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB509       6  data read by the code ; read/world ; func_BBB440 $BBB440 (world)
+BBB50F       1  not read: between bytes that are read ; read/world ; data read by the code
+BBB510       1  data read by the code ; read/world ; func_BBB440 $BBB440 (world)
+BBB511      88  code ; code/bank_BB ; build/disasm.json
+BBB569       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBB56B      39  code ; code/bank_BB ; build/disasm.json
+BBB592      10  table of routines ; code/tables ; build/disasm.json
+BBB59C     173  code ; code/bank_BB ; build/disasm.json
+BBB649     256  data read by the code ; read/world ; func_BBB51E $BBB51E (world)
+BBB749     105  code ; code/bank_BB ; build/disasm.json
+BBB7B2     125  data read by the code ; read/world ; SetUpWater $BBA0D1 (world)
+BBB82F       2  not read: between bytes that are read ; read/world ; data read by the code
+BBB831      76  data read by the code ; read/world ; SetUpWater $BBA0D1 (world)
+BBB87D       3  open ; unknown/bank_FB ; 
+BBB880     561  code ; code/bank_BB ; build/disasm.json
+BBBAB1       1  code, never seen running ; code/bank_BB ; build/disasm.json
+BBBAB2      84  code ; code/bank_BB ; build/disasm.json
+BBBB06      26  code, never seen running ; code/bank_BB ; build/disasm.json
+BBBB20      33  code ; code/bank_BB ; build/disasm.json
+BBBB41      87  code, never seen running ; code/bank_BB ; build/disasm.json
+BBBB98     160  code ; code/bank_BB ; build/disasm.json
+BBBC38      59  code, never seen running ; code/bank_BB ; build/disasm.json
+BBBC73      23  code ; code/bank_BB ; build/disasm.json
+BBBC8A       8  code, never seen running ; code/bank_BB ; build/disasm.json
+BBBC92      31  code ; code/bank_BB ; build/disasm.json
+BBBCB1       9  code, never seen running ; code/bank_BB ; build/disasm.json
+BBBCBA     326  code ; code/bank_BB ; build/disasm.json
+BBBE00      39  code, never seen running ; code/bank_BB ; build/disasm.json
+BBBE27    2521  open ; unknown/bank_FB ; 
+BBC800       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBC803       3  open ; unknown/bank_FB ; 
+BBC806       6  code ; code/bank_BB ; build/disasm.json
+BBC80C       3  open ; unknown/bank_FB ; 
+BBC80F      24  code, never seen running ; code/bank_BB ; build/disasm.json
+BBC827      18  code ; code/bank_BB ; build/disasm.json
+BBC839      10  table of routines ; code/tables ; build/disasm.json
+BBC843      41  code ; code/bank_BB ; build/disasm.json
+BBC86C      11  code, never seen running ; code/bank_BB ; build/disasm.json
+BBC877      32  code ; code/bank_BB ; build/disasm.json
+BBC897     126  code, never seen running ; code/bank_BB ; build/disasm.json
+BBC915      15  code ; code/bank_BB ; build/disasm.json
+BBC924      79  code, never seen running ; code/bank_BB ; build/disasm.json
+BBC973       6  code ; code/bank_BB ; build/disasm.json
+BBC979       6  code, never seen running ; code/bank_BB ; build/disasm.json
+BBC97F      91  code ; code/bank_BB ; build/disasm.json
+BBC9DA       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBC9DD       7  code ; code/bank_BB ; build/disasm.json
+BBC9E4      41  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCA0D       3  code ; code/bank_BB ; build/disasm.json
+BBCA10       2  open ; unknown/bank_FB ; 
+BBCA12       2  data read by the code ; read/items ; GoalFlag $BBCA0D (items)
+BBCA14       2  open ; unknown/bank_FB ; 
+BBCA16       8  code ; code/bank_BB ; build/disasm.json
+BBCA1E       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCA21      11  code ; code/bank_BB ; build/disasm.json
+BBCA2C     393  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCBB5       4  table of routines ; code/tables ; build/disasm.json
+BBCBB9      11  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCBC4       6  table of routines ; code/tables ; build/disasm.json
+BBCBCA     219  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCCA5      70  open ; unknown/bank_FB ; 
+BBCCEB       3  code ; code/bank_BB ; build/disasm.json
+BBCCEE      14  table of routines ; code/tables ; build/disasm.json
+BBCCFC       8  code ; code/bank_BB ; build/disasm.json
+BBCD04       7  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCD0B      61  code ; code/bank_BB ; build/disasm.json
+BBCD48       7  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCD4F      14  code ; code/bank_BB ; build/disasm.json
+BBCD5D       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCD5F      90  code ; code/bank_BB ; build/disasm.json
+BBCDB9      12  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCDC5      54  code ; code/bank_BB ; build/disasm.json
+BBCDFB       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCDFD      27  code ; code/bank_BB ; build/disasm.json
+BBCE18      19  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCE2B      47  code ; code/bank_BB ; build/disasm.json
+BBCE5A      14  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCE68       3  code ; code/bank_BB ; build/disasm.json
+BBCE6B     325  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCFB0      16  open ; unknown/bank_FB ; 
+BBCFC0       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBCFC3       4  table of routines ; code/tables ; build/disasm.json
+BBCFC7      78  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD015       3  code ; code/bank_BB ; build/disasm.json
+BBD018       4  table of routines ; code/tables ; build/disasm.json
+BBD01C      97  code ; code/bank_BB ; build/disasm.json
+BBD07D       8  table of routines ; code/tables ; build/disasm.json
+BBD085     119  code ; code/bank_BB ; build/disasm.json
+BBD0FC       4  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD100      19  code ; code/bank_BB ; build/disasm.json
+BBD113       4  table of routines ; code/tables ; build/disasm.json
+BBD117     106  code ; code/bank_BB ; build/disasm.json
+BBD181       6  data read by the code ; read/items ; BonusBanana $BBD110 (items)
+BBD187       2  open ; unknown/bank_FB ; 
+BBD189      20  code ; code/bank_BB ; build/disasm.json
+BBD19D       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD1A0      28  code ; code/bank_BB ; build/disasm.json
+BBD1BC       6  table of routines ; code/tables ; build/disasm.json
+BBD1C2      32  code ; code/bank_BB ; build/disasm.json
+BBD1E2     108  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD24E      17  code ; code/bank_BB ; build/disasm.json
+BBD25F      67  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD2A2       4  table of routines ; code/tables ; build/disasm.json
+BBD2A6      37  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD2CB       3  code ; code/bank_BB ; build/disasm.json
+BBD2CE      10  table of routines ; code/tables ; build/disasm.json
+BBD2D8      22  code ; code/bank_BB ; build/disasm.json
+BBD2EE       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD2F1      17  code ; code/bank_BB ; build/disasm.json
+BBD302     130  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD384       8  table of routines ; code/tables ; build/disasm.json
+BBD38C     299  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD4B7       2  data read by the code ; read/items ; Collect $BBD42A (items)
+BBD4B9      14  data read by the code ; read/items ; func_BBD43D $BBD43D (items)
+BBD4C7       2  data read by the code ; read/items ; Collect $BBD42A (items)
+BBD4C9      14  data read by the code ; read/items ; func_BBD43D $BBD43D (items)
+BBD4D7       2  data read by the code ; read/items ; Collect $BBD42A (items)
+BBD4D9      14  data read by the code ; read/items ; func_BBD43D $BBD43D (items)
+BBD4E7      48  open ; unknown/bank_FB ; 
+BBD517     100  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD57B       6  table of routines ; code/tables ; build/disasm.json
+BBD581     205  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD64E      27  code ; code/bank_BB ; build/disasm.json
+BBD669       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD66C       5  code ; code/bank_BB ; build/disasm.json
+BBD671       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD674      10  code ; code/bank_BB ; build/disasm.json
+BBD67E       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD681       5  code ; code/bank_BB ; build/disasm.json
+BBD686       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD689      74  code ; code/bank_BB ; build/disasm.json
+BBD6D3      22  table of routines ; code/tables ; build/disasm.json
+BBD6E9       9  code ; code/bank_BB ; build/disasm.json
+BBD6F2       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD6F5      33  code ; code/bank_BB ; build/disasm.json
+BBD716      12  table of routines ; code/tables ; build/disasm.json
+BBD722     123  code ; code/bank_BB ; build/disasm.json
+BBD79D       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD79F      11  code ; code/bank_BB ; build/disasm.json
+BBD7AA       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD7AC      11  code ; code/bank_BB ; build/disasm.json
+BBD7B7      33  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD7D8      70  code ; code/bank_BB ; build/disasm.json
+BBD81E      36  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD842       5  code ; code/bank_BB ; build/disasm.json
+BBD847      29  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD864      18  code ; code/bank_BB ; build/disasm.json
+BBD876      83  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD8C9     184  code ; code/bank_BB ; build/disasm.json
+BBD981       8  table of routines ; code/tables ; build/disasm.json
+BBD989      13  code ; code/bank_BB ; build/disasm.json
+BBD996      12  code, never seen running ; code/bank_BB ; build/disasm.json
+BBD9A2       3  code ; code/bank_BB ; build/disasm.json
+BBD9A5     234  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDA8F      45  code ; code/bank_BB ; build/disasm.json
+BBDABC       7  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDAC3       2  code ; code/bank_BB ; build/disasm.json
+BBDAC5      75  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDB10      60  code ; code/bank_BB ; build/disasm.json
+BBDB4C       5  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDB51      87  code ; code/bank_BB ; build/disasm.json
+BBDBA8       8  table of routines ; code/tables ; build/disasm.json
+BBDBB0      42  code ; code/bank_BB ; build/disasm.json
+BBDBDA      18  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDBEC      52  code ; code/bank_BB ; build/disasm.json
+BBDC20      68  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDC64     111  code ; code/bank_BB ; build/disasm.json
+BBDCD3       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDCD6      40  code ; code/bank_BB ; build/disasm.json
+BBDCFE       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDD01      90  code ; code/bank_BB ; build/disasm.json
+BBDD5B       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDD5E       4  code ; code/bank_BB ; build/disasm.json
+BBDD62       4  table of routines ; code/tables ; build/disasm.json
+BBDD66      17  code ; code/bank_BB ; build/disasm.json
+BBDD77       2  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDD79       7  code ; code/bank_BB ; build/disasm.json
+BBDD80      22  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDD96       3  code ; code/bank_BB ; build/disasm.json
+BBDD99       4  table of routines ; code/tables ; build/disasm.json
+BBDD9D      25  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDDB6      13  code ; code/bank_BB ; build/disasm.json
+BBDDC3      95  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDE22      16  code ; code/bank_BB ; build/disasm.json
+BBDE32      15  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDE41      20  code ; code/bank_BB ; build/disasm.json
+BBDE55      12  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDE61       2  code ; code/bank_BB ; build/disasm.json
+BBDE63     178  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDF15       8  open ; unknown/bank_FB ; 
+BBDF1D       3  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDF20       8  table of routines ; code/tables ; build/disasm.json
+BBDF28      71  code, never seen running ; code/bank_BB ; build/disasm.json
+BBDF6F    2192  open ; unknown/bank_FB ; 
+BBE7FF    4159  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FB ; 
+BBF83E    1986  open ; unknown/bank_FB ; 

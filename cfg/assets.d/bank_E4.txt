@@ -1,0 +1,10 @@
+# What lies in bank $E4 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+E41148    8237  packed blocks of tiles ; levels/layout_05_blocks ; place_blocks $B3DAD3, layout 5
+E43175     980  what is solid in the blocks ; levels/layout_05_terrain ; ground_below $B7C766, layout 5
+E43549   21433  packed tiles ; tiles/set_06_0 ; load_tiles $BB8CF6, set 6
+E48902       9  list ; levels/layout_06_head ; set_layout $B7F28D, layout 6
+E4890B    9704  packed map of blocks ; levels/layout_06_map ; set_up_scene $B3D87A, layout 6
+E4AEF3    8636  packed blocks of tiles ; levels/layout_06_blocks ; place_blocks $B3DAD3, layout 6
+E4D0AF     432  what is solid in the blocks ; levels/layout_06_terrain ; ground_below $B7C766, layout 6
+E4D25F   21424  packed tiles ; tiles/set_07_0 ; load_tiles $BB8CF6, set 7

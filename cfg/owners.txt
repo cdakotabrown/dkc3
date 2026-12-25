@@ -1,0 +1,14 @@
+# who owns which source files (tools/stage.py, docs/PORT.md): <area> <pattern> ...
+lead      c/game.h c/ram.h pc/src/*
+kernel    c/kernel*.c c/kernel*.h
+engine    c/object.h c/engine*.c c/engine*.h
+kongs     c/kong*.c c/kong*.h
+enemies   c/enemies*.c c/enemies*.h
+things    c/things*.c c/things*.h
+world     c/world*.c c/world*.h
+scene     c/scene*.c c/scene*.h c/map*.c c/map*.h
+menu      c/menu*.c c/menu*.h
+sound     c/sound*.c c/sound*.h c/boot*.c c/boot*.h c/screens*.c c/screens*.h
+items     c/items*.c c/items*.h
+anims     c/anims*.c c/anims*.h
+all       c/* pc/src/*

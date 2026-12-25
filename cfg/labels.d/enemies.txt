@@ -1,0 +1,437 @@
+# Enemies and what belongs to them, $B68000-$B6FFFF. Names as in c/enemies_*.c; docs/enemies.md
+B68006 RandomStepOf16J ; -> $B69232
+B68009 RememberPlaceJ ; -> $B6F3DA
+B6800C RemoveKnownObjectFarJ ; -> $B6F3E7
+B6800F StrikeSilentlyJ ; -> $B6F3F8
+B68012 ObjectInBoxJ ; -> $B6F3AB
+B68015 SplitPlaceJ ; -> $B6840E
+B6801E BeginDefeatFarJ ; -> $B68081
+B68021 ThrowOffFarJ ; -> $B680A5
+B68024 FallAwayJ ; -> $B680C9
+B6802D LimitXSpeedFarJ ; -> $B6F2AD
+B68030 LimitYSpeedFarJ ; -> $B6F2C5
+B68033 GoesWayFarJ ; -> $B6AFB5
+B68039 PlatformCarriesJ ; -> $B68360
+B6803C PlatformGivesWayFarJ ; -> $B683AF
+B6803F TouchesWithBoxJ ; -> $B6F1EA
+B68042 PaletteBeginsJ ; -> $B6F0C6
+B68045 ClearTextMapFarJ ; -> $B6F532
+B68048 WriteTextLineJ ; -> $B6F4E0
+B6804B DrawTextsJ ; -> $B6F108
+B6804E DrawDropsJ ; -> $B6DFF9
+B68051 OnScreenJ ; -> $B6F186
+B68054 PutAtSamePlaceJ ; -> $B6F272
+B68057 IdleThing ; types 000, 128. c/enemies_shared.c
+B6805A StandingThing ; types 138, 278: something that only stands there (probably a picture drawn by other means). c/enemies_shared.c
+B68061 MovingPicture ; types 270, 274. c/enemies_shared.c
+B68065 AnimatedPicture ; types 268, 26C. c/enemies_shared.c
+B6806C ShortAnimation ; types 060, 064; 008; 00C: an animation that ends by itself (probably). c/enemies_shared.c
+B68073 ShortAnimation2 ; c/enemies_shared.c
+B6807A ShortAnimation3 ; c/enemies_shared.c
+B68081 BeginDefeatFar ; c/enemies_shared.c
+B68085 BeginDefeat ; from now on it only shows `animation`: it will not come back, is drawn in front of everything, and nothing can touch it. c/enemies_shared.c
+B680A5 ThrowOffFar ; c/enemies_shared.c
+B680A9 ThrowOff ; up, and to the side that OtherObject looks to: who has beaten it. c/enemies_shared.c
+B680C9 FallAway ; falls with the numbers of the first kind in the table until it is out of the picture. c/enemies_shared.c
+B680DE Walker ; type 2F8, a walking enemy. c/enemies_walkers.c
+B68170 Buzzer ; type 2FC, a flying enemy with a humming sound. c/enemies_walkers.c
+B68212 Hum ; c/enemies_walkers.c
+B68221 Swimmer ; type 300, an enemy under water. c/enemies_walkers.c
+B68272 Platform ; c/enemies_walkers.c
+B682E8 PlatformMovesPartner ; c/enemies_walkers.c
+B6834B PlatformBegins ; c/enemies_walkers.c
+B68356 PlatformCarriesFixedBox ; called when all objects have run (defer_call()). c/enemies_walkers.c
+B68360 PlatformCarries ; c/enemies_walkers.c
+B683AF PlatformGivesWayFar ; c/enemies_walkers.c
+B683B3 PlatformGivesWay ; down to PLATFORM_PUSH with half of what is left, at most 3 pixels a frame, then back with a quarter, at most 2. c/enemies_walkers.c
+B6840E SplitPlace ; c/enemies_shared.c
+B68429 MoveSplitPlace ; the movement program moves the second place; the object is where that was a frame before. c/enemies_shared.c
+B68450 MoveSplitPlaceKeep ; the same, but the place before is written afterwards, for a program that changes it (probably). c/enemies_shared.c
+B6847B PursuerPlace ; type 178, a place that sends the pursuer after the Kong; $B68507: type 374, the pursuer. c/enemies_walkers.c
+B68507 Pursuer ; c/enemies_walkers.c
+B685ED PursuerContact ; the Kong bounces off it. c/enemies_walkers.c
+B6861C PursuerMoves ; movement programs 14 and 13 (its Y and X speed, probably); the targets stay. c/enemies_walkers.c
+B6863B BrittleFollower ; c/enemies_walkers.c
+B6871F BrittleMover ; c/enemies_walkers.c
+B6873C BrittleContact ; whatever touches it breaks it. c/enemies_walkers.c
+B68766 FlyToPieces ; four pieces (probably: things $13E, $140, $142), dy pixels from their usual place. c/enemies_walkers.c
+B6879A RollerMaker ; type 3D8, makes rolling enemies; $B6881B: type 380, one of them. c/enemies_walkers.c
+B6881B Roller ; c/enemies_walkers.c
+B68969 HungryFish ; c/enemies_fish.c
+B68B5A FishShowAnger ; its palette tells how angry it is; the second object gets the same. c/enemies_fish.c
+B68B8B FishBites ; near enough to bite?. c/enemies_fish.c
+B68BBC FishGetsHungry ; hungry again. c/enemies_fish.c
+B68BE4 FishSpeedByDistance ; the further it is from AimX and `y`, the faster it may be: 8 for each pixel of the longer side, up to 128 pixels. -> Tmp1E. c/enemies_fish.c
+B68C12 SwimToAim ; speeds up towards AimX, AimY, by Tmp1A and Tmp1C a frame. +30 only says which way. c/enemies_fish.c
+B68C3B HungryFishSecond ; types 388, 460: the second object of a fish. c/enemies_fish.c
+B68C3E Spiny ; type 3B4, a spiny ball that opens and closes: pictures from $315B on are the open ones (probably). c/enemies_fish.c
+B68CD8 SpinyRestartsTimer ; the low byte of +68 starts again from the high byte. (The original ors the two, so the low byte must be 0 by now, and keeps the high one.). c/enemies_fish.c
+B68CE0 AnimateWithYSpeed ; the animation runs as fast as it goes up and down; $B68CED: ... as +6A says. c/enemies_fish.c
+B68CED AnimateWith6A ; c/enemies_fish.c
+B68CF3 OfferToFish ; in level $36 whatever can be eaten asks for it here: when the fish is in a box around it and has nothing else in mind. c/enemies_fish.c
+B68D2C LeavesAtOnce ; type 028. c/enemies_swarm.c
+B68D33 SwarmMaker ; type 0D4. c/enemies_swarm.c
+B68DD2 SwarmSitsAWhile ; c/enemies_swarm.c
+B68DE0 SwarmSounds ; their voices, now and then. c/enemies_swarm.c
+B68E11 SwarmOne ; c/enemies_swarm.c
+B690B7 SwarmFliesUp ; up and away, to where it looks. c/enemies_swarm.c
+B690DD SwarmFlies ; flies about inside the area. c/enemies_swarm.c
+B6915B SwarmPicture ; the pictures $1E0 + n * 5 have their tiles one after another; the table has where each starts. c/enemies_swarm.c
+B691A1 SwarmSteers ; at most 3 pixels a frame sideways, 1 1/4 up and down. -> the carry flag of the last comparison. c/enemies_swarm.c
+B691BE SwarmNewMind ; c/enemies_swarm.c
+B691CC SwarmXPush ; c/enemies_swarm.c
+B691D8 SwarmPush ; c/enemies_swarm.c
+B691E4 SwarmXPushAny ; c/enemies_swarm.c
+B691FF SwarmSmallPush ; c/enemies_swarm.c
+B6920B SwarmPush2 ; c/enemies_swarm.c
+B69217 SwarmYPushAny ; c/enemies_swarm.c
+B69232 RandomStepOf16 ; a multiple of 16 below n (n: a multiple of 16). c/enemies_shared.c
+B6923F Button ; the level's list gives it a group. c/enemies_wheels.c
+B692F9 NeededInGroup ; the original stops the processor when the level's list lacks it. c/enemies_wheels.c
+B69301 ButtonIsPressed ; has something hit it since the last frame? The message is taken.. c/enemies_wheels.c
+B6930B AimLight ; moves the second picture so that its middle is at (x, y), given in the two bytes of `place` in units of 256 (probably: a light). c/enemies_wheels.c
+B69338 Lift ; c/enemies_wheels.c
+B693FF LiftWheel ; c/enemies_wheels.c
+B69441 ButtonFollowsLift ; the button goes down while its lift is up: +64 its place, +66 how many pixels. c/enemies_wheels.c
+B69465 WheelSetsKeeper ; type 180: from now on the sets keep what they are (probably: it stands behind a point where one starts again). c/enemies_wheels.c
+B69473 WheelSet ; c/enemies_wheels.c
+B694FF FillBytes ; the original counts in 8 bits and tests afterwards, so 0 means 256. c/enemies_wheels.c
+B6950D Wheel ; c/enemies_wheels.c
+B69668 WheelCarries ; types $128-$20F stand with the fixed box whose number happens to be in A. c/enemies_wheels.c
+B6966D WheelRunner ; +5C his wheel, +5E his animation when he is beaten. c/enemies_wheels.c
+B696A0 BeatenFlies ; the state after it: flies up and falls. Many types jump there. c/enemies_shared.c
+B696AB RunnersDisplay ; type 1F4: shows how many of its set still run. c/enemies_wheels.c
+B696B5 Gate ; +5C its place when closed, +5E how many pixels it goes up, +60 its set. c/enemies_wheels.c
+B696F5 RunnersLeft5D ; c/enemies_wheels.c
+B696FC RunnersLeft5C ; c/enemies_wheels.c
+B6971D WheelByte ; the byte of this wheel: +5C which one, +5D of which set. c/enemies_wheels.c
+B69735 SkyThingMaker ; type 188, only in level $2E: sends things through the picture and sets the haze of each part of the level (probably). c/enemies_hopper.c
+B697CC Flyer ; type 3AC, what it sends: up and down on a wave, the same for all. c/enemies_hopper.c
+B697FB Hopper ; c/enemies_hopper.c
+B69911 HopperMeasures ; c/enemies_hopper.c
+B69939 HopperAims ; c/enemies_hopper.c
+B69945 Pair ; c/enemies_pair.c
+B69BA6 PairState ; c/enemies_pair.c
+B69BAD PairTurnsJumps ; c/enemies_pair.c
+B69BB6 PairBeginsRound ; c/enemies_pair.c
+B69BBF PairMeasures ; the round's length is divided by the number of jumps; the first one stands half a jump, or +62, aside. c/enemies_pair.c
+B69C11 PairSharesOut ; +66 and +6A are a byte for each; both begin in state 1. c/enemies_pair.c
+B69C3B PairSetsWay ; c/enemies_pair.c
+B69C47 JumperOfThisPair ; c/enemies_pair.c
+B69C54 OtherOfThisPair ; c/enemies_pair.c
+B69C5D PairTurnsWalk ; c/enemies_pair.c
+B69C6E JumperWalks ; this one goes on to its next place, one round further. c/enemies_pair.c
+B69C91 JumperOfPair ; the one whose turn it is, and the other one. c/enemies_pair.c
+B69C9B PairChangesTurn ; c/enemies_pair.c
+B69CA3 JumperGetsReady ; whose turn it is gets ready to jump; the last but two of a round is a special one. -> NewObject. c/enemies_pair.c
+B69CDE JumpersLookLikePair ; both look to where the leader looks. (The original ors all of his attributes into theirs.). c/enemies_pair.c
+B69CF9 MakeJumpers ; c/enemies_pair.c
+B69D08 MakeJumper ; c/enemies_pair.c
+B69D1A Jumper ; c/enemies_pair.c
+B69F47 Pacer ; type 3C8, an enemy that walks between two places. c/enemies_hopper.c
+B69FAC Repeater ; type 0D0: starts its animation again and again: +5C frames left and (high byte) between, +5E how fast. c/enemies_hopper.c
+B69FD0 Missile ; type 040, something thrown: flies $84 pixels at most, or until it hits something; then it bounces back and falls. c/enemies_hopper.c
+B6A05C KoinPlace ; type 190, the place: +5C the Koin, +5E the coin. c/enemies_koin.c
+B6A0E7 Koin ; c/enemies_koin.c
+B6A180 ShieldCanCarry ; c/enemies_koin.c
+B6A42D ShieldCarriesOverhead ; in the pictures where it is over him. c/enemies_koin.c
+B6A443 KoinAimsAtKong ; his aim is always towards the Kong. c/enemies_koin.c
+B6A45A KoinAtEnd ; is he at the end of his way? *end = its X. c/enemies_koin.c
+B6A482 ShieldFollows ; the shield follows (its last Y is forgotten). c/enemies_koin.c
+B6A48C ShieldCarries ; when all objects have run: one can stand on the shield that he holds over his head. c/enemies_koin.c
+B6A5DC LevelPrize ; c/enemies_koin.c
+B6A604 SetLevelPrize ; c/enemies_koin.c
+B6A638 ShieldLike ; the shield's picture is $2D after his, and $37 further when he looks to the left. c/enemies_koin.c
+B6A651 KoinLooks ; looks at the Kong. `turns`: turns to him, too. true: he is overhead on the other side, so state KOIN_TURNS begins; else *picture = how he holds the shield. c/enemies_koin.c
+B6A736 Coin ; type 3D4, the coin: +5C the place. c/enemies_koin.c
+B6A78E Barrel ; c/enemies_carried.c
+B6AA3A BarrelThrownBack ; thrown back by the Kong or a wall. c/enemies_carried.c
+B6AA62 RunnerBeaten ; he is hit: a runner that is not drawn is gone at once. c/enemies_carried.c
+B6AAB0 BarrelSeesKong ; c/enemies_carried.c
+B6AAE9 BothAnimate ; c/enemies_carried.c
+B6AAFE BarrelRunner ; type 3E4. c/enemies_carried.c
+B6AB07 Walker2 ; type 3F8. c/enemies_fighters.c
+B6AB6B Hopwalker ; c/enemies_fighters.c
+B6AD25 Biter ; type 418: stops for a while when a Kong runs into it from the front (probably: it bites); +64 frames that it stands. c/enemies_fighters.c
+B6ADFC DiverMaker ; type 1F0 makes the flyers of type 41C, one after another. c/enemies_fighters.c
+B6AE42 Diver ; c/enemies_fighters.c
+B6AFB5 GoesWayFar ; c/enemies_fighters.c
+B6AFB9 GoesWay ; the way from one height to another: +5C frames until the second half, +62 half the way, +66 half the square of the time: each frame +68 grows by +62, and. c/enemies_fighters.c
+B6AFF0 DiverCarries ; when all have run: one can stand on it while it sticks; it shakes when somebody lands on it. c/enemies_fighters.c
+B6B04C ThrowerBarrel ; c/enemies_carried.c
+B6B21A BombHeight ; c/enemies_carried.c
+B6B225 Thrower ; c/enemies_carried.c
+B6B240 Bomb ; c/enemies_carried.c
+B6B38F BombTouchesKong ; `whose`: the object whose +4C says that it can touch the Kong: in the bomb's first frame, by mistake, the barrel's. c/enemies_carried.c
+B6B3C6 BecomesBurst ; the object in X becomes a burst itself: palette, animation, then as BurstBegins. c/enemies_carried.c
+B6B3D6 BurstBegins ; the burst flies up a little, looking to a side by chance. c/enemies_carried.c
+B6B404 BombBurst ; c/enemies_carried.c
+B6B417 Carrier ; c/enemies_carried.c
+B6B6A4 StrikesInHands ; c/enemies_carried.c
+B6B6B3 StrikesInFlight ; c/enemies_carried.c
+B6B745 SparkMaker ; type 1F8 throws things of type 42C, one after another: +5C-+62 its timer, +64 how far (X), +66 the speed. c/enemies_fighters.c
+B6B788 Spark ; c/enemies_fighters.c
+B6B7D0 Cargo ; c/enemies_fighters.c
+B6B9F9 Sliding438 ; types 438, 43C, 440: things of bank BB that slide a little until they stand. c/enemies_fighters.c
+B6BA00 Sliding43C ; c/enemies_fighters.c
+B6BA07 Sliding440 ; c/enemies_fighters.c
+B6BA0E SlidesOut ; c/enemies_fighters.c
+B6BA29 JumpingPlatform ; c/enemies_movers.c
+B6BB10 JumpingPlatformCarries ; c/enemies_movers.c
+B6BB47 Shooter ; c/enemies_shooters.c
+B6BCFB ShooterIsKept ; c/enemies_shooters.c
+B6BD08 ShooterTakesPlace ; c/enemies_shooters.c
+B6BD17 SpawnShot ; makes a shot of its kind. Its pictures share their place in VRAM with all others of the kind ($155E changes when new ones are loaded); where that is stays in +1C,. c/enemies_shooters.c
+B6BD63 ShooterCarriesByPicture ; when all objects have run: it can be stood on; three boxes, by its picture. c/enemies_shooters.c
+B6BD81 ShooterCarries ; c/enemies_shooters.c
+B6BDC0 ShooterThrowsKong ; throws the Kong up who comes from above. c/enemies_shooters.c
+B6BDEE ShooterContactBelow ; c/enemies_shooters.c
+B6BDFD Shot ; c/enemies_shooters.c
+B6BF79 RemoveOrAnimate ; is gone as soon as it is out of the picture. c/enemies_shared.c
+B6BF99 ShotSwitch ; type 450, a switch that changes what the shooter shoots (the two bytes of its +64 change places) and shows it. c/enemies_shooters.c
+B6C033 DivingBird ; c/enemies_movers.c
+B6C2AF BirdHoldsAsItFlies ; c/enemies_movers.c
+B6C2C6 BirdContact ; who lands on its back pushes it down; else it hurts. c/enemies_movers.c
+B6C31F BirdFlaps ; c/enemies_movers.c
+B6C32C BirdSpeedFollowsFacing ; c/enemies_movers.c
+B6C33C WidePlatform ; c/enemies_movers.c
+B6C3FF WidePlatformCarries ; c/enemies_movers.c
+B6C43A WideTurnsDown ; its speed is turned when it goes away from `y`: only down, only up. c/enemies_movers.c
+B6C44C WideTurnsUp ; c/enemies_movers.c
+B6C458 WideSecondFollows ; c/enemies_movers.c
+B6C491 DeepFishRoom ; type 200, the room of the fish of the deep; $B6C541: type 45C, the fish. c/enemies_fish.c
+B6C541 DeepFish ; c/enemies_fish.c
+B6C698 DeepFishContact ; c/enemies_fish.c
+B6C6AA DeepFishStaysInRoom ; not out of the water, not to the bottom, and back at the ends of its room. c/enemies_fish.c
+B6C6EA FishMovesSecond ; the second object is drawn at the same place. c/enemies_fish.c
+B6C6F9 DeepFishSecond ; c/enemies_fish.c
+B6C6FC Item464 ; type 464, $B6C703: type 468: what they are is in bank BB. c/enemies_item.c
+B6C703 Item468 ; c/enemies_item.c
+B6C70A ItemMoves ; c/enemies_item.c
+B6C7C8 ItemCanBeTaken ; c/enemies_item.c
+B6C7E2 ItemBounces ; bounces at +64 with half its speed. c/enemies_item.c
+B6C7F3 ItemForRow ; type 0E4: when it is taken it flies to its place in the row at the edge of the picture: +62, +64 where, +66, +6A the speeds (probably), +68 what is won. c/enemies_item.c
+B6C886 FarThrower ; type 484, stands far away and throws something of type 488 to the front, again and again. c/enemies_deep.c
+B6C91A FarThrowerFollowsKong ; c/enemies_deep.c
+B6C958 FarThrowerThrows ; the thrown one gets the place, +5E its speed (so that it is in front when it is at the ground), +62, +64 what it aims at. c/enemies_deep.c
+B6C9BE LeavesDepth ; c/enemies_deep.c
+B6C9D3 DepthY ; c/enemies_deep.c
+B6C9E8 DepthX ; nearer to the middle; $B6CBC7, $B6CBAE: away from it. c/enemies_deep.c
+B6C9FD Shortened ; distance * depth / $50, with the console's multiplier of mode 7. c/enemies_deep.c
+B6CA2F ThrownNear ; type 488, what it throws. +5C how far away it still is (high byte: the depth), +5E what is taken off each frame, +60 not 0: it can be touched. c/enemies_deep.c
+B6CABF ThrownNearContact ; c/enemies_deep.c
+B6CAD0 ThrownFar ; type 48C, the other way round: comes from in front of the picture. +68 not 0: it has been at the ground. c/enemies_deep.c
+B6CB36 ThrownFarMoves ; c/enemies_deep.c
+B6CB93 ThrownFarContact ; c/enemies_deep.c
+B6CBAE DepthYAway ; c/enemies_deep.c
+B6CBC7 DepthXAway ; c/enemies_deep.c
+B6CBE0 Lantern ; type 490, flies about with a second picture (a light, probably); who jumps on it puts it out for a while (probably). c/enemies_deep.c
+B6CC8B LanternBegins ; c/enemies_deep.c
+B6CC9A ShowsLater ; type 49C: is not there for +5C frames. c/enemies_deep.c
+B6CCA9 MovesAndShows ; type 3CC. c/enemies_deep.c
+B6CCB0 DoesNothing ; type 3FC. c/enemies_deep.c
+B6CCB3 OnlyShows ; type 04C. c/enemies_deep.c
+B6CCB6 BarrelBoss ; c/enemies_boss.c
+B6CFAA BossBounces ; back from the wall with 3/4 of the speed. c/enemies_boss.c
+B6CFBF BossContact ; 120 pixels wide, 128 high: throws the Kong back; then 10 frames nothing (+6C). c/enemies_boss.c
+B6D03F MissesBoss ; false = `other` has run into the boss. In the middle of its height it is a hit: the boss goes back, `other` ends. c/enemies_boss.c
+B6D0A4 BossMaker ; type 3EC: gives each of the ten parts a list of what to do and waits until all are done. c/enemies_boss.c
+B6D177 SmallBarrel ; type 3F0, a small barrel that is thrown over the ground. c/enemies_boss.c
+B6D228 Beetle ; c/enemies_boss.c
+B6D3E6 BeetleBouncesOff ; a splash (probably: dust) 8 pixels above it. c/enemies_boss.c
+B6D3FC BeetleFallsOut ; true = it fell out of the room and is gone. c/enemies_boss.c
+B6D410 BeetleWalksAgain ; c/enemies_boss.c
+B6D41E BossSecond ; type 400. c/enemies_boss.c
+B6D425 BossPart ; c/enemies_boss.c
+B6D7E9 RoundRow ; c/enemies_boss.c
+B6D7F4 PartsAtWork ; c/enemies_boss.c
+B6D80C BossFrame ; c/enemies_boss.c
+B6D836 BossPlacesPicture ; the place of the picture. The second subtraction takes the first one's carry flag. c/enemies_boss.c
+B6D859 BossCarries ; when all have run. c/enemies_boss.c
+B6D864 WaterBoss ; c/enemies_waterboss.c
+B6DA44 NextSpray ; c/enemies_waterboss.c
+B6DABD EyeShowsPain ; c/enemies_waterboss.c
+B6DACA RemovePictures ; c/enemies_waterboss.c
+B6DB26 EyesBlink ; now and then an eye that is not hit blinks. The carry flag gets into the random number. c/enemies_waterboss.c
+B6DB5A RoundWon ; both eyes are closed. c/enemies_waterboss.c
+B6DB92 BossSpits ; c/enemies_waterboss.c
+B6DBC7 SpitDrop ; from the mouth in the direction +61 (256 = all around), +62: how far, +6A: in how many frames. c/enemies_waterboss.c
+B6DCC3 PartOfLength ; part of the length in Tmp3E's high byte, with the sign the other way round. c/enemies_waterboss.c
+B6DCEB WaterBossPart ; c/enemies_waterboss.c
+B6DD6D EyeSplashes ; water flies from the eye. c/enemies_waterboss.c
+B6DDFE EyeAimsLook ; how the eye looks after so many hits. c/enemies_waterboss.c
+B6DF3F EyesEndRound ; the round is over: nothing can hit the eyes any more. c/enemies_waterboss.c
+B6DF4E SpawnLidMoves ; a lid that opens or closes, at the eye's place and turned like it. c/enemies_waterboss.c
+B6DF6F EyesRest ; c/enemies_waterboss.c
+B6DF7A EyesState ; c/enemies_waterboss.c
+B6DF87 EyeBlinks ; c/enemies_waterboss.c
+B6DF97 WaterRoundRow ; c/enemies_waterboss.c
+B6DFF9 DrawDrops ; c/enemies_waterboss.c
+B6E24D WaitsForAnimation ; type 4D0. c/enemies_parts.c
+B6E263 FallsToHeight ; type 014: gone when it comes to the height $16D-$175. c/enemies_parts.c
+B6E290 FliesAndBounces ; type 018: flies to a place beside another object, bounces off and falls. c/enemies_parts.c
+B6E2E7 FallsForTime ; type 01C: falls for +5C frames. c/enemies_parts.c
+B6E301 FliesHome ; type 4DC: flies somewhere, then +5C says what it was: 2 = ten bananas, 4 = a prize. c/enemies_parts.c
+B6E344 SwingingArm ; type 47C: comes out of a boss, goes with it, and back into it. c/enemies_parts.c
+B6E3AB SwingingArmContact ; throws the Kong; then nothing for 30 frames. When the request is refused it stays 10 pixels beside its place: a fault of the original. c/enemies_parts.c
+B6E436 Flapper ; type 498: flies up and down until it is hit or comes to the height $1D2, then it bursts. c/enemies_parts.c
+B6E48B FlapperIsHit ; c/enemies_parts.c
+B6E494 FlapperTouchesKong ; c/enemies_parts.c
+B6E4A7 Looker ; type 404: somebody who looks up and down; others set its state (probably). c/enemies_parts.c
+B6E523 Skipper ; type 3DC: jumps +6C times by +5C, each time half as high, and slides on. c/enemies_parts.c
+B6E5CC ThrownThing ; type 020. c/enemies_parts.c
+B6E5EC BouncingThing ; type 024: bounces between two walls and off the ground. c/enemies_parts.c
+B6E664 TurnBack ; c/enemies_parts.c
+B6E66D StandingPlace ; type 194: a place to stand on, without a picture. c/enemies_parts.c
+B6E686 StandsForBoss ; c/enemies_parts.c
+B6E68E BossSide ; type 3A0: goes beside a boss and throws the Kong up, or is stood on. c/enemies_parts.c
+B6E70F ThrowKongUp ; c/enemies_parts.c
+B6E725 BrightThing ; types 20C, 4AC: a picture at one of two places, its colours as bright as $1BD9 says; or the mirror image of the object in $1BDB. c/enemies_parts.c
+B6E7DB PlaceByCamera ; c/enemies_parts.c
+B6E7EA SwayingThing ; type 4C0: is seen after +5C frames; sways between two places with somebody else. c/enemies_parts.c
+B6E806 Sways ; c/enemies_parts.c
+B6E81E SwaysAgainst ; c/enemies_parts.c
+B6E828 StaysWithOther ; type 090: at the place of the object in $1B6D. c/enemies_parts.c
+B6E838 BossHanger ; c/enemies_parts.c
+B6E932 BossDust ; c/enemies_parts.c
+B6E9A7 HurtsKong ; c/enemies_parts.c
+B6E9B3 BossLifter ; type 4B0: goes down, up, waits, and lifts the boss (probably); $B6EA44: type 11C. c/enemies_parts.c
+B6EA44 LeavesToHeight ; c/enemies_parts.c
+B6EA5B ComesToHeight ; moves; true = it is where +5C says. c/enemies_parts.c
+B6EA67 HandHeldThing ; c/enemies_parts.c
+B6EAF1 LikeHolder ; the same colours and side as the holder, its own tiles. c/enemies_parts.c
+B6EB08 IntoHandLow ; c/enemies_parts.c
+B6EB16 IntoHandHigh ; c/enemies_parts.c
+B6EB9F BouncesOnce ; type 4B4: falls, bounces once with half of its speed. c/enemies_parts.c
+B6EBDE SinkingButton ; c/enemies_parts.c
+B6ECF1 ShowFrame ; c/enemies_parts.c
+B6ECF8 ButtonWorks ; c/enemies_parts.c
+B6ED04 ButtonHeight ; c/enemies_parts.c
+B6ED1F ButtonSinks ; +62 with +60; back with +2E, every ($100 / +6A)th frame. c/enemies_parts.c
+B6ED32 ButtonRises ; c/enemies_parts.c
+B6ED4E DriftingPlatform ; type 0C4: a wide platform that goes sideways between two places and gives way under what stands on it; compare wide_platform() in c/enemies_movers.c. c/enemies_parts.c
+B6EDFE DriftingPlatformBegins ; c/enemies_parts.c
+B6EE09 DriftingPlatformCarries ; after all have run: who stands on it presses it down, the first Kong of the pair less than the big one (probably). c/enemies_parts.c
+B6EE51 Text ; c/enemies_text.c
+B6F0C6 PaletteBegins ; +66 is the number of a palette: its address in bank $FD instead, and where its colours go into +68. c/enemies_parts.c
+B6F0F6 NextLetter ; the next two tiles of a row; a row of tiles holds 8 letters, below it is their lower half. c/enemies_text.c
+B6F108 DrawTexts ; draws the texts of the list, in the middle around their X, the last one first. c/enemies_text.c
+B6F186 OnScreen ; inside the picture or up to 16 pixels outside. c/enemies_shared.c
+B6F1A3 AskKong2A ; asks the Kong that was found for action $2A, and says in GameFlags2 which of the two it is. c/enemies_shared.c
+B6F1BD FindKongInBox ; is there a Kong in the box loaded last that can be taken? The box and who searches were set before.. c/enemies_shared.c
+B6F1EA TouchesWithBox ; does the fixed box `box`, laid on this object, meet the box of `other`? Like $BEC003, which takes this object's own box.. c/enemies_shared.c
+B6F231 LeaveOrAnimate ; c/enemies_shared.c
+B6F23E SetPriority ; c/enemies_shared.c
+B6F262 TargetFollowsFacing ; the target speed is turned to the side it looks to. c/enemies_shared.c
+B6F272 PutAtSamePlace ; 0: a barrel without its runner writes to $12 and $16. c/enemies_shared.c
+B6F284 LookAtKong ; c/enemies_shared.c
+B6F29D FlipX ; c/enemies_shared.c
+B6F2A5 FlipY ; c/enemies_shared.c
+B6F2AD LimitXSpeedFar ; c/enemies_shared.c
+B6F2B1 LimitXSpeed ; at most `limit` in either direction. c/enemies_shared.c
+B6F2C5 LimitYSpeedFar ; c/enemies_shared.c
+B6F2C9 LimitYSpeed ; c/enemies_shared.c
+B6F2DD GroupIndex ; index into a table of words; groups count from 1. c/enemies_shared.c
+B6F2E8 FindInGroup ; the first thing of this object's group that is there now and is of this type; 0 = none. c/enemies_shared.c
+B6F327 FarFromPoint ; false when it is closer than AimX, AimY to the point: two words, x and y, at the address `point`. c/enemies_shared.c
+B6F348 BitOf ; number n in a row of bits: the bit, and which byte it is in. c/enemies_shared.c
+B6F371 StartSpawnTimer ; from the level's list come the numbers in +5C and +5E. c/enemies_shared.c
+B6F381 SpawnTimer ; once per frame; true = now. c/enemies_shared.c
+B6F3AB ObjectInBox ; is `other` inside the area? `area` = the address of four words: left, right, top, bottom. Then AimX tells on which side of this object it is:. c/enemies_shared.c
+B6F3DA RememberPlace ; c/enemies_shared.c
+B6F3E7 RemoveKnownObjectFar ; c/enemies_shared.c
+B6F3EB RemoveKnownObject ; removes another object, with what it holds. c/enemies_shared.c
+B6F3F8 StrikeSilently ; strike() of c/engine_contact.c without the puff: the message goes to the first object of the kinds in `mask` that the box meets. c/enemies_shared.c
+B6F4E0 WriteTextLine ; c/enemies_shared.c
+B6F532 ClearTextMapFar ; c/enemies_shared.c
+B6F536 ClearTextMap ; the map of that text is filled with blanks. c/enemies_shared.c
+B6F54C RunStep ; step number A of the object being run. 2 and 78 have no routine (0 in the table). c/enemies_steps.c
+B6F609 Step0TurnToKong ; number 0: when the Kong looks to it, only if both look to the same side; else if it looks to where it wants to go. c/enemies_steps.c
+B6F63C Step1TurnOrSpeed ; number 1. c/enemies_steps.c
+B6F659 Step3FishBites ; number 3: bites. What it catches is gone; a spiny one ($3B4) makes it angrier ($0551, 0-3), others calm it down.. c/enemies_steps.c
+B6F6D2 Step4FishMood ; number 4: the picture for how angry it is. c/enemies_steps.c
+B6F6E1 Step5Hop ; c/enemies_steps.c
+B6F707 Step6GetReadyToLand ; number 6: a jumper gets ready to land; in state 5 the side the Kong is on decides which picture, in state 10 the direction in +5C. c/enemies_steps.c
+B6F75C Step7LookAtKong ; number 7: looks at the Kong when it does not stand still. c/enemies_steps.c
+B6F783 Step8WalkOrStand ; number 8. c/enemies_steps.c
+B6F7C7 Step9StandSomehow ; number 9: one of three ways to stand, by chance; from $1AC it goes over $1AE. c/enemies_steps.c
+B6F7F3 Step10Land ; number 10. c/enemies_steps.c
+B6F80C Step11Animation6C ; c/enemies_steps.c
+B6F814 Step12JumperLands ; number 12. c/enemies_steps.c
+B6F839 Step13JumperWaits ; number 13. c/enemies_steps.c
+B6F848 Step14JumperJumps ; number 14: up, with another picture for each of the two. c/enemies_steps.c
+B6F85F Step15JumperDone ; number 15: whose turn it is takes the next state from the high byte of the leader's; if there is none it only says so. c/enemies_steps.c
+B6F88E Step16JumperNext ; number 16. c/enemies_steps.c
+B6F8A9 Step17Speed80 ; c/enemies_steps.c
+B6F8AF Step18Turn ; c/enemies_steps.c
+B6F8C5 Step19SpeedC0 ; c/enemies_steps.c
+B6F8CB Step20EndOfWay ; number 20: the next animation when it looks to where it goes and is near the end. c/enemies_steps.c
+B6F8E0 Step21SpeedByWayLeft ; number 21: faster the further it is from the end of its way that it looks to (+64 right, +66 left; +68 the width). c/enemies_steps.c
+B6F93F Step22Throw ; number 22: makes thing $CE, which flies to where the thrower looks, with the speed +5E. c/enemies_steps.c
+B6F978 Step23KongInFront ; number 23. c/enemies_steps.c
+B6F98F Step24NextState ; c/enemies_steps.c
+B6F993 Step25ThrowKong ; number 25: throws the Kong forwards. c/enemies_steps.c
+B6F9B8 Step26State1 ; c/enemies_steps.c
+B6F9BF Step27State9 ; c/enemies_steps.c
+B6F9C6 Step28TurnWithSpeed ; number 28; $B6FE08: number 82, which also turns the target. c/enemies_steps.c
+B6F9DE Step29State2 ; c/enemies_steps.c
+B6F9E5 Step72State8 ; c/enemies_steps.c
+B6F9EA Step73State12 ; c/enemies_steps.c
+B6F9EF Step30WaitAgain ; number 30: when its time is over: state 4 for a while, or at once the other animation if it was in state 7. c/enemies_steps.c
+B6FA1D Step31State7 ; c/enemies_steps.c
+B6FA24 Step32BothTurn ; numbers 32, 33, 36: with a second object (+5C) that belongs to it: both turn; it goes; both are mirrored. c/enemies_steps.c
+B6FA4E Step33SecondGoes ; remove_object(), with what it leaves in the registers. c/enemies_steps.c
+B6FA5A Step34State11 ; c/enemies_steps.c
+B6FA61 Step35State1 ; c/enemies_steps.c
+B6FA68 Step36BothMirrored ; c/enemies_steps.c
+B6FA7E Step37Turn ; c/enemies_steps.c
+B6FA84 Step38Speed80 ; c/enemies_steps.c
+B6FA8A Step39Speed80 ; c/enemies_steps.c
+B6FA90 Step40Turn ; c/enemies_steps.c
+B6FA96 Step41TurnOrGoOn ; number 41: in state 8 what it was told while it could not listen is done now. c/enemies_steps.c
+B6FAC7 Step42Speed80 ; c/enemies_steps.c
+B6FACD Step43Turn ; c/enemies_steps.c
+B6FAD3 Step44Speed80Or180 ; number 44. c/enemies_steps.c
+B6FAE8 Step45FastEnough ; numbers 45 and 46: something that turns faster and faster, then slower and slower. c/enemies_steps.c
+B6FAFF Step46SlowEnough ; c/enemies_steps.c
+B6FB0F Step90HangOnMaker ; number 90: hangs on the object whose address is in $6E: who made it (probably). c/enemies_steps.c
+B6FB1E Step48Hang ; c/enemies_steps.c
+B6FB28 Step49Hang ; c/enemies_steps.c
+B6FB32 Step50Hang ; c/enemies_steps.c
+B6FB3C Step51Hang ; c/enemies_steps.c
+B6FB46 Step52Hang ; c/enemies_steps.c
+B6FB74 Step53Speed80 ; c/enemies_steps.c
+B6FB7A Step47Speed100 ; c/enemies_steps.c
+B6FB80 Step54JumperSound ; number 54: the sound of the one whose turn it is. c/enemies_steps.c
+B6FB98 Step55Speed100 ; c/enemies_steps.c
+B6FB9E Step56SpeedC0 ; c/enemies_steps.c
+B6FBA4 Step57Land ; number 57: six frames. c/enemies_steps.c
+B6FBC7 Step58Shoot ; number 58: the cannon shoots sideways: thing number +64 of the list, 36 pixels in front of it, with the speed +68; then the smoke at the muzzle, a quarter. c/enemies_steps.c
+B6FC60 Step59SplitPlace ; number 59. c/enemies_steps.c
+B6FC6B Step60ShootUp ; number 60: the same upwards; the shot is made by $B6BD17. c/enemies_steps.c
+B6FCAD Step61WoundUp ; number 61. c/enemies_steps.c
+B6FCC0 Step62SpeedUp ; number 62: the speed itself speeds up by +6A until it is +6C. c/enemies_steps.c
+B6FCD6 Step63HopNextState ; c/enemies_steps.c
+B6FCDF Step64Animation68 ; c/enemies_steps.c
+B6FCE7 Step65GoWhenTargetDoes ; number 65: the other way round: when it does go to where it looks. c/enemies_steps.c
+B6FCFA Step66SpeedOfPartner ; number 66: something driven by another object (+5C): its speed counts. c/enemies_steps.c
+B6FD3D Step67UpAndDown ; number 67: goes up and down between +60 - +5D and +60 + +5C - 1 and turns there. c/enemies_steps.c
+B6FD88 Step68Up1 ; c/enemies_steps.c
+B6FD8C Step69Up2 ; c/enemies_steps.c
+B6FD91 Step70Down1 ; c/enemies_steps.c
+B6FD95 Step71Down2 ; c/enemies_steps.c
+B6FD9A Step74Sounds ; number 74: sounds with four pictures, none with the next four. c/enemies_steps.c
+B6FDB3 Step75StayLonger ; number 75: every third picture stays longer: $1B6E counts, and with $1B6D as its low byte it is the time that is added. c/enemies_steps.c
+B6FDCC Step76SpeedByHeight ; number 76: faster while it rises. c/enemies_steps.c
+B6FDE1 Step77SplitPlace ; number 77. c/enemies_steps.c
+B6FDEC Step79ToTheFront ; numbers 79, 80, 81, 89. c/enemies_steps.c
+B6FDF9 Step80CanBeTouched ; c/enemies_steps.c
+B6FE02 Step81CannotBeTouched ; c/enemies_steps.c
+B6FE08 Step82TurnAndTarget ; c/enemies_steps.c
+B6FE28 Step83GiveUpAtPicture ; c/enemies_steps.c
+B6FE31 Step84GiveUp ; numbers 84 and 83 (once its picture is +66 or a later one). c/enemies_steps.c
+B6FE46 Step85ReplacedAtPlace ; number 85: a list of places (address in +4C, bank of the constants): x, y, 0 ends it. In the first one that it is in, 144 pixels wide and 80 high,. c/enemies_steps.c
+B6FE83 Step86AnimationByState ; c/enemies_steps.c
+B6FE95 Step87CountedSound ; number 87: so many times (+64), the last one with another sound. c/enemies_steps.c
+B6FEA7 Step88Sound39 ; number 88. c/enemies_steps.c
+B6FEB4 Step89Clear4C ; c/enemies_steps.c

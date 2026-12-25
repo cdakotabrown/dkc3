@@ -1,0 +1,75 @@
+# Entry points in $B9A641-$B9BF68 that only animation scripts (bank $F9) reach and that no play had run when the listing was made. Owner: anims. docs/anims.md
+# <CPU address> [m8|m16] [x8|x16]
+B9A91E m16 x16 ; asks_up_held
+B9A962 m16 x16 ; asks_rising
+B9A966 m16 x16 ; asks_not_rising
+B9AA3F m16 x16 ; partner_sound
+B9AA94 m16 x16 ; asks_roll_hit
+B9AB2F m16 x16 ; asks_no_counter
+B9AD28 m16 x16 ; carry_behind
+B9AD6C m16 x16 ; set_down
+B9ADC7 m16 x16 ; carry_or_land_2
+B9AEAD m16 x16 ; drop_state
+B9AEC5 m16 x16 ; let_go_riding
+B9AF6E m16 x16 ; set_down_riding
+B9B0A2 m16 x16 ; slow_down_in_air
+B9B1CC m16 x16 ; go_on_when_active_moves_2
+B9B1E4 m16 x16 ; asks_active_wants_speed
+B9B1FE m16 x16 ; stand_or_state_6c
+B9B21B m16 x16 ; suck_on
+B9B2A5 m16 x16 ; drink_on
+B9B2D4 m16 x16 ; take_water
+B9B312 m16 x16 ; asks_looks_against
+B9B31D m16 x16 ; asks_up
+B9B327 m16 x16 ; asks_spray_and_6c
+B9B335 m16 x16 ; asks_protest
+B9B340 m16 x16 ; spray
+B9B359 m16 x16 ; spray_2
+B9B399 m16 x16 ; hold_behind
+B9B3B3 m16 x16 ; asks_looks_unlike_5e
+B9B3BE m16 x16 ; push_off
+B9B3FD m16 x16 ; begin_state_6c
+B9B413 m16 x16 ; spawn_22
+B9B41B m16 x16 ; spawn_24
+B9B423 m16 x16 ; begin_state_6d
+B9B43A m16 x16 ; launch_by_kind
+B9B4D0 m16 x16 ; stand_when_slower_60
+B9B525 m16 x16 ; turn_or_stand
+B9B533 m16 x16 ; hold_looking_right
+B9B690 m16 x16 ; follow_unless_0_kong_2
+B9B99A m16 x16 ; two_palettes_on
+B9BA7A m16 x16 ; asks_faces_kong
+B9BA89 m16 x16 ; asks_kong_not_far_right
+B9BB46 m16 x16 ; turn_to_kong_with_2b4
+B9BB78 m16 x16 ; turn_with_275
+B9BB7E m16 x16 ; step_38_and_turn
+B9BBE5 m16 x16 ; enemy_step_58
+B9BC12 m16 x16 ; enemy_step_29
+B9BC2B m16 x16 ; enemy_step_1f
+B9BC56 m16 x16 ; enemy_step_12
+B9BC65 m16 x16 ; enemy_step_18
+B9BC6A m16 x16 ; enemy_step_1c
+B9BCB4 m16 x16 ; state_0
+B9BE74 m16 x16 ; asks_scene_start_200
+B9BE7B m16 x16 ; camera_at_100
+B9BE85 m16 x16 ; script_xtarget
+B9BE88 m16 x16 ; script_yspeed
+B9BE8B m16 x16 ; spawn_3ea
+B9BE93 m16 x16 ; spawn_3ec
+B9BE9B m16 x16 ; spawn_3ee_and_keep
+B9BEA9 m16 x16 ; lead_kept
+B9BEC3 m16 x16 ; count_up_pitch
+B9BEDC m16 x16 ; go_on_unless_69
+B9BEEA m16 x16 ; stop_kept_animation
+B9BEF3 m16 x16 ; run_kept_animation
+B9BEFC m16 x16 ; x_speed_0
+B9BEFF m16 x16 ; x_speed_180
+B9BF05 m16 x16 ; go_on_by_chance
+B9BF37 m16 x16 ; go_on_by_chance_2
+B9A97B m16 x16 ; WaitNotCarried (command $80)
+B9AD9E m16 x16 ; WaitNothingCarried (command $80)
+B9B3D2 m16 x16 ; WaitNearGround (command $80)
+B9B68B m16 x16 ; WaitByChanceKong2 (command $80)
+B9B883 m16 x16 ; WaitRisingAgain (command $80)
+B9BA6A m16 x16 ; WaitOwnerState0B (command $80)
+B9B1C3 m16 x16 ; behind the table $B9B1B3 (8 words): the animal's animation A if one is ridden; no script names it

@@ -1,0 +1,19 @@
+# What lies in bank $E7 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+E703F1    3783  packed tiles ; tiles/set_11_3 ; load_tiles $BB8CF6, set 11
+E712B8    1262  packed tile map ; tiles/set_11_4 ; load_tiles $BB8CF6, set 11
+E717A6    8018  packed tiles ; tiles/set_11_1 ; load_tiles $BB8CF6, set 11
+E736F8       9  list ; levels/layout_14_head ; set_layout $B7F28D, layout 14
+E73701    3089  packed map of blocks ; levels/layout_14_map ; set_up_scene $B3D87A, layout 14
+E74312    5080  packed blocks of tiles ; levels/layout_07_blocks ; place_blocks $B3DAD3, layout 7
+E756EA     420  what is solid in the blocks ; levels/layout_07_terrain ; ground_below $B7C766, layout 7
+E7588E   23649  packed tiles ; tiles/set_12_0 ; load_tiles $BB8CF6, set 12
+E7B4EF       9  list ; levels/layout_11_head ; set_layout $B7F28D, layout 11
+E7B4F8    3491  packed map of blocks ; levels/layout_11_map ; set_up_scene $B3D87A, layout 11
+E7C29B       9  list ; levels/layout_07_head ; set_layout $B7F28D, layout 7
+E7C2A4    2295  packed map of blocks ; levels/layout_07_map ; set_up_scene $B3D87A, layout 7
+E7CB9B       9  list ; levels/layout_12_head ; set_layout $B7F28D, layout 12
+E7CBA4    2758  packed map of blocks ; levels/layout_12_map ; set_up_scene $B3D87A, layout 12
+E7D66A    6876  packed blocks of tiles ; levels/layout_12_blocks ; place_blocks $B3DAD3, layout 12
+E7F146     428  what is solid in the blocks ; levels/layout_12_terrain ; ground_below $B7C766, layout 12
+E7F2F2   23542  packed tiles ; tiles/set_13_0 ; load_tiles $BB8CF6, set 13

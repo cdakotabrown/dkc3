@@ -1,0 +1,28 @@
+# <hex address> <hex size> <name> ; meaning. Owner: menu. docs/menu.md. From 1C35 on the file menu's use; other screens use these addresses for other things
+003E 2 Check1 ; the two checksums as they are worked out; also scratch of the screens
+0040 2 Check2
+0084 2 SavePtr ; 24-bit pointer to a file
+0086 2 SavePtrBank
+00D0 2 PlayerPtr ; 24-bit pointer to a player's part of it
+00D2 2 PlayerPtrBank
+04C8 2 SaveSlot ; 0-2: the file that is played
+053F 2 TimesRank ; 5 = the game just ended is the best in the table ... 1 the last; 0 = not in it
+0036 2 TextShift ; added to the offsets of numbers and large letters
+0038 2 TextAttr ; palette and priority of the letters put into the tilemap
+1C83 2 MenuCount ; counts whatever is being done
+1C85 2 FileUsed
+1C87 2 LockTime ; frames until the pad is read again
+1C89 2 CopySource
+1C91 2 NamePos ; letter of the name that is being chosen, 5 = END; for the panel: where it slides to
+1C93 2 NameCursorY
+1C9E 1 NameLimit ; letters to choose from, + 1
+1CAE 2 LargeAttr
+1CB0 2 OptionBits ; which pieces of the lower row are drawn into VRAM in the next frame
+1CB2 2 ChosenPanel
+1CC8 2 TextBufferPos
+1CCA 2 ListPos
+1CCC 2 ListLine
+1CCE 2 CodeStep
+1CD0 2 FilePlayers
+1D81 2 RepeatWait
+1D83 2 RepeatPad

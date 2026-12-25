@@ -1,0 +1,68 @@
+# Entry points in $BB8564-$BB8EFC, $BB97AE-$BBA646, $BBADD9-$BBB87F, $BBBAAE-$BBBE26, $B78000-$B7A8F7, $B7B000-$B7F43C that only tables, a plp or nobody seen reach. Owner: world. docs/world.md
+# <CPU address> [m8|m16] [x8|x16]
+
+# the lists of jumps for callers in other banks
+BB8579 m16 x16 ; jump of the list $BB8564
+BB858B m16 x16 ; jump of the list $BB8564
+BB85A6 m16 x16 ; jump of the list $BB8564
+BB85F1 m16 x16 ; jump of the list $BB8564
+BB85F4 m16 x16 ; jump of the list $BB8564
+BB860F m16 x16 ; jump of the list $BB8564
+BB8612 m16 x16 ; jump of the list $BB8564
+B78003 m16 x16 ; jump of the list $B78000
+B78006 m16 x16 ; jump of the list $B78000
+B78024 m16 x16 ; jump of the list $B78000
+B787DF m16 x16 ; target of the jump $B78024
+B78030 m16 x16 ; jump of the list $B78000
+B7A88F m16 x16 ; target of the jump $B78030
+B7B015 m16 x16 ; jump of the list $B7B000
+B7B018 m16 x16 ; jump of the list $B7B000
+B7E4A5 m16 x16 ; jump of the list $B7E49C
+# after a plp: php at $BBA3AF was with 16-bit A and index
+BBA3BB m16 x16 ; goes on behind plp, $BBA3BA
+# the shapes of the ground: table of addresses $B7D07B, taken by jmp ($009E) in $B7CF68; a shape that no level had yet
+B7D2DE m16 x16 ; shape 00
+B7D2FE m16 x16 ; shape 08
+B7D466 m16 x16 ; shape 13
+B7D472 m16 x16 ; shape 15
+B7D48A m16 x16 ; shape 19
+B7D410 m16 x16 ; shape 1B
+B7D407 m16 x16 ; shape 1C
+B7D3FA m16 x16 ; shape 1D
+B7D3ED m16 x16 ; shape 1E
+B7D3E0 m16 x16 ; shape 1F
+B7D379 m16 x16 ; shape 24
+B7D389 m16 x16 ; shape 28
+B7D393 m16 x16 ; shape 2A
+B7D39D m16 x16 ; shape 2C
+B7D3A7 m16 x16 ; shape 2E
+B7D373 m16 x16 ; shape 2F
+B7D36D m16 x16 ; shape 30
+B7D367 m16 x16 ; shape 31
+B7D365 m16 x16 ; shape 32
+B7D35F m16 x16 ; shape 33
+B7D359 m16 x16 ; shape 34
+B7D353 m16 x16 ; shape 35
+B7D31A m16 x16 ; shape 36
+B7D313 m16 x16 ; shape 37
+B7D30C m16 x16 ; shape 38
+B7D309 m16 x16 ; shape 39
+B7D302 m16 x16 ; shape 3A
+B7D321 m16 x16 ; shape 3B
+B7D330 m16 x16 ; shape 3C
+B7D26F m16 x16 ; shape 3F
+B7D298 m16 x16 ; shape 42
+B7D218 m16 x16 ; shape 43
+B7D22C m16 x16 ; shape 44
+B7D240 m16 x16 ; shape 45
+B7D25D m16 x16 ; shape 46
+B7D206 m16 x16 ; shape 47
+B7D20F m16 x16 ; shape 48
+B7D33F m16 x16 ; shape 49
+B7D349 m16 x16 ; shape 4A
+B7D1A6 m16 x16 ; shape 4E
+B7D1D6 m16 x16 ; shape 4F
+B7D2C3 m16 x16 ; shape 50
+B7D1E3 m16 x16 ; shape 51
+B7D1F0 m16 x16 ; shape 52
+B7D2D5 m16 x16 ; shape 53

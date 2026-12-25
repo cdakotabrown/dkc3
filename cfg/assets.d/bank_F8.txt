@@ -1,0 +1,828 @@
+# What lies in bank $F8 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+F80000   11926  packed tiles ; tiles/set_58_0 ; load_tiles $BB8CF6, set 58
+F82E96   20223  packed tiles ; tiles/set_43_1 ; load_tiles $BB8CF6, set 43
+F87D95       8  open ; unknown/bank_F8 ; 
+F87D9D      53  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F8 ; 
+F87DD2      24  open ; unknown/bank_F8 ; 
+F87DEA      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F8 ; 
+F87E02     510  open ; unknown/bank_F8 ; 
+B88000      90  table of routines ; code/tables ; build/disasm.json
+B8805A       9  code ; code/bank_B8 ; build/disasm.json
+B88063       6  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88069      15  code ; code/bank_B8 ; build/disasm.json
+B88078       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8807B       3  code ; code/bank_B8 ; build/disasm.json
+B8807E      12  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8808A       3  code ; code/bank_B8 ; build/disasm.json
+B8808D       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88090      24  code ; code/bank_B8 ; build/disasm.json
+B880A8       6  code, never seen running ; code/bank_B8 ; build/disasm.json
+B880AE       6  code ; code/bank_B8 ; build/disasm.json
+B880B4       6  code, never seen running ; code/bank_B8 ; build/disasm.json
+B880BA       6  code ; code/bank_B8 ; build/disasm.json
+B880C0      49  code, never seen running ; code/bank_B8 ; build/disasm.json
+B880F1     140  code ; code/bank_B8 ; build/disasm.json
+B8817D       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88180      95  code ; code/bank_B8 ; build/disasm.json
+B881DF      62  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8821D       7  code ; code/bank_B8 ; build/disasm.json
+B88224      92  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88280      18  code ; code/bank_B8 ; build/disasm.json
+B88292       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88295     114  code ; code/bank_B8 ; build/disasm.json
+B88307      47  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88336       4  code ; code/bank_B8 ; build/disasm.json
+B8833A       1  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8833B      79  code ; code/bank_B8 ; build/disasm.json
+B8838A     366  code, never seen running ; code/bank_B8 ; build/disasm.json
+B884F8      58  code ; code/bank_B8 ; build/disasm.json
+B88532       1  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88533      52  code ; code/bank_B8 ; build/disasm.json
+B88567       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8856B      98  code ; code/bank_B8 ; build/disasm.json
+B885CD       8  table of routines ; code/tables ; build/disasm.json
+B885D5      22  code ; code/bank_B8 ; build/disasm.json
+B885EB       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B885EE      10  code ; code/bank_B8 ; build/disasm.json
+B885F8      75  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88643      29  code ; code/bank_B8 ; build/disasm.json
+B88660      51  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88693       4  code ; code/bank_B8 ; build/disasm.json
+B88697       1  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88698      21  code ; code/bank_B8 ; build/disasm.json
+B886AD       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B886B0     211  code ; code/bank_B8 ; build/disasm.json
+B88783       4  data read by the code ; read/kongs ; MountAnimal $B88557 (kongs)
+B88787       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8878B      12  data read by the code ; read/kongs ; MountAnimal $B88557 (kongs)
+B88797       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8879B       8  data read by the code ; read/kongs ; MountAnimal $B88557 (kongs)
+B887A3     461  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88970       8  open ; unknown/bank_F8 ; 
+B88978      63  code ; code/bank_B8 ; build/disasm.json
+B889B7      27  code, never seen running ; code/bank_B8 ; build/disasm.json
+B889D2      12  code ; code/bank_B8 ; build/disasm.json
+B889DE       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B889E2      58  code ; code/bank_B8 ; build/disasm.json
+B88A1C       6  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88A22       1  code ; code/bank_B8 ; build/disasm.json
+B88A23     177  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88AD4      40  code ; code/bank_B8 ; build/disasm.json
+B88AFC      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88B06     105  code ; code/bank_B8 ; build/disasm.json
+B88B6F     105  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88BD8     148  code ; code/bank_B8 ; build/disasm.json
+B88C6C      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88C76      55  code ; code/bank_B8 ; build/disasm.json
+B88CAD       2  data read by the code ; read/kongs ; LeaveBarrel $B88BD8 (kongs)
+B88CAF       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B88CB1       2  data read by the code ; read/kongs ; LeaveBarrel $B88BD8 (kongs)
+B88CB3       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B88CB5       2  data read by the code ; read/kongs ; LeaveBarrel $B88BD8 (kongs)
+B88CB7       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B88CB9       2  data read by the code ; read/kongs ; LeaveBarrel $B88BD8 (kongs)
+B88CBB       2  open ; unknown/bank_F8 ; 
+B88CBD       5  code ; code/bank_B8 ; build/disasm.json
+B88CC2       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88CC6      21  code ; code/bank_B8 ; build/disasm.json
+B88CDB       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88CDF     181  code ; code/bank_B8 ; build/disasm.json
+B88D94      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88DA1     125  code ; code/bank_B8 ; build/disasm.json
+B88E1E      28  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88E3A     118  code ; code/bank_B8 ; build/disasm.json
+B88EB0       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88EB2       5  code ; code/bank_B8 ; build/disasm.json
+B88EB7      38  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88EDD      51  code ; code/bank_B8 ; build/disasm.json
+B88F10      31  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88F2F       8  code ; code/bank_B8 ; build/disasm.json
+B88F37      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88F44      64  code ; code/bank_B8 ; build/disasm.json
+B88F84      51  code, never seen running ; code/bank_B8 ; build/disasm.json
+B88FB7      61  code ; code/bank_B8 ; build/disasm.json
+B88FF4      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89001      60  code ; code/bank_B8 ; build/disasm.json
+B8903D      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8904A      29  code ; code/bank_B8 ; build/disasm.json
+B89067       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8906A     136  code ; code/bank_B8 ; build/disasm.json
+B890F2      29  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8910F       8  code ; code/bank_B8 ; build/disasm.json
+B89117       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8911A      16  code ; code/bank_B8 ; build/disasm.json
+B8912A      26  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89144      35  code ; code/bank_B8 ; build/disasm.json
+B89167       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8916A      70  code ; code/bank_B8 ; build/disasm.json
+B891B0      51  code, never seen running ; code/bank_B8 ; build/disasm.json
+B891E3      34  code ; code/bank_B8 ; build/disasm.json
+B89205      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89212       1  code ; code/bank_B8 ; build/disasm.json
+B89213      48  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89243      11  code ; code/bank_B8 ; build/disasm.json
+B8924E       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89251       5  code ; code/bank_B8 ; build/disasm.json
+B89256      21  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8926B      11  code ; code/bank_B8 ; build/disasm.json
+B89276       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89279     128  code ; code/bank_B8 ; build/disasm.json
+B892F9       9  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89302      27  code ; code/bank_B8 ; build/disasm.json
+B8931D       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89320      28  code ; code/bank_B8 ; build/disasm.json
+B8933C       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8933F     158  code ; code/bank_B8 ; build/disasm.json
+B893DD      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B893E7       5  code ; code/bank_B8 ; build/disasm.json
+B893EC      12  code, never seen running ; code/bank_B8 ; build/disasm.json
+B893F8      13  code ; code/bank_B8 ; build/disasm.json
+B89405       5  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8940A       5  code ; code/bank_B8 ; build/disasm.json
+B8940F       9  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89418      81  code ; code/bank_B8 ; build/disasm.json
+B89469       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8946C      53  code ; code/bank_B8 ; build/disasm.json
+B894A1     345  code, never seen running ; code/bank_B8 ; build/disasm.json
+B895FA       8  code ; code/bank_B8 ; build/disasm.json
+B89602      92  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8965E      41  code ; code/bank_B8 ; build/disasm.json
+B89687     166  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8972D      79  code ; code/bank_B8 ; build/disasm.json
+B8977C       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8977F      29  code ; code/bank_B8 ; build/disasm.json
+B8979C     190  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8985A      56  code ; code/bank_B8 ; build/disasm.json
+B89892       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89895      48  code ; code/bank_B8 ; build/disasm.json
+B898C5      40  code, never seen running ; code/bank_B8 ; build/disasm.json
+B898ED      41  code ; code/bank_B8 ; build/disasm.json
+B89916      40  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8993E      13  code ; code/bank_B8 ; build/disasm.json
+B8994B      19  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8995E       1  code ; code/bank_B8 ; build/disasm.json
+B8995F     674  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89C01     427  code ; code/bank_B8 ; build/disasm.json
+B89DAC      30  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89DCA       4  code ; code/bank_B8 ; build/disasm.json
+B89DCE      55  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89E05      46  code ; code/bank_B8 ; build/disasm.json
+B89E33       4  data read by the code ; read/kongs ; StartKongs $B89CBD (kongs)
+B89E37      12  not read: between bytes that are read ; read/kongs ; data read by the code
+B89E43       4  data read by the code ; read/kongs ; StartKongs $B89CBD (kongs)
+B89E47      12  not read: between bytes that are read ; read/kongs ; data read by the code
+B89E53      10  data read by the code ; read/kongs ; StartKongs $B89CBD (kongs)
+B89E5D       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B89E5F       2  data read by the code ; read/kongs ; StartKongs $B89CBD (kongs)
+B89E61       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B89E63       4  data read by the code ; read/kongs ; StartKongs $B89CBD (kongs)
+B89E67      12  not read: between bytes that are read ; read/kongs ; data read by the code
+B89E73      10  data read by the code ; read/kongs ; StartKongs $B89CBD (kongs)
+B89E7D       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B89E7F       2  data read by the code ; read/kongs ; StartKongs $B89CBD (kongs)
+B89E81       2  open ; unknown/bank_F8 ; 
+B89E83     224  code ; code/bank_B8 ; build/disasm.json
+B89F63       6  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89F69      35  code ; code/bank_B8 ; build/disasm.json
+B89F8C      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B89F9B     104  code ; code/bank_B8 ; build/disasm.json
+B8A003      14  open ; unknown/bank_F8 ; 
+B8A011      36  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A035      43  code ; code/bank_B8 ; build/disasm.json
+B8A060       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A063     162  code ; code/bank_B8 ; build/disasm.json
+B8A105      72  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A14D      68  code ; code/bank_B8 ; build/disasm.json
+B8A191       2  table of routines ; code/tables ; build/disasm.json
+B8A193       2  open ; unknown/bank_F8 ; 
+B8A195       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A197       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A199       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A19B       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A19D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A19F       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1A1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1A3       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1A5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1A7       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1A9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1AB       2  data read by the code ; read/kongs ; SendPartnerBack $B898AB (kongs)
+B8A1AD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1AF       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1B1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1B3       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1B5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1B7       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1B9       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A1BD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1BF       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1C1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1C3       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A1C5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1C7       2  data read by the code ; read/kongs ; FlagsOfActive $B8A371 (kongs)
+B8A1C9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1CB       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1CD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1CF       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1D1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1D3       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1D5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1D7       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A1D9       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A1DD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1DF       2  data read by the code ; read/kongs ; FlagsOfActive $B8A371 (kongs)
+B8A1E1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1E3       6  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A1E9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1EB       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1ED       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A1F1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1F3       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A1F5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1F7       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A1F9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1FB       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A1FD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A1FF       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A201       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A203       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A205       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A207       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A209       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A20D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A20F       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A211       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A213       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A215       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A217       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A219       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A21B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A21D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A21F       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A221       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A223       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A225       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A227       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A229       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A22B      10  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A235       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A237       6  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A23D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A23F       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A241       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A243       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A245       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A247       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A249       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A24B       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A24D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A24F       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A251       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A253       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A255       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A259       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A25B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A25D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A25F       2  data read by the code ; read/kongs ; SendPartnerBack $B898AB (kongs)
+B8A261       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A263       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A265       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A267       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A269       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A26B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A26D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A26F       2  data read by the code ; read/kongs ; SendPartnerBack $B898AB (kongs)
+B8A271       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A273       2  data read by the code ; read/kongs ; SendPartnerBack $B898AB (kongs)
+B8A275       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A277       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A279       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A27B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A27D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A27F       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A281       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A283       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A285       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A287       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A289       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A28B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A28D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A28F       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A291       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A293       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A295       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A297       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A299       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A29B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A29D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A29F       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A2A1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2A3       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A2A5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2A7       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A2A9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2AB       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A2AD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2AF       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A2B1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2B3       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A2B5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2B7       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A2B9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2BB       2  data read by the code ; read/kongs ; SendPartnerBack $B898AB (kongs)
+B8A2BD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2BF       2  data read by the code ; read/kongs ; SendPartnerBack $B898AB (kongs)
+B8A2C1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2C3       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A2C5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2C7       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A2C9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2CB       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A2CD       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2CF       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A2D1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2D3       2  data read by the code ; read/kongs ; SendPartnerBack $B898AB (kongs)
+B8A2D5       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2D7       2  data read by the code ; read/kongs ; OtherObjectHasFlag $B8E22A (kongs)
+B8A2D9       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2DB      22  open ; unknown/bank_F8 ; 
+B8A2F1       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A2F3       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A2F5      32  open ; unknown/bank_F8 ; 
+B8A315       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A317       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A319       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A31B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A31D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A31F       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A321      12  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A32D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A32F       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A331       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A333       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A335       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A337       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A339       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A33B       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A33D      24  open ; unknown/bank_F8 ; 
+B8A355       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A357       2  data read by the code ; read/kongs ; ActiveLeaves $B88307 (kongs)
+B8A359       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A35B       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A35D       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A35F       2  data read by the code ; read/kongs ; FileRequest $B882B6 (kongs)
+B8A361       4  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A365       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A367       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8A369       2  data read by the code ; read/kongs ; func_B89F34 $B89F34 (kongs)
+B8A36B       6  open ; unknown/bank_F8 ; 
+B8A371      13  code ; code/bank_B8 ; build/disasm.json
+B8A37E      30  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A39C     368  code ; code/bank_B8 ; build/disasm.json
+B8A50C       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A50F      41  code ; code/bank_B8 ; build/disasm.json
+B8A538       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A53A      54  code ; code/bank_B8 ; build/disasm.json
+B8A570       1  open ; unknown/bank_F8 ; 
+B8A571      11  code ; code/bank_B8 ; build/disasm.json
+B8A57C      21  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A591      35  code ; code/bank_B8 ; build/disasm.json
+B8A5B4       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A5B8      15  code ; code/bank_B8 ; build/disasm.json
+B8A5C7      11  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A5D2      29  code ; code/bank_B8 ; build/disasm.json
+B8A5EF      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A5FC       2  code ; code/bank_B8 ; build/disasm.json
+B8A5FE     107  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A669      82  code ; code/bank_B8 ; build/disasm.json
+B8A6BB      12  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A6C7      93  code ; code/bank_B8 ; build/disasm.json
+B8A724       9  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A72D      24  code ; code/bank_B8 ; build/disasm.json
+B8A745       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A749      15  code ; code/bank_B8 ; build/disasm.json
+B8A758      11  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A763      77  code ; code/bank_B8 ; build/disasm.json
+B8A7B0      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A7BA      75  code ; code/bank_B8 ; build/disasm.json
+B8A805      90  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8A85F      29  code ; code/bank_B8 ; build/disasm.json
+B8A87C       8  table of routines ; code/tables ; build/disasm.json
+B8A884      92  code ; code/bank_B8 ; build/disasm.json
+B8A8E0     295  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AA07      33  code ; code/bank_B8 ; build/disasm.json
+B8AA28       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AA2C      59  code ; code/bank_B8 ; build/disasm.json
+B8AA67      41  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AA90     137  code ; code/bank_B8 ; build/disasm.json
+B8AB19      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AB23     172  code ; code/bank_B8 ; build/disasm.json
+B8ABCF      90  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AC29      87  code ; code/bank_B8 ; build/disasm.json
+B8AC80      19  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AC93      22  code ; code/bank_B8 ; build/disasm.json
+B8ACA9     105  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AD12     133  code ; code/bank_B8 ; build/disasm.json
+B8AD97      41  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8ADC0     116  code ; code/bank_B8 ; build/disasm.json
+B8AE34      11  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AE3F      66  code ; code/bank_B8 ; build/disasm.json
+B8AE81      19  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AE94      52  code ; code/bank_B8 ; build/disasm.json
+B8AEC8       6  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AECE     160  code ; code/bank_B8 ; build/disasm.json
+B8AF6E       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8AF71     257  code ; code/bank_B8 ; build/disasm.json
+B8B072      17  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B083      68  code ; code/bank_B8 ; build/disasm.json
+B8B0C7       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B0CB      94  code ; code/bank_B8 ; build/disasm.json
+B8B129      14  table of routines ; code/tables ; build/disasm.json
+B8B137     145  code ; code/bank_B8 ; build/disasm.json
+B8B1C8     326  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B30E      78  code ; code/bank_B8 ; build/disasm.json
+B8B35C       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B35F      72  code ; code/bank_B8 ; build/disasm.json
+B8B3A7       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B3AA      73  code ; code/bank_B8 ; build/disasm.json
+B8B3F3      44  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B41F      93  code ; code/bank_B8 ; build/disasm.json
+B8B47C       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B47E     191  code ; code/bank_B8 ; build/disasm.json
+B8B53D       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B545       4  code ; code/bank_B8 ; build/disasm.json
+B8B549       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B54D      95  code ; code/bank_B8 ; build/disasm.json
+B8B5AC       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B5B4       1  code ; code/bank_B8 ; build/disasm.json
+B8B5B5       4  data read by the code ; read/kongs ; SlopeOfGround $B8B585 (kongs)
+B8B5B9      28  open ; unknown/bank_F8 ; 
+B8B5D5     166  code ; code/bank_B8 ; build/disasm.json
+B8B67B      25  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B694      56  code ; code/bank_B8 ; build/disasm.json
+B8B6CC      93  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B729      52  code ; code/bank_B8 ; build/disasm.json
+B8B75D     355  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B8C0      87  code ; code/bank_B8 ; build/disasm.json
+B8B917      12  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B923      60  code ; code/bank_B8 ; build/disasm.json
+B8B95F       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B961      69  code ; code/bank_B8 ; build/disasm.json
+B8B9A6      29  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8B9C3       3  open ; unknown/bank_F8 ; 
+B8B9C6     867  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8BD29     428  code ; code/bank_B8 ; build/disasm.json
+B8BED5      19  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8BEE8      49  code ; code/bank_B8 ; build/disasm.json
+B8BF19     158  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8BFB7      28  code ; code/bank_B8 ; build/disasm.json
+B8BFD3     265  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C0DC       6  table of routines ; code/tables ; build/disasm.json
+B8C0E2     167  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C189      12  table of routines ; code/tables ; build/disasm.json
+B8C195     208  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C265      28  code ; code/bank_B8 ; build/disasm.json
+B8C281       7  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C288       3  code ; code/bank_B8 ; build/disasm.json
+B8C28B     175  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C33A      82  code ; code/bank_B8 ; build/disasm.json
+B8C38C       5  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C391      38  code ; code/bank_B8 ; build/disasm.json
+B8C3B7      12  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C3C3      27  code ; code/bank_B8 ; build/disasm.json
+B8C3DE      27  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C3F9      73  code ; code/bank_B8 ; build/disasm.json
+B8C442     182  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C4F8      73  code ; code/bank_B8 ; build/disasm.json
+B8C541       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C549      43  code ; code/bank_B8 ; build/disasm.json
+B8C574      42  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C59E      28  code ; code/bank_B8 ; build/disasm.json
+B8C5BA      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C5C7      58  code ; code/bank_B8 ; build/disasm.json
+B8C601       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C604       3  code ; code/bank_B8 ; build/disasm.json
+B8C607      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C616      77  code ; code/bank_B8 ; build/disasm.json
+B8C663      30  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C681     264  code ; code/bank_B8 ; build/disasm.json
+B8C789       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C78C      85  code ; code/bank_B8 ; build/disasm.json
+B8C7E1      20  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C7F5      64  code ; code/bank_B8 ; build/disasm.json
+B8C835      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C844       7  code ; code/bank_B8 ; build/disasm.json
+B8C84B      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C858      26  code ; code/bank_B8 ; build/disasm.json
+B8C872       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C874      24  code ; code/bank_B8 ; build/disasm.json
+B8C88C      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C89B       7  code ; code/bank_B8 ; build/disasm.json
+B8C8A2      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C8AF      25  code ; code/bank_B8 ; build/disasm.json
+B8C8C8       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C8CA       9  code ; code/bank_B8 ; build/disasm.json
+B8C8D3      39  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C8FA     121  code ; code/bank_B8 ; build/disasm.json
+B8C973       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C97B      47  code ; code/bank_B8 ; build/disasm.json
+B8C9AA       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8C9B2     102  code ; code/bank_B8 ; build/disasm.json
+B8CA18      35  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CA3B      36  code ; code/bank_B8 ; build/disasm.json
+B8CA5F       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CA62      55  code ; code/bank_B8 ; build/disasm.json
+B8CA99      30  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CAB7      11  code ; code/bank_B8 ; build/disasm.json
+B8CAC2      28  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CADE       9  code ; code/bank_B8 ; build/disasm.json
+B8CAE7      25  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CB00      25  code ; code/bank_B8 ; build/disasm.json
+B8CB19     153  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CBB2      77  code ; code/bank_B8 ; build/disasm.json
+B8CBFF       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CC02      17  code ; code/bank_B8 ; build/disasm.json
+B8CC13      22  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CC29     154  code ; code/bank_B8 ; build/disasm.json
+B8CCC3      12  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8CCCF     152  code ; code/bank_B8 ; build/disasm.json
+B8CD67    1216  table of routines ; code/tables ; build/disasm.json
+B8D227     104  code ; code/bank_B8 ; build/disasm.json
+B8D28F      96  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D2EF       8  code ; code/bank_B8 ; build/disasm.json
+B8D2F7      20  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D30B      30  code ; code/bank_B8 ; build/disasm.json
+B8D329      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D338      17  code ; code/bank_B8 ; build/disasm.json
+B8D349       1  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D34A      15  code ; code/bank_B8 ; build/disasm.json
+B8D359      29  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D376      15  code ; code/bank_B8 ; build/disasm.json
+B8D385      31  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D3A4      11  code ; code/bank_B8 ; build/disasm.json
+B8D3AF      11  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D3BA      31  code ; code/bank_B8 ; build/disasm.json
+B8D3D9       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D3E1      47  code ; code/bank_B8 ; build/disasm.json
+B8D410      29  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D42D      75  code ; code/bank_B8 ; build/disasm.json
+B8D478       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D47B     171  code ; code/bank_B8 ; build/disasm.json
+B8D526       7  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D52D      47  code ; code/bank_B8 ; build/disasm.json
+B8D55C      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D566      18  code ; code/bank_B8 ; build/disasm.json
+B8D578      69  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D5BD       6  code ; code/bank_B8 ; build/disasm.json
+B8D5C3      14  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D5D1       9  code ; code/bank_B8 ; build/disasm.json
+B8D5DA      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D5E4      13  code ; code/bank_B8 ; build/disasm.json
+B8D5F1       1  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D5F2       6  code ; code/bank_B8 ; build/disasm.json
+B8D5F8       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D5FC       3  code ; code/bank_B8 ; build/disasm.json
+B8D5FF      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D60E      48  code ; code/bank_B8 ; build/disasm.json
+B8D63E      16  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D64E      11  open ; unknown/bank_F8 ; 
+B8D659      86  code ; code/bank_B8 ; build/disasm.json
+B8D6AF       9  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D6B8     157  code ; code/bank_B8 ; build/disasm.json
+B8D755       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D75D      22  code ; code/bank_B8 ; build/disasm.json
+B8D773      34  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D795      86  code ; code/bank_B8 ; build/disasm.json
+B8D7EB      68  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D82F       5  code ; code/bank_B8 ; build/disasm.json
+B8D834       5  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D839     223  code ; code/bank_B8 ; build/disasm.json
+B8D918       1  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D919      96  code ; code/bank_B8 ; build/disasm.json
+B8D979       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D97C      11  code ; code/bank_B8 ; build/disasm.json
+B8D987       8  table of routines ; code/tables ; build/disasm.json
+B8D98F      13  code ; code/bank_B8 ; build/disasm.json
+B8D99C       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8D99F     281  code ; code/bank_B8 ; build/disasm.json
+B8DAB8       6  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DABE     124  code ; code/bank_B8 ; build/disasm.json
+B8DB3A      28  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DB56      14  code ; code/bank_B8 ; build/disasm.json
+B8DB64       5  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DB69      13  code ; code/bank_B8 ; build/disasm.json
+B8DB76     227  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DC59      72  code ; code/bank_B8 ; build/disasm.json
+B8DCA1      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DCAE      13  code ; code/bank_B8 ; build/disasm.json
+B8DCBB      50  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DCED      66  code ; code/bank_B8 ; build/disasm.json
+B8DD2F       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DD31      43  code ; code/bank_B8 ; build/disasm.json
+B8DD5C      16  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DD6C      13  code ; code/bank_B8 ; build/disasm.json
+B8DD79       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DD81     243  code ; code/bank_B8 ; build/disasm.json
+B8DE74      31  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DE93      30  code ; code/bank_B8 ; build/disasm.json
+B8DEB1       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DEB4     170  code ; code/bank_B8 ; build/disasm.json
+B8DF5E      50  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DF90      80  code ; code/bank_B8 ; build/disasm.json
+B8DFE0      13  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8DFED      67  code ; code/bank_B8 ; build/disasm.json
+B8E030       7  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E037      37  code ; code/bank_B8 ; build/disasm.json
+B8E05C       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E05F     115  code ; code/bank_B8 ; build/disasm.json
+B8E0D2       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E0D4     112  code ; code/bank_B8 ; build/disasm.json
+B8E144       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E148     107  code ; code/bank_B8 ; build/disasm.json
+B8E1B3       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E1B6      12  code ; code/bank_B8 ; build/disasm.json
+B8E1C2      11  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E1CD      12  code ; code/bank_B8 ; build/disasm.json
+B8E1D9       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E1DC     110  code ; code/bank_B8 ; build/disasm.json
+B8E24A       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E24E      31  code ; code/bank_B8 ; build/disasm.json
+B8E26D       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E26F      85  code ; code/bank_B8 ; build/disasm.json
+B8E2C4      25  open ; unknown/bank_F8 ; 
+B8E2DD      11  code ; code/bank_B8 ; build/disasm.json
+B8E2E8      69  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E32D       7  code ; code/bank_B8 ; build/disasm.json
+B8E334     254  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E432       3  code ; code/bank_B8 ; build/disasm.json
+B8E435      12  table of routines ; code/tables ; build/disasm.json
+B8E441      18  code ; code/bank_B8 ; build/disasm.json
+B8E453      11  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E45E      25  code ; code/bank_B8 ; build/disasm.json
+B8E477      62  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E4B5      56  code ; code/bank_B8 ; build/disasm.json
+B8E4ED       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E4EF      16  code ; code/bank_B8 ; build/disasm.json
+B8E4FF      35  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E522      29  code ; code/bank_B8 ; build/disasm.json
+B8E53F      16  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E54F      13  code ; code/bank_B8 ; build/disasm.json
+B8E55C      43  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E587      78  code ; code/bank_B8 ; build/disasm.json
+B8E5D5      12  table of routines ; code/tables ; build/disasm.json
+B8E5E1      86  code ; code/bank_B8 ; build/disasm.json
+B8E637       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E63A     197  code ; code/bank_B8 ; build/disasm.json
+B8E6FF      64  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E73F      10  table of routines ; code/tables ; build/disasm.json
+B8E749      68  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E78D      40  code ; code/bank_B8 ; build/disasm.json
+B8E7B5      42  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E7DF      67  code ; code/bank_B8 ; build/disasm.json
+B8E822       8  table of routines ; code/tables ; build/disasm.json
+B8E82A      44  code ; code/bank_B8 ; build/disasm.json
+B8E856      46  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E884      12  table of routines ; code/tables ; build/disasm.json
+B8E890      86  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E8E6       3  code ; code/bank_B8 ; build/disasm.json
+B8E8E9       4  table of routines ; code/tables ; build/disasm.json
+B8E8ED      31  code ; code/bank_B8 ; build/disasm.json
+B8E90C       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E910      81  code ; code/bank_B8 ; build/disasm.json
+B8E961       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E964      10  table of routines ; code/tables ; build/disasm.json
+B8E96E     134  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8E9F4      37  code ; code/bank_B8 ; build/disasm.json
+B8EA19       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EA1D      15  code ; code/bank_B8 ; build/disasm.json
+B8EA2C      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EA36       5  code ; code/bank_B8 ; build/disasm.json
+B8EA3B       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EA3E      27  code ; code/bank_B8 ; build/disasm.json
+B8EA59       2  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EA5B       3  code ; code/bank_B8 ; build/disasm.json
+B8EA5E       8  table of routines ; code/tables ; build/disasm.json
+B8EA66      21  code ; code/bank_B8 ; build/disasm.json
+B8EA7B      22  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EA91      50  code ; code/bank_B8 ; build/disasm.json
+B8EAC3       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EAC6       5  code ; code/bank_B8 ; build/disasm.json
+B8EACB      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EADA      41  code ; code/bank_B8 ; build/disasm.json
+B8EB03       6  table of routines ; code/tables ; build/disasm.json
+B8EB09      71  code ; code/bank_B8 ; build/disasm.json
+B8EB50       5  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EB55       5  code ; code/bank_B8 ; build/disasm.json
+B8EB5A      79  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EBA9     158  code ; code/bank_B8 ; build/disasm.json
+B8EC47      11  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EC52       1  code ; code/bank_B8 ; build/disasm.json
+B8EC53      23  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EC6A      20  code ; code/bank_B8 ; build/disasm.json
+B8EC7E      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EC88      32  code ; code/bank_B8 ; build/disasm.json
+B8ECA8       6  table of routines ; code/tables ; build/disasm.json
+B8ECAE      34  code ; code/bank_B8 ; build/disasm.json
+B8ECD0      65  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8ED11      17  code ; code/bank_B8 ; build/disasm.json
+B8ED22       4  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8ED26      42  code ; code/bank_B8 ; build/disasm.json
+B8ED50      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8ED5F       7  code ; code/bank_B8 ; build/disasm.json
+B8ED66       7  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8ED6D      34  code ; code/bank_B8 ; build/disasm.json
+B8ED8F      50  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EDC1       7  code ; code/bank_B8 ; build/disasm.json
+B8EDC8     192  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EE88       3  code ; code/bank_B8 ; build/disasm.json
+B8EE8B       6  table of routines ; code/tables ; build/disasm.json
+B8EE91      28  code ; code/bank_B8 ; build/disasm.json
+B8EEAD      20  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8EEC1     513  code ; code/bank_B8 ; build/disasm.json
+B8F0C2       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F0C5     236  code ; code/bank_B8 ; build/disasm.json
+B8F1B1      20  table of routines ; code/tables ; build/disasm.json
+B8F1C5      84  code ; code/bank_B8 ; build/disasm.json
+B8F219       5  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F21E      11  code ; code/bank_B8 ; build/disasm.json
+B8F229       1  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F22A      18  code ; code/bank_B8 ; build/disasm.json
+B8F23C       9  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F245      28  code ; code/bank_B8 ; build/disasm.json
+B8F261       8  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F269      48  code ; code/bank_B8 ; build/disasm.json
+B8F299       3  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F29C       2  table of routines ; code/tables ; build/disasm.json
+B8F29E      35  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F2C1      53  code ; code/bank_B8 ; build/disasm.json
+B8F2F6      67  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F339      15  code ; code/bank_B8 ; build/disasm.json
+B8F348      19  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F35B     154  code ; code/bank_B8 ; build/disasm.json
+B8F3F5      16  open ; unknown/bank_F8 ; 
+B8F405       4  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F409       2  not read: between bytes that are read ; read/kongs ; data read by the code
+B8F40B       6  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F411     114  open ; unknown/bank_F8 ; 
+B8F483       4  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F487       4  data read by the code ; read/kongs ; func_B8F5E2 $B8F5E2 (kongs)
+B8F48B      12  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F497       2  data read by the code ; read/kongs ; func_B8FA09 $B8FA09 (kongs)
+B8F499       8  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F4A1      12  not read: between bytes that are read ; read/kongs ; data read by the code
+B8F4AD       4  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F4B1       4  data read by the code ; read/kongs ; func_B8F5E2 $B8F5E2 (kongs)
+B8F4B5      20  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F4C9       2  data read by the code ; read/kongs ; func_B8F5D3 $B8F5D3 (kongs)
+B8F4CB      16  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F4DB       2  data read by the code ; read/kongs ; func_B8F788 $B8F788 (kongs)
+B8F4DD      12  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F4E9       2  data read by the code ; read/kongs ; func_B8FA09 $B8FA09 (kongs)
+B8F4EB       8  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F4F3       4  data read by the code ; read/kongs ; func_B8F5E2 $B8F5E2 (kongs)
+B8F4F7       4  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F4FB     148  open ; unknown/bank_F8 ; 
+B8F58F       4  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F593       4  data read by the code ; read/kongs ; func_B8F5E2 $B8F5E2 (kongs)
+B8F597      12  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F5A3       2  data read by the code ; read/kongs ; func_B8FA09 $B8FA09 (kongs)
+B8F5A5       4  data read by the code ; read/kongs ; StartScript $B8F39B (kongs)
+B8F5A9      16  open ; unknown/bank_F8 ; 
+B8F5B9      26  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F5D3      66  code ; code/bank_B8 ; build/disasm.json
+B8F615      23  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F62C       8  code ; code/bank_B8 ; build/disasm.json
+B8F634      12  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F640       1  code ; code/bank_B8 ; build/disasm.json
+B8F641      45  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F66E      36  code ; code/bank_B8 ; build/disasm.json
+B8F692      73  open ; unknown/bank_F8 ; 
+B8F6DB      73  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F724      41  code ; code/bank_B8 ; build/disasm.json
+B8F74D      59  open ; unknown/bank_F8 ; 
+B8F788      14  code ; code/bank_B8 ; build/disasm.json
+B8F796      14  open ; unknown/bank_F8 ; 
+B8F7A4      41  code ; code/bank_B8 ; build/disasm.json
+B8F7CD       5  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F7D2      12  code ; code/bank_B8 ; build/disasm.json
+B8F7DE      10  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F7E8       8  open ; unknown/bank_F8 ; 
+B8F7F0      27  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F80B      87  code ; code/bank_B8 ; build/disasm.json
+B8F862     322  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8F9A4      86  code ; code/bank_B8 ; build/disasm.json
+B8F9FA      15  code, never seen running ; code/bank_B8 ; build/disasm.json
+B8FA09      20  code ; code/bank_B8 ; build/disasm.json
+B8FA1D      53  open ; unknown/bank_F8 ; 
+B8FA52     221  not read: filled with $FF ; unknown/bank_F8 ; 
+B8FB2F       1  open ; unknown/bank_F8 ; 
+B8FB30     552  not read: filled with $FF ; unknown/bank_F8 ; 
+B8FD58       1  open ; unknown/bank_F8 ; 
+B8FD59     421  not read: filled with $FF ; unknown/bank_F8 ; 
+B8FEFE       2  open ; unknown/bank_F8 ; 
+B8FF00      78  not read: filled with $FF ; unknown/bank_F8 ; 
+B8FF4E       3  open ; unknown/bank_F8 ; 
+B8FF51     154  not read: filled with $FF ; unknown/bank_F8 ; 
+B8FFEB      17  not read: filled with one other value ; unknown/bank_F8 ; 
+B8FFFC       5  open ; unknown/bank_F8 ; 

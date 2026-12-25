@@ -1,0 +1,23 @@
+# Memory of area enemies ($B6). Meanings as in c/enemies*.h, c/enemies_*.c; docs/enemies.md
+0541 2 TextList ; end of the list of texts to draw: addresses of objects from $1D93 on
+051D 2 EnemiesToBeat ; counted down for each enemy that is beaten; read by $BBD735 (probably: the task of a bonus stage)
+054F 2 LevelOwn054F ; own use of each level: FishTimer, ShooterKept, SetsAreKept, WidesBelow in c/enemies_*.c
+0551 2 LevelOwn0551 ; own use of each level: FishAnger
+1852 2 FoundFlags
+185A 2 ContactKind ; what the last contact was: 4 = the Kong came from above and is thrown up (probably)
+1860 2 NoContactEffect ; not 0: the next contact makes no star; the search clears it (probably)
+1862 2 KeepPlace ; not 0: a beaten enemy comes back when the level is entered again (probably)
+1B6D 2 SceneOwn1B6D ; from here to $1C37 each level has its own use: the names are in c/enemies_*.c
+1B6F 2 SceneOwn1B6F
+1B71 2 SceneOwn1B71
+1B73 2 SceneOwn1B73
+1B7B 2 SceneOwn1B7B
+1B7D 2 SceneOwn1B7D ; of two bosses: frames left
+1B83 2 BossMovedX ; how far the boss has come in this frame: its parts go with it
+1B85 2 BossMovedY
+1BBD 2 HolderObject ; who holds the object of type 4A4
+1C05 2 BossNear ; how far down the boss of level $20 is: 0 at the top, 30 at the bottom
+1C15 2 AimX ; scratch of bank $B6
+1C17 2 AimY ; scratch of bank $B6
+1C37 2 ExtraTurn ; 0, 1: every other round takes its time from ExtraTime
+1D93 20 Texts ; the texts to draw in this frame, addresses of objects

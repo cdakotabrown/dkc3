@@ -1,0 +1,36 @@
+# What lies in bank $EA of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+EA0488     524  packed tile map ; tiles/set_33_7 ; load_tiles $BB8CF6, set 33
+EA0694     156  data read by the code ; read/menu ; TileRows $80A06F (menu)
+EA0730      75  packed tile map ; tiles/set_33_9 ; load_tiles $BB8CF6, set 33
+EA077B     781  packed tiles ; tiles/set_33_10 ; load_tiles $BB8CF6, set 33
+EA0A88     177  packed tiles ; tiles/set_42_4 ; load_tiles $BB8CF6, set 42
+EA0B39     211  packed tiles ; tiles/set_42_3 ; load_tiles $BB8CF6, set 42
+EA0C0C    1853  packed tile map ; tiles/set_13_2 ; load_tiles $BB8CF6, set 13
+EA1349     706  packed tiles ; tiles/set_13_4 ; load_tiles $BB8CF6, set 13
+EA160B    2976  tiles or tile map, as it is ; tiles/set_13_1 ; load_tiles $BB8CF6, set 13
+EA21AB    4572  packed tiles ; tiles/set_13_5 ; load_tiles $BB8CF6, set 13
+EA3387    3811  packed tiles ; tiles/set_03_2 ; load_tiles $BB8CF6, set 3
+EA426A    6377  packed tiles ; tiles/set_03_3 ; load_tiles $BB8CF6, set 3
+EA5B53     969  packed tile map ; tiles/set_03_4 ; load_tiles $BB8CF6, set 3
+EA5F1C    2038  packed tiles ; tiles/set_03_5 ; load_tiles $BB8CF6, set 3
+EA6712     441  packed tiles ; tiles/set_12_2 ; load_tiles $BB8CF6, set 12
+EA68CB      39  packed tile map ; tiles/set_12_3 ; load_tiles $BB8CF6, set 12
+EA68F2    5272  packed tiles ; tiles/set_12_1 ; load_tiles $BB8CF6, set 12
+EA7D8A    2048  data read by the code ; read/scene ; SetupWaterfalls $B3DF41 (scene)
+EA858A     235  packed tile map ; tiles/set_52_2 ; load_tiles $BB8CF6, set 52
+EA8675    3400  packed tiles ; tiles/set_52_1 ; load_tiles $BB8CF6, set 52
+EA93BD     635  packed tile map ; tiles/set_46_3 ; load_tiles $BB8CF6, set 46
+EA9638     673  packed tile map ; tiles/set_49_5 ; load_tiles $BB8CF6, set 49
+EA98D9     512  data read by the code ; read/scene ; MakeArea3 $B4BFAB (scene)
+EA9AD9     511  packed tile map ; tiles/set_43_2 ; load_tiles $BB8CF6, set 43
+EA9CD8     244  packed tile map ; tiles/set_44_2 ; load_tiles $BB8CF6, set 44
+EA9DCC    2636  packed tiles ; tiles/set_44_1 ; load_tiles $BB8CF6, set 44
+EAA818     196  packed tile map ; tiles/set_50_2 ; load_tiles $BB8CF6, set 50
+EAA8DC    2829  packed tiles ; tiles/set_50_1 ; load_tiles $BB8CF6, set 50
+EAB3E9     245  packed tile map ; tiles/set_51_2 ; load_tiles $BB8CF6, set 51
+EAB4DE    3250  packed tiles ; tiles/set_51_1 ; load_tiles $BB8CF6, set 51
+EAC190     259  packed tile map ; tiles/set_53_1 ; load_tiles $BB8CF6, set 53
+EAC293       1  data read by the code ; read/world ; func_BB8C76 $BB8C76 (world)
+EAC294   15383  packed tiles ; tiles/set_53_0 ; load_tiles $BB8CF6, set 53
+EAFEAB     721  packed tile map ; tiles/set_45_3 ; load_tiles $BB8CF6, set 45

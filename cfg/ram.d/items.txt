@@ -1,0 +1,8 @@
+# Memory of area items. Meanings as in c/items.h, c/items_*.c; docs/items.md. Names that other areas have already are not repeated here.
+04C2 2 PlateFlags ; bits of the plates that have been pressed
+18A1 2 LowestColumn ; the column that sets the camera's lower limit
+194F 2 RoomWon ; the bonus room's task is done
+075E 2 RoomTask ; low byte: the task of the bonus room, high byte: its seconds
+062F 2 RaceRecord ; best time of level $32
+18F7 2 BananaAttr ; palette bits of the level's bananas
+18A3 2 SinkColumn3 ; with $18A5, $18A7: of the sinking camera in the levels of type $168 (their meaning is open)

@@ -1,0 +1,19 @@
+# Memory of the object engine. Owner: engine. docs/objects.md, c/object.h
+# <hex address> <hex size> <name> ; meaning
+006A 2 Constants ; bank $FF: the numbers of the kind of the object being run; $6B-$6C are preset with $FF1B
+0072 2 AnimKong ; where the wanted animation of the Kong being run is kept ($1480 or $14D2)
+0076 2 NewObject ; the object just made, or the free block found
+0078 2 OtherObject ; who touched or sent a message, found by the last search
+04F5 2 ObjectReturn ; where a type's routine ends: jml [$04F5]
+04F7 2 ObjectReturnBank
+04F9 2 ActiveKong ; object of the Kong that is steered
+04FB 2 ActiveKongData
+04FD 2 OtherKong
+0878 6E Object00 ; 28 objects of $6E bytes, up to $147F; the first two are the Kongs
+1524 3A OrderList ; 29 words: the blocks sorted by their drawing order (+$0E); the first is always $080A
+17D6 2 DeferredEnd ; bytes used in DeferredList
+17D8 2 DeferredList ; calls put off until all objects have run: 5 bytes each (address, bank, object)
+194B 2 FreezeFlags ; 80 no object runs, 24 things stand still, 08 the active Kong, 10 the other Kong
+194D 2 FreezeTime ; frames left
+1782 2 GroupList ; the list of the group that a holder looks through
+1786 40 GroupHolders ; the holder of each group, 32 words

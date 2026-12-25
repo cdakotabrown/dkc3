@@ -1,0 +1,886 @@
+# What lies in bank $F7 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+F70000    9043  packed tiles ; tiles/set_09_0 ; load_tiles $BB8CF6, set 9
+F72353     791  packed tile map ; tiles/set_47_3 ; load_tiles $BB8CF6, set 47
+F7266A   21375  packed tiles ; tiles/set_47_4 ; load_tiles $BB8CF6, set 47
+F779E9    1559  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F7 ; 
+B78000       3  code ; code/bank_B7 ; build/disasm.json
+B78003       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78009      27  code ; code/bank_B7 ; build/disasm.json
+B78024       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78027       9  code ; code/bank_B7 ; build/disasm.json
+B78030       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78033     342  code ; code/bank_B7 ; build/disasm.json
+B78189      20  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7819D      42  code ; code/bank_B7 ; build/disasm.json
+B781C7       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B781CB      11  code ; code/bank_B7 ; build/disasm.json
+B781D6      21  code, never seen running ; code/bank_B7 ; build/disasm.json
+B781EB      99  code ; code/bank_B7 ; build/disasm.json
+B7824E       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78253      49  code ; code/bank_B7 ; build/disasm.json
+B78284       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78289      69  code ; code/bank_B7 ; build/disasm.json
+B782CE       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B782D1     102  code ; code/bank_B7 ; build/disasm.json
+B78337       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7833A      19  code ; code/bank_B7 ; build/disasm.json
+B7834D       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78352      48  code ; code/bank_B7 ; build/disasm.json
+B78382      26  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7839C      29  code ; code/bank_B7 ; build/disasm.json
+B783B9       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B783BE      11  code ; code/bank_B7 ; build/disasm.json
+B783C9      81  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7841A      31  code ; code/bank_B7 ; build/disasm.json
+B78439      31  open ; unknown/bank_F7 ; 
+B78458      11  code ; code/bank_B7 ; build/disasm.json
+B78463       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78466      23  code ; code/bank_B7 ; build/disasm.json
+B7847D      92  code, never seen running ; code/bank_B7 ; build/disasm.json
+B784D9      11  code ; code/bank_B7 ; build/disasm.json
+B784E4       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B784E9      50  code ; code/bank_B7 ; build/disasm.json
+B7851B      26  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78535      29  code ; code/bank_B7 ; build/disasm.json
+B78552       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78557      11  code ; code/bank_B7 ; build/disasm.json
+B78562      83  code, never seen running ; code/bank_B7 ; build/disasm.json
+B785B5      80  code ; code/bank_B7 ; build/disasm.json
+B78605     146  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78697     328  data read by the code ; read/world ; func_B785FC $B785FC (world)
+B787DF       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B787E3      28  code ; code/bank_B7 ; build/disasm.json
+B787FF       2  data read by the code ; read/world ; func_B787E3 $B787E3 (world)
+B78801       2  not read: between bytes that are read ; read/world ; data read by the code
+B78803       2  data read by the code ; read/world ; func_B787E3 $B787E3 (world)
+B78805       2  not read: between bytes that are read ; read/world ; data read by the code
+B78807       2  data read by the code ; read/world ; func_B787E3 $B787E3 (world)
+B78809       2  not read: between bytes that are read ; read/world ; data read by the code
+B7880B       2  data read by the code ; read/world ; func_B787E3 $B787E3 (world)
+B7880D       2  open ; unknown/bank_F7 ; 
+B7880F      96  code ; code/bank_B7 ; build/disasm.json
+B7886F       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78875     302  code ; code/bank_B7 ; build/disasm.json
+B789A3       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B789A9      38  code ; code/bank_B7 ; build/disasm.json
+B789CF      22  table of routines ; code/tables ; build/disasm.json
+B789E5     140  code ; code/bank_B7 ; build/disasm.json
+B78A71       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78A74      62  code ; code/bank_B7 ; build/disasm.json
+B78AB2     286  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78BD0      32  code ; code/bank_B7 ; build/disasm.json
+B78BF0       7  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78BF7      18  code ; code/bank_B7 ; build/disasm.json
+B78C09      36  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78C2D      16  code ; code/bank_B7 ; build/disasm.json
+B78C3D       9  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78C46      19  code ; code/bank_B7 ; build/disasm.json
+B78C59      12  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78C65     212  code ; code/bank_B7 ; build/disasm.json
+B78D39      18  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78D4B       1  code ; code/bank_B7 ; build/disasm.json
+B78D4C     111  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78DBB     132  code ; code/bank_B7 ; build/disasm.json
+B78E3F      27  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78E5A     107  code ; code/bank_B7 ; build/disasm.json
+B78EC5     225  code, never seen running ; code/bank_B7 ; build/disasm.json
+B78FA6      24  data read by the code ; read/world ; func_B78DBB $B78DBB (world)
+B78FBE      72  code, never seen running ; code/bank_B7 ; build/disasm.json
+B79006      32  data read by the code ; read/world ; func_B78DBB $B78DBB (world)
+B79026     129  code ; code/bank_B7 ; build/disasm.json
+B790A7       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B790AA     170  code ; code/bank_B7 ; build/disasm.json
+B79154       4  data read by the code ; read/world ; func_B782A4 $B782A4 (world)
+B79158      11  not read: between bytes that are read ; read/world ; data read by the code
+B79163      54  data read by the code ; read/world ; func_B79A6F $B79A6F (world)
+B79199      59  open ; unknown/bank_F7 ; 
+B791D4      27  data read by the code ; read/world ; SpritePosition $B780EB (world)
+B791EF     101  data read by the code ; read/world ; func_B792BC $B792BC (world)
+B79254     152  code ; code/bank_B7 ; build/disasm.json
+B792EC       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B792F2     343  code ; code/bank_B7 ; build/disasm.json
+B79449      77  code, never seen running ; code/bank_B7 ; build/disasm.json
+B79496      48  code ; code/bank_B7 ; build/disasm.json
+B794C6       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B794CC     360  code ; code/bank_B7 ; build/disasm.json
+B79634     108  code, never seen running ; code/bank_B7 ; build/disasm.json
+B796A0      17  code ; code/bank_B7 ; build/disasm.json
+B796B1       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B796B7      23  code ; code/bank_B7 ; build/disasm.json
+B796CE      92  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7972A      65  code ; code/bank_B7 ; build/disasm.json
+B7976B      26  code, never seen running ; code/bank_B7 ; build/disasm.json
+B79785      36  code ; code/bank_B7 ; build/disasm.json
+B797A9      83  code, never seen running ; code/bank_B7 ; build/disasm.json
+B797FC      32  code ; code/bank_B7 ; build/disasm.json
+B7981C      77  code, never seen running ; code/bank_B7 ; build/disasm.json
+B79869      48  code ; code/bank_B7 ; build/disasm.json
+B79899       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7989F     347  code ; code/bank_B7 ; build/disasm.json
+B799FA     117  code, never seen running ; code/bank_B7 ; build/disasm.json
+B79A6F      12  code ; code/bank_B7 ; build/disasm.json
+B79A7B       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B79A7E     190  code ; code/bank_B7 ; build/disasm.json
+B79B3C      53  code, never seen running ; code/bank_B7 ; build/disasm.json
+B79B71     154  code ; code/bank_B7 ; build/disasm.json
+B79C0B       8  data read by the code ; read/world ; func_B78C4A $B78C4A (world)
+B79C13      40  data read by the code ; read/world ; func_B78BFB $B78BFB (world)
+B79C3B     240  data read by the code ; read/world ; func_B78C66 $B78C66 (world)
+B79D2B     187  code ; code/bank_B7 ; build/disasm.json
+B79DE6      15  table ; texts/languages ; unpack_texts $B79D35
+B79DF5     240  table ; texts/groups ; unpack_texts $B79D35
+B79EE5     767  tree of characters ; texts/trees ; unpack_texts $B79D35
+B7A1E4       1  not read: between bytes that are read ; texts/trees ; tree of characters
+B7A1E5     907  tree of characters ; texts/trees ; unpack_texts $B79D35
+B7A570       1  not read: between bytes that are read ; texts/trees ; tree of characters
+B7A571     797  tree of characters ; texts/trees ; unpack_texts $B79D35
+B7A88E       1  open ; unknown/bank_F7 ; 
+B7A88F      90  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7A8E9      14  code ; code/bank_B7 ; build/disasm.json
+B7A8F7      44  open ; unknown/bank_F7 ; 
+B7A923    1157  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F7 ; 
+B7ADA8       2  open ; unknown/bank_F7 ; 
+B7ADAA     598  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F7 ; 
+B7B000      21  code ; code/bank_B7 ; build/disasm.json
+B7B015       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7B01B      84  table ; levels/layouts ; set_layout $B7F28D
+B7B06F       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B074      12  not read: between bytes that are read ; read/world ; data read by the code
+B7B080       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B082       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B084       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B089      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B095       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B097       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B09F       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0A1       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B0A3       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B0A8      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0B4       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0B6       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0BE       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0C0       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0C8       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0CA       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0D2       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0D4       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0DC       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0DE       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0E6       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0E8       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0F0       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0F2       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B0FA       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B0FC       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B104       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B106       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B10E       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B110       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B118       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B11A       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B122       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B124       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B12C       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B12E       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B130       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B135      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B141       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B143       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B14B       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B14D       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B14F       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B154      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B160       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B162       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B16A       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B16C       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B174       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B176       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B17E       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B180       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B188       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B18A       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B192       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B194       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B19C       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B19E       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B1A6       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B1A8       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B1AA       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B1AF      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B1BB       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B1BD       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B1C5       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B1C7       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B1CF       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B1D1       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B1D9       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B1DB       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B1DD       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B1E2      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B1EE       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B1F0       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B1F8       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B1FA       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B202       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B204       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B20C       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B20E       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B216       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B218       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B220       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B222       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B22A       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B22C       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B234       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B236       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B238       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B23D      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B249       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B24B       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B253       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B255       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B25D       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B25F       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B267       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B269       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B271       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B273       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B27B       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B27D       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B285       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B287       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B28F       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B291       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B299       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B29B       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B29D       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B2A2      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2AE       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2B0       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2B8       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2BA       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2C2       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2C4       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2CC       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2CE       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2D6       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2D8       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2E0       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2E2       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2EA       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2EC       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2F4       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B2F6       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B2FE       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B300       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B302       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B307      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B313       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B315       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B31D       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B31F       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B327       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B329       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B331       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B333       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B33B       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B33D       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B345       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B347       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B34F       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B351       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B359       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B35B       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B363       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B365       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B367       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B36C      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B378       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B37A       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B382       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B384       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B38C       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B38E       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B396       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B398       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3A0       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3A2       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3AA       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3AC       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3B4       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3B6       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3BE       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3C0       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3C8       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3CA       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B3CC       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B3D1      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3DD       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3DF       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3E7       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3E9       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3F1       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3F3       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B3FB       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B3FD       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B405       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B407       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B40F       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B411       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B419       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B41B       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B423       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B425       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B42D       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B42F       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B431       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B436      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B442       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B444       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B44C       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B44E       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B456       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B458       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B460       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B462       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B46A       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B46C       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B474       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B476       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B47E       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B480       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B488       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B48A       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B492       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B494       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B496       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B49B      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4A7       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4A9       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4B1       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4B3       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4BB       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4BD       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4C5       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4C7       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4CF       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4D1       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4D9       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4DB       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4E3       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4E5       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4ED       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4EF       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B4F7       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B4F9       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B501       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B503       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B50B       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B50D       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B515       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B517       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B51F       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B521       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B529       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B52B       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B52D       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B532      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B53E       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B540       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B548       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B54A       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B552       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B554       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B55C       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B55E       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B566       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B568       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B56A       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B56F      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B57B       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B57D       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B585       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B587       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B58F       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B591       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B593       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B598      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B5A4       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B5A6       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B5A8       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B5AD      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B5B9       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B5BB       2  not read: between bytes that are read ; read/scene ; data read by the code
+B7B5BD       5  data read by the code ; read/world ; SetLayout $B7F28D (world)
+B7B5C2      12  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B5CE       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B5D0       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B5D8       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B5DA       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B5E2       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B5E4       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B5EC       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B5EE       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B5F6       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B5F8       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B600       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B602       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B60A       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B60C       8  data read by the code ; read/scene ; CutOutMap $B3D9EB (scene)
+B7B614       2  data read by the code ; read/scene ; FindMapSize $B3D9A9 (scene)
+B7B616       2  open ; unknown/bank_F7 ; 
+B7B618     511  code ; code/bank_B7 ; build/disasm.json
+B7B817      86  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7B86D     197  code ; code/bank_B7 ; build/disasm.json
+B7B932      72  open ; unknown/bank_F7 ; 
+B7B97A      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F7 ; 
+B7B992       6  open ; unknown/bank_F7 ; 
+B7B998     325  code ; code/bank_B7 ; build/disasm.json
+B7BADD      41  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7BB06     117  code ; code/bank_B7 ; build/disasm.json
+B7BB7B      48  open ; unknown/bank_F7 ; 
+B7BBAB      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F7 ; 
+B7BBC3      47  open ; unknown/bank_F7 ; 
+B7BBF2     283  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7BD0D     168  open ; unknown/bank_F7 ; 
+B7BDB5      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F7 ; 
+B7BDCD      24  open ; unknown/bank_F7 ; 
+B7BDE5      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F7 ; 
+B7BDFD      47  open ; unknown/bank_F7 ; 
+B7BE2C     485  code ; code/bank_B7 ; build/disasm.json
+B7C011      86  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C067     787  code ; code/bank_B7 ; build/disasm.json
+B7C37A      86  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C3D0     196  code ; code/bank_B7 ; build/disasm.json
+B7C494      86  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C4EA     594  code ; code/bank_B7 ; build/disasm.json
+B7C73C      42  open ; unknown/bank_F7 ; 
+B7C766      45  code ; code/bank_B7 ; build/disasm.json
+B7C793      17  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C7A4      38  code ; code/bank_B7 ; build/disasm.json
+B7C7CA      17  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C7DB     148  code ; code/bank_B7 ; build/disasm.json
+B7C86F       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C874      15  code ; code/bank_B7 ; build/disasm.json
+B7C883      29  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C8A0       7  code ; code/bank_B7 ; build/disasm.json
+B7C8A7       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C8AC     102  code ; code/bank_B7 ; build/disasm.json
+B7C912      12  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C91E      32  code ; code/bank_B7 ; build/disasm.json
+B7C93E       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C942     160  code ; code/bank_B7 ; build/disasm.json
+B7C9E2       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7C9EA      77  code ; code/bank_B7 ; build/disasm.json
+B7CA37     244  open ; unknown/bank_F7 ; 
+B7CB2B     165  code ; code/bank_B7 ; build/disasm.json
+B7CBD0       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CBD8     218  code ; code/bank_B7 ; build/disasm.json
+B7CCB2       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CCB7      19  code ; code/bank_B7 ; build/disasm.json
+B7CCCA       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CCD2      16  code ; code/bank_B7 ; build/disasm.json
+B7CCE2       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CCE7     282  code ; code/bank_B7 ; build/disasm.json
+B7CE01       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CE04      43  code ; code/bank_B7 ; build/disasm.json
+B7CE2F       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CE37      29  code ; code/bank_B7 ; build/disasm.json
+B7CE54       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CE57       5  code ; code/bank_B7 ; build/disasm.json
+B7CE5C       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CE5F     128  code ; code/bank_B7 ; build/disasm.json
+B7CEDF       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CEE4      19  code ; code/bank_B7 ; build/disasm.json
+B7CEF7       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CEFF      16  code ; code/bank_B7 ; build/disasm.json
+B7CF0F       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CF14       4  code ; code/bank_B7 ; build/disasm.json
+B7CF18       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7CF1E     178  code ; code/bank_B7 ; build/disasm.json
+B7CFD0       2  not read: zeros ; unknown/bank_F7 ; 
+B7CFD2      14  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7CFE0       2  not read: between bytes that are read ; read/world ; data read by the code
+B7CFE2       4  data read by the code ; read/world ; Ground80Wide $B7CB2B (world)
+B7CFE6       8  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7CFEE       6  data read by the code ; read/world ; Ground80Wide $B7CB2B (world)
+B7CFF4       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7CFF6       2  data read by the code ; read/world ; Ground96Wide $B7CC25 (world)
+B7CFF8      10  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D002       2  data read by the code ; read/world ; GroundInColumns32 $B7CE43 (world)
+B7D004       2  data read by the code ; read/world ; Ground96Wide $B7CC25 (world)
+B7D006       4  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D00A       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D00C       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D00E       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D010       4  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D014       2  data read by the code ; read/world ; Ground96Wide $B7CC25 (world)
+B7D016       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D018       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D01A       6  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D020       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D022       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D024       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D026       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D028       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D02A       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D02C       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D02E       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D030       2  data read by the code ; read/world ; GroundInColumns16 $B7CD1F (world)
+B7D032       6  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D038       2  data read by the code ; read/world ; GroundInColumns16 $B7CD1F (world)
+B7D03A       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D03C       2  data read by the code ; read/world ; GroundInColumns16 $B7CD1F (world)
+B7D03E       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D040       2  data read by the code ; read/world ; GroundInColumns16 $B7CD1F (world)
+B7D042       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D044       2  data read by the code ; read/world ; GroundInColumns16 $B7CD1F (world)
+B7D046       2  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D048       2  data read by the code ; read/world ; GroundInColumns16 $B7CD1F (world)
+B7D04A       6  not read: between bytes that are read ; read/world ; data read by the code
+B7D050       4  data read by the code ; read/world ; Ground32Wide $B7C942 (world)
+B7D054      14  not read: zeros ; unknown/bank_F7 ; 
+B7D062       4  open ; unknown/bank_F7 ; 
+B7D066       2  data read by the code ; read/world ; GroundInColumns32 $B7CE43 (world)
+B7D068       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D06A       2  data read by the code ; read/world ; Ground80Wide $B7CB2B (world)
+B7D06C       6  not read: between bytes that are read ; read/world ; data read by the code
+B7D072       2  data read by the code ; read/world ; Ground80Wide $B7CB2B (world)
+B7D074       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D076       2  data read by the code ; read/world ; Ground80Wide $B7CB2B (world)
+B7D078       3  code ; code/bank_B7 ; build/disasm.json
+B7D07B       2  open ; unknown/bank_F7 ; 
+B7D07D      14  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D08B       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D08D      40  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0B5       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0B7       2  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0B9       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0BB       8  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0C3       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0C5       6  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0CB       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0CD       2  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0CF       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0D1       2  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0D3       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0D5       2  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0D7       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0D9      16  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0E9       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0EB       2  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0ED       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D0EF       6  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0F5       6  not read: between bytes that are read ; read/world ; data read by the code
+B7D0FB       4  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D0FF       4  not read: between bytes that are read ; read/world ; data read by the code
+B7D103       2  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D105      12  not read: between bytes that are read ; read/world ; data read by the code
+B7D111       6  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D117       4  not read: between bytes that are read ; read/world ; data read by the code
+B7D11B       4  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D11F       2  not read: between bytes that are read ; read/world ; data read by the code
+B7D121       2  data read by the code ; read/world ; func_B7CF68 $B7CF68 (world)
+B7D123     131  code ; code/bank_B7 ; build/disasm.json
+B7D1A6      61  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D1E3      13  code ; code/bank_B7 ; build/disasm.json
+B7D1F0     141  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D27D      23  code ; code/bank_B7 ; build/disasm.json
+B7D294      65  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D2D5       9  code ; code/bank_B7 ; build/disasm.json
+B7D2DE       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D2E2      28  code ; code/bank_B7 ; build/disasm.json
+B7D2FE       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D302       7  code ; code/bank_B7 ; build/disasm.json
+B7D309       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D30C       7  code ; code/bank_B7 ; build/disasm.json
+B7D313       7  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D31A      37  code ; code/bank_B7 ; build/disasm.json
+B7D33F      26  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D359      14  code ; code/bank_B7 ; build/disasm.json
+B7D367       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D36D      12  code ; code/bank_B7 ; build/disasm.json
+B7D379       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D37E      11  code ; code/bank_B7 ; build/disasm.json
+B7D389       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D38E       5  code ; code/bank_B7 ; build/disasm.json
+B7D393       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D398       5  code ; code/bank_B7 ; build/disasm.json
+B7D39D       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D3A2       5  code ; code/bank_B7 ; build/disasm.json
+B7D3A7       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D3AC      52  code ; code/bank_B7 ; build/disasm.json
+B7D3E0      13  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D3ED      13  code ; code/bank_B7 ; build/disasm.json
+B7D3FA      13  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D407     137  code ; code/bank_B7 ; build/disasm.json
+B7D490      17  data read by the code ; read/world ; func_B7D3A7 $B7D3A7 (world)
+B7D4A1      16  open ; unknown/bank_F7 ; 
+B7D4B1     653  code ; code/bank_B7 ; build/disasm.json
+B7D73E      16  camera zones ; read/world ; SetUpCamera $B7D4B1 (world)
+B7D74E      16  not read: between bytes that are read ; read/world ; camera zones
+B7D75E       8  camera zones ; read/world ; SetUpCamera $B7D4B1 (world)
+B7D766       8  not read: between bytes that are read ; read/world ; camera zones
+B7D76E      32  camera zones ; read/world ; SetUpCamera $B7D4B1 (world)
+B7D78E     251  code ; code/bank_B7 ; build/disasm.json
+B7D889      11  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D894      24  code ; code/bank_B7 ; build/disasm.json
+B7D8AC      11  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D8B7     200  code ; code/bank_B7 ; build/disasm.json
+B7D97F      28  table of routines ; code/tables ; build/disasm.json
+B7D99B      59  code ; code/bank_B7 ; build/disasm.json
+B7D9D6      16  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7D9E6     117  code ; code/bank_B7 ; build/disasm.json
+B7DA5B       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DA5F      59  code ; code/bank_B7 ; build/disasm.json
+B7DA9A       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DA9F     335  code ; code/bank_B7 ; build/disasm.json
+B7DBEE       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DBF6      58  code ; code/bank_B7 ; build/disasm.json
+B7DC30       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DC35      48  code ; code/bank_B7 ; build/disasm.json
+B7DC65       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DC6D      40  code ; code/bank_B7 ; build/disasm.json
+B7DC95      19  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DCA8      20  code ; code/bank_B7 ; build/disasm.json
+B7DCBC       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DCBF      24  code ; code/bank_B7 ; build/disasm.json
+B7DCD7      11  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DCE2      52  code ; code/bank_B7 ; build/disasm.json
+B7DD16      16  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DD26     143  code ; code/bank_B7 ; build/disasm.json
+B7DDB5       4  table of routines ; code/tables ; build/disasm.json
+B7DDB9      33  code ; code/bank_B7 ; build/disasm.json
+B7DDDA       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DDDE      36  code ; code/bank_B7 ; build/disasm.json
+B7DE02       6  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7DE08       3  code ; code/bank_B7 ; build/disasm.json
+B7DE0B     551  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E032      88  code ; code/bank_B7 ; build/disasm.json
+B7E08A       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E092     200  code ; code/bank_B7 ; build/disasm.json
+B7E15A       1  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E15B     102  code ; code/bank_B7 ; build/disasm.json
+B7E1C1       1  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E1C2      47  code ; code/bank_B7 ; build/disasm.json
+B7E1F1       4  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E1F5      53  code ; code/bank_B7 ; build/disasm.json
+B7E22A      10  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E234      14  code ; code/bank_B7 ; build/disasm.json
+B7E242      10  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E24C     260  code ; code/bank_B7 ; build/disasm.json
+B7E350       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E353      29  code ; code/bank_B7 ; build/disasm.json
+B7E370       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E373     249  code ; code/bank_B7 ; build/disasm.json
+B7E46C      16  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E47C      16  open ; unknown/bank_F7 ; 
+B7E48C      16  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E49C       9  code ; code/bank_B7 ; build/disasm.json
+B7E4A5       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E4A8      32  code ; code/bank_B7 ; build/disasm.json
+B7E4C8       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E4CB       8  code ; code/bank_B7 ; build/disasm.json
+B7E4D3       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E4D6     593  code ; code/bank_B7 ; build/disasm.json
+B7E727      22  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+B7E73D       2  not read: between bytes that are read ; read/world ; bananas
+B7E73F       2  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+B7E741       4  not read: between bytes that are read ; read/world ; bananas
+B7E745      14  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+B7E753      12  not read: between bytes that are read ; read/world ; bananas
+B7E75F       6  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+B7E765       6  not read: between bytes that are read ; read/world ; bananas
+B7E76B      24  bananas ; read/world ; PlaceBananas $B7E4B7 (world)
+B7E783      29  code ; code/bank_B7 ; build/disasm.json
+B7E7A0       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E7A3     309  code ; code/bank_B7 ; build/disasm.json
+B7E8D8       8  data read by the code ; read/world ; DrawAllBananas $B7E864 (world)
+B7E8E0      24  code ; code/bank_B7 ; build/disasm.json
+B7E8F8       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7E8FB     389  code ; code/bank_B7 ; build/disasm.json
+B7EA80       9  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EA89      91  code ; code/bank_B7 ; build/disasm.json
+B7EAE4       9  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EAED     143  code ; code/bank_B7 ; build/disasm.json
+B7EB7C       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EB84     273  code ; code/bank_B7 ; build/disasm.json
+B7EC95       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EC98      45  code ; code/bank_B7 ; build/disasm.json
+B7ECC5       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7ECCA      41  code ; code/bank_B7 ; build/disasm.json
+B7ECF3       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7ECFB      23  code ; code/bank_B7 ; build/disasm.json
+B7ED12      20  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7ED26      42  code ; code/bank_B7 ; build/disasm.json
+B7ED50       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7ED53      16  code ; code/bank_B7 ; build/disasm.json
+B7ED63       8  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7ED6B      32  code ; code/bank_B7 ; build/disasm.json
+B7ED8B       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7ED8E      16  code ; code/bank_B7 ; build/disasm.json
+B7ED9E       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EDA3      25  code ; code/bank_B7 ; build/disasm.json
+B7EDBC      18  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EDCE     122  code ; code/bank_B7 ; build/disasm.json
+B7EE48       7  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EE4F      14  code ; code/bank_B7 ; build/disasm.json
+B7EE5D       3  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7EE60      39  code ; code/bank_B7 ; build/disasm.json
+B7EE87       2  open ; unknown/bank_F7 ; 
+B7EE89      64  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EEC9      64  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7EF09       2  not read: between bytes that are read ; read/world ; data read by the code
+B7EF0B       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF0C       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF0D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF0E       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF0F       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF10       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF11       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF12       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF13       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF14       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF15       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF16       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF17       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF18       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF19       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF1A       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF1B       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF1C       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF1D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF1E       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF1F       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF20       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF21       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF22       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF23       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF24       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF25       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF26       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF27       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF28       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF29       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF2A       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF2B       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF2C       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF2D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF2E       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF2F       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF30       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF31       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF32       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF33       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF34       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF35       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF36       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF37       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF38       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF39       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF3A       1  not read: between bytes that are read ; read/world ; data read by the code
+B7EF3B       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF3C      15  not read: between bytes that are read ; read/world ; data read by the code
+B7EF4B      50  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF7D      17  open ; unknown/bank_F7 ; 
+B7EF8E       5  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF93       2  not read: between bytes that are read ; read/world ; data read by the code
+B7EF95       4  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EF99       4  not read: between bytes that are read ; read/world ; data read by the code
+B7EF9D       4  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EFA1      12  not read: between bytes that are read ; read/world ; data read by the code
+B7EFAD       3  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EFB0       5  not read: between bytes that are read ; read/world ; data read by the code
+B7EFB5       4  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EFB9      20  open ; unknown/bank_F7 ; 
+B7EFCD       2  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EFCF      14  not read: between bytes that are read ; read/world ; data read by the code
+B7EFDD       2  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7EFDF      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F7 ; 
+B7EFF7      22  open ; unknown/bank_F7 ; 
+B7F00D       6  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F013       2  not read: between bytes that are read ; read/world ; data read by the code
+B7F015       2  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F017       6  not read: between bytes that are read ; read/world ; data read by the code
+B7F01D       4  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F021      12  not read: between bytes that are read ; read/world ; data read by the code
+B7F02D       2  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F02F       6  not read: between bytes that are read ; read/world ; data read by the code
+B7F035       4  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F039      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F7 ; 
+B7F081      13  open ; unknown/bank_F7 ; 
+B7F08E       2  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F090       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F091       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F092       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F093       2  not read: between bytes that are read ; read/world ; data read by the code
+B7F095       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F096       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F097       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F098       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F099       4  not read: between bytes that are read ; read/world ; data read by the code
+B7F09D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F09E       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F09F       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F0A0      13  not read: between bytes that are read ; read/world ; data read by the code
+B7F0AD       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F0AE       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F0AF       6  not read: between bytes that are read ; read/world ; data read by the code
+B7F0B5       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F0B6       1  not read: between bytes that are read ; read/world ; data read by the code
+B7F0B7       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F0B8      21  not read: filled with one other value ; unknown/bank_F7 ; 
+B7F0CD       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F0CE       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F0CF      14  not read: between bytes that are read ; read/world ; data read by the code
+B7F0DD       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F0DE      47  not read: filled with one other value ; unknown/bank_F7 ; 
+B7F10D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F10E       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F10F       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F110       1  not read: between bytes that are read ; read/world ; data read by the code
+B7F111       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F112       3  not read: between bytes that are read ; read/world ; data read by the code
+B7F115       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F116       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F117       6  not read: between bytes that are read ; read/world ; data read by the code
+B7F11D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F11E       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F11F       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F120      13  not read: between bytes that are read ; read/world ; data read by the code
+B7F12D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F12E       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F12F       6  not read: between bytes that are read ; read/world ; data read by the code
+B7F135       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F136       1  not read: between bytes that are read ; read/world ; data read by the code
+B7F137       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F138      86  not read: zeros ; unknown/bank_F7 ; 
+B7F18E       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F18F       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F190       5  not read: between bytes that are read ; read/world ; data read by the code
+B7F195       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F196       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F197       6  open ; unknown/bank_F7 ; 
+B7F19D      16  not read: filled with one other value ; unknown/bank_F7 ; 
+B7F1AD       2  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F1AF      30  not read: filled with one other value ; unknown/bank_F7 ; 
+B7F1CD       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F1CE       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F1CF      62  not read: filled with one other value ; unknown/bank_F7 ; 
+B7F20D       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F20E       1  data read by the code ; read/world ; func_B7EB9A $B7EB9A (world)
+B7F20F       6  not read: between bytes that are read ; read/world ; data read by the code
+B7F215       1  data read by the code ; read/world ; func_B7E981 $B7E981 (world)
+B7F216     119  not read: filled with one other value ; unknown/bank_F7 ; 
+B7F28D     382  code ; code/bank_B7 ; build/disasm.json
+B7F40B       5  code, never seen running ; code/bank_B7 ; build/disasm.json
+B7F410      44  code ; code/bank_B7 ; build/disasm.json
+B7F43C      65  open ; unknown/bank_F7 ; 
+B7F47D    2385  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F7 ; 
+B7FDCE     316  open ; unknown/bank_F7 ; 
+B7FF0A      32  not read: filled with $FF ; unknown/bank_F7 ; 
+B7FF2A       1  open ; unknown/bank_F7 ; 
+B7FF2B     211  not read: filled with $FF ; unknown/bank_F7 ; 
+B7FFFE       2  open ; unknown/bank_F7 ; 

@@ -1,0 +1,545 @@
+# Names of the scenery and of the map. Owner: scene. docs/scene.md, docs/map.md
+# <CPU address> <UniqueName> ; comment
+B38000 SetUpSceneJ ; -> $B3D87A
+B38003 BeginSceneJ ; -> $B3D999
+B38006 SendUploadsJ ; -> $B3D843
+B38009 FindMapSizeJ ; -> $B3D9A9
+B3800C BeginTrunkJ ; -> $B3C1ED
+B38012 SetupPrograms ; 25 by $0761
+B38044 HdmaPrograms ; 25 by $0763
+B38076 LevelFrame ; mode routine of a level
+B38093 UploadNow
+B380AC UploadPrograms ; 36 by $56
+B380F4 UploadCommon
+B3810B UploadRoom ; a dark room with a machine (level 19)
+B3813E UploadLake
+B38158 ScrollLake ; where the sky, the mountains and the water begin in the HDMA tables, by the camera's height
+B38259 UploadTreeHouse ; tree houses
+B382EC UploadRedFactory ; factory with red walls
+B38351 UploadPipes ; dark pipes
+B383F8 UploadWoods
+B384B5 UploadCliffs
+B38523 CliffBackground ; the higher the cliff, the slower the background goes up with it
+B3853C UploadWaterfallBoss ; the waterfall of level 31
+B3858F UploadWaterfalls
+B385EB WaterfallTables ; two sets of tables again
+B38609 SendWaterfallColumn ; layer 3 is a map of columns, too: the one that comes into the picture
+B38EF6 UploadCoral
+B38EFC UploadDarkReef
+B39359 UploadMill ; a mill
+B3939E UploadNight
+B394FF LightInLateFrame
+B39520 SendLightColors ; 11 colours from 5 on, by the brightness of the light (SceneNow, two frames for each of 10 steps)
+B39631 UploadCave
+B39637 UploadFloodedCave
+B39741 CaveWindow ; a window over a thing 96 points wide at x in the level, window = 0, 2
+B39781 UploadPlain
+B397A2 UploadBooth
+B39816 UploadGarden ; the hanging garden of level 30
+B39863 UploadLitMill
+B399C5 SkySteps ; the sky's colours for the weather, 11 bytes a step
+B39BA5 UploadSnow
+B39BEA ChangeWeather
+B39DA5 SplitWeather ; the line in the picture where one kind of weather ends and the other begins (SceneLine, $FE and more = none)
+B39E3F WeatherHasChanged
+B39E49 SendGrey ; a grey of level - Tmp1A to CGRAM
+B39E6A UploadSnowballs ; the snowballs of level 33
+B39EB1 UploadMillBoss ; a mill with a big thing on layer 2 (level 29)
+B39F19 UploadReefBoss ; level 34
+B3A0AD UploadLaboratory
+B3A237 UploadFactoryBoss
+B3A3A4 UploadStill
+B3A3BD UploadLakeView ; the lake without a level (18)
+B3A3EC UploadCastle
+B3A62E LogicPrograms ; 37 by $58
+B3A678 LogicRoom ; logic program 00, docs/scene.md
+B3A694 LevelFrozen ; a frame while the game is paused or frozen
+B3A6C1 LogicLake ; logic program 01, docs/scene.md
+B3A6F7 ChangeBlock ; a thing has asked (SceneWanted = 1
+B3A7C0 BlockChanges ; VRAM address, place in the map, rows, block
+B3A8E4 RippleLake
+B3AC96 LogicBrownWoods ; logic program 02, docs/scene.md
+B3ACC2 LogicWoods ; logic program 09, docs/scene.md
+B3ACF8 BendWoods
+B3B226 LogicUnused03 ; logic program 03, docs/scene.md
+B3B253 LogicCoral ; logic program 16, docs/scene.md
+B3B280 LogicDarkReef22 ; logic program 22, docs/scene.md
+B3B2B4 LogicDarkReef ; logic program 1E, docs/scene.md
+B3B2E8 LogicWhiteCliffs ; logic program 04, docs/scene.md
+B3B314 LogicBlueCliffs ; logic program 18, docs/scene.md
+B3B340 LogicRedFactory ; logic program 05, docs/scene.md
+B3B36F RunBelts ; conveyor belts of level $48: three pictures at their own speeds
+B3B402 LogicPipes ; logic program 06, docs/scene.md
+B3B42E RunPipes ; dark pipes: SceneWanted counts 5
+B3B555 LogicMill ; logic program 07, docs/scene.md
+B3B58A OpenDoor ; a door in a mill (SceneStart = which) that opens in steps while SceneTime runs down
+B3B6D6 FadeMill
+B3B79A Scattered ; place of piece SceneNow in the tiles
+B3B934 LogicNight ; logic program 08, docs/scene.md
+B3B971 RippleRiver
+B3BC48 LogicSnow ; logic program 0A, docs/scene.md
+B3BC7C RunSnow
+B3BF82 LogicTreeHouse ; logic program 0B, docs/scene.md
+B3BFB1 OpenTree ; the same in the tree houses: SceneNow = 1
+B3C0F4 RunTreeHouse
+B3C1ED BeginTrunk ; for the loader: both places are set
+B3C1F4 SwayTrunk ; it sways: an eighth of a sine to the side, a 64th up and down, half a turn and more apart
+B3C23E LogicCave ; logic program 1A, docs/scene.md
+B3C243 LogicFloodedCave ; logic program 19, docs/scene.md
+B3C262 LogicFloodedCave23 ; logic program 23, docs/scene.md
+B3C281 LogicUnused0C ; logic program 0C, docs/scene.md
+B3C2C4 RipplePool
+B3C371 SetRingX
+B3C381 LowerRingY
+B3C396 LogicPlain ; logic program 15, docs/scene.md
+B3C3BF LogicWaterfalls56 ; logic program 0D, docs/scene.md
+B3C3EB LogicWaterfalls ; logic program 17, docs/scene.md
+B3C417 LogicWaterfallBoss ; logic program 1B, docs/scene.md
+B3C44B RunWaterfall
+B3C48B LogicBooth ; logic program 0E, docs/scene.md
+B3C4B4 LogicGarden ; logic program 10, docs/scene.md
+B3C4E0 BendStem
+B3C639 LogicLampMill ; logic program 11, docs/scene.md
+B3C66B ChooseLamp
+B3C716 SwingLamp
+B3CADC WatchSurface ; the active Kong against the surface
+B3CB21 LogicSnowballs ; logic program 12, docs/scene.md
+B3CB46 LogicLaboratory ; logic program 1C, docs/scene.md
+B3CB76 RunLiquid ; a picture that runs at a speed of its own
+B3CBF1 RunLaboratory
+B3CEBA QueuePicture ; rows of a picture, the carry says that there was no time for all of them
+B3CF20 QueuePalette ; a palette (address in $04F1, bank and first colour in $04F3) for send_palette()
+B3CF3A StreamPicture ; a big picture, as much of it in each frame as there is time for: from $24 (bank $26), $28 bytes, to VRAM $2A
+B3CF8B LogicFactoryBoss ; logic program 1D, docs/scene.md
+B3CFBE DrawBeam
+B3D174 LogicMillBoss ; logic program 13, docs/scene.md
+B3D1A4 LogicReefBoss ; logic program 14, docs/scene.md
+B3D1D4 RunReefLight
+B3D23C SpotOnBoss ; around BackX, BackY themselves
+B3D257 PlaceSpot
+B3D305 DrawReefBoss
+B3D552 LogicStill ; logic program 1F, docs/scene.md
+B3D571 LogicLakeView ; logic program 20, docs/scene.md
+B3D59E LeaveLakeView ; out of the frozen frame
+B3D5B1 LogicCastle ; logic program 21, docs/scene.md
+B3D5DC RunCastle ; flames and wheels (probably) that change by chance
+B3D75B RunFloor
+B3D80F Half ; half of it, towards 0
+B3D820 LogicRoom19 ; logic program 24, docs/scene.md
+B3D843 SendUploads ; everything in the upload queue goes to VRAM
+B3D87A SetUpScene ; the loader's first call
+B3D90A RunHook ; a routine of this bank that the setup program may have left in $88 or $8A
+B3D917 MapIsInMemory
+B3D999 BeginScene ; the loader's last call: the picture around the camera, the tables for HDMA
+B3D9A9 FindMapSize ; size of the level's map in memory, in blocks of 8
+B3D9EB CutOutMap ; cuts the level's part out of the big map
+B3DAA3 CopyPiece
+B3DAB6 NextSource
+B3DAC5 NextPlace
+B3DACD Blocks
+B3DAD3 PlaceBlocks ; the tiles of the blocks go behind the map in $7F
+B3DB31 MapShapes ; 10 of 2 words, width and height
+B3DB59 UnpackOrders ; by row or by column
+B3DB6D OrderByX
+B3DB9A OrderByY
+B3DBC7 MultiplyFar
+B3DBCB Multiply
+B3DC43 SetupNight
+B3DC67 SetupLake
+B3DC82 SetupTreeHouse
+B3DC99 SetupGarden
+B3DD20 SetupLitMill
+B3DD51 SetupSnow
+B3DE89 FindWeather ; which weather is it at this X? A list of weather (byte) and where it ends (word)
+B3DEB6 SetupReefBoss
+B3DECB SetupWithPicture
+B3DEFB SetupReef
+B3DF2B SetupDarkReef
+B3DF41 SetupWaterfalls
+B3DF6B SetupCave
+B3DF7C SetupFactoryBoss
+B3DF92 SetupBooth
+B3DFF8 DrawTwoParts
+B3E01F DrawRows ; $1C rows of $1E tiles from $7F:from to VRAM $1A
+B3E049 DrawOnePart
+B3E072 SetupCastle
+B3E09E SetupWoodsWithWater
+B3E0C6 MakeScene ; what every kind of level needs: pictures that all have, its own pictures, its registers, its palette
+B3E0E9 HdmaReef
+B3E130 HdmaDarkReef
+B3E1A7 HdmaLaboratory
+B3E233 HdmaFactoryBoss
+B3E5AE HdmaCastle
+B3E74A HdmaWoodsWithWater
+B3E834 HdmaPoolWithoutWindow
+B3E83E HdmaReefBoss
+B3E84E HdmaPool ; under water: caves
+B3EA00 HdmaWaterfall ; how far the water has fallen on each line: it gets slower from line to line: a sum of a sum
+B3EA73 HdmaMill
+B3EAC9 HdmaWindow
+B3EAEB HdmaNight
+B3ECB3 HdmaNone
+B3ECB9 PlainTime
+B3ECBF HdmaLake
+B3EECF HdmaWaterfalls
+B3EFA0 HdmaWaterfallsOff
+B3F071 HdmaGarden
+B3F1AD HdmaLamp
+B3F80F HdmaSnow
+B3F929 HdmaLakeView
+B48009 LoadMapJ ; -> $B4B087
+B4800C OpenAllPlacesJ
+B4800F GoDirectionJ
+B48012 TakePathJ
+B48015 IsPathOpenJ
+B48018 FindPlaceJ
+B4801B ShowNameJ
+B4801E FindThingJ
+B48021 BeginScreen ; every screen of the map begins with it
+B4807B LoadScreen ; a cave, shop or cabin is loaded, by $05E3
+B4810B SendFourPalettes
+B4811C FindBelonging ; a thing for the bears was found: A = its bit
+B4813A WorkshopFrame
+B48274 ChooseBoat ; up and down in the list, between two boats there is a stop at each ($10/$20)
+B482DE TakeBoat ; right or a button takes it, left goes out
+B48338 MoveBoatList
+B48394 BoxUp ; the result is the carry of its last sum: the next movement is looked at only if it is set
+B483C4 BoxDown
+B483F3 WorkshopSteps
+B483FD WorkshopBegin
+B4845A WorkshopFirstWords
+B48497 WorkshopTalk
+B485D5 CoinsMissing ; "00" in the text becomes the number
+B4860B BuildLastBoat
+B48632 BuildThirdBoat
+B48661 WorkshopGoodbye
+B486A9 BeginLeaving
+B486BC RunWorkshopPicture ; a moving picture: four of 160 bytes, a new one each 8 frames
+B486EB BeginNewBoat
+B48701 DrawNewBoat
+B4874E BoothsFrame
+B488DA SendBooths ; in the vertical blank: three lamps, layers, the text
+B48935 ChooseBoothLine
+B48983 TakeBoothLine
+B489CA MoveBooths ; the list goes from one booth's prices to the other's: faster until half of the way, then slower
+B48A8A BoothSteps
+B48A98 BoothStepsLater
+B48AA9 BoothAfterGame
+B48AD1 BoothLeave
+B48AE7 BoothGreet
+B48AF7 BoothFirstWords
+B48B3C BoothEnter
+B48BC8 BoothEnterAgain
+B48C47 BoothPaid
+B48C6B BoothChosen
+B48CBA BoothBack
+B48CD9 KeeperMoves ; an animation for each step 0
+B48CF2 BeginBoothMove
+B48D06 RunGlare ; a light goes over the booths and waits
+B48D33 RunLamps
+B48D55 SlideBoothText
+B48D82 CabinFrame
+B48E65 SettleCoins ; the coins that were left are taken over when the screen is left
+B48EBF ChooseAnswer
+B48F1E Answers ; also true while the text stands still and nothing is pressed: the carry of a comparison is left over
+B48F58 StepFirstWords
+B48F74 StepGreet
+B48F7D StepWait
+B48F84 Step1Next
+B48F8C Step1AtOnce
+B48FC7 StepGoWithoutAWord
+B48FDD StepSayGoodbye
+B48FE9 StepAsk
+B48FF9 StepShowChoices
+B4901A StepTakeAnswer
+B4904A WalkOut ; the Kongs go, the longer the text, the later they are gone
+B490B5 Pay ; false = too expensive
+B490C6 GetThing
+B490D7 GiveThing
+B490F8 ChoiceRecord ; the screen's choices: +0 text, +2 last one, +3 texts with each one marked, +5 steps
+B49108 ShowCoins
+B49113 ShopWelcome
+B4914A ShopSecondWare
+B49167 ShopFirstWare
+B49184 ShopBuyFirst
+B4919B ShopBuySecond
+B491B5 ShopNotFirst
+B491BB ShopNotSecond
+B491C1 ShopBuyHint
+B491D2 ShopTellFirst
+B491E6 ShopBuySecondHint
+B491F1 ShopTellSecond
+B49205 ShopNoHint
+B4920B Bear1Talk
+B49233 Bear1Goodbye
+B4926C CountPlaces
+B4928A Bear2Talk
+B492B7 Bear2Wants
+B492C8 Bear2IsGiven
+B492E4 Bear2No
+B492EA Bear2Tell
+B492F3 Bear3Talk
+B4932C Bear3Wants
+B4935F Bear3Swap
+B49371 Bear3NoSwap
+B4937A Bear3Offer
+B49384 Bear3OtherChoices
+B4938B Bear3No
+B49394 Bear3Buy
+B493B7 Bear3DoNotBuy
+B493C0 Bear4Talk
+B493D7 Bear4Wants
+B493E8 Bear4IsGiven
+B493FD Bear4No
+B49406 Bear5Talk
+B4945E Bear6Talk
+B49489 Bear6IsGiven
+B494A4 Bear6Gives
+B494B0 Bear7Talk
+B494C7 Bear7Wants
+B494E0 Bear7IsGiven
+B494F7 Bear7No
+B49500 Bear8Talk
+B49526 Bear8Gives
+B49535 Bear8No
+B4953E Bear9Talk
+B49541 Bear9Yes
+B49553 Bear9No
+B4955C Bear10Talk
+B4956D Bear10Wants
+B4959E Bear10IsGiven
+B495DC Bear10No
+B495EB Bear10Pay
+B4960B Bear10DoNotPay
+B49614 Bear11Talk
+B4964D Bear11Wants
+B4967A Bear11IsGiven
+B4968F Bear11Thanks
+B49698 Bear11No
+B496A1 Bear11Sells
+B496AE Bear11NotInterested
+B496B7 Bear11Buy
+B496DD Bear11DoNotBuy
+B496E6 Bear12Begin
+B49709 Bear12Wheels
+B497ED BuildWheelsIn ; true = the machine has all five
+B4982C Bear12Ask
+B49856 Bear12Open
+B498BF Bear12No
+B498CE ChooseExplosions ; the first n free bits of $0602
+B498F9 Bear12GoOn
+B49930 CaveFrame
+B49A15 CaveSteps
+B49A1F CaveFirstWords
+B49A41 CaveTalk
+B49B3A CaveMenu
+B49B97 CaveChosen
+B49BF3 LeaveCaveMenu
+B49C06 ChooseInCave
+B49CA9 GoesOnInCave ; B or Start goes on, when the text is there
+B49CD3 OpeningFrame
+B49D54 SendDimmedColors
+B49DBF SendDimmedColor ; blue and green, a bit more of
+B49DF9 RunOpening
+B49ED0 BirdCaveFrame
+B49F4B SendLight
+B49F63 FlickerLight
+B49FAA RunCabinText ; the frame of the bears' cabins: the text slides, the box gets its light
+B49FFE StillLayers
+B4A016 ShakeLayers
+B4A063 ShowText ; text: offset into the list of texts, animation: of the one who says it, 0 = nobody moves
+B4A0AC SetDigits ; a number into a text, where it has "00" or "0"
+B4A0C4 SetDigit ; a number into a text, where it has "00" or "0"
+B4A0DF FillInNamesFar
+B4A0E7 FillInNames ; XX becomes the name of the Kong that plays, or of both, NN the number of the choice
+B4A159 MakeObjects
+B4A196 MakeBear ; the bear and its thing, the Kongs come from the left or from the right (a bit for each bear)
+B4A2CF KongsWalkIn ; the Kongs come in from the left
+B4A347 MakeBoatList
+B4A3DB BeginTextBox ; the lines' place in the map is emptied, and all of it goes to VRAM
+B4A410 MakeBoothList
+B4A498 FillBox ; a rectangle of one tile
+B4A4B7 DrawFrames
+B4A4D0 DrawFrame
+B4A501 DrawStrip ; four pieces of two tiles
+B4A51D SayOneOf ; one of them, by chance (the byte is a mask)
+B4A545 SayNext ; one after the other (the byte is their number)
+B4A583 ShowTextInPlace ; the lines that stand there keep their places
+B4A5A1 HighlightChoice
+B4A5F6 DrawText ; a text: the number of its lines, then the lines, each ends with 0
+B4A629 FitBox ; left and right side of the dark box behind them
+B4A656 DrawLinesFar
+B4A65E DrawLines ; lines from $7E:text on, $1A of them, to TextAt
+B4A6B6 ClearText
+B4A6C0 StartText
+B4A6CE ClearTextPart
+B4A6DC DrawBigText ; strings with their places: column, row, letters, 1 = the next place, 0 = the end
+B4A7C9 SetChannels
+B4A7F8 ChooseText ; a number up to mask that was not the last one
+B4A80C StopText
+B4A812 DarkenText
+B4A82A SendText ; the lines go to VRAM only if DmaAndHdma has bit 1
+B4A859 SendFirstLines
+B4A883 LayOutA
+B4A88C LayOutB
+B4A895 LayOutC
+B4A89E LayOut ; pieces from ROM one after the other to $7EA15A + at: list of address and number of bytes
+B4A8C6 StartTextUpload ; prepares a DMA of the whole map and leaves the start to the next frame
+B4A8F1 MakeWorkshop
+B4A9F1 MakeBooths
+B4AB1F MakeCoinCounter ; an object that shows a number
+B4AB25 MakeCounter
+B4AB46 MakeCave
+B4AD34 KongsStandStill
+B4AD45 StandStill
+B4AD50 MakeOpening
+B4AD89 MakeCabin
+B4AEE9 WriteTitle
+B4AEFB DrawPieces ; a cabin's picture out of pieces: number (bit 7: mirrored, bit 6: in front), place in VRAM
+B4AF56 FindPiece
+B4AF94 MakeBirdCave
+B4B00B SlideText ; two points nearer in a frame, the box opens with it
+B4B043 SkipsText ; B while the text has come to rest and is not the first one: on with it
+B4B063 ButtonLetGo ; B or Start was down in the last 16 frames, and is not now
+B4B087 LoadMap ; an area of the map is loaded
+B4B179 MapFrame
+B4B391 KeepKongs ; while a level is played, the place on the map lies in $05F1-$05FA
+B4B3B2 RestoreKongs ; while a level is played, the place on the map lies in $05F1-$05FA
+B4B3DF LeaveArea ; the Kongs leave an area: when all of its places are done, it is done, too
+B4B44E AllHave1c ; do all places of the area have these bits?
+B4B47A AllHave20 ; do all places of the area have these bits?
+B4B4A3 OpenNext ; on the big map: what else opens after a place
+B4B4DE OpenPlace
+B4B4EB DrawFlags
+B4B523 DrawWreck
+B4B59B SetSizeBit ; the high table of the sprites: this one is large
+B4B5C5 DrawSmoke
+B4B60B DrawWaves
+B4B640 DrawExplosions
+B4B67A DrawMarker ; a list of sprites at places of the map: x and y (bytes), tile and attributes, a word 0 ends it
+B4B6AE PlaceKongs
+B4B726 HideKongs
+B4B72F HideKong
+B4B735 SwimIfWater
+B4B75B Swim
+B4B771 PutKongsAtPlace
+B4B77D PutKong
+B4B783 FinishPlace ; a place is done: $22 = the bits it gets, $1A: also bit 6, but not a second time
+B4B7A1 ReversePoints ; turns the list round: SwapCount pairs from both ends
+B4B7EB ListStartFar
+B4B7F0 ListStart
+B4B7F6 ReadPlace
+B4B804 PlaceRecord
+B4B81E GoDirectionFar
+B4B826 TakePathFar
+B4B82E GoDirection
+B4B854 TakePath
+B4B87C LeaveName ; the place's name goes away
+B4B889 ShowNameOf
+B4B89D ShowPlaceName ; slots = sprite slots for it (2)
+B4B906 OpenFromHere
+B4B909 OpenFrom ; opens what can be reached from a place, and on through what is no level
+B4B965 FindNewPlaceFar
+B4B970 FindNewPlace
+B4B9D5 AnnouncePlace
+B4B9F3 PlaceFlags ; which byte at $0632 belongs to a place, and what it holds (and the next one)
+B4BA36 IsPathOpen ; only asks
+B4BA62 PathIsOpen
+B4BAAB FlagsIfOpen ; in the eighth area places open with their number (OpenPlaces, $05FF)
+B4BAC8 WalkPath ; end = address of the place's number in the path, $1A the path, $1C = 1 if backwards
+B4BBB3 RememberEnd ; the point the Kong comes from goes before the list, the last one is where it will be
+B4BBE5 AreaMakers ; 9 by $05E5
+B4BBFF AreaUploads ; 9
+B4BC19 AreaFrames ; 9
+B4BC2B OpenAllPlaces ; opens all places of the map
+B4BCC0 SetFlags
+B4BCCD BeginWalkOrName ; an area's maker: if the Kongs stand nowhere, they walk in
+B4BCE2 ShowPlace
+B4BD15 EnterPlace ; B or Start on a place: in
+B4BD4F MakeArea0
+B4BE97 MakeBigArrow
+B4BEB3 MakeArea1
+B4BF23 MakeArea2
+B4BFAB MakeArea3
+B4C066 MakeArea4
+B4C0DE KongsInFront
+B4C0E7 KongInFrontRoutine
+B4C0EF MarksInFront
+B4C102 MakeArea5
+B4C160 MakeArea6
+B4C263 MakeArea7
+B4C2E8 KongsInFrontToo
+B4C2F1 KongInFrontToo
+B4C2F9 MakeArea8
+B4C3AB WaterEverywhere
+B4C3ED WaterWithGap3
+B4C440 WaterBelow
+B4C46D WaterWithGap7
+B4C4C1 BeginCamera
+B4C549 UploadArea0
+B4C685 LateFrame ; when a frame comes too late
+B4C699 SendSky
+B4C6C9 SendWaterPalette
+B4C6EF UploadArea1
+B4C6F3 UploadArea2
+B4C6F7 ShakeArea
+B4C739 UploadArea3
+B4C7CE UploadArea4
+B4C7D2 UploadArea5
+B4C808 UploadArea6
+B4C81A UploadArea7
+B4C883 UploadArea8
+B4C8DD SwingWaterSlowly
+B4C8E5 SwingWater
+B4C8F9 SwingWaterBelow
+B4C90D SwingTwoWaters
+B4C93B MakeWholeMap
+B4C9DD PatchMap
+B4CA2F MapPatches ; 13 of 6 bytes: from, to, columns, rows
+B4CA7D SendMapRows
+B4CAF6 UnpackMarks1
+B4CB04 UnpackMarks3
+B4CB12 UnpackMarks6
+B4CB20 UnpackMarks7
+B4CB2E RunArea0
+B4CC34 UnpackLand
+B4CC42 LeaveMap
+B4CC56 RunArea1
+B4CC57 RunArea2
+B4CCB3 RunArea3
+B4CD0A RunArea4
+B4CD0B RunArea5
+B4CD9D RunArea6
+B4CDC0 RunArea7
+B4CDDD RunArea8
+B4CDDE PrepareMarks
+B4CE02 MakeMarks
+B4CE39 MakeMark ; one mark: +$5E, +$60 palettes, +$62 place, +$64 name, frame: high byte the place, low byte its flags
+B4CEBA MakeNewMark
+B4CEDB MarkLists ; 9 addresses
+B4CFB9 AreaRecords ; 9 addresses
+B4F638 ScreenRecords ; 6 addresses
+B4F6AA BearRecords ; 13 of 16 bytes
+B4F77A BearSteps ; 3 bytes each: routine, next one
+BCF800 MirrorRows ; how the Kongs stand and walk in the screens of the map, and the picture of a cabin turned round
+BCF84D Hurry ; a button: they go faster, once
+BCF888 ShowKongs ; both come on, the second one unseen when only one plays
+BCF8AC WalkOutLeft ; both go out to the left
+BCF8C4 ExitLeft
+BCF8D6 WalkOutRight ; to the right
+BCF8E6 ExitRight
+BCF8F8 DriveOff
+BCF908 RunRight
+BCF91C RunOutLeft
+BCF93A RunLeft
+BCF94E RunOutRight
+BCF95E RunAway
+BCF972 BothFallIn
+BCF982 OneFallsIn
+BCF99E LiftOther
+BCF9A7 GoToGame
+BCF9B9 WalkUp
+BCF9CB PutKongsInLayer
+BCF9D7 PutInLayer ; priority = bits $3000
+BCF9E6 OrderKongs
+BCFA04 KongsComeBack ; they come back from the throwing game

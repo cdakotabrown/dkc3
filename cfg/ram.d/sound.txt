@@ -1,0 +1,25 @@
+# <hex address> <hex size> <name> ; meaning. Owner: sound. docs/sound.md, docs/boot.md
+0006 1 ApuHandshake ; number of the next message to the sound CPU, which answers by giving it back
+0008 2 SongNumber
+000A 2 SampleList ; 24-bit address of a list of samples
+000C 2 SampleListBank
+000E 2 ApuNewDataAt ; sound memory: where the next sample goes
+0010 2 ApuSongData ; where a song's own samples start
+0012 2 ApuNewSampleAt ; sound memory: next entries of the sample directory
+0014 2 ApuSongSamples ; where a song's own entries start
+0016 2 ApuNewSampleNo
+0018 2 ApuSongSampleNo
+0052 2 NmiCall ; what an NMI calls while a frame's logic runs; bank in $54
+0054 2 NmiCallBank
+00BA 2 TitlePart ; 0 the first picture, 1 the title, 2 the scene before the demonstrations, 3 the still picture, 4 never seen
+0420 8 SentOnVoice ; the effect sent last for each voice
+0428 8 HeldOnVoice ; the effect that shall sound on each voice
+0430 1 ReservedVoices ; a bit for each voice that holds an effect
+0432 2 MonoSound ; 1 = mono
+0434 2 QueueRead
+0436 2 QueueWrite
+0438 2 QueueSentFrame
+043A 10 EffectQueue ; 8 words
+044A 2 SoundOff ; bit 15: effects are not played
+06A3 8 StartMark ; says that the game has been started since the console was switched on
+06AB 2 StartFlags ; 1 = reset, not switched on; 2 = a button ended the pictures before the title; 4 = the still picture has been shown

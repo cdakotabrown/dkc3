@@ -1,0 +1,78 @@
+# Things to collect, goal, bonus rooms, barrels, level sounds. Names as in c/items_*.c; docs/items.md
+BBC800 CollectJ ; -> $BBD42A, A = kind
+BBC806 FlyToScreenPointJ ; -> $BBD650, X = object, A = point (x low, y high)
+BBC809 ApproachScreenPointJ ; -> $BBD68C
+BBC80F MixWithColorJ ; -> $BBCB24
+BBC812 BunchGivesJ ; -> $BBD046
+BBC821 MixPalettesOfMapJ ; -> $BBCAE0
+BBC82E Flagpole ; type $124
+BBC982 PlaceFlag
+BBCA0D GoalFlag ; type $2A0
+BBCA6F MixOwnPalette
+BBCAE0 MixPalettesOfMap
+BBCB24 MixWithColor
+BBCBB2 PriorityGate ; type $148
+BBCCEB KongLetter ; type $294
+BBCF16 LetterToLives
+BBCFC0 SingleBanana ; type $14C
+BBD015 BananaBunch ; type $298
+BBD046 BunchGives
+BBD07A BananaMaker ; type $154
+BBD110 BonusBanana ; type $150
+BBD1B9 LifeBalloon ; type $29C
+BBD24E CountedItem ; type $284
+BBD26A CountedItemThatStays ; type $288
+BBD29F CountedItemThatMoves ; type $2A4
+BBD2CB RoomPrize ; type $28C
+BBD381 ShownNumber ; type $290
+BBD42A Collect
+BBD4B7 CollectKinds ; 16 bytes each
+BBD578 CountedThing ; the routine of a thing that was taken
+BBD64E FlyToScreenPointThis
+BBD650 FlyToScreenPoint
+BBD68C ApproachScreenPoint
+BBD6D0 RoomClock ; type $2A8
+BBD915 ShowSeconds
+BBD97E ScenePlate ; type $144
+BBDA8F PlateStoodOn
+BBDAC5 PressPlate
+BBDB10 MakerOfList ; type $158
+BBDBA5 GrowingColumn ; type $15C
+BBDCA3 PlaceColumnTop
+BBDD25 ColumnBox
+BBDD5F ColumnTop ; type $2AC
+BBDD96 HiddenPlace ; type $160
+BBDF1D SoundingPlace ; type $140
+BFF00C LevelSound ; A = number -> A = sound
+BFF02E PlayLevelSoundAtOnce
+BFF053 PlayLevelSound
+BFF078 HoldLevelSound
+BFF09D LevelSounds ; 89 words: lists of 3 bytes (tune, sound)
+BEC873 PairLeader ; type $030
+BEC8C8 BarrelPart ; type $2B8
+BED196 ItemMovingPicture ; type $034
+BED1A5 FlashBarrel ; type $2E0
+BED1CC MakerAround ; type $164
+BED249 StrikingThing ; type $2E8
+BED25E BeginOwnPlaceMarked
+BED279 BeginOwnPlace
+BED28A MoveOwnPlace
+BED2B3 HalfwayBarrel ; type $2C8
+BED2FE PartnerBarrel ; type $2C4
+BEDADB BurstBarrel
+BEDAF7 BarrelPieces
+BEE17B PlainPicture ; type $2B0
+BEE182 GoneWhenAway
+BEE189 FollowingGround ; type $168: made by the level's start in levels 46, 114, 115
+BEE228 GroundFollowsKong
+BEE264 FollowingGroundRiders ; deferred: who stands on it (box $11)
+BEE26C ThingsAtColumns
+BEE2C7 FallingList ; type $16C: made by the level's start in levels 124, 125
+BEE31C NoteGroup
+BEE3C9 ChooseGroup
+BEE4A5 ThingsFall
+BEE4E9 MakeOneThing
+BEE58C FallingThing ; type $2DC
+BEE5D7 FallingThingRiders ; deferred
+BEE60E OutOfFrame
+BEE919 KongPlatform ; others call $BEC048

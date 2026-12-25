@@ -1,0 +1,47 @@
+# <hex address> <hex size> <name> ; meaning
+0000 2 FrameCount
+0002 2 Random0 ; the random numbers' 32 bits
+0004 2 Random1
+001A 2 Tmp1A ; scratch of whoever runs
+001C 2 Tmp1C
+001E 2 Tmp1E
+0020 2 Tmp20
+004A 2 FrameRoutine ; what the NMI jumps to
+004C 2 NextFrameRoutine ; goes to FrameRoutine when a frame's logic is over
+004E 2 ModeRoutine ; what the present mode does in a frame; bank in $50
+0056 2 UploadProgram ; index into $B380AC
+0058 2 LogicProgram ; index into $B3A62E
+0070 2 CurObject ; the object being run
+0082 2 OamPos ; next free sprite in the buffer at $0200
+00C0 2 LevelNumber
+00C2 2 PlayTime0 ; frames in this level, 32 bits
+00C4 2 PlayTime1
+00E6 2 PaletteTaken ; queue of palettes for CGRAM: 16 entries of 4 bytes at PaletteQueue
+00E8 2 PaletteAdded
+04C4 2 TwoPlayerMode ; 0 one player, 1 both together, 2 by turns (probably)
+04C6 2 PlayersTurn ; by turns: 0 or 1
+04CA 2 Pad1Held ; bits as in $4218
+04CC 2 Pad2Held
+04CE 2 Pad1New
+04D0 2 Pad2New
+04D2 2 Pad1Released
+04D4 2 Pad2Released
+04D6 2 PadHeld ; of the one who plays
+04D8 2 OtherPadHeld
+04DA 2 PadNew
+04DC 2 OtherPadNew
+04EC 1 Brightness ; as in $2100
+04ED 1 FadeStep ; frames for one step; bit 7: getting darker; 0 = no fade
+04EE 1 FadeCount
+0523 2 DemoMode ; 0 = played, 1 = a demonstration plays, other = one is recorded (development)
+0525 2 DemoPos
+0527 2 DemoTime ; frames until the next change of the pad
+052B 2 DemoEnd
+052D 2 DemoNumber ; times 2: index into the list at $FE8406
+052F 2 DemosLeft
+05AF 2 GameFlags ; 0040 = paused, 0200 = left and right are exchanged for this frame
+05B1 2 GameFlags2 ; 0010 = pause is asked for
+05B3 2 WhoLeads ; 0002: which Kong is in front (probably)
+05B9 2 StartLevel ; the level as the map knows it (probably)
+06AD 2 BagLeft ; numbers that are still in the bag, minus 1
+06CF 2 BagMask ; highest number in the bag: 2^n - 1

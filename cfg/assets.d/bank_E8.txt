@@ -1,0 +1,28 @@
+# What lies in bank $E8 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+E84EE8       9  list ; levels/layout_16_head ; set_layout $B7F28D, layout 16
+E84EF1    5403  packed map of blocks ; levels/layout_16_map ; set_up_scene $B3D87A, layout 16
+E8640C     724  packed tile map ; tiles/set_23_2 ; load_tiles $BB8CF6, set 23
+E866E0     248  packed tile map ; tiles/set_23_3 ; load_tiles $BB8CF6, set 23
+E867D8     935  packed tile map ; tiles/set_35_1 ; load_tiles $BB8CF6, set 35
+E86B7F     940  packed tile map ; tiles/set_38_4 ; load_tiles $BB8CF6, set 38
+E86F2B     683  packed tile map ; tiles/set_41_1 ; load_tiles $BB8CF6, set 41
+E871D6       1  data read by the code ; read/world ; func_BB8C76 $BB8C76 (world)
+E871D7     375  packed tile map ; tiles/set_41_3 ; load_tiles $BB8CF6, set 41
+E8734E       1  data read by the code ; read/world ; func_BB8C76 $BB8C76 (world)
+E8734F     562  packed tiles ; tiles/set_38_2 ; load_tiles $BB8CF6, set 38
+E87581     587  packed tile map ; tiles/set_66_1 ; load_tiles $BB8CF6, set 66
+E877CC     727  packed tile map ; tiles/set_37_1 ; load_tiles $BB8CF6, set 37
+E87AA3     642  packed tile map ; tiles/set_31_0 ; load_tiles $BB8CF6, set 31
+E87D25       1  data read by the code ; read/world ; func_BB8C76 $BB8C76 (world)
+E87D26     812  packed tile map ; tiles/set_32_9 ; load_tiles $BB8CF6, set 32
+E88052     822  packed tile map ; tiles/set_42_6 ; load_tiles $BB8CF6, set 42
+E88388     659  packed tile map ; tiles/set_07_1 ; load_tiles $BB8CF6, set 7
+E8861B    7671  packed tiles ; tiles/set_07_3 ; load_tiles $BB8CF6, set 7
+E8A412     546  packed tiles ; tiles/set_07_4 ; load_tiles $BB8CF6, set 7
+E8A634     576  tiles or tile map, as it is ; tiles/set_07_5 ; load_tiles $BB8CF6, set 7
+E8A874    2632  packed tiles ; tiles/set_01_3 ; load_tiles $BB8CF6, set 1
+E8B2BC     754  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+E8B5AE     987  packed tile map ; tiles/set_28_4 ; load_tiles $BB8CF6, set 28
+E8B989    1123  packed tile map ; tiles/set_28_5 ; load_tiles $BB8CF6, set 28
+E8BDEC   25886  packed tiles ; tiles/set_28_0 ; load_tiles $BB8CF6, set 28

@@ -1,0 +1,18 @@
+# Entry points in $BBC800-$BBDFFF, $BEC873-$BEE9FF, $B9A641-$B9BFFF, $BFF000-$BFF09D that only tables or stored addresses reach. Owner: items. docs/items.md
+# <CPU address> [m8|m16] [x8|x16]
+BBD43D m16 x16 ; collect ($BBD42A) goes on here after `jmp ($001A)`: the return address it pushed
+BBD517 m16 x16 ; table $BBD4B7, 16 bytes each, word 0: what a kind of counted thing does first (kind 0)
+BBD51C m16 x16 ; kind 1
+BBD52D m16 x16 ; kinds 2 and 5
+BBD56B m16 x16 ; kind 3
+BBD570 m16 x16 ; kind 4
+BBD578 m16 x16 ; the routine that collect stores in the object (+02 = $D577, +04 = $BB): the counted thing
+BBD581 m16 x16 ; its states, table $BBD57B
+BBD5B8 m16 x16
+BBD61C m16 x16
+BFF003 m16 x16 ; a jump that nothing calls, to $BFF02E
+BFF02E m16 x16
+BED0C6 m16 x16 ; called through the request's pointer ($17D2): the other Kong gets into the barrel of type $2B4
+BEDABC m16 x16 ; deferred call of type $2D8: who stands on it (box $19)
+BEE125 m16 x16 ; type $2E4, state 0, step 1: after the test of the Kongs' boxes (`jml [$1864]` comes back to $BEE120)
+BEE821 m16 x16 ; object routine that type $170 stores in a thing (+02 = $E820): it blinks away

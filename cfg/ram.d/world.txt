@@ -1,0 +1,122 @@
+# <hex address> <hex size> <name> ; meaning. Owner: world
+006E 2 AskingObject ; X of the caller, given back at the end
+0080 2 UploadLimit
+0088 2 SpriteX ; where the next picture is drawn, scratch
+008A 2 SpriteY
+008C 2 MapAddress ; 24 bits: a word for each block of 32 x 32 pixels: 3FFF its number, 4000 mirrored, 8000 upside down
+008E 1 MapBank
+008F 1 MapBankAfter ; the bank that is set after reading from the map: one with the main memory in its lower half
+0090 2 BlockTerrain ; 24 bits: 4 bytes for each block, a word for its left and one for its right half
+0092 1 BlockTerrainBank
+0094 2 BlockCount ; blocks from this number on are never solid
+0096 2 GroundX ; x in the block, 0-31, mirrored if the block or the shape is
+0098 2 GroundRow ; height of the block's lower edge, - $6200
+009A 2 PointBlockX ; x in the block, 0-31
+009C 2 GroundWord ; the word of the map
+009E 2 GroundShape ; address of the shape's routine
+00A4 2 UndersideY ; y of the lower edge of what one is inside of, only some shapes have one, the caller clears it
+00A6 2 UndersideKind ; its steepness, 8000 = mirrored
+00CC 2 Platform1 ; objects that are ground: +4C, +4E left and right edge, +50, +52 upper and lower
+00CE 2 Platform2
+0450 2 ScratchA
+0452 2 ScratchB
+0454 2 StepLimitY
+0456 2 FollowedObject
+0458 2 ShakeNowX ; added to the speed in this frame
+045A 2 ShakeNowY
+045C 2 PrevFollowedY ; pixels
+0466 2 RoomLeft ; what the picture may show now
+0468 2 RoomRight
+046A 2 RoomTop
+046C 2 RoomBottom
+0470 2 MapFormat ; low nibble picks how the map lies, see docs/world.md
+0472 2 CameraSets ; from the level's stage: which CAMERA_SET, low byte on foot, high byte on or as an animal
+0474 2 CameraFlags ; $8000: look to the side of bit 14 in this frame, $2000: y as in water, until the Kong stands on the ground
+0476 2 LastZone
+0478 2 CurrentZone ; the followed object is in it
+0482 2 StepLimitX ; how fast the speed may change, 1/256 pixel per frame
+0484 2 EaseX ; bytes: shifts for the change of speed and for the way that is left
+0486 2 StepLimitYSet
+0488 2 EaseY
+04A4 2 FollowInstead ; object, 0 = the active Kong
+04A6 2 PlaceLeft ; where on the picture the Kong stands when it looks left (1/256 pixel from the left edge)
+04A8 2 PlaceRight ; ... right
+04AC 2 PlaceY ; ... from the upper edge
+04B0 2 JumpRoom ; in the air: how far above PlaceY's line the Kong may get before the picture goes up, less $38 pixels
+04B2 2 ShakeX ; halved every 4 frames
+04B4 2 ShakeY
+04B6 2 ShakeSigns ; bit 14 x, bit 15 y
+04B8 2 CameraMinX ; $100
+04BA 2 CameraMinY
+04BC 2 CameraMaxX
+04BE 2 CameraMaxY
+04C0 2 CameraMaxYLevel ; CameraMaxY as it was when the level began
+04E6 2 LevelOutside
+04E8 2 EntranceOutside
+04EA 2 ExitTaken
+0505 2 WaterMotion ; 0-4
+0535 2 TimeLow ; the clock of the level, three bytes
+0536 2 TimeHigh
+053B 2 ModeFlags ; 1 the harder game (probably), 8000 ...
+05B7 2 Entrance
+05BB 2 SavedEntrance
+05BD 2 SavedLevel
+05BF 2 SavedStart
+05C1 2 SavedAnimal
+05C3 2 SavedLetters ; of the word KONG, probably
+05C5 2 SavedTimeLow
+05C6 2 SavedTimeHigh
+05D3 2 Bananas ; decimal
+05E5 2 GameProgress ; probably
+06D6 2 Language ; 0-2
+0760 2 Speciality ; index into $BB9C06, bit 7: before the scenery is made, not after it
+0767 2 StepsByStart ; index into $BB9B60: who stands at the beginning
+078F 1 CameraWays ; low half: how it follows, sideways ($B7D97F) and up and down ($B7D98D)
+0790 2 LevelCamera ; from the level's header: sets
+0792 2 LevelStartShift ; where the picture starts, from the Kong: bits 4, 5 128 pixels right, left, 6, 7 down, up
+0793 2 LevelVariant ; index for area scene ($B3869B), from the header
+155E 2 UploadQueueUsed ; bytes
+1560 2 UploadUsed ; the vblank's time that is given away in this frame: bytes, and 50 for each start of a transfer
+15FA 2 GridColumns ; squares of 256 pixels
+15FC 2 GridRows
+177E 2 SortedEntry
+1780 2 GroupLists ; address in $7E of 32 words: address of each group's list of entries, 0 = none
+189F 2 SinkingMaxY ; CameraMaxY of way 4
+18AD 2 WallList
+18AF 2 WallBank
+18B3 2 KongHookBank
+18CB 2 CounterShown ; decimal: follows it one by one (world_status.c)
+18CD 2 CounterGoal ; decimal: what has arrived (world_status.c shows it)
+18CF 2 CounterTime ; frames the counter is still on the screen
+18DB 2 LifeSignPlace ; how far it has come down, 1/16 pixel
+18DD 2 LettersObject
+18DF 2 CounterObject ; +5C place, +5E number, two digits in two bytes
+18E1 2 PairObject ; shown together with the object in its +5C
+18E3 2 ClockObject
+18E5 2 ClockTime ; how long the time to beat is shown, bit 15: always
+18E7 2 RowObject
+18E9 2 GaugeLevel
+18EB 2 GaugeRefill
+18ED 2 GaugeBubbles
+18EF 2 BananaWorthLess1 ; decimal: 0 = one banana counts 1, $9998 would make it -1
+18F1 2 BananasOutside ; bit 15: count on from here when the bonus level is over
+18F3 2 FirstGroup ; where drawing begins: near the picture's upper left corner
+18F5 2 ShownKinds ; $10
+1963 2 GroundRoutine ; who answers for this level, in bank $B7
+1965 2 MapGroundRoutine ; ... for the map alone, when GroundRoutine adds platforms or priority
+1967 2 BlockTiles ; in MapBank: 32 bytes for each block: 4 x 4 tiles, row after row
+1969 2 LayerVram ; place of the map's layer
+1975 2 CameraYLessOne
+197B 2 SecondLayer ; would pick a second set of buffers, every caller sets it to 0
+197D 2 ShownColumn ; x and y (low byte) of the camera, in whole tiles, when the last column and row were sent
+1981 2 ShownRow
+1985 2 CameraStepY ; pixels in this frame
+1989 2 CameraStepX
+1B57 2 TransparentSet
+1B59 2 LayoutTiles ; bank $B7: list of the layout's tile sets
+1B5B 1 MapDataBank
+1B5C 1 BlockTilesBank
+1B5D 2 SlopeWay ; scratch of the sloping zones
+1B5F 2 SlopeNow
+1B61 2 SlopeLength
+9780 2 FLYING_LAST ; offset of the last one, $FFFE = none

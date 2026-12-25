@@ -1,0 +1,1129 @@
+# What lies in bank $C0 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+C00000       4  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+C00004       3  data read by the code ; read/world ; LoadParticleTiles $BBA154 (world)
+C00007       1  open ; unknown/bank_C0 ; 
+C00008       8  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+C00010       4  not read: between bytes that are read ; read/engine ; colours of objects
+C00014      60  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+C00050       4  not read: between bytes that are read ; read/engine ; colours of objects
+C00054      40  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+C0007C       4  not read: between bytes that are read ; read/engine ; colours of objects
+C00080      32  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+C000A0       4  not read: between bytes that are read ; read/engine ; colours of objects
+C000A4      24  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+C000BC    3690  picture: head and places ; sprites/pictures ; draw_object $B78857
+C00F26    4704  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+C02186      32  open ; unknown/bank_C0 ; 
+C021A6   14176  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+C05906    1024  open ; unknown/bank_C0 ; 
+C05D06    6528  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+C07686     800  open ; unknown/bank_C0 ; 
+C079A6     192  data read by the code ; read/world ; func_BB9E6F $BB9E6F (world)
+C07A66     768  data read by the code ; read/scene ; MakeArea8 $B4C2F9 (scene)
+C07D66      48  open ; unknown/bank_C0 ; 
+C07D96     614  not read: filled with $FF ; unknown/bank_C0 ; 
+C07FFC       7  open ; unknown/bank_C0 ; 
+808003      12  code ; code/bank_80 ; build/disasm.json
+80800F       3  open ; unknown/bank_C0 ; 
+808012      21  code ; code/bank_80 ; build/disasm.json
+808027       6  code, never seen running ; code/bank_80 ; build/disasm.json
+80802D       3  open ; unknown/bank_C0 ; 
+808030       9  code ; code/bank_80 ; build/disasm.json
+808039       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80803C      12  code ; code/bank_80 ; build/disasm.json
+808048      12  code, never seen running ; code/bank_80 ; build/disasm.json
+808054      18  code ; code/bank_80 ; build/disasm.json
+808066       3  code, never seen running ; code/bank_80 ; build/disasm.json
+808069       3  data read by the code ; read/kernel ; func_808066 $808066 (kernel)
+80806C       3  open ; unknown/bank_C0 ; 
+80806F       3  code ; code/bank_80 ; build/disasm.json
+808072       9  open ; unknown/bank_C0 ; 
+80807B       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80807E       6  code ; code/bank_80 ; build/disasm.json
+808084       3  code, never seen running ; code/bank_80 ; build/disasm.json
+808087       3  open ; unknown/bank_C0 ; 
+80808A       3  code ; code/bank_80 ; build/disasm.json
+80808D       8  data read by the code ; read/kernel ; ClearVramFar $808282 (kernel)
+808095       6  not read: between bytes that are read ; read/kernel ; data read by the code
+80809B       2  data read by the code ; read/kernel ; Reset $8080C4 (kernel)
+80809D      39  open ; unknown/bank_C0 ; 
+8080C4      28  code ; code/bank_80 ; build/disasm.json
+8080E0       3  code, never seen running ; code/bank_80 ; build/disasm.json
+8080E3      67  code ; code/bank_80 ; build/disasm.json
+808126     123  code, never seen running ; code/bank_80 ; build/disasm.json
+8081A1      13  code ; code/bank_80 ; build/disasm.json
+8081AE       6  code, never seen running ; code/bank_80 ; build/disasm.json
+8081B4     168  code ; code/bank_80 ; build/disasm.json
+80825C       1  sent to VRAM as it is: tiles or tile map ; read/kernel ; ClearVram $80825E (kernel)
+80825D       1  open ; unknown/bank_C0 ; 
+80825E      51  code ; code/bank_80 ; build/disasm.json
+808291       4  code, never seen running ; code/bank_80 ; build/disasm.json
+808295      76  code ; code/bank_80 ; build/disasm.json
+8082E1       1  code, never seen running ; code/bank_80 ; build/disasm.json
+8082E2       4  code ; code/bank_80 ; build/disasm.json
+8082E6       1  code, never seen running ; code/bank_80 ; build/disasm.json
+8082E7      60  code ; code/bank_80 ; build/disasm.json
+808323       8  open ; unknown/bank_C0 ; 
+80832B      46  code ; code/bank_80 ; build/disasm.json
+808359       6  code, never seen running ; code/bank_80 ; build/disasm.json
+80835F      32  code ; code/bank_80 ; build/disasm.json
+80837F       2  code, never seen running ; code/bank_80 ; build/disasm.json
+808381      26  code ; code/bank_80 ; build/disasm.json
+80839B       1  data read by the code ; read/kernel ; ShowBrightness $808337 (kernel)
+80839C       1  open ; unknown/bank_C0 ; 
+80839D      36  code ; code/bank_80 ; build/disasm.json
+8083C1       1  data read by the code ; read/kernel ; ShowBrightness $808337 (kernel)
+8083C2       1  open ; unknown/bank_C0 ; 
+8083C3       9  code ; code/bank_80 ; build/disasm.json
+8083CC      69  code, never seen running ; code/bank_80 ; build/disasm.json
+808411     182  code ; code/bank_80 ; build/disasm.json
+8084C7      18  code, never seen running ; code/bank_80 ; build/disasm.json
+8084D9      19  open ; unknown/bank_C0 ; 
+8084EC       1  code, never seen running ; code/bank_80 ; build/disasm.json
+8084ED      20  open ; unknown/bank_C0 ; 
+808501      79  code ; code/bank_80 ; build/disasm.json
+808550     281  code, never seen running ; code/bank_80 ; build/disasm.json
+808669      24  code ; code/bank_80 ; build/disasm.json
+808681      31  code, never seen running ; code/bank_80 ; build/disasm.json
+8086A0      30  code ; code/bank_80 ; build/disasm.json
+8086BE     219  code, never seen running ; code/bank_80 ; build/disasm.json
+808799      96  code ; code/bank_80 ; build/disasm.json
+8087F9     394  code, never seen running ; code/bank_80 ; build/disasm.json
+808983       9  open ; unknown/bank_C0 ; 
+80898C      35  code ; code/bank_80 ; build/disasm.json
+8089AF      22  code, never seen running ; code/bank_80 ; build/disasm.json
+8089C5      86  code ; code/bank_80 ; build/disasm.json
+808A1B      31  code, never seen running ; code/bank_80 ; build/disasm.json
+808A3A     248  code ; code/bank_80 ; build/disasm.json
+808B32      21  code, never seen running ; code/bank_80 ; build/disasm.json
+808B47      12  code ; code/bank_80 ; build/disasm.json
+808B53       6  code, never seen running ; code/bank_80 ; build/disasm.json
+808B59       8  code ; code/bank_80 ; build/disasm.json
+808B61      21  code, never seen running ; code/bank_80 ; build/disasm.json
+808B76      21  code ; code/bank_80 ; build/disasm.json
+808B8B       6  data read by the code ; read/kernel ; func_8089CA $8089CA (kernel)
+808B91       2  open ; unknown/bank_C0 ; 
+808B93      17  code ; code/bank_80 ; build/disasm.json
+808BA4     145  code, never seen running ; code/bank_80 ; build/disasm.json
+808C35      10  data read by the code ; read/kernel ; func_808B93 $808B93 (kernel)
+808C3F       4  open ; unknown/bank_C0 ; 
+808C43     293  code ; code/bank_80 ; build/disasm.json
+808D68       3  code, never seen running ; code/bank_80 ; build/disasm.json
+808D6B     143  code ; code/bank_80 ; build/disasm.json
+808DFA      47  code, never seen running ; code/bank_80 ; build/disasm.json
+808E29      95  code ; code/bank_80 ; build/disasm.json
+808E88      12  code, never seen running ; code/bank_80 ; build/disasm.json
+808E94      73  code ; code/bank_80 ; build/disasm.json
+808EDD       6  code, never seen running ; code/bank_80 ; build/disasm.json
+808EE3      11  code ; code/bank_80 ; build/disasm.json
+808EEE       3  code, never seen running ; code/bank_80 ; build/disasm.json
+808EF1     162  code ; code/bank_80 ; build/disasm.json
+808F93      16  code, never seen running ; code/bank_80 ; build/disasm.json
+808FA3      71  code ; code/bank_80 ; build/disasm.json
+808FEA      52  code, never seen running ; code/bank_80 ; build/disasm.json
+80901E      34  code ; code/bank_80 ; build/disasm.json
+809040     131  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+8090C3     108  code, never seen running ; code/bank_80 ; build/disasm.json
+80912F      11  code ; code/bank_80 ; build/disasm.json
+80913A       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80913D      27  code ; code/bank_80 ; build/disasm.json
+809158      23  code, never seen running ; code/bank_80 ; build/disasm.json
+80916F       2  code ; code/bank_80 ; build/disasm.json
+809171       6  data read by the code ; read/menu ; WriteSlot $8091CB (menu)
+809177      41  code ; code/bank_80 ; build/disasm.json
+8091A0       2  code, never seen running ; code/bank_80 ; build/disasm.json
+8091A2       1  code ; code/bank_80 ; build/disasm.json
+8091A3      13  code, never seen running ; code/bank_80 ; build/disasm.json
+8091B0       8  code ; code/bank_80 ; build/disasm.json
+8091B8      12  code, never seen running ; code/bank_80 ; build/disasm.json
+8091C4     115  code ; code/bank_80 ; build/disasm.json
+809237      10  code, never seen running ; code/bank_80 ; build/disasm.json
+809241     195  code ; code/bank_80 ; build/disasm.json
+809304      10  code, never seen running ; code/bank_80 ; build/disasm.json
+80930E     139  code ; code/bank_80 ; build/disasm.json
+809399     158  code, never seen running ; code/bank_80 ; build/disasm.json
+809437     447  code ; code/bank_80 ; build/disasm.json
+8095F6      10  code, never seen running ; code/bank_80 ; build/disasm.json
+809600     148  code ; code/bank_80 ; build/disasm.json
+809694      43  code, never seen running ; code/bank_80 ; build/disasm.json
+8096BF      19  code ; code/bank_80 ; build/disasm.json
+8096D2      55  code, never seen running ; code/bank_80 ; build/disasm.json
+809709      89  code ; code/bank_80 ; build/disasm.json
+809762      32  table of routines ; code/tables ; build/disasm.json
+809782     213  code, never seen running ; code/bank_80 ; build/disasm.json
+809857      17  code ; code/bank_80 ; build/disasm.json
+809868      13  code, never seen running ; code/bank_80 ; build/disasm.json
+809875     222  code ; code/bank_80 ; build/disasm.json
+809953     175  code, never seen running ; code/bank_80 ; build/disasm.json
+809A02      65  data read by the code ; read/menu ; FindCode $8099C5 (menu)
+809A43      31  code ; code/bank_80 ; build/disasm.json
+809A62      69  code, never seen running ; code/bank_80 ; build/disasm.json
+809AA7      22  data read by the code ; read/menu ; func_809A43 $809A43 (menu)
+809ABD      17  code ; code/bank_80 ; build/disasm.json
+809ACE     465  code, never seen running ; code/bank_80 ; build/disasm.json
+809C9F      36  code ; code/bank_80 ; build/disasm.json
+809CC3      33  code, never seen running ; code/bank_80 ; build/disasm.json
+809CE4       1  code ; code/bank_80 ; build/disasm.json
+809CE5       4  code, never seen running ; code/bank_80 ; build/disasm.json
+809CE9      43  code ; code/bank_80 ; build/disasm.json
+809D14      35  code, never seen running ; code/bank_80 ; build/disasm.json
+809D37      36  code ; code/bank_80 ; build/disasm.json
+809D5B      40  code, never seen running ; code/bank_80 ; build/disasm.json
+809D83      11  code ; code/bank_80 ; build/disasm.json
+809D8E      25  code, never seen running ; code/bank_80 ; build/disasm.json
+809DA7       6  data read by the code ; read/menu ; func_809C9F $809C9F (menu)
+809DAD       2  not read: between bytes that are read ; read/menu ; data read by the code
+809DAF       4  data read by the code ; read/menu ; func_809C9F $809C9F (menu)
+809DB3       2  not read: between bytes that are read ; read/menu ; data read by the code
+809DB5       2  data read by the code ; read/menu ; func_809C9F $809C9F (menu)
+809DB7      11  code ; code/bank_80 ; build/disasm.json
+809DC2       9  code, never seen running ; code/bank_80 ; build/disasm.json
+809DCB      16  code ; code/bank_80 ; build/disasm.json
+809DDB       3  code, never seen running ; code/bank_80 ; build/disasm.json
+809DDE      16  code ; code/bank_80 ; build/disasm.json
+809DEE      33  code, never seen running ; code/bank_80 ; build/disasm.json
+809E0F     460  code ; code/bank_80 ; build/disasm.json
+809FDB      18  data read by the code ; read/menu ; PutTextZ $80A439 (menu)
+809FED      66  code ; code/bank_80 ; build/disasm.json
+80A02F      64  data read by the code ; read/menu ; DrawOptions $809FF8 (menu)
+80A06F     100  code ; code/bank_80 ; build/disasm.json
+80A0D3       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80A0D6      20  code ; code/bank_80 ; build/disasm.json
+80A0EA      15  code, never seen running ; code/bank_80 ; build/disasm.json
+80A0F9       8  code ; code/bank_80 ; build/disasm.json
+80A101      17  code, never seen running ; code/bank_80 ; build/disasm.json
+80A112      97  code ; code/bank_80 ; build/disasm.json
+80A173       4  data read by the code ; read/menu ; func_80A166 $80A166 (menu)
+80A177      13  code ; code/bank_80 ; build/disasm.json
+80A184       4  data read by the code ; read/menu ; func_80A177 $80A177 (menu)
+80A188      74  code ; code/bank_80 ; build/disasm.json
+80A1D2     133  code, never seen running ; code/bank_80 ; build/disasm.json
+80A257      47  code ; code/bank_80 ; build/disasm.json
+80A286      31  code, never seen running ; code/bank_80 ; build/disasm.json
+80A2A5      25  code ; code/bank_80 ; build/disasm.json
+80A2BE      32  code, never seen running ; code/bank_80 ; build/disasm.json
+80A2DE      41  code ; code/bank_80 ; build/disasm.json
+80A307      11  code, never seen running ; code/bank_80 ; build/disasm.json
+80A312      37  code ; code/bank_80 ; build/disasm.json
+80A337       8  data read by the code ; read/menu ; func_80A324 $80A324 (menu)
+80A33F      19  code ; code/bank_80 ; build/disasm.json
+80A352       6  data read by the code ; read/menu ; func_80A33F $80A33F (menu)
+80A358       2  open ; unknown/bank_C0 ; 
+80A35A      33  code ; code/bank_80 ; build/disasm.json
+80A37B     110  code, never seen running ; code/bank_80 ; build/disasm.json
+80A3E9      11  code ; code/bank_80 ; build/disasm.json
+80A3F4      35  code, never seen running ; code/bank_80 ; build/disasm.json
+80A417     155  code ; code/bank_80 ; build/disasm.json
+80A4B2      42  code, never seen running ; code/bank_80 ; build/disasm.json
+80A4DC      53  code ; code/bank_80 ; build/disasm.json
+80A511      54  code, never seen running ; code/bank_80 ; build/disasm.json
+80A547      23  code ; code/bank_80 ; build/disasm.json
+80A55E       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80A561      17  code ; code/bank_80 ; build/disasm.json
+80A572       6  code, never seen running ; code/bank_80 ; build/disasm.json
+80A578      16  code ; code/bank_80 ; build/disasm.json
+80A588       4  code, never seen running ; code/bank_80 ; build/disasm.json
+80A58C      30  code ; code/bank_80 ; build/disasm.json
+80A5AA       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80A5AD     151  code ; code/bank_80 ; build/disasm.json
+80A644       6  data read by the code ; read/menu ; DrawNameLine $80A608 (menu)
+80A64A      21  code, never seen running ; code/bank_80 ; build/disasm.json
+80A65F      56  code ; code/bank_80 ; build/disasm.json
+80A697      18  code, never seen running ; code/bank_80 ; build/disasm.json
+80A6A9     325  code ; code/bank_80 ; build/disasm.json
+80A7EE       4  table of routines ; code/tables ; build/disasm.json
+80A7F2      93  code ; code/bank_80 ; build/disasm.json
+80A84F      16  table of routines ; code/tables ; build/disasm.json
+80A85F       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80A862      16  code ; code/bank_80 ; build/disasm.json
+80A872       4  code, never seen running ; code/bank_80 ; build/disasm.json
+80A876     720  code ; code/bank_80 ; build/disasm.json
+80AB46      10  table of routines ; code/tables ; build/disasm.json
+80AB50      28  code ; code/bank_80 ; build/disasm.json
+80AB6C       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80AB6F     165  code ; code/bank_80 ; build/disasm.json
+80AC14      82  code, never seen running ; code/bank_80 ; build/disasm.json
+80AC66      80  code ; code/bank_80 ; build/disasm.json
+80ACB6       2  code, never seen running ; code/bank_80 ; build/disasm.json
+80ACB8      14  code ; code/bank_80 ; build/disasm.json
+80ACC6      18  code, never seen running ; code/bank_80 ; build/disasm.json
+80ACD8      93  code ; code/bank_80 ; build/disasm.json
+80AD35       9  code, never seen running ; code/bank_80 ; build/disasm.json
+80AD3E      37  code ; code/bank_80 ; build/disasm.json
+80AD63       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80AD66      15  code ; code/bank_80 ; build/disasm.json
+80AD75      22  code, never seen running ; code/bank_80 ; build/disasm.json
+80AD8B      95  code ; code/bank_80 ; build/disasm.json
+80ADEA       4  table of routines ; code/tables ; build/disasm.json
+80ADEE      80  code ; code/bank_80 ; build/disasm.json
+80AE3E     514  code, never seen running ; code/bank_80 ; build/disasm.json
+80B040      20  code ; code/bank_80 ; build/disasm.json
+80B054     314  code, never seen running ; code/bank_80 ; build/disasm.json
+80B18E      13  code ; code/bank_80 ; build/disasm.json
+80B19B       2  code, never seen running ; code/bank_80 ; build/disasm.json
+80B19D      26  code ; code/bank_80 ; build/disasm.json
+80B1B7       2  code, never seen running ; code/bank_80 ; build/disasm.json
+80B1B9       5  code ; code/bank_80 ; build/disasm.json
+80B1BE       2  code, never seen running ; code/bank_80 ; build/disasm.json
+80B1C0       8  code ; code/bank_80 ; build/disasm.json
+80B1C8       2  code, never seen running ; code/bank_80 ; build/disasm.json
+80B1CA       7  code ; code/bank_80 ; build/disasm.json
+80B1D1      25  code, never seen running ; code/bank_80 ; build/disasm.json
+80B1EA       3  code ; code/bank_80 ; build/disasm.json
+80B1ED     161  code, never seen running ; code/bank_80 ; build/disasm.json
+80B28E      58  code ; code/bank_80 ; build/disasm.json
+80B2C8     147  code, never seen running ; code/bank_80 ; build/disasm.json
+80B35B       2  open ; unknown/bank_C0 ; 
+80B35D       6  data read by the code ; read/menu ; CastIsOver $80B33D (menu)
+80B363     357  code, never seen running ; code/bank_80 ; build/disasm.json
+80B4C8      24  code ; code/bank_80 ; build/disasm.json
+80B4E0       8  code, never seen running ; code/bank_80 ; build/disasm.json
+80B4E8      21  code ; code/bank_80 ; build/disasm.json
+80B4FD      36  code, never seen running ; code/bank_80 ; build/disasm.json
+80B521       4  code ; code/bank_80 ; build/disasm.json
+80B525      20  code, never seen running ; code/bank_80 ; build/disasm.json
+80B539       2  code ; code/bank_80 ; build/disasm.json
+80B53B      88  code, never seen running ; code/bank_80 ; build/disasm.json
+80B593     108  code ; code/bank_80 ; build/disasm.json
+80B5FF       6  table of routines ; code/tables ; build/disasm.json
+80B605     150  code ; code/bank_80 ; build/disasm.json
+80B69B      12  code, never seen running ; code/bank_80 ; build/disasm.json
+80B6A7       8  code ; code/bank_80 ; build/disasm.json
+80B6AF       6  code, never seen running ; code/bank_80 ; build/disasm.json
+80B6B5      12  code ; code/bank_80 ; build/disasm.json
+80B6C1       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80B6C4      35  code ; code/bank_80 ; build/disasm.json
+80B6E7       9  code, never seen running ; code/bank_80 ; build/disasm.json
+80B6F0       3  code ; code/bank_80 ; build/disasm.json
+80B6F3     563  code, never seen running ; code/bank_80 ; build/disasm.json
+80B926     256  code ; code/bank_80 ; build/disasm.json
+80BA26       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80BA29      16  code ; code/bank_80 ; build/disasm.json
+80BA39       7  code, never seen running ; code/bank_80 ; build/disasm.json
+80BA40      39  code ; code/bank_80 ; build/disasm.json
+80BA67       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80BA6A      61  code ; code/bank_80 ; build/disasm.json
+80BAA7      22  code, never seen running ; code/bank_80 ; build/disasm.json
+80BABD      82  code ; code/bank_80 ; build/disasm.json
+80BB0F      12  code, never seen running ; code/bank_80 ; build/disasm.json
+80BB1B     148  code ; code/bank_80 ; build/disasm.json
+80BBAF      10  code, never seen running ; code/bank_80 ; build/disasm.json
+80BBB9     175  code ; code/bank_80 ; build/disasm.json
+80BC68       4  code, never seen running ; code/bank_80 ; build/disasm.json
+80BC6C     228  code ; code/bank_80 ; build/disasm.json
+80BD50       6  table of routines ; code/tables ; build/disasm.json
+80BD56      65  code, never seen running ; code/bank_80 ; build/disasm.json
+80BD97     125  code ; code/bank_80 ; build/disasm.json
+80BE14       5  code, never seen running ; code/bank_80 ; build/disasm.json
+80BE19      75  code ; code/bank_80 ; build/disasm.json
+80BE64       7  code, never seen running ; code/bank_80 ; build/disasm.json
+80BE6B      12  code ; code/bank_80 ; build/disasm.json
+80BE77      10  data read by the code ; read/menu ; TextPage $80BD4D (menu)
+80BE81       2  not read: between bytes that are read ; read/menu ; data read by the code
+80BE83      65  data read by the code ; read/menu ; TextPage $80BD4D (menu)
+80BEC4      63  open ; unknown/bank_C0 ; 
+80BF03       3  code ; code/bank_80 ; build/disasm.json
+80BF06       8  table of routines ; code/tables ; build/disasm.json
+80BF0E     226  code ; code/bank_80 ; build/disasm.json
+80BFF0       2  code, never seen running ; code/bank_80 ; build/disasm.json
+80BFF2      83  code ; code/bank_80 ; build/disasm.json
+80C045       3  code, never seen running ; code/bank_80 ; build/disasm.json
+80C048      18  code ; code/bank_80 ; build/disasm.json
+80C05A      78  code, never seen running ; code/bank_80 ; build/disasm.json
+80C0A8       8  data read by the code ; read/menu ; TintPalette $80C05A (menu)
+80C0B0       8  table of routines ; code/tables ; build/disasm.json
+80C0B8      57  code, never seen running ; code/bank_80 ; build/disasm.json
+80C0F1      35  code ; code/bank_80 ; build/disasm.json
+80C114     250  code, never seen running ; code/bank_80 ; build/disasm.json
+80C20E     130  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+80C290     138  data read by the code ; read/menu ; StartHdma $809E3B (menu)
+80C31A       8  data read by the code ; read/menu ; ShowTotals $80B098 (menu)
+80C322       6  data read by the code ; read/menu ; func_809884 $809884 (menu)
+80C328       6  data read by the code ; read/menu ; RowOfCursor $80A35A (menu)
+80C32E      16  data read by the code ; read/menu ; Hand $80ADE7 (menu)
+80C33E       5  data read by the code ; read/menu ; OptionWindow $809DEE (menu)
+80C343       3  data read by the code ; read/menu ; func_80AA89 $80AA89 (menu)
+80C346       4  data read by the code ; read/menu ; ArrowsOne $80A257 (menu)
+80C34A       8  data read by the code ; read/menu ; PutText $80A41D (menu)
+80C352       6  not read: between bytes that are read ; read/menu ; data read by the code
+80C358      33  data read by the code ; read/menu ; PutText $80A41D (menu)
+80C379       2  data read by the code ; read/menu ; SpriteTextZ $80A52C (menu)
+80C37B      10  data read by the code ; read/menu ; TimesScreen $80B9CD (menu)
+80C385       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C387       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C389       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C38B       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C38D       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C38F       2  data read by the code ; read/menu ; MusicTestFrame $80B714 (menu)
+80C391       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C393       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C395       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C397       2  data read by the code ; read/menu ; MusicTestFrame $80B714 (menu)
+80C399       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C39B       2  data read by the code ; read/menu ; MusicTestFrame $80B714 (menu)
+80C39D       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C39F       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3A1       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3A3       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3A5       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3A7       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3A9       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3AB       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3AD       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3AF       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3B1       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3B3       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3B5       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3B7       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3B9       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3BB       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3BD       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3BF       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3C1       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3C3       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3C5       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3C7       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3C9       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3CB       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3CD       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3CF       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3D1       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3D3       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3D5       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3D7       2  data read by the code ; read/menu ; MusicTestFrame $80B714 (menu)
+80C3D9       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3DB       2  not read: between bytes that are read ; read/menu ; data read by the code
+80C3DD       2  data read by the code ; read/menu ; MusicList $80B8D6 (menu)
+80C3DF      66  open ; unknown/bank_C0 ; 
+80C421      98  data read by the code ; read/menu ; LargeText $80A547 (menu)
+80C483      20  open ; unknown/bank_C0 ; 
+80C497     137  data read by the code ; read/menu ; LargeText $80A547 (menu)
+80C520       9  not read: between bytes that are read ; read/menu ; data read by the code
+80C529      26  data read by the code ; read/menu ; LargeText $80A547 (menu)
+80C543      46  open ; unknown/bank_C0 ; 
+80C571      11  data read by the code ; read/menu ; LargeText $80A547 (menu)
+80C57C      72  open ; unknown/bank_C0 ; 
+80C5C4      14  data read by the code ; read/menu ; LargeText $80A547 (menu)
+80C5D2      37  open ; unknown/bank_C0 ; 
+80C5F7      16  not read: filled with one other value ; unknown/bank_C0 ; 
+80C607       1  open ; unknown/bank_C0 ; 
+80C608      63  data read by the code ; read/menu ; DefaultTimes $80BC0B (menu)
+80C647       3  data read by the code ; read/menu ; LargeText $80A547 (menu)
+80C64A       6  data read by the code ; read/menu ; AddToBuffer $80B054 (menu)
+80C650      40  data read by the code ; read/menu ; LettersToText $80AC76 (menu)
+80C678       3  not read: between bytes that are read ; read/menu ; data read by the code
+80C67B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C67D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C681       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C683       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C685       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C689       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C68B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C68D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C691       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C693       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C695       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C699       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C69B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C69D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6A1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6A3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6A5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6A9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6AB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6AD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6B1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6B3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6B5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6B9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6BB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6BD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6C1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6C3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6C5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6C9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6CB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6CD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6D1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6D3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6D5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6D9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6DB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6DD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6E1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6E3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6E5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6E9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6EB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6ED       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6F1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6F3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6F5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C6F9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C6FB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C6FD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C701       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C703       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C705       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C709       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C70B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C70D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C711       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C713       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C715       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C719       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C71B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C71D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C721       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C723       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C725       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C729       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C72B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C72D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C731       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C733       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C735       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C739       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C73B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C73D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C741       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C743       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C745       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C749       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C74B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C74D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C751       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C753       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C755       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C759       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C75B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C75D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C761       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C763       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C769       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C76B       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C771       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C773       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C779       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C77B       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C781       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C783       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C789       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C78B       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C791       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C793       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C795       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C799       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C79B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C79D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7A1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7A3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C7A5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7A9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7AB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C7AD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7B1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7B3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C7B5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7B9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7BB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C7BD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7C1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7C3       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7C9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7CB       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7D1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7D3       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7D9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7DB       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7E1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7E3       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7E9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7EB       6  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7F1       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7F3       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C7F5       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C7F9       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C7FB       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C7FD       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C801       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C803       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C805       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C809       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C80B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C80D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C811       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C813       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C815       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C819       2  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C81B       2  data read by the code ; read/kernel ; SpawnScreenKong $808669 (kernel)
+80C81D       4  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C821       6  not read: between bytes that are read ; read/menu ; data read by the code
+80C827       2  data read by the code ; read/menu ; CastNext $80B2C8 (menu)
+80C829      46  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80C857       6  not read: between bytes that are read ; read/kernel ; data read by the code
+80C85D     488  data read by the code ; read/kernel ; BeginFlash $808550 (kernel)
+80CA45      41  code ; code/bank_80 ; build/disasm.json
+80CA6E     299  open ; unknown/bank_C0 ; 
+80CB99      27  not read: filled with one other value ; unknown/bank_C0 ; 
+80CBB4      11  open ; unknown/bank_C0 ; 
+80CBBF      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80CBE2      25  open ; unknown/bank_C0 ; 
+80CBFB      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80CC30      18  open ; unknown/bank_C0 ; 
+80CC42      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80CC5B       1  open ; unknown/bank_C0 ; 
+80CC5C      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80CC7A      11  open ; unknown/bank_C0 ; 
+80CC85      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80CCA8      25  open ; unknown/bank_C0 ; 
+80CCC1      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80CCF6      18  open ; unknown/bank_C0 ; 
+80CD08      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80CD21       1  open ; unknown/bank_C0 ; 
+80CD22      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80CD40      11  open ; unknown/bank_C0 ; 
+80CD4B      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80CD6E      25  open ; unknown/bank_C0 ; 
+80CD87      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80CDBC      18  open ; unknown/bank_C0 ; 
+80CDCE      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80CDE7       1  open ; unknown/bank_C0 ; 
+80CDE8      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80CE06      11  open ; unknown/bank_C0 ; 
+80CE11      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80CE34      25  open ; unknown/bank_C0 ; 
+80CE4D      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80CE82      18  open ; unknown/bank_C0 ; 
+80CE94      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80CEAD       1  open ; unknown/bank_C0 ; 
+80CEAE      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80CECC      11  open ; unknown/bank_C0 ; 
+80CED7      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80CEFA      25  open ; unknown/bank_C0 ; 
+80CF13      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80CF48      18  open ; unknown/bank_C0 ; 
+80CF5A      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80CF73       1  open ; unknown/bank_C0 ; 
+80CF74      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80CF92      11  open ; unknown/bank_C0 ; 
+80CF9D      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80CFC0      25  open ; unknown/bank_C0 ; 
+80CFD9      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D00E      18  open ; unknown/bank_C0 ; 
+80D020      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D039       1  open ; unknown/bank_C0 ; 
+80D03A      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D058      11  open ; unknown/bank_C0 ; 
+80D063      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D086      25  open ; unknown/bank_C0 ; 
+80D09F      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D0D4      18  open ; unknown/bank_C0 ; 
+80D0E6      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D0FF       1  open ; unknown/bank_C0 ; 
+80D100      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D11E      11  open ; unknown/bank_C0 ; 
+80D129      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D14C      25  open ; unknown/bank_C0 ; 
+80D165      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D19A      18  open ; unknown/bank_C0 ; 
+80D1AC      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D1C5       1  open ; unknown/bank_C0 ; 
+80D1C6      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D1E4      11  open ; unknown/bank_C0 ; 
+80D1EF      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D212      25  open ; unknown/bank_C0 ; 
+80D22B      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D260      18  open ; unknown/bank_C0 ; 
+80D272      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D28B       1  open ; unknown/bank_C0 ; 
+80D28C      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D2AA      11  open ; unknown/bank_C0 ; 
+80D2B5      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D2D8      25  open ; unknown/bank_C0 ; 
+80D2F1      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D326      18  open ; unknown/bank_C0 ; 
+80D338      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D351       1  open ; unknown/bank_C0 ; 
+80D352      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D370      11  open ; unknown/bank_C0 ; 
+80D37B      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D39E      25  open ; unknown/bank_C0 ; 
+80D3B7      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D3EC      18  open ; unknown/bank_C0 ; 
+80D3FE      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D417       1  open ; unknown/bank_C0 ; 
+80D418      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D436      11  open ; unknown/bank_C0 ; 
+80D441      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D464      25  open ; unknown/bank_C0 ; 
+80D47D      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D4B2      18  open ; unknown/bank_C0 ; 
+80D4C4      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D4DD       1  open ; unknown/bank_C0 ; 
+80D4DE      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D4FC      11  open ; unknown/bank_C0 ; 
+80D507      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D52A      25  open ; unknown/bank_C0 ; 
+80D543      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D578      18  open ; unknown/bank_C0 ; 
+80D58A      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D5A3       1  open ; unknown/bank_C0 ; 
+80D5A4      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D5C2      11  open ; unknown/bank_C0 ; 
+80D5CD      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D5F0      25  open ; unknown/bank_C0 ; 
+80D609      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D63E      18  open ; unknown/bank_C0 ; 
+80D650      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D669       1  open ; unknown/bank_C0 ; 
+80D66A      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D688      11  open ; unknown/bank_C0 ; 
+80D693      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D6B6      25  open ; unknown/bank_C0 ; 
+80D6CF      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D704      18  open ; unknown/bank_C0 ; 
+80D716      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D72F       1  open ; unknown/bank_C0 ; 
+80D730      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D74E      11  open ; unknown/bank_C0 ; 
+80D759      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D77C      25  open ; unknown/bank_C0 ; 
+80D795      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D7CA      18  open ; unknown/bank_C0 ; 
+80D7DC      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D7F5       1  open ; unknown/bank_C0 ; 
+80D7F6      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D814      11  open ; unknown/bank_C0 ; 
+80D81F      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D842      25  open ; unknown/bank_C0 ; 
+80D85B      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D890      18  open ; unknown/bank_C0 ; 
+80D8A2      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D8BB       1  open ; unknown/bank_C0 ; 
+80D8BC      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D8DA      11  open ; unknown/bank_C0 ; 
+80D8E5      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D908      25  open ; unknown/bank_C0 ; 
+80D921      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80D956      18  open ; unknown/bank_C0 ; 
+80D968      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80D981       1  open ; unknown/bank_C0 ; 
+80D982      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80D9A0      11  open ; unknown/bank_C0 ; 
+80D9AB      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80D9CE      25  open ; unknown/bank_C0 ; 
+80D9E7      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DA1C      18  open ; unknown/bank_C0 ; 
+80DA2E      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DA47       1  open ; unknown/bank_C0 ; 
+80DA48      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DA66      11  open ; unknown/bank_C0 ; 
+80DA71      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DA94      25  open ; unknown/bank_C0 ; 
+80DAAD      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DAE2      18  open ; unknown/bank_C0 ; 
+80DAF4      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DB0D       1  open ; unknown/bank_C0 ; 
+80DB0E      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DB2C      11  open ; unknown/bank_C0 ; 
+80DB37      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DB5A      25  open ; unknown/bank_C0 ; 
+80DB73      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DBA8      18  open ; unknown/bank_C0 ; 
+80DBBA      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DBD3       1  open ; unknown/bank_C0 ; 
+80DBD4      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DBF2      11  open ; unknown/bank_C0 ; 
+80DBFD      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DC20      25  open ; unknown/bank_C0 ; 
+80DC39      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DC6E      18  open ; unknown/bank_C0 ; 
+80DC80      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DC99       1  open ; unknown/bank_C0 ; 
+80DC9A      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DCB8      11  open ; unknown/bank_C0 ; 
+80DCC3      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DCE6      25  open ; unknown/bank_C0 ; 
+80DCFF      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DD34      18  open ; unknown/bank_C0 ; 
+80DD46      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DD5F       1  open ; unknown/bank_C0 ; 
+80DD60      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DD7E      11  open ; unknown/bank_C0 ; 
+80DD89      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DDAC      25  open ; unknown/bank_C0 ; 
+80DDC5      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DDFA      18  open ; unknown/bank_C0 ; 
+80DE0C      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DE25       1  open ; unknown/bank_C0 ; 
+80DE26      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DE44      11  open ; unknown/bank_C0 ; 
+80DE4F      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DE72      25  open ; unknown/bank_C0 ; 
+80DE8B      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DEC0      18  open ; unknown/bank_C0 ; 
+80DED2      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DEEB       1  open ; unknown/bank_C0 ; 
+80DEEC      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DF0A      11  open ; unknown/bank_C0 ; 
+80DF15      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DF38      25  open ; unknown/bank_C0 ; 
+80DF51      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80DF86      18  open ; unknown/bank_C0 ; 
+80DF98      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80DFB1       1  open ; unknown/bank_C0 ; 
+80DFB2      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80DFD0      11  open ; unknown/bank_C0 ; 
+80DFDB      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80DFFE      25  open ; unknown/bank_C0 ; 
+80E017      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E04C      18  open ; unknown/bank_C0 ; 
+80E05E      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E077       1  open ; unknown/bank_C0 ; 
+80E078      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E096      11  open ; unknown/bank_C0 ; 
+80E0A1      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E0C4      25  open ; unknown/bank_C0 ; 
+80E0DD      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E112      18  open ; unknown/bank_C0 ; 
+80E124      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E13D       1  open ; unknown/bank_C0 ; 
+80E13E      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E15C      11  open ; unknown/bank_C0 ; 
+80E167      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E18A      25  open ; unknown/bank_C0 ; 
+80E1A3      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E1D8      18  open ; unknown/bank_C0 ; 
+80E1EA      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E203       1  open ; unknown/bank_C0 ; 
+80E204      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E222      11  open ; unknown/bank_C0 ; 
+80E22D      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E250      25  open ; unknown/bank_C0 ; 
+80E269      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E29E      18  open ; unknown/bank_C0 ; 
+80E2B0      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E2C9       1  open ; unknown/bank_C0 ; 
+80E2CA      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E2E8      11  open ; unknown/bank_C0 ; 
+80E2F3      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E316      25  open ; unknown/bank_C0 ; 
+80E32F      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E364      18  open ; unknown/bank_C0 ; 
+80E376      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E38F       1  open ; unknown/bank_C0 ; 
+80E390      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E3AE      11  open ; unknown/bank_C0 ; 
+80E3B9      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E3DC      25  open ; unknown/bank_C0 ; 
+80E3F5      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E42A      18  open ; unknown/bank_C0 ; 
+80E43C      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E455       1  open ; unknown/bank_C0 ; 
+80E456      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E474      11  open ; unknown/bank_C0 ; 
+80E47F      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E4A2      25  open ; unknown/bank_C0 ; 
+80E4BB      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E4F0      18  open ; unknown/bank_C0 ; 
+80E502      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E51B       1  open ; unknown/bank_C0 ; 
+80E51C      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E53A      11  open ; unknown/bank_C0 ; 
+80E545      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E568      25  open ; unknown/bank_C0 ; 
+80E581      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E5B6      18  open ; unknown/bank_C0 ; 
+80E5C8      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E5E1       1  open ; unknown/bank_C0 ; 
+80E5E2      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E600      11  open ; unknown/bank_C0 ; 
+80E60B      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E62E      25  open ; unknown/bank_C0 ; 
+80E647      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E67C      18  open ; unknown/bank_C0 ; 
+80E68E      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E6A7       1  open ; unknown/bank_C0 ; 
+80E6A8      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E6C6      11  open ; unknown/bank_C0 ; 
+80E6D1      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E6F4      25  open ; unknown/bank_C0 ; 
+80E70D      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E742      18  open ; unknown/bank_C0 ; 
+80E754      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E76D       1  open ; unknown/bank_C0 ; 
+80E76E      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E78C      11  open ; unknown/bank_C0 ; 
+80E797      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E7BA      25  open ; unknown/bank_C0 ; 
+80E7D3      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E808      18  open ; unknown/bank_C0 ; 
+80E81A      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E833       1  open ; unknown/bank_C0 ; 
+80E834      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E852      11  open ; unknown/bank_C0 ; 
+80E85D      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E880      25  open ; unknown/bank_C0 ; 
+80E899      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E8CE      18  open ; unknown/bank_C0 ; 
+80E8E0      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E8F9       1  open ; unknown/bank_C0 ; 
+80E8FA      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E918      11  open ; unknown/bank_C0 ; 
+80E923      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80E946      25  open ; unknown/bank_C0 ; 
+80E95F      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80E994      18  open ; unknown/bank_C0 ; 
+80E9A6      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80E9BF       1  open ; unknown/bank_C0 ; 
+80E9C0      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80E9DE      11  open ; unknown/bank_C0 ; 
+80E9E9      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80EA0C      25  open ; unknown/bank_C0 ; 
+80EA25      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80EA5A      18  open ; unknown/bank_C0 ; 
+80EA6C      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80EA85       1  open ; unknown/bank_C0 ; 
+80EA86      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80EAA4      11  open ; unknown/bank_C0 ; 
+80EAAF      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80EAD2      25  open ; unknown/bank_C0 ; 
+80EAEB      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80EB20      18  open ; unknown/bank_C0 ; 
+80EB32      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80EB4B       1  open ; unknown/bank_C0 ; 
+80EB4C      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80EB6A      11  open ; unknown/bank_C0 ; 
+80EB75      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80EB98      25  open ; unknown/bank_C0 ; 
+80EBB1      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80EBE6      18  open ; unknown/bank_C0 ; 
+80EBF8      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80EC11       1  open ; unknown/bank_C0 ; 
+80EC12      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80EC30      11  open ; unknown/bank_C0 ; 
+80EC3B      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80EC5E      25  open ; unknown/bank_C0 ; 
+80EC77      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80ECAC      18  open ; unknown/bank_C0 ; 
+80ECBE      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80ECD7       1  open ; unknown/bank_C0 ; 
+80ECD8      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80ECF6      11  open ; unknown/bank_C0 ; 
+80ED01      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80ED24      25  open ; unknown/bank_C0 ; 
+80ED3D      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80ED72      18  open ; unknown/bank_C0 ; 
+80ED84      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80ED9D       1  open ; unknown/bank_C0 ; 
+80ED9E      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80EDBC      11  open ; unknown/bank_C0 ; 
+80EDC7      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80EDEA      25  open ; unknown/bank_C0 ; 
+80EE03      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80EE38      18  open ; unknown/bank_C0 ; 
+80EE4A      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80EE63       1  open ; unknown/bank_C0 ; 
+80EE64      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80EE82      11  open ; unknown/bank_C0 ; 
+80EE8D      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80EEB0      25  open ; unknown/bank_C0 ; 
+80EEC9      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80EEFE      18  open ; unknown/bank_C0 ; 
+80EF10      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80EF29       1  open ; unknown/bank_C0 ; 
+80EF2A      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80EF48      11  open ; unknown/bank_C0 ; 
+80EF53      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80EF76      25  open ; unknown/bank_C0 ; 
+80EF8F      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80EFC4      18  open ; unknown/bank_C0 ; 
+80EFD6      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80EFEF       1  open ; unknown/bank_C0 ; 
+80EFF0      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80F00E      11  open ; unknown/bank_C0 ; 
+80F019      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80F03C      25  open ; unknown/bank_C0 ; 
+80F055      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80F08A      18  open ; unknown/bank_C0 ; 
+80F09C      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80F0B5       1  open ; unknown/bank_C0 ; 
+80F0B6      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80F0D4      11  open ; unknown/bank_C0 ; 
+80F0DF      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80F102      25  open ; unknown/bank_C0 ; 
+80F11B      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80F150      18  open ; unknown/bank_C0 ; 
+80F162      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80F17B       1  open ; unknown/bank_C0 ; 
+80F17C      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80F19A      11  open ; unknown/bank_C0 ; 
+80F1A5      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80F1C8      25  open ; unknown/bank_C0 ; 
+80F1E1      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80F216      18  open ; unknown/bank_C0 ; 
+80F228      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80F241       1  open ; unknown/bank_C0 ; 
+80F242      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80F260      11  open ; unknown/bank_C0 ; 
+80F26B      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80F28E      25  open ; unknown/bank_C0 ; 
+80F2A7      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80F2DC      18  open ; unknown/bank_C0 ; 
+80F2EE      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80F307       1  open ; unknown/bank_C0 ; 
+80F308      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80F326      11  open ; unknown/bank_C0 ; 
+80F331      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80F354      25  open ; unknown/bank_C0 ; 
+80F36D      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80F3A2      18  open ; unknown/bank_C0 ; 
+80F3B4      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80F3CD       1  open ; unknown/bank_C0 ; 
+80F3CE      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80F3EC      11  open ; unknown/bank_C0 ; 
+80F3F7      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80F41A      25  open ; unknown/bank_C0 ; 
+80F433      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80F468      18  open ; unknown/bank_C0 ; 
+80F47A      25  not read: filled with one other value ; unknown/bank_C0 ; 
+80F493       1  open ; unknown/bank_C0 ; 
+80F494      30  not read: filled with one other value ; unknown/bank_C0 ; 
+80F4B2      11  open ; unknown/bank_C0 ; 
+80F4BD      35  not read: filled with one other value ; unknown/bank_C0 ; 
+80F4E0      25  open ; unknown/bank_C0 ; 
+80F4F9      53  not read: filled with one other value ; unknown/bank_C0 ; 
+80F52E      17  open ; unknown/bank_C0 ; 
+80F53F      24  not read: filled with one other value ; unknown/bank_C0 ; 
+80F557       1  open ; unknown/bank_C0 ; 
+80F558      24  not read: filled with one other value ; unknown/bank_C0 ; 
+80F570       1  open ; unknown/bank_C0 ; 
+80F571      38  not read: filled with one other value ; unknown/bank_C0 ; 
+80F597       2  open ; unknown/bank_C0 ; 
+80F599      18  not read: filled with one other value ; unknown/bank_C0 ; 
+80F5AB      10  open ; unknown/bank_C0 ; 
+80F5B5      80  not read: filled with one other value ; unknown/bank_C0 ; 
+80F605       2  open ; unknown/bank_C0 ; 
+80F607      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F61C      11  open ; unknown/bank_C0 ; 
+80F627      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F63C       1  open ; unknown/bank_C0 ; 
+80F63D      38  not read: filled with one other value ; unknown/bank_C0 ; 
+80F663       2  open ; unknown/bank_C0 ; 
+80F665      18  not read: filled with one other value ; unknown/bank_C0 ; 
+80F677       4  open ; unknown/bank_C0 ; 
+80F67B      20  not read: filled with one other value ; unknown/bank_C0 ; 
+80F68F       9  open ; unknown/bank_C0 ; 
+80F698      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F6AD       1  open ; unknown/bank_C0 ; 
+80F6AE      86  not read: filled with one other value ; unknown/bank_C0 ; 
+80F704       1  open ; unknown/bank_C0 ; 
+80F705      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80F725      16  open ; unknown/bank_C0 ; 
+80F735      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80F754       3  open ; unknown/bank_C0 ; 
+80F757      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F76C       1  open ; unknown/bank_C0 ; 
+80F76D      42  not read: filled with one other value ; unknown/bank_C0 ; 
+80F797       2  open ; unknown/bank_C0 ; 
+80F799      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F7AE      11  open ; unknown/bank_C0 ; 
+80F7B9      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F7CE       1  open ; unknown/bank_C0 ; 
+80F7CF      38  not read: filled with one other value ; unknown/bank_C0 ; 
+80F7F5       2  open ; unknown/bank_C0 ; 
+80F7F7      18  not read: filled with one other value ; unknown/bank_C0 ; 
+80F809       4  open ; unknown/bank_C0 ; 
+80F80D      20  not read: filled with one other value ; unknown/bank_C0 ; 
+80F821      16  open ; unknown/bank_C0 ; 
+80F831      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80F850       2  open ; unknown/bank_C0 ; 
+80F852      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80F88D       1  open ; unknown/bank_C0 ; 
+80F88E      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80F8AE      16  open ; unknown/bank_C0 ; 
+80F8BE      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80F8DD       2  open ; unknown/bank_C0 ; 
+80F8DF      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80F91A       1  open ; unknown/bank_C0 ; 
+80F91B      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80F93B      16  open ; unknown/bank_C0 ; 
+80F94B      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80F96A       3  open ; unknown/bank_C0 ; 
+80F96D      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F982       1  open ; unknown/bank_C0 ; 
+80F983      42  not read: filled with one other value ; unknown/bank_C0 ; 
+80F9AD       2  open ; unknown/bank_C0 ; 
+80F9AF      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F9C4      11  open ; unknown/bank_C0 ; 
+80F9CF      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80F9E4       1  open ; unknown/bank_C0 ; 
+80F9E5      38  not read: filled with one other value ; unknown/bank_C0 ; 
+80FA0B       2  open ; unknown/bank_C0 ; 
+80FA0D      18  not read: filled with one other value ; unknown/bank_C0 ; 
+80FA1F       4  open ; unknown/bank_C0 ; 
+80FA23      20  not read: filled with one other value ; unknown/bank_C0 ; 
+80FA37       9  open ; unknown/bank_C0 ; 
+80FA40      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FA55       1  open ; unknown/bank_C0 ; 
+80FA56      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FA91       9  open ; unknown/bank_C0 ; 
+80FA9A      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FAAF       1  open ; unknown/bank_C0 ; 
+80FAB0      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FAEB       9  open ; unknown/bank_C0 ; 
+80FAF4      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FB09       1  open ; unknown/bank_C0 ; 
+80FB0A      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FB45       9  open ; unknown/bank_C0 ; 
+80FB4E      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FB63       1  open ; unknown/bank_C0 ; 
+80FB64      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FB9F       9  open ; unknown/bank_C0 ; 
+80FBA8      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FBBD       1  open ; unknown/bank_C0 ; 
+80FBBE      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FBF9       9  open ; unknown/bank_C0 ; 
+80FC02      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FC17       1  open ; unknown/bank_C0 ; 
+80FC18      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FC53       9  open ; unknown/bank_C0 ; 
+80FC5C      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FC71       1  open ; unknown/bank_C0 ; 
+80FC72      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FCAD       9  open ; unknown/bank_C0 ; 
+80FCB6      21  not read: filled with one other value ; unknown/bank_C0 ; 
+80FCCB       1  open ; unknown/bank_C0 ; 
+80FCCC      71  not read: filled with one other value ; unknown/bank_C0 ; 
+80FD13       2  open ; unknown/bank_C0 ; 
+80FD15      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FD50       1  open ; unknown/bank_C0 ; 
+80FD51      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80FD71      16  open ; unknown/bank_C0 ; 
+80FD81      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80FDA0       2  open ; unknown/bank_C0 ; 
+80FDA2      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FDDD       1  open ; unknown/bank_C0 ; 
+80FDDE      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80FDFE      16  open ; unknown/bank_C0 ; 
+80FE0E      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80FE2D       2  open ; unknown/bank_C0 ; 
+80FE2F      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FE6A       1  open ; unknown/bank_C0 ; 
+80FE6B      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80FE8B      16  open ; unknown/bank_C0 ; 
+80FE9B      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80FEBA       2  open ; unknown/bank_C0 ; 
+80FEBC      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FEF7       1  open ; unknown/bank_C0 ; 
+80FEF8      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80FF18      16  open ; unknown/bank_C0 ; 
+80FF28      31  not read: filled with one other value ; unknown/bank_C0 ; 
+80FF47       2  open ; unknown/bank_C0 ; 
+80FF49      59  not read: filled with one other value ; unknown/bank_C0 ; 
+80FF84       1  open ; unknown/bank_C0 ; 
+80FF85      32  not read: filled with one other value ; unknown/bank_C0 ; 
+80FFA5      11  open ; unknown/bank_C0 ; 
+80FFB0      80  cartridge header and vectors ; cartridge/header ; the console's fixed format (docs/ROM.md)

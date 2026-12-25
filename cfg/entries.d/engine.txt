@@ -1,0 +1,318 @@
+# Entry points of the object engine that only tables reach. Owner: engine. docs/objects.md
+# <CPU address> [m8|m16] [x8|x16]
+#
+# The routines of the object types: table at $BB8084 (4 bytes a type: address - 1, bank, flags), entered by the loop $BBB8CE with `rtl`,
+# always with 16-bit A and index. Behind the address: the types that use it. Made from the ROM by reading that table (312 types).
+80974E m16 x16 ; type 1A4
+80A7EB m16 x16 ; type 1B0
+80A84C m16 x16 ; type 330
+80AB38 m16 x16 ; type 1A8
+80ADE7 m16 x16 ; type 068
+80BD4D m16 x16 ; type 1E4
+80BF03 m16 x16 ; type 110
+ACB000 m16 x16 ; type 0C8
+ACB0A1 m16 x16 ; type 4B8
+ACB134 m16 x16 ; type 478
+B28F5C m16 x16 ; type 214
+B28FC6 m16 x16 ; type 0DC
+B28FC9 m16 x16 ; type 044
+B28FD0 m16 x16 ; type 0F0
+B290AC m16 x16 ; type 210
+B290F8 m16 x16 ; type 218
+B29167 m16 x16 ; type 21C
+B292BE m16 x16 ; type 0FC
+B29305 m16 x16 ; type 19C
+B2B122 m16 x16 ; type 220
+B2BEE4 m16 x16 ; type 224
+B2BF52 m16 x16 ; type 228
+B2BF9A m16 x16 ; type 310
+B2C08E m16 x16 ; type 304
+B2CAC4 m16 x16 ; type 038
+B2CB37 m16 x16 ; type 03C
+B2CC62 m16 x16 ; type 30C
+B2CFB8 m16 x16 ; type 344
+B2D52D m16 x16 ; type 31C
+B2D5EC m16 x16 ; type 308
+B2D5F3 m16 x16 ; type 314
+B2D604 m16 x16 ; type 318
+B2D60F m16 x16 ; type 0F8
+B2D6FC m16 x16 ; type 1D4
+B2D703 m16 x16 ; type 4D8
+B2D732 m16 x16 ; type 320
+B2D87D m16 x16 ; type 324
+B2D8A6 m16 x16 ; type 32C
+B2D8F4 m16 x16 ; type 328
+B2D90A m16 x16 ; type 34C
+B2D943 m16 x16 ; type 334
+B2D9FD m16 x16 ; type 1AC
+B2DB5D m16 x16 ; type 338
+B2DBBA m16 x16 ; type 340
+B2DBF3 m16 x16 ; type 0A8 0AC
+B2DC1E m16 x16 ; type 33C
+B2DC27 m16 x16 ; type 0B0
+B2DC8E m16 x16 ; type 348
+B2DE43 m16 x16 ; type 360
+B2DE98 m16 x16 ; type 10C
+B2DF91 m16 x16 ; type 1B4
+B2E07B m16 x16 ; type 0E0
+B2E41A m16 x16 ; type 1B8
+B2E493 m16 x16 ; type 1BC
+B2E556 m16 x16 ; type 06C
+B2E5A8 m16 x16 ; type 1C0
+B2E638 m16 x16 ; type 198
+B2E753 m16 x16 ; type 36C
+B2E784 m16 x16 ; type 084
+B2E802 m16 x16 ; type 088
+B2E992 m16 x16 ; type 074
+B2E9AC m16 x16 ; type 070
+B2EA00 m16 x16 ; type 1C4
+B2EAB3 m16 x16 ; type 08C
+B2EACA m16 x16 ; type 094
+B2EC45 m16 x16 ; type 1C8
+B2ECBA m16 x16 ; type 098
+B2ECEB m16 x16 ; type 1CC
+B2ED3D m16 x16 ; type 09C
+B2ED93 m16 x16 ; type 354
+B2EE22 m16 x16 ; type 0A0
+B2EE62 m16 x16 ; type 0A4
+B2EE75 m16 x16 ; type 358
+B2F0E0 m16 x16 ; type 1D0
+B2F323 m16 x16 ; type 114 35C
+B2F3F2 m16 x16 ; type 0B4
+B2F44F m16 x16 ; type 1D8
+B2F4F1 m16 x16 ; type 1DC
+B2F582 m16 x16 ; type 1E0
+B2F64E m16 x16 ; type 0BC
+B2F691 m16 x16 ; type 364
+B2F7BE m16 x16 ; type 120
+B2F88E m16 x16 ; type 368
+B2F9B4 m16 x16 ; type 0C0
+B2F9FE m16 x16 ; type 370
+B2FAA6 m16 x16 ; type 0CC
+B2FB18 m16 x16 ; type 1A0
+B5804B m16 x16 ; type 4C4
+B582E8 m16 x16 ; type 4CC
+B582EB m16 x16 ; type 010
+B584F6 m16 x16 ; type 4C8
+B5875F m16 x16 ; type 184
+B58FBD m16 x16 ; type 4D4
+B59124 m16 x16 ; type 3A4
+B59960 m16 x16 ; type 3A8
+B59AC8 m16 x16 ; type 108
+B5A178 m16 x16 ; type 3B8
+B5A189 m16 x16 ; type 3C0
+B5A2E3 m16 x16 ; type 3E8
+B5A344 m16 x16 ; type 048
+B5A356 m16 x16 ; type 02C
+B5A511 m16 x16 ; type 1EC
+B5ACF7 m16 x16 ; type 054
+B5ADE9 m16 x16 ; type 058
+B5AFBF m16 x16 ; type 408
+B5B194 m16 x16 ; type 40C
+B5B42E m16 x16 ; type 050
+B5B462 m16 x16 ; type 410
+B5BAA9 m16 x16 ; type 204
+B5C7E3 m16 x16 ; type 46C
+B5CC65 m16 x16 ; type 470
+B5CEB0 m16 x16 ; type 494
+B5D210 m16 x16 ; type 118
+B68057 m16 x16 ; type 000 128
+B6805A m16 x16 ; type 138 278
+B68061 m16 x16 ; type 270 274
+B68065 m16 x16 ; type 268 26C
+B6806C m16 x16 ; type 060 064
+B68073 m16 x16 ; type 008
+B6807A m16 x16 ; type 00C
+B680DE m16 x16 ; type 2F8
+B68170 m16 x16 ; type 2FC
+B68221 m16 x16 ; type 300
+B68272 m16 x16 ; type 27C
+B6847B m16 x16 ; type 178
+B68507 m16 x16 ; type 374
+B6863B m16 x16 ; type 378
+B6871F m16 x16 ; type 37C
+B6879A m16 x16 ; type 3D8
+B6881B m16 x16 ; type 380
+B68969 m16 x16 ; type 384
+B68C3B m16 x16 ; type 388
+B68C3E m16 x16 ; type 3B4
+B68D2C m16 x16 ; type 028
+B68D33 m16 x16 ; type 0D4
+B68E11 m16 x16 ; type 1FC
+B6923F m16 x16 ; type 38C
+B69338 m16 x16 ; type 390
+B693FF m16 x16 ; type 394
+B69465 m16 x16 ; type 180
+B69473 m16 x16 ; type 17C
+B6950D m16 x16 ; type 100
+B6966D m16 x16 ; type 398
+B696AB m16 x16 ; type 1F4
+B696B5 m16 x16 ; type 39C
+B69735 m16 x16 ; type 188
+B697CC m16 x16 ; type 3AC
+B697FB m16 x16 ; type 3B0 3BC
+B69945 m16 x16 ; type 18C
+B69D1A m16 x16 ; type 3C4
+B69F47 m16 x16 ; type 3C8
+B69FAC m16 x16 ; type 0D0
+B69FD0 m16 x16 ; type 040
+B6A05C m16 x16 ; type 190
+B6A0E7 m16 x16 ; type 3D0
+B6A736 m16 x16 ; type 3D4
+B6A78E m16 x16 ; type 3E0
+B6AAFE m16 x16 ; type 3E4
+B6AB07 m16 x16 ; type 3F8
+B6AB6B m16 x16 ; type 414
+B6AD25 m16 x16 ; type 418
+B6ADFC m16 x16 ; type 1F0
+B6AE42 m16 x16 ; type 41C
+B6B04C m16 x16 ; type 420
+B6B225 m16 x16 ; type 424
+B6B240 m16 x16 ; type 0B8
+B6B404 m16 x16 ; type 4A0
+B6B417 m16 x16 ; type 428
+B6B745 m16 x16 ; type 1F8
+B6B788 m16 x16 ; type 42C
+B6B7D0 m16 x16 ; type 430 434
+B6B9F9 m16 x16 ; type 438
+B6BA00 m16 x16 ; type 43C
+B6BA07 m16 x16 ; type 440
+B6BA29 m16 x16 ; type 444
+B6BB47 m16 x16 ; type 448
+B6BDFD m16 x16 ; type 0EC 44C
+B6BF99 m16 x16 ; type 450
+B6C033 m16 x16 ; type 454
+B6C33C m16 x16 ; type 458
+B6C491 m16 x16 ; type 200
+B6C541 m16 x16 ; type 45C
+B6C6F9 m16 x16 ; type 460
+B6C6FC m16 x16 ; type 464
+B6C703 m16 x16 ; type 468
+B6C7F3 m16 x16 ; type 0E4
+B6C886 m16 x16 ; type 484
+B6CA2F m16 x16 ; type 488
+B6CAD0 m16 x16 ; type 48C
+B6CBE0 m16 x16 ; type 490
+B6CC9A m16 x16 ; type 49C
+B6CCA9 m16 x16 ; type 3CC
+B6CCB0 m16 x16 ; type 3FC
+B6CCB3 m16 x16 ; type 04C
+B6CCB6 m16 x16 ; type 1E8
+B6D0A4 m16 x16 ; type 3EC
+B6D177 m16 x16 ; type 3F0
+B6D228 m16 x16 ; type 3F4
+B6D41E m16 x16 ; type 400
+B6D425 m16 x16 ; type 0D8
+B6D864 m16 x16 ; type 0E8
+B6DCEB m16 x16 ; type 4BC
+B6E24D m16 x16 ; type 4D0
+B6E263 m16 x16 ; type 014
+B6E290 m16 x16 ; type 018
+B6E2E7 m16 x16 ; type 01C
+B6E301 m16 x16 ; type 4DC
+B6E344 m16 x16 ; type 47C
+B6E436 m16 x16 ; type 498
+B6E4A7 m16 x16 ; type 404
+B6E523 m16 x16 ; type 3DC
+B6E5CC m16 x16 ; type 020
+B6E5EC m16 x16 ; type 024
+B6E66D m16 x16 ; type 194
+B6E68E m16 x16 ; type 3A0
+B6E725 m16 x16 ; type 20C 4AC
+B6E7EA m16 x16 ; type 4C0
+B6E828 m16 x16 ; type 090
+B6E838 m16 x16 ; type 474
+B6E932 m16 x16 ; type 480
+B6E9B3 m16 x16 ; type 4B0
+B6EA44 m16 x16 ; type 11C
+B6EA67 m16 x16 ; type 4A4
+B6EB9F m16 x16 ; type 4B4
+B6EBDE m16 x16 ; type 208 4A8
+B6ED4E m16 x16 ; type 0C4
+B6EE51 m16 x16 ; type 104 350
+B89F2C m16 x16 ; type 22C
+B89F34 m16 x16 ; type 230
+B8E2E8 m16 x16 ; type 12C
+B8E2FE m16 x16 ; type 004 264
+B8E31E m16 x16 ; type 134
+B8E32D m16 x16 ; type 130
+B8E432 m16 x16 ; type 234
+B8E6FF m16 x16 ; type 078 07C
+B8E73C m16 x16 ; type 238
+B8E881 m16 x16 ; type 23C
+B8E8E6 m16 x16 ; type 080
+B8E961 m16 x16 ; type 240
+B8E9F4 m16 x16 ; type 248
+B8EA5B m16 x16 ; type 24C
+B8EB00 m16 x16 ; type 244
+B8ECA5 m16 x16 ; type 254
+B8ED4B m16 x16 ; type 258
+B8EE58 m16 x16 ; type 25C
+B8EE88 m16 x16 ; type 250
+B8F299 m16 x16 ; type 13C
+BAFFFC m16 x16 ; type 0F4
+BBABFC m16 x16 ; type 260
+BBC82E m16 x16 ; type 124
+BBCA0D m16 x16 ; type 2A0
+BBCBB2 m16 x16 ; type 148
+BBCCEB m16 x16 ; type 294
+BBCFC0 m16 x16 ; type 14C
+BBD015 m16 x16 ; type 298
+BBD07A m16 x16 ; type 154
+BBD110 m16 x16 ; type 150
+BBD1B9 m16 x16 ; type 29C
+BBD24E m16 x16 ; type 284
+BBD26A m16 x16 ; type 288
+BBD29F m16 x16 ; type 2A4
+BBD2CB m16 x16 ; type 28C
+BBD381 m16 x16 ; type 290
+BBD6D0 m16 x16 ; type 2A8
+BBD97E m16 x16 ; type 144
+BBDB10 m16 x16 ; type 158
+BBDBA5 m16 x16 ; type 15C
+BBDD5F m16 x16 ; type 2AC
+BBDD96 m16 x16 ; type 160
+BBDF1D m16 x16 ; type 140
+BEC873 m16 x16 ; type 030
+BEC8C8 m16 x16 ; type 2B8
+BEC8E0 m16 x16 ; type 2B4
+BED0ED m16 x16 ; type 280
+BED196 m16 x16 ; type 034
+BED1A5 m16 x16 ; type 2E0
+BED1CC m16 x16 ; type 164
+BED249 m16 x16 ; type 2E8
+BED2B3 m16 x16 ; type 2C8
+BED2FE m16 x16 ; type 2C4
+BED326 m16 x16 ; type 2CC
+BED39A m16 x16 ; type 2C0
+BED558 m16 x16 ; type 2D0
+BED68B m16 x16 ; type 2D4
+BED9B6 m16 x16 ; type 2D8
+BEDC07 m16 x16 ; type 2BC
+BEDD61 m16 x16 ; type 2EC
+BEDF23 m16 x16 ; type 05C
+BEDF72 m16 x16 ; type 2F0
+BEE086 m16 x16 ; type 2F4
+BEE0E3 m16 x16 ; type 2E4
+BEE17B m16 x16 ; type 2B0
+BEE189 m16 x16 ; type 168
+BEE2C7 m16 x16 ; type 16C
+BEE58C m16 x16 ; type 2DC
+BEE64F m16 x16 ; type 170
+BEE844 m16 x16 ; type 174
+#
+# Hit boxes: three entries of the jump table $BCE2CB that nothing was ever seen to call (never seen running). They lead to $BCE343, $BCE82F, $BCE847.
+BCE2D1 m16 x16 ; never seen running: jmp $BCE343, a Kong's box with the Kong test set to $BCE58E
+BCE2DA m16 x16 ; never seen running: jmp $BCE82F, the found box = $1808
+BCE2E3 m16 x16 ; never seen running: jmp $BCE847, the wanted box = $1838
+#
+# Animation: entries that nothing was seen to call or that only scripts name (never seen running); found by reading the bytes.
+B9A01B m16 x16 ; jump table: jmp $B9A091
+B9A01E m16 x16 ; behind the jump table, never seen running
+B9A5A9 m16 x16 ; clears $0474 bit $2000, jsl $B7D7FB
+B9A5B4 m16 x16 ; +1E bit 15 turned over
+B9A5D5 m16 x16 ; +44 = $100
+B9A5DB m16 x16 ; +2E = 0
+B9A607 m16 x16 ; $186B = 0
+B9A60B m16 x16 ; +5A one up
+B9B698 m16 x16 ; after-step routine named by command $85 at $F94010 (a part that only code enters); found by reading the scripts, kongs told

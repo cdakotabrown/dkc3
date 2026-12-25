@@ -1,0 +1,1928 @@
+# What lies in bank $F4 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+F40000   12288  sent to VRAM as it is: tiles or tile map ; read/scene ; UploadArea3 $B4C739 (scene)
+F43000     448  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+F431C0      16  open ; unknown/bank_F4 ; 
+F431D0      16  not read: filled with $FF ; unknown/bank_F4 ; 
+F431E0     416  open ; unknown/bank_F4 ; 
+F43380    2944  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+F43F00     240  open ; unknown/bank_F4 ; 
+F43FF0      16  not read: filled with $FF ; unknown/bank_F4 ; 
+F44000    2048  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+F44800      80  open ; unknown/bank_F4 ; 
+F44850      16  not read: filled with $FF ; unknown/bank_F4 ; 
+F44860      15  open ; unknown/bank_F4 ; 
+F4486F      17  not read: filled with $FF ; unknown/bank_F4 ; 
+F44880     384  open ; unknown/bank_F4 ; 
+F44A00    4800  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+F45CC0     448  tiles or tile map, as it is ; tiles/set_20_7 ; load_tiles $BB8CF6, set 20
+F45E80     192  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+F45F40    6144  tiles or tile map, as it is ; tiles/set_20_2 ; load_tiles $BB8CF6, set 20
+F47740       2  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+F47742     979  open ; unknown/bank_F4 ; 
+F47B15     586  packed tiles ; tiles/set_55_1 ; load_tiles $BB8CF6, set 55
+F47D5F     673  not read: filled with $FF ; unknown/bank_F4 ; 
+B48000       3  code ; code/bank_B4 ; build/disasm.json
+B48003       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48006      18  code ; code/bank_B4 ; build/disasm.json
+B48018       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48021     251  code ; code/bank_B4 ; build/disasm.json
+B4811C     727  code, never seen running ; code/bank_B4 ; build/disasm.json
+B483F3      10  table of routines ; code/tables ; build/disasm.json
+B483FD     684  code, never seen running ; code/bank_B4 ; build/disasm.json
+B486A9      19  code ; code/bank_B4 ; build/disasm.json
+B486BC     143  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4874B       3  data read by the code ; read/scene ; DrawNewBoat $B48701 (scene)
+B4874E     828  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48A8A      28  table of routines ; code/tables ; build/disasm.json
+B48AA6       3  data read by the code ; read/scene ; BoothAfterGame $B48AA9 (scene)
+B48AA9     408  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48C41       6  data read by the code ; read/scene ; BoothEnterAgain $B48BC8 (scene)
+B48C47     106  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48CB1       2  data read by the code ; read/scene ; BoothChosen $B48C6B (scene)
+B48CB3       1  not read: between bytes that are read ; read/scene ; data read by the code
+B48CB4       2  data read by the code ; read/scene ; BoothChosen $B48C6B (scene)
+B48CB6       4  open ; unknown/bank_F4 ; 
+B48CBA      50  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48CEC       4  data read by the code ; read/scene ; KeeperMoves $B48CD9 (scene)
+B48CF0       2  open ; unknown/bank_F4 ; 
+B48CF2     144  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48D82      33  code ; code/bank_B4 ; build/disasm.json
+B48DA3       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48DA6     135  code ; code/bank_B4 ; build/disasm.json
+B48E2D       4  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48E31      39  code ; code/bank_B4 ; build/disasm.json
+B48E58      22  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48E6E      12  code ; code/bank_B4 ; build/disasm.json
+B48E7A      16  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48E8A       8  code ; code/bank_B4 ; build/disasm.json
+B48E92      16  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48EA2      37  code ; code/bank_B4 ; build/disasm.json
+B48EC7      86  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48F1D       9  code ; code/bank_B4 ; build/disasm.json
+B48F26      14  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48F34      17  code ; code/bank_B4 ; build/disasm.json
+B48F45      18  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48F57       8  code ; code/bank_B4 ; build/disasm.json
+B48F5F      20  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48F73      17  code ; code/bank_B4 ; build/disasm.json
+B48F84       8  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48F8C      13  code ; code/bank_B4 ; build/disasm.json
+B48F99      46  code, never seen running ; code/bank_B4 ; build/disasm.json
+B48FC7      22  code ; code/bank_B4 ; build/disasm.json
+B48FDD      61  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4901A      24  code ; code/bank_B4 ; build/disasm.json
+B49032      24  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4904A      25  code ; code/bank_B4 ; build/disasm.json
+B49063       5  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49068       8  code ; code/bank_B4 ; build/disasm.json
+B49070      22  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49086      12  code ; code/bank_B4 ; build/disasm.json
+B49092     753  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49383       1  open ; unknown/bank_F4 ; 
+B49384      60  code, never seen running ; code/bank_B4 ; build/disasm.json
+B493C0       8  code ; code/bank_B4 ; build/disasm.json
+B493C8      12  code, never seen running ; code/bank_B4 ; build/disasm.json
+B493D4      14  code ; code/bank_B4 ; build/disasm.json
+B493E2     754  code, never seen running ; code/bank_B4 ; build/disasm.json
+B496D4       9  open ; unknown/bank_F4 ; 
+B496DD     476  code, never seen running ; code/bank_B4 ; build/disasm.json
+B498B9       6  data read by the code ; read/scene ; Bear12Open $B49856 (scene)
+B498BF     113  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49930     163  code ; code/bank_B4 ; build/disasm.json
+B499D3      10  code, never seen running ; code/bank_B4 ; build/disasm.json
+B499DD      18  code ; code/bank_B4 ; build/disasm.json
+B499EF      10  code, never seen running ; code/bank_B4 ; build/disasm.json
+B499F9      28  code ; code/bank_B4 ; build/disasm.json
+B49A15      10  table of routines ; code/tables ; build/disasm.json
+B49A1F      19  code ; code/bank_B4 ; build/disasm.json
+B49A32       8  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49A3A       7  code ; code/bank_B4 ; build/disasm.json
+B49A41     434  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49BF3      35  code ; code/bank_B4 ; build/disasm.json
+B49C16      51  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49C49       1  code ; code/bank_B4 ; build/disasm.json
+B49C4A      34  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49C6C      41  code ; code/bank_B4 ; build/disasm.json
+B49C95       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49C98      33  code ; code/bank_B4 ; build/disasm.json
+B49CB9       8  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49CC1      18  code ; code/bank_B4 ; build/disasm.json
+B49CD3     632  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49F4B     169  code ; code/bank_B4 ; build/disasm.json
+B49FF4       6  code, never seen running ; code/bank_B4 ; build/disasm.json
+B49FFA      33  code ; code/bank_B4 ; build/disasm.json
+B4A01B      39  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A042       1  code ; code/bank_B4 ; build/disasm.json
+B4A043      32  data read by the code ; read/scene ; ShakeLayers $B4A016 (scene)
+B4A063      73  code ; code/bank_B4 ; build/disasm.json
+B4A0AC      59  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A0E7      81  code ; code/bank_B4 ; build/disasm.json
+B4A138      18  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A14A      15  data read by the code ; read/scene ; FillInNames $B4A0E7 (scene)
+B4A159      17  code ; code/bank_B4 ; build/disasm.json
+B4A16A       6  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A170      11  code ; code/bank_B4 ; build/disasm.json
+B4A17B       6  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A181      58  code ; code/bank_B4 ; build/disasm.json
+B4A1BB      11  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A1C6     160  code ; code/bank_B4 ; build/disasm.json
+B4A266      47  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A295      36  code ; code/bank_B4 ; build/disasm.json
+B4A2B9      21  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A2CE      45  code ; code/bank_B4 ; build/disasm.json
+B4A2FB      39  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A322      37  code ; code/bank_B4 ; build/disasm.json
+B4A347     148  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A3DB      53  code ; code/bank_B4 ; build/disasm.json
+B4A410     136  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A498      31  code ; code/bank_B4 ; build/disasm.json
+B4A4B7     102  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A51D      90  code ; code/bank_B4 ; build/disasm.json
+B4A577     127  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A5F6      62  code ; code/bank_B4 ; build/disasm.json
+B4A634       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A637     119  code ; code/bank_B4 ; build/disasm.json
+B4A6AE       8  data read by the code ; read/scene ; DrawLines $B4A65E (scene)
+B4A6B6      38  code ; code/bank_B4 ; build/disasm.json
+B4A6DC     237  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A7C9     144  code ; code/bank_B4 ; build/disasm.json
+B4A859      42  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A883       9  code ; code/bank_B4 ; build/disasm.json
+B4A88C       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4A895      92  code ; code/bank_B4 ; build/disasm.json
+B4A8F1     597  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4AB46      44  code ; code/bank_B4 ; build/disasm.json
+B4AB72      96  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4ABD2      39  code ; code/bank_B4 ; build/disasm.json
+B4ABF9      24  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4AC11     193  code ; code/bank_B4 ; build/disasm.json
+B4ACD2       1  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4ACD3      46  code ; code/bank_B4 ; build/disasm.json
+B4AD01     136  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4AD89      20  code ; code/bank_B4 ; build/disasm.json
+B4AD9D      35  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4ADC0      79  code ; code/bank_B4 ; build/disasm.json
+B4AE0F       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4AE12      68  code ; code/bank_B4 ; build/disasm.json
+B4AE56      16  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4AE66     105  code ; code/bank_B4 ; build/disasm.json
+B4AECF      26  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4AEE9     171  code ; code/bank_B4 ; build/disasm.json
+B4AF94     119  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B00B      56  code ; code/bank_B4 ; build/disasm.json
+B4B043      32  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B063      25  code ; code/bank_B4 ; build/disasm.json
+B4B07C       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B085      33  code ; code/bank_B4 ; build/disasm.json
+B4B0A6      11  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B0B1      94  code ; code/bank_B4 ; build/disasm.json
+B4B10F      12  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B11B      56  code ; code/bank_B4 ; build/disasm.json
+B4B153       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B156      31  code ; code/bank_B4 ; build/disasm.json
+B4B175       4  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4B179      51  code ; code/bank_B4 ; build/disasm.json
+B4B1AC      27  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B1C7      36  code ; code/bank_B4 ; build/disasm.json
+B4B1EB       8  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B1F3      77  code ; code/bank_B4 ; build/disasm.json
+B4B240       6  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B246      11  code ; code/bank_B4 ; build/disasm.json
+B4B251       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B254       5  code ; code/bank_B4 ; build/disasm.json
+B4B259       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B25C      30  code ; code/bank_B4 ; build/disasm.json
+B4B27A      21  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B28F      36  code ; code/bank_B4 ; build/disasm.json
+B4B2B3      10  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B2BD      46  code ; code/bank_B4 ; build/disasm.json
+B4B2EB      15  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B2FA       3  code ; code/bank_B4 ; build/disasm.json
+B4B2FD       8  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B305      13  code ; code/bank_B4 ; build/disasm.json
+B4B312     160  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B3B2      10  code ; code/bank_B4 ; build/disasm.json
+B4B3BC      33  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B3DD       2  code ; code/bank_B4 ; build/disasm.json
+B4B3DF     246  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B4D5       8  data read by the code ; read/scene ; OpenNext $B4B4A3 (scene)
+B4B4DD       1  open ; unknown/bank_F4 ; 
+B4B4DE      13  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B4EB      78  code ; code/bank_B4 ; build/disasm.json
+B4B539       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B53C      63  code ; code/bank_B4 ; build/disasm.json
+B4B57B      16  data read by the code ; read/scene ; DrawWreck $B4B523 (scene)
+B4B58B      16  open ; unknown/bank_F4 ; 
+B4B59B      26  code ; code/bank_B4 ; build/disasm.json
+B4B5B5       2  data read by the code ; read/scene ; SetSizeBit $B4B59B (scene)
+B4B5B7       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4B5B9       2  data read by the code ; read/scene ; SetSizeBit $B4B59B (scene)
+B4B5BB       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4B5BD       2  data read by the code ; read/scene ; SetSizeBit $B4B59B (scene)
+B4B5BF       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4B5C1       2  data read by the code ; read/scene ; SetSizeBit $B4B59B (scene)
+B4B5C3       2  open ; unknown/bank_F4 ; 
+B4B5C5      60  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B601      10  data read by the code ; read/scene ; DrawSmoke $B4B5C5 (scene)
+B4B60B      53  code ; code/bank_B4 ; build/disasm.json
+B4B640     110  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B6AE      16  code ; code/bank_B4 ; build/disasm.json
+B4B6BE      49  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B6EF      55  code ; code/bank_B4 ; build/disasm.json
+B4B726      15  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B735      15  code ; code/bank_B4 ; build/disasm.json
+B4B744      45  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B771      18  code ; code/bank_B4 ; build/disasm.json
+B4B783     104  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B7EB      96  code ; code/bank_B4 ; build/disasm.json
+B4B84B       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B854      53  code ; code/bank_B4 ; build/disasm.json
+B4B889      20  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B89D      19  code ; code/bank_B4 ; build/disasm.json
+B4B8B0      12  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B8BC      59  code ; code/bank_B4 ; build/disasm.json
+B4B8F7       8  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B8FF       7  code ; code/bank_B4 ; build/disasm.json
+B4B906     106  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B970      19  code ; code/bank_B4 ; build/disasm.json
+B4B983      72  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B9CB       4  code ; code/bank_B4 ; build/disasm.json
+B4B9CF       3  open ; unknown/bank_F4 ; 
+B4B9D2       2  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4B9D4       1  open ; unknown/bank_F4 ; 
+B4B9D5      30  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4B9F3      44  code ; code/bank_B4 ; build/disasm.json
+B4BA1F       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BA28      75  code ; code/bank_B4 ; build/disasm.json
+B4BA73       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BA76      33  code ; code/bank_B4 ; build/disasm.json
+B4BA97       1  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BA98       1  code ; code/bank_B4 ; build/disasm.json
+B4BA99      18  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BAAB       8  code ; code/bank_B4 ; build/disasm.json
+B4BAB3      20  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BAC7       6  code ; code/bank_B4 ; build/disasm.json
+B4BACD       1  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BACE       8  code ; code/bank_B4 ; build/disasm.json
+B4BAD6       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BAD9      76  code ; code/bank_B4 ; build/disasm.json
+B4BB25       3  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BB28     189  code ; code/bank_B4 ; build/disasm.json
+B4BBE5      18  table of routines ; code/tables ; build/disasm.json
+B4BBF7       8  code ; code/bank_B4 ; build/disasm.json
+B4BBFF      18  table of routines ; code/tables ; build/disasm.json
+B4BC11       8  code ; code/bank_B4 ; build/disasm.json
+B4BC19      18  table of routines ; code/tables ; build/disasm.json
+B4BC2B     324  code ; code/bank_B4 ; build/disasm.json
+B4BD6F       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BD78       8  code ; code/bank_B4 ; build/disasm.json
+B4BD80      18  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BD92      54  code ; code/bank_B4 ; build/disasm.json
+B4BDC8      19  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BDDB       5  code ; code/bank_B4 ; build/disasm.json
+B4BDE0       7  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BDE7       8  code ; code/bank_B4 ; build/disasm.json
+B4BDEF      10  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4BDF9     186  code ; code/bank_B4 ; build/disasm.json
+B4BEB3     572  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C0EF      19  code ; code/bank_B4 ; build/disasm.json
+B4C102     681  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C3AB      66  code ; code/bank_B4 ; build/disasm.json
+B4C3ED     212  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C4C1      44  code ; code/bank_B4 ; build/disasm.json
+B4C4ED      10  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C4F7      78  code ; code/bank_B4 ; build/disasm.json
+B4C545       4  data read by the code ; read/scene ; BeginCamera $B4C4C1 (scene)
+B4C549      16  code ; code/bank_B4 ; build/disasm.json
+B4C559      62  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C597     188  code ; code/bank_B4 ; build/disasm.json
+B4C653      49  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C684       1  code ; code/bank_B4 ; build/disasm.json
+B4C685      20  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C699      71  code ; code/bank_B4 ; build/disasm.json
+B4C6E0      14  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C6EE       1  code ; code/bank_B4 ; build/disasm.json
+B4C6EF      42  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C719      32  data read by the code ; read/scene ; ShakeArea $B4C6F7 (scene)
+B4C739     117  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C7AE      32  data read by the code ; read/scene ; UploadArea3 $B4C739 (scene)
+B4C7CE     157  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C86B      24  data read by the code ; read/scene ; UploadArea7 $B4C81A (scene)
+B4C883     184  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C93B      77  code ; code/bank_B4 ; build/disasm.json
+B4C988       4  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C98C      11  code ; code/bank_B4 ; build/disasm.json
+B4C997       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C9A0       8  code ; code/bank_B4 ; build/disasm.json
+B4C9A8      39  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4C9CF      14  code ; code/bank_B4 ; build/disasm.json
+B4C9DD      82  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CA2F      55  data read by the code ; read/scene ; PatchMap $B4C9DD (scene)
+B4CA66      17  open ; unknown/bank_F4 ; 
+B4CA77       6  data read by the code ; read/scene ; PatchMap $B4C9DD (scene)
+B4CA7D     121  code ; code/bank_B4 ; build/disasm.json
+B4CAF6      56  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CB2E      39  code ; code/bank_B4 ; build/disasm.json
+B4CB55       9  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CB5E       5  code ; code/bank_B4 ; build/disasm.json
+B4CB63      84  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CBB7       5  code ; code/bank_B4 ; build/disasm.json
+B4CBBC     119  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CC33       1  code ; code/bank_B4 ; build/disasm.json
+B4CC34      14  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CC42      20  code ; code/bank_B4 ; build/disasm.json
+B4CC56     392  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CDDE     157  code ; code/bank_B4 ; build/disasm.json
+B4CE7B      11  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CE86      14  code ; code/bank_B4 ; build/disasm.json
+B4CE94       5  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CE99      24  code ; code/bank_B4 ; build/disasm.json
+B4CEB1       5  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CEB6       4  code ; code/bank_B4 ; build/disasm.json
+B4CEBA      33  code, never seen running ; code/bank_B4 ; build/disasm.json
+B4CEDB     214  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4CFB1       8  data read by the code ; read/scene ; MakeArea0 $B4BD4F (scene)
+B4CFB9      24  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4CFD1       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4CFD3       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4CFDB       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4CFDD       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4CFE5       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4CFE7       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4CFEF       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4CFF1       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4CFF9       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4CFFB       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4D003       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4D005       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4D00D       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4D00F       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4D017       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4D019       8  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4D021       2  data read by the code ; read/scene ; PlaceRecord $B4B804 (scene)
+B4D023       2  data read by the code ; read/scene ; LoadMap $B4B087 (scene)
+B4D025     109  data read by the code ; read/scene ; MakeObjects $B4A159 (scene)
+B4D092       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4D093       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D094       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D098       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D09A       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D09C       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D09E       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0A0       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0A3       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0A7       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0A9       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0AB       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0AE       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0B2       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0B4       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0B6       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0B9       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0BD       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0BF       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0C1       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0C4       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0C8       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0CA       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0CC       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0CF       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0D3       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0D5       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0D7       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0DA       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0DE       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0E0       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0E2       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0E5       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0E9       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0EB       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0ED       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0F0       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0F4       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D0F6       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D0F8       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D0FB       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D0FF       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D101       2  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D103       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D10A       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D10B       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D10D       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D116       1  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D117       2  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D119       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D120       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D121       1  data read by the code ; read/scene ; ShowPlace $B4BCE2 (scene)
+B4D122       2  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D124       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D128       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D12A       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4D12B       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D12D       2  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D12F       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D136       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D137       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D139       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D142       1  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D143       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D145       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D148       5  not read: between bytes that are read ; read/scene ; data read by the code
+B4D14D       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D14F       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D158       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D15A       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D163       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D165       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D16E       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D170       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D179       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D17B       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D184       1  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D185       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D186       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D18A       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D18E       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D190       1  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D191       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D193       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D197       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D199       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D19B       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D19D       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D19F       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D1A2       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D1A6       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D1A7       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1A8       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D1AA       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D1AD       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D1B1       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D1B2       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1B3       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D1B5       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D1B8       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D1BC       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D1BD       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1BE       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D1C0       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D1C3       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D1C7       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D1C8       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1CA       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D1CB       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D1CE       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D1D1       1  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D1D2       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D1D3       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1D5       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D1D6       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D1DD       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D1DE       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1E0       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D1E1       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D1E9       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1EA       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D1EC       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D1EF       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D1F3       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D1F4       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D1F6       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D1F7       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D1FF       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D201       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D202       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D20A       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D20C       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D20E       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D212       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D214       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D216       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D218       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D21A       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D21D       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D221       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D222       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D223       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D225       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D228       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D22C       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D22D       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D22E       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D230       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D233       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D237       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D238       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D23A       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D23E       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D240       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D242       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D243       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D245       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D246       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D249       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D24A       3  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D24D       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D24E       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D250       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D251       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D258       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D259       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D25B       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D25C       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D264       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D266       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D267       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D26E       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D26F       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D270       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D272       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D275       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D277       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D279       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D27A       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D27C       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D27D       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D285       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D287       1  data read by the code ; read/scene ; ShowPlace $B4BCE2 (scene)
+B4D288       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D289       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D28D       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D28F       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D291       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D293       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D295       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D298       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D29C       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D29D       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D29E       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D2A0       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D2A3       4  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D2A7       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D2A8       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2AA       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D2AE       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D2AF       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D2B1       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D2B2       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D2B3       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2B5       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D2B9       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D2BB       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D2BD       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D2BE       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2C0       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D2C4       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D2C8       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D2C9       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2CB       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D2CF       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D2D0       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D2D4       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2D6       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D2DA       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D2DC       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D2DE       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D2DF       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2E1       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D2E2       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D2E9       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D2EA       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2EC       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D2F0       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D2F4       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D2F5       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D2F7       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D2F8       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D300       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D302       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D304       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D308       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D30A       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D30C       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D30E       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D310       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D313       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D317       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D318       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D319       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D31B       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D31E       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D322       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D323       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D324       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D326       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D329       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D32D       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D32E       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D330       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D334       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D338       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D339       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D33B       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D33F       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D343       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D344       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D346       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D34A       5  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D34F       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D351       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D352       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D359       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D35A       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D35C       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D35D       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D364       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D365       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D366       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D368       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D36B       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D36D       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D36F       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D370       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D372       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D373       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D37B       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D37D       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D37F       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D383       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D385       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D387       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D389       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D38B       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D38E       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D392       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D393       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D395       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D399       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D39B       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D39C       1  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D39D       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D39F       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D3A1       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D3A4       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D3A8       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D3AA       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D3AC       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D3AF       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D3B3       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D3B5       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D3B6       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D3BA       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3BB       3  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D3BE       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D3C0       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3C1       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D3C5       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D3C9       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3CA       1  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D3CB       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D3CD       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D3D0       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D3D4       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D3D6       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3D8       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D3DB       5  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3E0       1  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D3E1       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3E3       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D3E6       5  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3EB       1  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D3EC       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D3EE       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D3F6       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D3F8       2  data read by the code ; read/scene ; ShowPlace $B4BCE2 (scene)
+B4D3FA       6  not read: between bytes that are read ; read/scene ; data read by the code
+B4D400       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D402       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D404       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D406       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D409       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D40D       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D40E       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D40F       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D411       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D414       3  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D417       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D418       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D419       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D41B       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D41F       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D423       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D424       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D426       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D427       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D42E       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D42F       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D431       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D435       4  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D439       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D43A       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D43B       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D43D       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D440       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D444       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D445       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D447       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D44B       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D44C       3  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D44F       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D450       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D452       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D456       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D458       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D45A       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D45B       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D45C       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D45E       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D465       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D466       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D467       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D469       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D46C       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D470       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D471       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D473       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D474       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D47C       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D47E       1  data read by the code ; read/scene ; ShowPlace $B4BCE2 (scene)
+B4D47F       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D480       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D484       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D488       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D48A       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D48B       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D48F       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D493       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D495       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D497       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D49A       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D49E       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D4A0       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D4A1       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D4A5       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D4A6       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D4A8       1  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D4A9       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D4AB       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D4AD       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D4B4       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D4B5       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D4B7       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D4C0       1  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D4C1       2  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D4C3       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D4CA       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D4CB       1  data read by the code ; read/scene ; ShowPlace $B4BCE2 (scene)
+B4D4CC       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D4CE       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D4D1       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D4D3       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D4D5       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D4D7       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D4D9       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D4DD       3  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D4E0       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D4E2       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D4E4       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D4E7       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D4EB       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D4ED       1  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D4EE       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D4F7       2  data read by the code ; read/scene ; MakeMarks $B4CE02 (scene)
+B4D4F9       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D4FB       4  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D4FF       2  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D501       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4D503       2  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D505       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D507       3  data read by the code ; read/scene ; ReadPlace $B4B7F6 (scene)
+B4D50A       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D50E       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D50F       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D511       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D512       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D51A       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D51C       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D51D       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D524       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D525       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D527       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D528       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D52F       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D530       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D532       1  data read by the code ; read/scene ; PlaceFlags $B4B9F3 (scene)
+B4D533       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D53A       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D53B       1  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D53C       2  data read by the code ; read/scene ; MapFrame $B4B179 (scene)
+B4D53E       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D541       4  data read by the code ; read/scene ; GoDirection $B4B82E (scene)
+B4D545       1  data read by the code ; read/scene ; SwimIfWater $B4B735 (scene)
+B4D546       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D548       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D549       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D550       1  data read by the code ; read/scene ; MakeMark $B4CE39 (scene)
+B4D551       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D553       1  data read by the code ; read/scene ; FindNewPlace $B4B970 (scene)
+B4D554       8  not read: between bytes that are read ; read/scene ; data read by the code
+B4D55C       2  data read by the code ; read/scene ; LeaveArea $B4B3DF (scene)
+B4D55E       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D560       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D564       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D567       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D56A       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D56D       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D570       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4D571       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D573       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D576       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D579       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D57C       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D57F       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D583       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D585       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D588       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D58F       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D591       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D594      19  open ; unknown/bank_F4 ; 
+B4D5A7       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D5A9       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D5AC       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4D5AD       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D5AF       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D5B2       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D5B4       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D5B8      25  open ; unknown/bank_F4 ; 
+B4D5D1       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D5D3       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D5D6       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D5D8       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D5DC       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D5DE       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D5E2      48  open ; unknown/bank_F4 ; 
+B4D612       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D613       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D615       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D618       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D61B       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D61E       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D621       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D624       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D626       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D62A       6  not read: between bytes that are read ; read/scene ; data read by the code
+B4D630       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D631       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D633       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D636       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D638      11  not read: between bytes that are read ; read/scene ; data read by the code
+B4D643       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D645      16  not read: between bytes that are read ; read/scene ; data read by the code
+B4D655       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D657       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D65A      18  open ; unknown/bank_F4 ; 
+B4D66C       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D66D       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D66F       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D672       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D675       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D678       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D67B       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D67E       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D680       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D681       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D684       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4D685       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D687       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D68A      42  open ; unknown/bank_F4 ; 
+B4D6B4       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D6B5       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6B7       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6BA       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6BC       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6C0       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6C3       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6C6       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6C9       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D6CC       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6CF       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6D2       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6D5       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6D8       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6DA       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D6DB       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6DE       7  not read: between bytes that are read ; read/scene ; data read by the code
+B4D6E5       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D6E7       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6EA       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D6EC       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D6F0      18  open ; unknown/bank_F4 ; 
+B4D702       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D704      16  not read: between bytes that are read ; read/scene ; data read by the code
+B4D714       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D715       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D717       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D71A       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D71D       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D720       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D723       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D726       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D729       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D72C       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D72F       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D732       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D735       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D738       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D73A      11  not read: between bytes that are read ; read/scene ; data read by the code
+B4D745       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D747      27  open ; unknown/bank_F4 ; 
+B4D762       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D763       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D765       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D768       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D76B       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D76E       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D771       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D774       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D777       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D77A       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D77C       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D77D       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D780       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D781       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D783       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D786       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D789       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D78C       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D78F       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D792       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D794       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D798       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D79A       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D79E       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7A0       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7A4       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7A6       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7AA       1  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D7AB       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7AD       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D7B0       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7B3       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D7B6       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7B9       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D7BC       6  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7C2       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7C5       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7C8       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7CB       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D7CE       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7D1       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7D4       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7D6       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D7DA       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7DB       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D7DD       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7E1       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D7E3      15  not read: between bytes that are read ; read/scene ; data read by the code
+B4D7F2       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D7F4       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D7F8      49  open ; unknown/bank_F4 ; 
+B4D829       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D82B       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D82E       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D831       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D834       3  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D837       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D83A       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D83C      23  open ; unknown/bank_F4 ; 
+B4D853       2  data read by the code ; read/scene ; OpenFrom $B4B909 (scene)
+B4D855       9  not read: between bytes that are read ; read/scene ; data read by the code
+B4D85E       3  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D861       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4D864       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D866       4  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D86A      30  open ; unknown/bank_F4 ; 
+B4D888       3  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D88B       3  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D88E       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D890       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D894       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D896      22  open ; unknown/bank_F4 ; 
+B4D8AC       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D8AE      10  not read: between bytes that are read ; read/scene ; data read by the code
+B4D8B8       2  data read by the code ; read/scene ; PathIsOpen $B4BA62 (scene)
+B4D8BA       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4D8BE      95  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D91D      25  open ; unknown/bank_F4 ; 
+B4D936      22  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D94C      13  not read: between bytes that are read ; read/scene ; data read by the code
+B4D959      17  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4D96A      58  open ; unknown/bank_F4 ; 
+B4D9A4     127  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DA23       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4DA26      10  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DA30      40  open ; unknown/bank_F4 ; 
+B4DA58      44  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DA84      18  open ; unknown/bank_F4 ; 
+B4DA96       9  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DA9F      56  open ; unknown/bank_F4 ; 
+B4DAD7      52  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DB0B      95  open ; unknown/bank_F4 ; 
+B4DB6A      28  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DB86       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4DB8A      19  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DB9D      14  not read: between bytes that are read ; read/scene ; data read by the code
+B4DBAB      73  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DBF4       5  not read: between bytes that are read ; read/scene ; data read by the code
+B4DBF9      58  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DC33     102  open ; unknown/bank_F4 ; 
+B4DC99       6  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DC9F       6  not read: between bytes that are read ; read/scene ; data read by the code
+B4DCA5     139  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DD30      46  open ; unknown/bank_F4 ; 
+B4DD5E      25  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DD77       4  not read: between bytes that are read ; read/scene ; data read by the code
+B4DD7B      21  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DD90      15  not read: between bytes that are read ; read/scene ; data read by the code
+B4DD9F      22  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DDB5     125  open ; unknown/bank_F4 ; 
+B4DE32      22  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DE48      87  open ; unknown/bank_F4 ; 
+B4DE9F       6  data read by the code ; read/scene ; WalkPath $B4BAC8 (scene)
+B4DEA5     163  open ; unknown/bank_F4 ; 
+B4DF48     172  data read by the code ; read/scene ; SetChannels $B4A7C9 (scene)
+B4DFF4       1  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4DFF5       2  HDMA table ; read/sound ; RunEffectQueue $B28196 (sound)
+B4DFF7       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4DFF8       9  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E001       3  HDMA table ; read/scene ; RunArea5 $B4CD0B (scene)
+B4E004       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E005       2  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4E007       3  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E00A       5  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4E00F       3  HDMA table ; read/kernel ; func_80898C $80898C (kernel)
+B4E012       1  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4E013       3  HDMA table ; read/kernel ; func_80898C $80898C (kernel)
+B4E016       1  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4E017      12  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E023       5  HDMA table ; read/kernel ; $808006 (kernel)
+B4E028       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E02B       3  HDMA table ; read/kernel ; $808006 (kernel)
+B4E02E     165  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E0D3       3  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E0D6       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E0D7       2  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E0D9       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E0DA       6  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E0E0       2  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E0E2      94  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E140       3  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E143       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E144       2  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E146       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4E147       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E14B       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E14F       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E153       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E157       8  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E15F       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E163       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E167       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E16B       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E16F       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E173       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E17B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E17F       8  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E187       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E18F       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E193       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E197       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E19B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E19F      16  HDMA table ; read/kernel ; $808006 (kernel)
+B4E1AF       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E1B3       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E1B7       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E1BB       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E1C3       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E1C7       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E1CB       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E1CF       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E1D7       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E1DB       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E1DF       8  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E1E7       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E1EB      32  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E20B       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E20F       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E213      12  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E21F       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E223       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E227       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E22B       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E22F       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E233      16  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E243       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E247       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E24B       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E24F      12  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E25B      16  HDMA table ; read/kernel ; $808006 (kernel)
+B4E26B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E26F       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E273       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E277      24  HDMA table ; read/kernel ; $808006 (kernel)
+B4E28F       4  HDMA table ; read/kernel ; $808003 (kernel)
+B4E293      76  HDMA table ; read/kernel ; $808006 (kernel)
+B4E2DF       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E2E3      64  HDMA table ; read/kernel ; $808006 (kernel)
+B4E323       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E32B       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E333       4  HDMA table ; read/kernel ; $808003 (kernel)
+B4E337      32  HDMA table ; read/kernel ; $808006 (kernel)
+B4E357       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E35B       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E35F       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E363      44  HDMA table ; read/kernel ; $808006 (kernel)
+B4E38F       4  HDMA table ; read/kernel ; $808003 (kernel)
+B4E393      16  HDMA table ; read/kernel ; $808006 (kernel)
+B4E3A3      12  HDMA table ; read/kernel ; $808003 (kernel)
+B4E3AF     168  HDMA table ; read/kernel ; $808006 (kernel)
+B4E457       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E45B       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E463       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E467       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E46B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E46F      12  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E47B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E47F       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E483       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E487       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E48B       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E48F       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E493       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E497       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E49B       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E4A3       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E4A7       8  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E4AF       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E4B3       8  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E4BB       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E4C3       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E4C7      12  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E4D3       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E4D7       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E4DF       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E4E3       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E4E7       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E4EB       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E4F3       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E4F7       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E4FB       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E4FF      16  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E50F       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E513       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E51B       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E51F       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E523       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E527       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E52B       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E52F       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E533       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E537       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E53B       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E53F      12  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E54B      12  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E557       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E55B       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E563       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E567       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E56B       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E56F       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E573       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E577       8  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E57F       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E583       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E587       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E58B       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E58F       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E593      12  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E59F       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E5A3       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E5A7       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E5AB       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E5AF       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E5B3      20  HDMA table ; read/kernel ; $808006 (kernel)
+B4E5C7       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E5CB       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E5CF       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E5D3       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E5D7       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E5DB       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E5DF       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E5E3       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E5EB       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E5EF       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E5F7       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E5FB      16  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E60B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E60F       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E613       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E617       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E61B       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E61F       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E623       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E62B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E62F       4  HDMA table ; read/kernel ; func_808036 $808036 (kernel)
+B4E633       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E637       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E63B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E63F       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E647       3  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E64A       3  HDMA table ; read/kernel ; $808006 (kernel)
+B4E64D       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E64E       5  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E653       1  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E654       1  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E655       2  HDMA table ; read/sound ; RunEffectQueue $B28196 (sound)
+B4E657       3  HDMA table ; read/kernel ; $808006 (kernel)
+B4E65A       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E65B       5  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E660     141  data read by the code ; read/scene ; RunArea5 $B4CD0B (scene)
+B4E6ED       1  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E6EE       1  HDMA table ; read/sound ; QueueEffect $B28124 (sound)
+B4E6EF       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4E6F0       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E6F1       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E6F2       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E6F6       1  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E6F7       1  HDMA table ; read/sound ; QueueEffect $B28124 (sound)
+B4E6F8       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4E6F9       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E6FA       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E6FB       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E6FD       1  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E6FE       2  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E700       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E701       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E702       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E704       1  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E705       2  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E707       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E708       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E709       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E70B       1  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E70C       5  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E711       3  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E714       5  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E719      16  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E729       4  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4E72D       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4E72E       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E732       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E736       9  HDMA table ; read/kernel ; $808006 (kernel)
+B4E73F       3  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E742       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E746       5  HDMA table ; read/kernel ; $808006 (kernel)
+B4E74B       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E74F       2  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E751       1  HDMA table ; read/kernel ; $808003 (kernel)
+B4E752       2  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E754       1  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E755       1  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E756       3  HDMA table ; read/kernel ; $808006 (kernel)
+B4E759       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E75D       1  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E75E       2  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E760       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4E761       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E763       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4E764      13  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E771      20  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E785       6  HDMA table ; read/kernel ; $808006 (kernel)
+B4E78B      33  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E7AC       6  HDMA table ; read/scene ; RunArea2 $B4CC57 (scene)
+B4E7B2       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E7B6       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E7B8       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E7B9       2  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4E7BB       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4E7BC       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E7BE     134  HDMA table ; read/scene ; RunArea2 $B4CC57 (scene)
+B4E844       4  HDMA table ; read/scene ; MapFrame $B4B179 (scene)
+B4E848       4  HDMA table ; read/sound ; QueueEffectJ $B28012 (sound)
+B4E84C       4  HDMA table ; read/kernel ; func_808501 $808501 (kernel)
+B4E850       8  HDMA table ; read/sound ; QueueEffect $B28124 (sound)
+B4E858       8  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E860       8  HDMA table ; read/scene ; MapFrame $B4B179 (scene)
+B4E868       4  HDMA table ; read/scene ; ButtonLetGo $B4B063 (scene)
+B4E86C       8  HDMA table ; read/scene ; MapFrame $B4B179 (scene)
+B4E874      12  HDMA table ; read/things ; MapKong $B2C08E (things)
+B4E880       4  HDMA table ; read/sound ; QueueEffect $B28124 (sound)
+B4E884       4  HDMA table ; read/things ; MapKong $B2C08E (things)
+B4E888       8  HDMA table ; read/sound ; QueueEffect $B28124 (sound)
+B4E890       8  HDMA table ; read/things ; MapKong $B2C08E (things)
+B4E898       4  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E89C      12  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E8A8       4  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E8AC      28  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E8C8       8  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E8D0       8  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4E8D8       4  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E8DC       4  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4E8E0       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E8E4       4  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4E8E8       4  HDMA table ; read/sound ; RunEffectQueue $B28196 (sound)
+B4E8EC       4  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4E8F0      28  HDMA table ; read/sound ; RunEffectQueue $B28196 (sound)
+B4E90C       4  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E910      16  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E920       4  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E924       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E928       8  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E930       4  HDMA table ; read/kernel ; func_808018 $808018 (kernel)
+B4E934       8  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E93C       4  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4E940       8  HDMA table ; read/kernel ; func_808C60 $808C60 (kernel)
+B4E948       4  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
+B4E94C      24  HDMA table ; read/sound ; RunEffectQueue $B28196 (sound)
+B4E964       4  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4E968       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E970       4  HDMA table ; read/kernel ; func_80898C $80898C (kernel)
+B4E974       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E978       4  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4E97C       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E984       8  HDMA table ; read/kernel ; func_80898C $80898C (kernel)
+B4E98C       8  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E994       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E998       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E99C       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4E9A0       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E9A4       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E9AC       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E9B0       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4E9B4       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E9BC       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E9C4       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E9CC      16  HDMA table ; read/kernel ; $808006 (kernel)
+B4E9DC       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E9E0      16  HDMA table ; read/kernel ; $808006 (kernel)
+B4E9F0       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4E9F4       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4E9FC       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EA00      40  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA28       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EA2C       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA34      16  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EA44       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA4C       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EA50       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA54       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EA5C       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA60       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4EA64       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EA6C       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA70       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EA74       8  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EA7C       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EA80       8  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4EA88       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EA8C       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA90       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4EA94       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EA98       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4EA9C       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EAA0       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EAA4       8  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4EAAC       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EAB0       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EAB4       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EAB8       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4EABC       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4EAC0      12  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EACC       4  HDMA table ; read/kernel ; $808006 (kernel)
+B4EAD0     108  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EB3C     470  data read by the code ; read/scene ; RunArea2 $B4CC57 (scene)
+B4ED12       3  HDMA table ; read/scene ; RunArea2 $B4CC57 (scene)
+B4ED15       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4ED16       2  HDMA table ; read/kernel ; func_808992 $808992 (kernel)
+B4ED18       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4ED19       1  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4ED1A     447  data read by the code ; read/scene ; MakeArea2 $B4BF23 (scene)
+B4EED9       4  HDMA table ; read/things ; MapKong $B2C08E (things)
+B4EEDD      16  HDMA table ; read/kernel ; $808006 (kernel)
+B4EEED       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EEF1       8  HDMA table ; read/kernel ; $808006 (kernel)
+B4EEF9       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EEFD       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4EF01       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EF05      12  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4EF11       4  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4EF15       4  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
+B4EF19     896  open ; unknown/bank_F4 ; 
+B4F299      38  data read by the code ; read/scene ; SetChannels $B4A7C9 (scene)
+B4F2BF      11  data read by the code ; read/scene ; LayOut $B4A89E (scene)
+B4F2CA      44  data read by the code ; read/scene ; SetChannels $B4A7C9 (scene)
+B4F2F6      11  data read by the code ; read/scene ; LayOut $B4A89E (scene)
+B4F301      76  data read by the code ; read/scene ; SetChannels $B4A7C9 (scene)
+B4F34D      11  data read by the code ; read/scene ; LayOut $B4A89E (scene)
+B4F358      20  data read by the code ; read/scene ; SetChannels $B4A7C9 (scene)
+B4F36C     181  data read by the code ; read/scene ; LayOut $B4A89E (scene)
+B4F421      36  data read by the code ; read/scene ; MoveBoatList $B48338 (scene)
+B4F445      36  data read by the code ; read/scene ; BoxDown $B483C4 (scene)
+B4F469       8  data read by the code ; read/scene ; MakeBoatList $B4A347 (scene)
+B4F471      12  data read by the code ; read/scene ; DrawNewBoat $B48701 (scene)
+B4F47D       8  data read by the code ; read/scene ; MakeBoatList $B4A347 (scene)
+B4F485      12  data read by the code ; read/scene ; DrawNewBoat $B48701 (scene)
+B4F491      20  open ; unknown/bank_F4 ; 
+B4F4A5      97  data read by the code ; read/scene ; DrawBigText $B4A6DC (scene)
+B4F506      41  open ; unknown/bank_F4 ; 
+B4F52F     181  data read by the code ; read/scene ; DrawBigText $B4A6DC (scene)
+B4F5E4      84  open ; unknown/bank_F4 ; 
+B4F638      24  data read by the code ; read/scene ; LoadScreen $B4807B (scene)
+B4F650      11  data read by the code ; read/scene ; KongsWalkIn $B4A2CF (scene)
+B4F65B      12  data read by the code ; read/scene ; LoadScreen $B4807B (scene)
+B4F667      11  data read by the code ; read/scene ; KongsWalkIn $B4A2CF (scene)
+B4F672      12  data read by the code ; read/scene ; LoadScreen $B4807B (scene)
+B4F67E      11  data read by the code ; read/scene ; KongsWalkIn $B4A2CF (scene)
+B4F689      34  data read by the code ; read/scene ; LoadScreen $B4807B (scene)
+B4F6AB       7  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6B2       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F6B3       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F6B5       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6B7       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F6BA       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6C2       2  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F6C4       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4F6C5       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6C7       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4F6C8       2  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F6CA       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6D2       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F6D3       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F6D5       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6D7       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F6DA       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6E2       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F6E3       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F6E5       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6E7       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F6EA       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6F2       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F6F3       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F6F5       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F6F7       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F6FA       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F702       2  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F704       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4F705       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F707       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F70A       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F712       2  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F714       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4F715       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F717       1  not read: between bytes that are read ; read/scene ; data read by the code
+B4F718       2  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F71A       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F722       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F723       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F725       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F727       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F72A       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F732       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F733       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F735       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F737       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F73A       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F742       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F743       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F745       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F747       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F74A       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F752       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F753       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F755       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F757       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F75A       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F762       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F763       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F765       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F767       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F76A       8  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F772       1  data read by the code ; read/scene ; WriteTitle $B4AEE9 (scene)
+B4F773       2  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4F775       2  data read by the code ; read/scene ; MakeCabin $B4AD89 (scene)
+B4F777       3  data read by the code ; read/scene ; MakeBear $B4A196 (scene)
+B4F77A     124  data read by the code ; read/scene ; CabinFrame $B48D82 (scene)
+B4F7F6       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4F7F8     280  data read by the code ; read/scene ; CabinFrame $B48D82 (scene)
+B4F910      54  data read by the code ; read/scene ; MakeObjects $B4A159 (scene)
+B4F946       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F949       6  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F94F      15  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F95E       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4F961       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F964      15  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F973       6  not read: between bytes that are read ; read/scene ; data read by the code
+B4F979       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F97C       9  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F985       6  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F98B       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F98E       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F991       9  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F99A      18  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9AC       6  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9B2       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9B5       6  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9BB       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9BE       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9C1       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4F9C4       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9C7       6  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9CD       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9D0       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9D3       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9D6       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9D9       6  not read: between bytes that are read ; read/scene ; data read by the code
+B4F9DF       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9E2       6  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9E8       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9EB       6  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9F1       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9F4       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9F7       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4F9FA       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4F9FD       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4FA00       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4FA03       3  not read: between bytes that are read ; read/scene ; data read by the code
+B4FA06       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4FA09       3  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4FA0C       3  data read by the code ; read/scene ; SayOneOf $B4A51D (scene)
+B4FA0F      12  data read by the code ; read/scene ; SayNext $B4A545 (scene)
+B4FA1B      10  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA25       2  not read: between bytes that are read ; read/scene ; data read by the code
+B4FA27       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA2A       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA2D       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA2F       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA32       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA34       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA36       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA39       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA3B       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA3D       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA40       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA42       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA44       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA47       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA4A       1  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA4B       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA4D       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA50       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA53       5  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA58       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA5A       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA5D       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA5F       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA61       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA64       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA66       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA68       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA6B       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA6E       1  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA6F       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA71       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA74       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA77       1  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA78       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA7A       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA7D       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA80       1  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA81       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA83       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA86       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA89       1  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA8A       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA8C       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA8F       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA92       3  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FA95       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA97       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FA9A       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FA9C       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FA9E       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FAA1       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FAA4       5  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FAA9       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FAAB       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FAAE       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FAB0       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FAB2       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FAB5       2  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FAB7       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FAB9       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FABC       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FABF       1  data read by the code ; read/scene ; ChoiceRecord $B490F8 (scene)
+B4FAC0       2  data read by the code ; read/scene ; StepShowChoices $B48FF9 (scene)
+B4FAC2       3  data read by the code ; read/scene ; HighlightChoice $B4A5A1 (scene)
+B4FAC5       3  data read by the code ; read/scene ; StepTakeAnswer $B4901A (scene)
+B4FAC8       1  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAC9       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FACA       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FACC       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FACD       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FACF       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAD0       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAD2       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAD3       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAD5       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAD6       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAD8       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAD9       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FADB       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FADC       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FADE       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FADF       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAE1       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAE2       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAE4       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAE5       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAE7       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAE8       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAEC       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAED       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAEF       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAF0       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAF2       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAF3       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAF5       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAF6       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAF8       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAF9       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAFB       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAFC       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FAFE       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FAFF       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB01       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB02       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB06       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB07       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB09       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB0A       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB0C       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB0D       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB0F       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB10       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB12       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB13       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB15       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB16       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB18       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB19       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB1D       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB1E       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB20       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB21       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB23       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB24       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB26       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB27       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB29       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB2A       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB2C       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB2D       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB2F       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB30       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB32       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB33       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB37       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB38       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB3A       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB3B       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB3D       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB3E       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB40       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB41       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB43       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB44       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB46       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB47       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB49       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB4A       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB4C       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB4D       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB51       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB52       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB54       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB55       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB57       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB58       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB5A       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB5B       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB5D       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB5E       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB60       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB61       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB63       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB64       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB66       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB67       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB69       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB6A       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB6E       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB6F       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB71       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB72       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB74       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB75       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB77       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB78       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB7A       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB7B       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB7D       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB7E       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB82       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB83       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB85       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB86       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB88       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB89       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB8B       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB8C       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB8E       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB8F       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB91       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB92       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB94       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB95       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB97       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB98       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB9A       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FB9B       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FB9F       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBA0       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBA2       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBA3       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBA5       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBA6       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBA8       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBA9       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBAB       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBAC       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBAE       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBAF       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBB1       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBB2       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBB4       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBB5       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBB7       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBB8       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBBA       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBBB       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBBD       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBBE       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBC0       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBC1       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBC5       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBC6       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBC8       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBC9       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBCB       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBCC       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBCE       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBCF       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBD1       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBD2       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBD4       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBD5       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBD7       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBD8       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBDA       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBDB       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBDF       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBE0       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBE2       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBE3       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBE5       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBE6       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBE8       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBE9       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBEB       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBEC       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBEE       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBEF       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBF1       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBF2       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBF4       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBF5       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBF7       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBF8       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBFC       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FBFD       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FBFF       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC00       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC02       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC03       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC05       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC06       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC08       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC09       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC0B       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC0C       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC0E       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC0F       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC11       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC12       4  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC16       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC17       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC19       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC1A       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC1C       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC1D       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC1F       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC20       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC22       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC23       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC25       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC26       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC28       1  data read by the code ; read/scene ; FindPiece $B4AF56 (scene)
+B4FC29       2  data read by the code ; read/scene ; DrawPieces $B4AEFB (scene)
+B4FC2B     146  data read by the code ; read/scene ; DrawMarker $B4B67A (scene)
+B4FCBD       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4FCBF       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4FCC0       1  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
+B4FCC1       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4FCC2       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4FCC4       8  data read by the code ; read/scene ; SendLight $B49F4B (scene)
+B4FCCC       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4FCCF       1  HDMA table ; read/kernel ; $808006 (kernel)
+B4FCD0       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B4FCD3       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FCDA       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FCDB       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FCE2       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FCE3       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FCEA       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FCEB       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FCF2       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FCF3       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FCFA       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FCFB       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD02       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD03       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD0A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD0B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD12       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD13       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD1A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD1B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD22       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD23       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD2A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD2B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD32       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD33       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD3A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD3B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD42       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD43       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD4A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD4B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD52       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD53       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD5A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD5B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD62       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD63       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD6A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD6B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD72       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD73       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD7A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD7B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD82       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD83       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD8A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD8B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD92       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD93       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FD9A       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FD9B       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FDA2       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FDA3       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FDAA       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FDAB       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FDB2       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FDB3       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FDBA       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FDBB       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FDC2       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FDC3       7  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FDCA       1  data read by the code ; read/kernel ; func_808CEC $808CEC (kernel)
+B4FDCB       5  data read by the code ; read/scene ; RunOpening $B49DF9 (scene)
+B4FDD0      96  open ; unknown/bank_F4 ; 
+B4FE30      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_F4 ; 
+B4FE48      88  open ; unknown/bank_F4 ; 
+B4FEA0     182  not read: filled with $FF ; unknown/bank_F4 ; 
+B4FF56       1  open ; unknown/bank_F4 ; 
+B4FF57     157  not read: filled with $FF ; unknown/bank_F4 ; 
+B4FFF4      12  open ; unknown/bank_F4 ; 

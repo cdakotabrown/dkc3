@@ -1,0 +1,193 @@
+# Names of levels, camera, ground, drawing, unpacking. Owner: world. docs/world.md
+# <CPU address> <UniqueName> ; comment
+B78000 DrawLevelSpritesJ ; -> $B785BA
+B78003 SortObjectsJ ; -> $B79BCC
+B78006 DrawAllObjectsJ ; -> $B78857
+B78009 QueueTilesForSpritesJ ; -> $B78041
+B7800C BeginSpritesJ ; -> $B7880F
+B7800F DrawObjectsOnlyJ ; -> $B7883E
+B78012 QueueBlockJ ; -> $B78036
+B78015 DrawSpriteAtJ ; -> $B7808D
+B78018 DrawObjectAtJ ; -> $B780AA
+B7801B PlaceOnScreenJ ; -> $B780B8
+B7801E DrawScreenSpritesJ ; -> $B78845
+B78021 SpritePositionJ ; -> $B780EB
+B78024 MarkSpriteJ ; -> $B787DF
+B78027 UnpackTextsJ ; -> $B79D35
+B7802A UnpackMoreTextsJ ; -> $B79D2B
+B7802D IsBonusLevelJ ; -> $B7A8E9
+B78030 DrawSignAboveJ ; -> $B7A88F
+B78033 HasLevelFlag1000J ; -> $B7A8F0
+B78036 QueueBlock ; c/world_draw.c
+B78041 QueueTilesForSprites ; c/world_draw.c
+B7808D DrawSpriteAt ; c/world_draw.c
+B780AA DrawObjectAt ; c/world_draw.c
+B780B8 PlaceOnScreen ; c/world_draw.c
+B780EB SpritePosition ; c/world_draw.c
+B78439 DeadB78439 ; nothing calls it
+B785BA DrawLevelSprites ; c/world_draw.c
+B787DF MarkSprite ; c/world_draw.c
+B7880F BeginSprites ; c/world_draw.c
+B7883E DrawObjectsOnly ; c/world_draw.c
+B78845 DrawScreenSprites ; c/world_draw.c
+B78857 DrawAllObjects ; c/world_draw.c
+B79BCC SortObjects ; c/world_draw.c
+B79D2B UnpackMoreTexts ; c/world_text.c
+B79D35 UnpackTexts ; c/world_text.c
+B79DE6 TextTrees
+B79DEC TextBases
+B79EE5 TextTree
+B7A88F DrawSignAbove ; c/world_draw.c
+B7A8E9 IsBonusLevel ; c/world_draw.c
+B7A8F0 HasLevelFlag1000 ; c/world_draw.c
+B7B000 SetLayoutJ ; -> $B7F28D
+B7B003 DrawFirstScreenJ ; -> $B7F328
+B7B006 SetUpCameraJ ; -> $B7D4B1
+B7B009 UpdateCameraJ ; -> $B7D8DE
+B7B00C UpdateLayerSidewaysJ ; -> $B7C731
+B7B00F SendLayerColumnJ ; -> $B7B86D
+B7B012 SendLayerRowJ ; -> $B7BB06
+B7B015 FetchColumnSidewaysJ ; -> $B7B618
+B7B018 FetchColumn16J ; -> $B7BBF2
+B7B01B Layouts ; 21 x 4 bytes: record, routine for the ground
+B7B618 FetchColumnSideways ; c/world_map.c
+B7B75E FetchTopColumn ; c/world_map.c
+B7B86D SendLayerColumn ; c/world_map.c
+B7B8D1 SendTopColumn ; c/world_map.c
+B7B998 FetchRowSideways ; c/world_map.c
+B7BB06 SendLayerRow ; c/world_map.c
+B7BBF2 FetchColumn16 ; c/world_map.c
+B7BE2C UpdateLayerHigh ; c/world_map.c
+B7BE37 FetchColumnHigh ; c/world_map.c
+B7BF4F FetchRowHigh ; c/world_map.c
+B7C067 FetchColumn80 ; c/world_map.c
+B7C189 FetchRow80 ; c/world_map.c
+B7C2A3 UpdateLayer80 ; c/world_map.c
+B7C2AE FetchColumn96 ; c/world_map.c
+B7C3D0 FetchRow96 ; c/world_map.c
+B7C4EA UpdateLayer96 ; c/world_map.c
+B7C4F5 FetchColumn32 ; c/world_map.c
+B7C611 FetchRow32 ; c/world_map.c
+B7C726 UpdateLayer32 ; c/world_map.c
+B7C731 UpdateLayerSideways ; c/world_map.c
+B7C766 GroundAtPoint ; c/world_ground.c
+B7C76D GroundWithPlatforms ; c/world_ground.c
+B7C81B GroundBetweenWalls ; c/world_ground.c
+B7C840 GroundByPriority ; c/world_ground.c
+B7C8AC GroundRoom1 ; c/world_ground.c
+B7C8D2 GroundRoom2 ; c/world_ground.c
+B7C942 Ground32Wide ; c/world_ground.c
+B7CA37 DeadGround16Wide ; nothing reaches it
+B7CB2B Ground80Wide ; c/world_ground.c
+B7CC25 Ground96Wide ; c/world_ground.c
+B7CD1F GroundInColumns16 ; c/world_ground.c
+B7CE43 GroundInColumns32 ; c/world_ground.c
+B7D4B1 SetUpCamera ; c/world_camera.c
+B7D73E ZoneFormats
+B7D7FB CameraNormal ; c/world_camera.c
+B7D8DE UpdateCamera ; c/world_camera.c
+B7D97F CameraWaysX ; 7 routines
+B7D98D CameraWaysY ; 7 routines
+B7E46C ShakeSideways ; c/world_camera.c
+B7E48C ShakeUpDown ; c/world_camera.c
+B7E49C PlaceBananasJ ; -> $B7E4B7
+B7E49F UpdateBananasJ ; -> $B7E4AB
+B7E4A2 BananaFromObjectJ ; -> $B7ED26
+B7E4A5 DrawAllBananasJ ; -> $B7E864
+B7E4A8 ShowBananaCounterJ ; -> $B7EDCE
+B7E4AB UpdateBananas ; c/world_bananas.c
+B7E4B7 PlaceBananas ; c/world_bananas.c
+B7E789 FindFirstGroup ; c/world_bananas.c
+B7E864 DrawAllBananas ; c/world_bananas.c
+B7ED26 BananaFromObject ; c/world_bananas.c
+B7EDCE ShowBananaCounter ; c/world_bananas.c
+B7F28D SetLayout ; c/world_map.c
+B7F328 DrawFirstScreen ; c/world_map.c
+B7F3C5 FetchNewColumns ; c/world_map.c
+B7F415 SendNewColumns ; c/world_map.c
+BB8000 UnpackCommandsEven ; 16 x 4 bytes: x, jmp; for a command in the high nibble
+BB8040 UnpackCommandsOdd ; the same for the low nibble
+BB8564 ScreenOffJ ; -> $BB9B42
+BB8567 LoadTilesJ ; -> $BB8CF6
+BB856A LoadRegistersJ ; -> $BB8CC4
+BB856D LoadPaletteJ ; -> $BB8DE8
+BB8570 LoadPalette2J ; -> $BB8DF4
+BB8573 LoadPaletteFromJ ; -> $BB8DFE
+BB8576 LoadLevelJ ; -> $BB9957
+BB8579 ReadLevelHeaderToJ ; -> $BB97B1
+BB857C UnpackJ ; -> $BB8632
+BB858B RunSpawnScriptByNumberJ ; -> $BB8FDD
+BB858E RunSpawnScriptFFJ ; -> $BB8FF1
+BB8594 FreeObjectJ ; -> $BB9497
+BB8597 RemoveObjectOneSlotJ ; -> $BB948D
+BB85BB RunParticlesJ ; -> $BBB426
+BB85BE DrawStatusJ ; -> $BBADD9
+BB85C7 LeaveByReasonJ ; -> $BBA211
+BB85DF UnpackTileMapFarJ ; -> $BB8A6F
+BB85E2 LoadPictureSetJ ; -> $BBBAAE
+BB85E5 UnpackTo7EJ ; -> $BB861E
+BB85E8 RemoveOtherObjectJ ; -> $BB9474
+BB85F1 PlayMusicJ ; -> $BBA1F3
+BB85F4 ReadLevelHeaderJ ; -> $BB97AE
+BB85FA SaveCheckpointJ ; -> $BB9B06
+BB8606 DrawStatusOfMapJ ; -> $BBADD4
+BB8615 UnpackToPlace ; c/world_unpack.c
+BB861E UnpackTo7E ; c/world_unpack.c
+BB862F UnpackToBuffer ; c/world_unpack.c
+BB8632 Unpack ; c/world_unpack.c
+BB8A3F BuildNibbleTables ; c/world_unpack.c
+BB8A6F UnpackTileMapFar ; c/world_unpack.c
+BB8A73 UnpackTileMap ; c/world_unpack.c
+BB8CA5 BitShifts ; a row of lsr
+BB8CC4 LoadRegisters ; c/world_unpack.c
+BB8CF6 LoadTiles ; c/world_unpack.c
+BB8DE8 LoadPalette ; c/world_unpack.c
+BB8DF4 LoadPalette2 ; c/world_unpack.c
+BB8DFE LoadPaletteFrom ; c/world_unpack.c
+BB97AE ReadLevelHeader ; c/world_load.c
+BB97B1 ReadLevelHeaderTo ; c/world_load.c
+BB9957 LoadLevel ; c/world_load.c
+BB9A86 NoHook ; c/world_load.c
+BB9A87 ChooseBonusPalette ; c/world_load.c
+BB9AD3 ReturnToCheckpoint ; c/world_load.c
+BB9B06 SaveCheckpoint ; c/world_load.c
+BB9B42 ScreenOff ; c/world_unpack.c
+BB9B60 LevelStartSteps ; 9 routines: who stands at the beginning, by $0767
+BB9BE6 ChooseWind ; c/world_load.c
+BB9C06 LevelSpecialities ; 22 routines, by $0760
+BB9E2C LoadLargeTiles ; c/world_load.c
+BB9F1F HookByX ; c/world_load.c
+BB9F88 HookByY ; c/world_load.c
+BB9FAF HookWalls ; c/world_load.c
+BBA0D1 SetUpWater ; c/world_load.c
+BBA154 LoadParticleTiles ; c/world_load.c
+BBA19F StartLevelMusic ; c/world_load.c
+BBA1F3 PlayMusic ; c/world_load.c
+BBA211 LeaveByReason ; c/world_leave.c
+BBA240 LeaveByKind ; 8 routines, by the kind of the level
+BBA3D6 SortThings ; c/world_things.c
+BBADD4 DrawStatusOfMap ; c/world_status.c
+BBADD9 DrawStatus ; c/world_status.c
+BBAE1F DrawGauge ; c/world_status.c
+BBAF26 DrawClock ; c/world_status.c
+BBB069 DrawStore ; c/world_status.c
+BBB0F1 StoreTiles
+BBB155 DrawPair ; c/world_status.c
+BBB16C DrawLives ; c/world_status.c
+BBB261 DrawLifePicture ; c/world_status.c
+BBB285 DrawDigit ; c/world_status.c
+BBB2B1 DrawBananaCounter ; c/world_status.c
+BBB35E DrawLetters ; c/world_status.c
+BBB3A0 DrawCounter ; c/world_status.c
+BBB3D0 MarkLarge ; c/world_status.c
+BBB3FB MarkLeftOfScreen ; c/world_status.c
+BBB426 RunParticles ; c/world_particles.c
+BBB42D MoveParticles ; c/world_particles.c
+BBB592 ParticleKinds ; 5 routines
+BBB649 ParticleData
+BBB75A DrawParticles ; c/world_particles.c
+BBB7BC WaterLevels ; 3 bytes for each level with water
+BBB831 WaterSurfaces
+BBBAAE LoadPictureSet ; c/world_unpack.c
+BBBC73 MakeSpriteColors ; c/world_unpack.c
+BBBD04 MixColors ; c/world_unpack.c

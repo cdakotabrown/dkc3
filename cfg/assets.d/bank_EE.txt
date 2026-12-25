@@ -1,0 +1,63 @@
+# What lies in bank $EE of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+EE0330      64  list ; sound/song_samples ; load_song $B28003, song 30
+EE0370      56  list ; sound/song_samples ; load_song $B28003, song 31
+EE03A8      62  list ; sound/song_samples ; load_song $B28003, song 3
+EE03E6      42  list ; sound/song_samples ; load_song $B28003, song 36
+EE0410      42  list ; sound/song_samples ; load_song $B28003, song 37
+EE043A      54  list ; sound/song_samples ; load_song $B28003, song 38
+EE0470      46  list ; sound/song_samples ; load_song $B28003, song 39
+EE049E      48  list ; sound/song_samples ; load_song $B28003, song 40
+EE04CE      66  list ; sound/song_samples ; load_song $B28003, song 41
+EE0510      50  list ; sound/song_samples ; load_song $B28003, song 43
+EE0542      50  list ; sound/song_samples ; load_song $B28003, song 44
+EE0574      56  list ; sound/song_samples ; load_song $B28003, song 45
+EE05AC     466  sound: song ; sound/song_46 ; load_song $B28003, song 46
+EE077E      12  list ; sound/song_samples ; load_song $B28003, song 46
+EE078A     588  table ; sound/sample_list ; the loader of samples $B28366
+EE09D6       1  data read by the code ; read/sound ; UploadSamples $B28349 (sound)
+EE09D7       2  open ; unknown/bank_EE ; 
+EE09D9     167  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_EE ; 
+EE0A80      10  open ; unknown/bank_EE ; 
+EE0A8A    1813  sound: sample ; sound/sample_000 ; the loader of samples $B28366
+EE119F     670  sound: sample ; sound/sample_001 ; the loader of samples $B28366
+EE143D    1444  sound: sample ; sound/sample_002 ; the loader of samples $B28366
+EE19E1    3127  sound: sample ; sound/sample_003 ; the loader of samples $B28366
+EE2618    1778  sound: sample ; sound/sample_004 ; the loader of samples $B28366
+EE2D0A    1210  sound: sample ; sound/sample_005 ; the loader of samples $B28366
+EE31C4    2695  sound: sample ; sound/sample_006 ; the loader of samples $B28366
+EE3C4B    3199  sound: sample ; sound/sample_007 ; the loader of samples $B28366
+EE48CA    1219  sound: sample ; sound/sample_008 ; the loader of samples $B28366
+EE4D8D    2011  sound: sample ; sound/sample_009 ; the loader of samples $B28366
+EE5568     940  sound: sample ; sound/sample_010 ; the loader of samples $B28366
+EE5914    2587  sound: sample ; sound/sample_011 ; the loader of samples $B28366
+EE632F    1957  sound: sample ; sound/sample_012 ; the loader of samples $B28366
+EE6AD4    3577  sound: sample ; sound/sample_013 ; the loader of samples $B28366
+EE78CD    2983  sound: sample ; sound/sample_014 ; the loader of samples $B28366
+EE8474     401  sound: sample ; sound/sample_015 ; the loader of samples $B28366
+EE8605     418  sound: sample ; sound/sample_016 ; the loader of samples $B28366
+EE87A7     328  sound: sample ; sound/sample_017 ; the loader of samples $B28366
+EE88EF     787  sound: sample ; sound/sample_018 ; the loader of samples $B28366
+EE8C02    2020  sound: sample ; sound/sample_019 ; the loader of samples $B28366
+EE93E6    1066  sound: sample ; sound/sample_020 ; the loader of samples $B28366
+EE9810    1633  sound: sample ; sound/sample_021 ; the loader of samples $B28366
+EE9E71    1021  sound: sample ; sound/sample_022 ; the loader of samples $B28366
+EEA26E    3028  sound: sample ; sound/sample_023 ; the loader of samples $B28366
+EEAE42     697  sound: sample ; sound/sample_024 ; the loader of samples $B28366
+EEB0FB     499  sound: sample ; sound/sample_025 ; the loader of samples $B28366
+EEB2EE     760  sound: sample ; sound/sample_026 ; the loader of samples $B28366
+EEB5E6     688  sound: sample ; sound/sample_027 ; the loader of samples $B28366
+EEB896    2056  sound: sample ; sound/sample_028 ; the loader of samples $B28366
+EEC09E     301  sound: sample ; sound/sample_029 ; the loader of samples $B28366
+EEC1CB    1975  sound: sample ; sound/sample_030 ; the loader of samples $B28366
+EEC982    2227  sound: sample ; sound/sample_031 ; the loader of samples $B28366
+EED235    2722  sound: sample ; sound/sample_032 ; the loader of samples $B28366
+EEDCD7     400  sound: sample ; sound/sample_033 ; the loader of samples $B28366
+EEDE67    2263  sound: sample ; sound/sample_034 ; the loader of samples $B28366
+EEE73E     886  sound: sample ; sound/sample_035 ; the loader of samples $B28366
+EEEAB4      76  sound: sample ; sound/sample_036 ; the loader of samples $B28366
+EEEB00     418  sound: sample ; sound/sample_037 ; the loader of samples $B28366
+EEECA2     463  sound: sample ; sound/sample_038 ; the loader of samples $B28366
+EEEE71    2254  sound: sample ; sound/sample_039 ; the loader of samples $B28366
+EEF73F     580  sound: sample ; sound/sample_040 ; the loader of samples $B28366
+EEF983    2929  sound: sample ; sound/sample_041 ; the loader of samples $B28366

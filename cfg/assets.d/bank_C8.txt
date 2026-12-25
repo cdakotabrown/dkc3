@@ -1,0 +1,121 @@
+# What lies in bank $C8 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+C84543      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C84569     960  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C84929      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8494F     960  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C84D0F      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C84D35     960  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C850F5      32  picture: head and places ; sprites/pictures ; draw_object $B78857
+C85115     960  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C854D5      26  picture: head and places ; sprites/pictures ; draw_object $B78857
+C854EF     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C857EF      26  picture: head and places ; sprites/pictures ; draw_object $B78857
+C85809     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C85B09      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C85B25     704  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C85DE5      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C85E03     832  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C86143      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C86169     960  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C86529      32  picture: head and places ; sprites/pictures ; draw_object $B78857
+C86549     864  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C868A9      36  picture: head and places ; sprites/pictures ; draw_object $B78857
+C868CD     832  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C86C0D      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C86C29     800  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C86F49      26  picture: head and places ; sprites/pictures ; draw_object $B78857
+C86F63     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C87263      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C87281     928  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C87621      34  picture: head and places ; sprites/pictures ; draw_object $B78857
+C87643     896  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C879C3      36  picture: head and places ; sprites/pictures ; draw_object $B78857
+C879E7    1024  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C87DE7      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C87E0D     960  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C881CD      36  picture: head and places ; sprites/pictures ; draw_object $B78857
+C881F1     928  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C88591      32  picture: head and places ; sprites/pictures ; draw_object $B78857
+C885B1     864  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C88911      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8892F     832  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C88C6F      26  picture: head and places ; sprites/pictures ; draw_object $B78857
+C88C89     672  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C88F29      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C88F47     736  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C89227      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8924D     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8954D      32  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8956D     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8986D      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8988B     832  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C89BCB      24  picture: head and places ; sprites/pictures ; draw_object $B78857
+C89BE3     832  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C89F23      34  picture: head and places ; sprites/pictures ; draw_object $B78857
+C89F45     704  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8A205      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8A221     704  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8A4E1      34  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8A503     800  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8A823      34  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8A845     800  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8AB65      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8AB8B     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8AE8B      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8AEB1     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8B1B1      32  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8B1D1     672  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8B471      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8B48F     736  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8B76F      34  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8B791     704  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8BA51      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8BA77     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8BD77      32  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8BD97     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8C097      34  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8C0B9     800  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8C3D9      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8C3FF     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8C6FF      26  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8C719     672  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8C9B9      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8C9D5     704  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8CC95      26  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8CCAF     672  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8CF4F      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8CF75     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8D275      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8D29B     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8D59B      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8D5C1     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8D8C1      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8D8E7     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8DBE7      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8DC0D     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8DF0D      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8DF33     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8E233      38  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8E259     768  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8E559      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8E575     608  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8E7D5      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8E7F3     640  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8EA73      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8EA91     640  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8ED11      30  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8ED2F     640  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8EFAF      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8EFCB     608  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8F22B      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8F247     608  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8F4A7      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8F4C3     608  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8F723      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8F73F     608  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8F99F      28  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8F9BB     608  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8FC1B      26  picture: head and places ; sprites/pictures ; draw_object $B78857
+C8FC35     576  picture: tiles ; sprites/pictures ; send_uploads $B3D843 (DMA to VRAM)
+C8FE75   10608  packed tiles ; tiles/set_23_0 ; load_tiles $BB8CF6, set 23

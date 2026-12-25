@@ -1,0 +1,637 @@
+# What lies in bank $FE of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+FE0000    1024  table ; levels/thing_list ; sort_things $BBA3D6
+FE0400      10  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 0
+FE040A       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 1
+FE040C       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 2
+FE040E       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 3
+FE0410       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 4
+FE0412       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 5
+FE0414       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 6
+FE0416       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 7
+FE0418       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 8
+FE041A       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 9
+FE041C       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 10
+FE041E       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 11
+FE0420       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 12
+FE0422       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 13
+FE0424       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 14
+FE0426       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 15
+FE0428       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 16
+FE042A       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 17
+FE042C       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 18
+FE042E       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 19
+FE0430      82  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 20
+FE0482       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 21
+FE0484      90  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 22
+FE04DE       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 23
+FE04E0       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 24
+FE04E2       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 25
+FE04E4      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 26
+FE04FE      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 27
+FE0520      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 28
+FE0542      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 29
+FE0554      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 30
+FE0566      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 31
+FE0578      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 32
+FE058A      10  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 33
+FE0594      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 34
+FE05AE       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 35
+FE05B0       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 36
+FE05B2     378  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 37
+FE072C     506  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 38
+FE0926     490  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 39
+FE0B10     946  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 40
+FE0EC2    1138  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 41
+FE1334     642  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 42
+FE15B6     370  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 43
+FE1728     490  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 44
+FE1912     602  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 45
+FE1B6C     370  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 46
+FE1CDE    1010  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 47
+FE20D0     922  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 48
+FE246A     746  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 49
+FE2754     538  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 50
+FE296E     706  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 51
+FE2C30     826  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 52
+FE2F6A     770  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 53
+FE326C     586  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 54
+FE34B6     866  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 55
+FE3818     818  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 56
+FE3B4A     634  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 57
+FE3DC4     386  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 58
+FE3F46     826  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 59
+FE4280     922  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 60
+FE461A     730  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 61
+FE48F4    1018  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 62
+FE4CEE     874  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 63
+FE5058     754  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 64
+FE534A     642  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 65
+FE55CC     666  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 66
+FE5866     978  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 67
+FE5C38    1018  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 68
+FE6032     658  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 69
+FE62C4     938  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 70
+FE666E     522  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 71
+FE6878     658  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 72
+FE6B0A     490  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 73
+FE6CF4     650  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 74
+FE6F7E     794  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 75
+FE7298     426  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 76
+FE7442      10  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 77
+FE744C      10  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 78
+FE7456       2  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 79
+FE7458      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 80
+FE746A      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 81
+FE7484      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 82
+FE74B6      82  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 83
+FE7508      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 84
+FE7522      58  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 85
+FE755C      58  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 86
+FE7596      66  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 87
+FE75D8      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 88
+FE75FA      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 89
+FE7624      66  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 90
+FE7666      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 91
+FE7698      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 92
+FE76BA      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 93
+FE76EC      66  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 94
+FE772E      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 95
+FE7760      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 96
+FE7792      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 97
+FE77AC      74  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 98
+FE77F6      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 99
+FE7810      74  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 100
+FE785A     106  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 101
+FE78C4      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 102
+FE78EE      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 103
+FE7920      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 104
+FE7942      66  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 105
+FE7984      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 106
+FE79A6      90  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 107
+FE7A00      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 108
+FE7A1A     106  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 109
+FE7A84     106  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 110
+FE7AEE      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 111
+FE7B18      74  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 112
+FE7B62      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 113
+FE7B94      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 114
+FE7BA6      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 115
+FE7BC8      58  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 116
+FE7C02      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 117
+FE7C2C      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 118
+FE7C3E     106  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 119
+FE7CA8      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 120
+FE7CCA      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 121
+FE7CEC      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 122
+FE7D1E      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 123
+FE7D38      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 124
+FE7D52      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 125
+FE7D64      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 126
+FE7D7E     106  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 127
+FE7DE8      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 128
+FE7E1A      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 129
+FE7E4C      98  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 130
+FE7EAE      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 131
+FE7EC8      98  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 132
+FE7F2A      74  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 133
+FE7F74      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 134
+FE7F86      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 135
+FE7F98      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 136
+FE7FB2      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 137
+FE7FD4      66  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 138
+BE8016      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 139
+BE8040      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 140
+BE806A      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 141
+BE8094      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 142
+BE80AE      74  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 143
+BE80F8      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 144
+BE811A      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 145
+BE814C      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 146
+BE815E      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 147
+BE8178      18  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 148
+BE818A      98  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 149
+BE81EC      26  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 150
+BE8206      58  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 151
+BE8240      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 152
+BE8272      34  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 153
+BE8294      66  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 154
+BE82D6      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 155
+BE8300      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 156
+BE832A      82  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 157
+BE837C      50  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 158
+BE83AE      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 159
+BE83D8      42  things of the levels ; levels/things ; SpawnFromLevel $BBA647, level 160
+BE8402       4  open ; unknown/bank_FE ; 
+BE8406       6  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE840C       2  not read: between bytes that are read ; read/kernel ; data read by the code
+BE840E       6  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE8414       2  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE8416      10  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE8420       2  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE8422       2  not read: between bytes that are read ; read/sound ; data read by the code
+BE8424       4  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE8428       4  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE842C       2  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE842E     144  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE84BE       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE84BF       4  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE84C3       2  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE84C5      12  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE84D1       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE84D2       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE84D7       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE84D8      84  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE852C     124  open ; unknown/bank_FE ; 
+BE85A8       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE85AD       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE85AE     144  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE863E       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE863F       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE8644       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE8645      72  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE868D       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE868E       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE8693       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE8694      64  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE86D4       5  not read: between bytes that are read ; read/kernel ; data read by the code
+BE86D9       2  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE86DB     113  open ; unknown/bank_FE ; 
+BE874C       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE8751       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE8752      40  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE877A       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE877B       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE8780       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE8781      56  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE87B9       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE87BA       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE87BF       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE87C0      40  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE87E8       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE87E9       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE87EE       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE87EF      52  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE8823       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE8824       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE8829       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE882A      56  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE8862       5  not read: between bytes that are read ; read/kernel ; data read by the code
+BE8867       2  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE8869     136  open ; unknown/bank_FE ; 
+BE88F1       5  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE88F6       1  data read by the code ; read/sound ; func_B28D82 $B28D82 (sound)
+BE88F7      44  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE8923       1  not read: between bytes that are read ; read/kernel ; data read by the code
+BE8924       2  data read by the code ; read/kernel ; func_808EBE $808EBE (kernel)
+BE8926       4  not read: between bytes that are read ; read/kernel ; data read by the code
+BE892A     452  data read by the code ; read/kernel ; func_808E29 $808E29 (kernel)
+BE8AEE    2328  not read: zeros ; unknown/bank_FE ; 
+BE9406    2040  open ; unknown/bank_FE ; 
+BE9BFE     408  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BE9D96      24  open ; unknown/bank_FE ; 
+BE9DAE     480  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BE9F8E      24  open ; unknown/bank_FE ; 
+BE9FA6      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BE9FEE     672  open ; unknown/bank_FE ; 
+BEA28E     384  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEA40E      16  open ; unknown/bank_FE ; 
+BEA41E     192  not read: filled with one other value ; unknown/bank_FE ; 
+BEA4DE    4568  open ; unknown/bank_FE ; 
+BEB6B6      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEB6CE     347  open ; unknown/bank_FE ; 
+BEB829      33  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEB84A       1  open ; unknown/bank_FE ; 
+BEB84B     125  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEB8C8       1  open ; unknown/bank_FE ; 
+BEB8C9      69  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEB90E       1  open ; unknown/bank_FE ; 
+BEB90F     466  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBAE1      26  open ; unknown/bank_FE ; 
+BEBAFB      41  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBB24       8  open ; unknown/bank_FE ; 
+BEBB2C     102  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBB92       1  open ; unknown/bank_FE ; 
+BEBB93     271  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBCA2       1  open ; unknown/bank_FE ; 
+BEBCA3     250  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBD9D       1  open ; unknown/bank_FE ; 
+BEBD9E     105  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBE07       1  open ; unknown/bank_FE ; 
+BEBE08      46  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBE36       1  open ; unknown/bank_FE ; 
+BEBE37      73  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEBE80       1  open ; unknown/bank_FE ; 
+BEBE81     383  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FE ; 
+BEC000      21  code ; code/bank_BE ; build/disasm.json
+BEC015       3  open ; unknown/bank_FE ; 
+BEC018       6  code ; code/bank_BE ; build/disasm.json
+BEC01E       3  open ; unknown/bank_FE ; 
+BEC021      30  code ; code/bank_BE ; build/disasm.json
+BEC03F       3  open ; unknown/bank_FE ; 
+BEC042       3  code ; code/bank_BE ; build/disasm.json
+BEC045       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC048       3  code ; code/bank_BE ; build/disasm.json
+BEC04B       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC04E      97  code ; code/bank_BE ; build/disasm.json
+BEC0AF       5  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC0B4      10  code ; code/bank_BE ; build/disasm.json
+BEC0BE       5  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC0C3     119  code ; code/bank_BE ; build/disasm.json
+BEC13A       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC13D      84  code ; code/bank_BE ; build/disasm.json
+BEC191      14  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC19F      89  code ; code/bank_BE ; build/disasm.json
+BEC1F8       6  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC1FE     223  code ; code/bank_BE ; build/disasm.json
+BEC2DD      28  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC2F9     112  code ; code/bank_BE ; build/disasm.json
+BEC369      16  table of routines ; code/tables ; build/disasm.json
+BEC379       6  code ; code/bank_BE ; build/disasm.json
+BEC37F      16  table of routines ; code/tables ; build/disasm.json
+BEC38F      37  code ; code/bank_BE ; build/disasm.json
+BEC3B4      10  table of routines ; code/tables ; build/disasm.json
+BEC3BE      22  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC3D4      10  table of routines ; code/tables ; build/disasm.json
+BEC3DE      28  code ; code/bank_BE ; build/disasm.json
+BEC3FA      10  table of routines ; code/tables ; build/disasm.json
+BEC404      28  code ; code/bank_BE ; build/disasm.json
+BEC420      10  table of routines ; code/tables ; build/disasm.json
+BEC42A      25  code ; code/bank_BE ; build/disasm.json
+BEC443      10  table of routines ; code/tables ; build/disasm.json
+BEC44D      19  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC460       8  code ; code/bank_BE ; build/disasm.json
+BEC468       6  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC46E      24  code ; code/bank_BE ; build/disasm.json
+BEC486      53  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC4BB      25  code ; code/bank_BE ; build/disasm.json
+BEC4D4       6  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC4DA      31  code ; code/bank_BE ; build/disasm.json
+BEC4F9      16  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC509       8  code ; code/bank_BE ; build/disasm.json
+BEC511       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC515      55  code ; code/bank_BE ; build/disasm.json
+BEC54C      13  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC559      31  code ; code/bank_BE ; build/disasm.json
+BEC578      16  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC588      16  code ; code/bank_BE ; build/disasm.json
+BEC598       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC59C      28  code ; code/bank_BE ; build/disasm.json
+BEC5B8       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC5BC      59  code ; code/bank_BE ; build/disasm.json
+BEC5F7       2  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC5F9      24  code ; code/bank_BE ; build/disasm.json
+BEC611      31  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC630       4  code ; code/bank_BE ; build/disasm.json
+BEC634       8  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC63C      18  code ; code/bank_BE ; build/disasm.json
+BEC64E      13  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC65B      31  code ; code/bank_BE ; build/disasm.json
+BEC67A      20  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC68E       4  code ; code/bank_BE ; build/disasm.json
+BEC692      12  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC69E      47  code ; code/bank_BE ; build/disasm.json
+BEC6CD       6  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC6D3      31  code ; code/bank_BE ; build/disasm.json
+BEC6F2      20  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC706      52  code ; code/bank_BE ; build/disasm.json
+BEC73A      58  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC774      51  code ; code/bank_BE ; build/disasm.json
+BEC7A7      86  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC7FD      17  code ; code/bank_BE ; build/disasm.json
+BEC80E       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC811      16  code ; code/bank_BE ; build/disasm.json
+BEC821       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC824      19  code ; code/bank_BE ; build/disasm.json
+BEC837       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC83B      56  code ; code/bank_BE ; build/disasm.json
+BEC873       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC876       6  table of routines ; code/tables ; build/disasm.json
+BEC87C      76  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC8C8      27  code ; code/bank_BE ; build/disasm.json
+BEC8E3      26  table of routines ; code/tables ; build/disasm.json
+BEC8FD      53  code ; code/bank_BE ; build/disasm.json
+BEC932       7  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC939      83  code ; code/bank_BE ; build/disasm.json
+BEC98C      27  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC9A7      45  code ; code/bank_BE ; build/disasm.json
+BEC9D4       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BEC9D8     219  code ; code/bank_BE ; build/disasm.json
+BECAB3      78  code, never seen running ; code/bank_BE ; build/disasm.json
+BECB01     154  code ; code/bank_BE ; build/disasm.json
+BECB9B      51  code, never seen running ; code/bank_BE ; build/disasm.json
+BECBCE      76  code ; code/bank_BE ; build/disasm.json
+BECC1A      22  table of routines ; code/tables ; build/disasm.json
+BECC30       2  code ; code/bank_BE ; build/disasm.json
+BECC32      28  code, never seen running ; code/bank_BE ; build/disasm.json
+BECC4E       8  code ; code/bank_BE ; build/disasm.json
+BECC56       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BECC59      37  code ; code/bank_BE ; build/disasm.json
+BECC7E      37  code, never seen running ; code/bank_BE ; build/disasm.json
+BECCA3      50  code ; code/bank_BE ; build/disasm.json
+BECCD5       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BECCD9      33  code ; code/bank_BE ; build/disasm.json
+BECCFA       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BECCFD      44  code ; code/bank_BE ; build/disasm.json
+BECD29       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BECD2D      79  code ; code/bank_BE ; build/disasm.json
+BECD7C       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BECD80      26  code ; code/bank_BE ; build/disasm.json
+BECD9A       6  code, never seen running ; code/bank_BE ; build/disasm.json
+BECDA0      13  code ; code/bank_BE ; build/disasm.json
+BECDAD       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BECDB1      16  code ; code/bank_BE ; build/disasm.json
+BECDC1       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BECDC5     184  code ; code/bank_BE ; build/disasm.json
+BECE7D      13  data read by the code ; read/items ; func_BECDB1 $BECDB1 (items)
+BECE8A       3  open ; unknown/bank_FE ; 
+BECE8D     115  code ; code/bank_BE ; build/disasm.json
+BECF00      16  code, never seen running ; code/bank_BE ; build/disasm.json
+BECF10     192  code ; code/bank_BE ; build/disasm.json
+BECFD0       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+BECFD2       2  not read: between bytes that are read ; read/items ; data read by the code
+BECFD4       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+BECFD6      10  not read: between bytes that are read ; read/items ; data read by the code
+BECFE0       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+BECFE2      10  not read: between bytes that are read ; read/items ; data read by the code
+BECFEC       6  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+BECFF2       2  not read: between bytes that are read ; read/items ; data read by the code
+BECFF4       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+BECFF6      10  not read: between bytes that are read ; read/items ; data read by the code
+BED000       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+BED002      10  not read: between bytes that are read ; read/items ; data read by the code
+BED00C       4  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+BED010      47  code ; code/bank_BE ; build/disasm.json
+BED03F      47  code, never seen running ; code/bank_BE ; build/disasm.json
+BED06E      88  code ; code/bank_BE ; build/disasm.json
+BED0C6      39  code, never seen running ; code/bank_BE ; build/disasm.json
+BED0ED       3  code ; code/bank_BE ; build/disasm.json
+BED0F0      10  table of routines ; code/tables ; build/disasm.json
+BED0FA      23  code ; code/bank_BE ; build/disasm.json
+BED111       7  code, never seen running ; code/bank_BE ; build/disasm.json
+BED118       9  code ; code/bank_BE ; build/disasm.json
+BED121       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BED124       3  code ; code/bank_BE ; build/disasm.json
+BED127      88  code, never seen running ; code/bank_BE ; build/disasm.json
+BED17F      10  code ; code/bank_BE ; build/disasm.json
+BED189      13  code, never seen running ; code/bank_BE ; build/disasm.json
+BED196      54  code ; code/bank_BE ; build/disasm.json
+BED1CC      93  code, never seen running ; code/bank_BE ; build/disasm.json
+BED229       4  open ; unknown/bank_FE ; 
+BED22D       8  data read by the code ; read/items ; MakerAround $BED1CC (items)
+BED235      20  open ; unknown/bank_FE ; 
+BED249      21  code, never seen running ; code/bank_BE ; build/disasm.json
+BED25E      88  code ; code/bank_BE ; build/disasm.json
+BED2B6       4  table of routines ; code/tables ; build/disasm.json
+BED2BA      19  code ; code/bank_BE ; build/disasm.json
+BED2CD      19  code, never seen running ; code/bank_BE ; build/disasm.json
+BED2E0      33  code ; code/bank_BE ; build/disasm.json
+BED301       2  table of routines ; code/tables ; build/disasm.json
+BED303      43  code ; code/bank_BE ; build/disasm.json
+BED32E      14  table of routines ; code/tables ; build/disasm.json
+BED33C       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BED33F      46  code ; code/bank_BE ; build/disasm.json
+BED36D      45  code, never seen running ; code/bank_BE ; build/disasm.json
+BED39A       8  code ; code/bank_BE ; build/disasm.json
+BED3A2       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BED3A5      16  table of routines ; code/tables ; build/disasm.json
+BED3B5      23  code ; code/bank_BE ; build/disasm.json
+BED3CC      16  code, never seen running ; code/bank_BE ; build/disasm.json
+BED3DC      21  code ; code/bank_BE ; build/disasm.json
+BED3F1      18  code, never seen running ; code/bank_BE ; build/disasm.json
+BED403      15  code ; code/bank_BE ; build/disasm.json
+BED412       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BED415      85  code ; code/bank_BE ; build/disasm.json
+BED46A      39  code, never seen running ; code/bank_BE ; build/disasm.json
+BED491      14  code ; code/bank_BE ; build/disasm.json
+BED49F       6  code, never seen running ; code/bank_BE ; build/disasm.json
+BED4A5      57  code ; code/bank_BE ; build/disasm.json
+BED4DE      56  code, never seen running ; code/bank_BE ; build/disasm.json
+BED516      66  code ; code/bank_BE ; build/disasm.json
+BED558       8  code, never seen running ; code/bank_BE ; build/disasm.json
+BED560      16  table of routines ; code/tables ; build/disasm.json
+BED570     283  code, never seen running ; code/bank_BE ; build/disasm.json
+BED68B       8  code ; code/bank_BE ; build/disasm.json
+BED693      22  table of routines ; code/tables ; build/disasm.json
+BED6A9       5  code, never seen running ; code/bank_BE ; build/disasm.json
+BED6AE      23  code ; code/bank_BE ; build/disasm.json
+BED6C5      16  code, never seen running ; code/bank_BE ; build/disasm.json
+BED6D5      21  code ; code/bank_BE ; build/disasm.json
+BED6EA      18  code, never seen running ; code/bank_BE ; build/disasm.json
+BED6FC      12  code ; code/bank_BE ; build/disasm.json
+BED708       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BED70B      27  code ; code/bank_BE ; build/disasm.json
+BED726       6  code, never seen running ; code/bank_BE ; build/disasm.json
+BED72C      48  code ; code/bank_BE ; build/disasm.json
+BED75C      25  code, never seen running ; code/bank_BE ; build/disasm.json
+BED775      12  code ; code/bank_BE ; build/disasm.json
+BED781      66  code, never seen running ; code/bank_BE ; build/disasm.json
+BED7C3      13  code ; code/bank_BE ; build/disasm.json
+BED7D0      15  code, never seen running ; code/bank_BE ; build/disasm.json
+BED7DF     113  code ; code/bank_BE ; build/disasm.json
+BED850      73  code, never seen running ; code/bank_BE ; build/disasm.json
+BED899     126  code ; code/bank_BE ; build/disasm.json
+BED917       7  code, never seen running ; code/bank_BE ; build/disasm.json
+BED91E      22  code ; code/bank_BE ; build/disasm.json
+BED934       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BED937      22  code ; code/bank_BE ; build/disasm.json
+BED94D      19  code, never seen running ; code/bank_BE ; build/disasm.json
+BED960      12  code ; code/bank_BE ; build/disasm.json
+BED96C       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BED970      24  code ; code/bank_BE ; build/disasm.json
+BED988       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BED98B      43  code ; code/bank_BE ; build/disasm.json
+BED9B6       8  code, never seen running ; code/bank_BE ; build/disasm.json
+BED9BE      18  table of routines ; code/tables ; build/disasm.json
+BED9D0     267  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDADB     120  code ; code/bank_BE ; build/disasm.json
+BEDB53       4  open ; unknown/bank_FE ; 
+BEDB57      28  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDB73      19  code ; code/bank_BE ; build/disasm.json
+BEDB86       7  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDB8D      26  code ; code/bank_BE ; build/disasm.json
+BEDBA7       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDBAA      93  code ; code/bank_BE ; build/disasm.json
+BEDC07       3  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDC0A       8  table of routines ; code/tables ; build/disasm.json
+BEDC12     295  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDD39      43  code ; code/bank_BE ; build/disasm.json
+BEDD64      18  table of routines ; code/tables ; build/disasm.json
+BEDD76       8  code ; code/bank_BE ; build/disasm.json
+BEDD7E       7  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDD85      62  code ; code/bank_BE ; build/disasm.json
+BEDDC3      10  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDDCD      29  code ; code/bank_BE ; build/disasm.json
+BEDDEA      13  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDDF7     117  code ; code/bank_BE ; build/disasm.json
+BEDE6C      87  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDEC3      52  code ; code/bank_BE ; build/disasm.json
+BEDEF7      44  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDF23      82  code ; code/bank_BE ; build/disasm.json
+BEDF75       4  table of routines ; code/tables ; build/disasm.json
+BEDF79      39  code ; code/bank_BE ; build/disasm.json
+BEDFA0      31  code, never seen running ; code/bank_BE ; build/disasm.json
+BEDFBF     122  code ; code/bank_BE ; build/disasm.json
+BEE039       5  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE03E      42  code ; code/bank_BE ; build/disasm.json
+BEE068       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE06C      97  code ; code/bank_BE ; build/disasm.json
+BEE0CD       2  open ; unknown/bank_FE ; 
+BEE0CF       2  data read by the code ; read/items ; func_BEE093 $BEE093 (items)
+BEE0D1       6  not read: between bytes that are read ; read/items ; data read by the code
+BEE0D7       2  data read by the code ; read/items ; func_BEE093 $BEE093 (items)
+BEE0D9       4  not read: between bytes that are read ; read/items ; data read by the code
+BEE0DD       6  data read by the code ; read/items ; func_BEE093 $BEE093 (items)
+BEE0E3      10  code ; code/bank_BE ; build/disasm.json
+BEE0ED       4  table of routines ; code/tables ; build/disasm.json
+BEE0F1       4  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE0F5       4  table of routines ; code/tables ; build/disasm.json
+BEE0F9      39  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE120       5  open ; unknown/bank_FE ; 
+BEE125      37  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE14A      19  code ; code/bank_BE ; build/disasm.json
+BEE15D      30  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE17B      17  code ; code/bank_BE ; build/disasm.json
+BEE18C       6  table of routines ; code/tables ; build/disasm.json
+BEE192      81  code ; code/bank_BE ; build/disasm.json
+BEE1E3       7  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE1EA      49  code ; code/bank_BE ; build/disasm.json
+BEE21B      10  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE225     152  code ; code/bank_BE ; build/disasm.json
+BEE2BD      10  data read by the code ; read/items ; ThingsAtColumns $BEE26C (items)
+BEE2C7       3  code ; code/bank_BE ; build/disasm.json
+BEE2CA       4  table of routines ; code/tables ; build/disasm.json
+BEE2CE     329  code ; code/bank_BE ; build/disasm.json
+BEE417      16  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE427     152  code ; code/bank_BE ; build/disasm.json
+BEE4BF       2  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE4C1     206  code ; code/bank_BE ; build/disasm.json
+BEE58F       4  table of routines ; code/tables ; build/disasm.json
+BEE593      73  code ; code/bank_BE ; build/disasm.json
+BEE5DC      32  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE5FC      86  code ; code/bank_BE ; build/disasm.json
+BEE652       4  table of routines ; code/tables ; build/disasm.json
+BEE656     235  code ; code/bank_BE ; build/disasm.json
+BEE741      29  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE75E      90  code ; code/bank_BE ; build/disasm.json
+BEE7B8      10  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE7C2       9  code ; code/bank_BE ; build/disasm.json
+BEE7CB       9  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE7D4      77  code ; code/bank_BE ; build/disasm.json
+BEE821      28  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE83D      27  code ; code/bank_BE ; build/disasm.json
+BEE858       6  table of routines ; code/tables ; build/disasm.json
+BEE85E      27  code ; code/bank_BE ; build/disasm.json
+BEE879     160  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE919      19  code ; code/bank_BE ; build/disasm.json
+BEE92C       2  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE92E      55  code ; code/bank_BE ; build/disasm.json
+BEE965      14  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE973      58  code ; code/bank_BE ; build/disasm.json
+BEE9AD       9  code, never seen running ; code/bank_BE ; build/disasm.json
+BEE9B6      35  code ; code/bank_BE ; build/disasm.json
+BEE9D9      48  open ; unknown/bank_FE ; 
+BEEA09     120  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEEA81     456  open ; unknown/bank_FE ; 
+BEEC49      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEEC91      24  open ; unknown/bank_FE ; 
+BEECA9      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEECC1      24  open ; unknown/bank_FE ; 
+BEECD9      96  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEED39      48  open ; unknown/bank_FE ; 
+BEED69      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEEDB1      72  open ; unknown/bank_FE ; 
+BEEDF9      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEEE11      48  open ; unknown/bank_FE ; 
+BEEE41      96  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEEEA1      96  open ; unknown/bank_FE ; 
+BEEF01      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEEF49      24  open ; unknown/bank_FE ; 
+BEEF61      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEEFA9      48  open ; unknown/bank_FE ; 
+BEEFD9     144  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF069     120  open ; unknown/bank_FE ; 
+BEF0E1      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF0F9      48  open ; unknown/bank_FE ; 
+BEF129      48  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF159      48  open ; unknown/bank_FE ; 
+BEF189      48  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF1B9      96  open ; unknown/bank_FE ; 
+BEF219      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF231      48  open ; unknown/bank_FE ; 
+BEF261     144  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF2F1      48  open ; unknown/bank_FE ; 
+BEF321      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF369      24  open ; unknown/bank_FE ; 
+BEF381      96  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF3E1      48  open ; unknown/bank_FE ; 
+BEF411      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF459      72  open ; unknown/bank_FE ; 
+BEF4A1     168  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF549      96  open ; unknown/bank_FE ; 
+BEF5A9      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF5C1     144  open ; unknown/bank_FE ; 
+BEF651      48  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF681      48  open ; unknown/bank_FE ; 
+BEF6B1     192  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF771      24  open ; unknown/bank_FE ; 
+BEF789      48  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF7B9      48  open ; unknown/bank_FE ; 
+BEF7E9      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF801      72  open ; unknown/bank_FE ; 
+BEF849      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF891      48  open ; unknown/bank_FE ; 
+BEF8C1      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF909      48  open ; unknown/bank_FE ; 
+BEF939      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF951      96  open ; unknown/bank_FE ; 
+BEF9B1      48  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEF9E1      48  open ; unknown/bank_FE ; 
+BEFA11      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEFA29      96  open ; unknown/bank_FE ; 
+BEFA89      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEFAA1      24  open ; unknown/bank_FE ; 
+BEFAB9      72  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEFB01      48  open ; unknown/bank_FE ; 
+BEFB31      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FE ; 
+BEFB49    1207  open ; unknown/bank_FE ; 

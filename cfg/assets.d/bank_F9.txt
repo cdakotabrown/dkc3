@@ -1,0 +1,468 @@
+# What lies in bank $F9 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+F90001      19  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F90014       1  not read: between bytes that are read ; read/kongs ; data read by the code
+F90015      10  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F9001F       5  not read: between bytes that are read ; read/kongs ; data read by the code
+F90024       7  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F9002B       7  not read: between bytes that are read ; read/kongs ; data read by the code
+F90032       2  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F90034       3  not read: between bytes that are read ; read/kongs ; data read by the code
+F90037       2  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F90039       9  not read: between bytes that are read ; read/kongs ; data read by the code
+F90042       9  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F9004B       5  not read: between bytes that are read ; read/kongs ; data read by the code
+F90050       3  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F90053      43  open ; unknown/bank_F9 ; 
+F9007E       2  data read by the code ; read/kongs ; ShowTrailStep $B8F1A2 (kongs)
+F90080     128  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+F90100    3508  table ; anims/list ; SetAnimation $B9A0BA: script, flags
+F90EB4   28467  animation scripts ; anims/scripts ; SetAnimation $B9A0BA, table $F90100
+F97DE7       7  animation scripts ; read/engine ; AnimScriptNext $B9A11A (engine)
+F97DEE       1  animation scripts ; read/engine ; AnimWaitStays $B9A1B7 (engine)
+F97DEF      11  animation scripts ; read/engine ; AnimScriptNext $B9A11A (engine)
+F97DFA       3  animation scripts ; read/engine ; AnimMoveTo $B9A221 (engine)
+F97DFD       8  open ; unknown/bank_F9 ; 
+F97E05    2329  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9871E       1  open ; unknown/bank_F9 ; 
+B9871F    2196  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B98FB3    1101  open ; unknown/bank_F9 ; 
+B99400    2460  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B99D9C       2  open ; unknown/bank_F9 ; 
+B99D9E     610  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9A000      15  code ; code/bank_B9 ; build/disasm.json
+B9A00F       3  open ; unknown/bank_F9 ; 
+B9A012       9  code ; code/bank_B9 ; build/disasm.json
+B9A01B      26  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A035     293  code ; code/bank_B9 ; build/disasm.json
+B9A15A      54  table of routines ; code/tables ; build/disasm.json
+B9A190     230  code ; code/bank_B9 ; build/disasm.json
+B9A276       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A27A      44  code ; code/bank_B9 ; build/disasm.json
+B9A2A6       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A2AA      91  code ; code/bank_B9 ; build/disasm.json
+B9A305      15  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A314     111  code ; code/bank_B9 ; build/disasm.json
+B9A383       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A387     235  code ; code/bank_B9 ; build/disasm.json
+B9A472       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A47B      58  code ; code/bank_B9 ; build/disasm.json
+B9A4B5       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A4BE     129  code ; code/bank_B9 ; build/disasm.json
+B9A53F       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A548      97  code ; code/bank_B9 ; build/disasm.json
+B9A5A9      19  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A5BC      25  code ; code/bank_B9 ; build/disasm.json
+B9A5D5       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A5DE      41  code ; code/bank_B9 ; build/disasm.json
+B9A607       7  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A60E      88  code ; code/bank_B9 ; build/disasm.json
+B9A666      12  table of routines ; code/tables ; build/disasm.json
+B9A672      59  code ; code/bank_B9 ; build/disasm.json
+B9A6AD      12  table of routines ; code/tables ; build/disasm.json
+B9A6B9      27  code ; code/bank_B9 ; build/disasm.json
+B9A6D4      12  table of routines ; code/tables ; build/disasm.json
+B9A6E0     115  code ; code/bank_B9 ; build/disasm.json
+B9A753      16  data read by the code ; read/anims ; ShowStanding $B9A6F2 (anims)
+B9A763      29  code ; code/bank_B9 ; build/disasm.json
+B9A780      13  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A78D      42  code ; code/bank_B9 ; build/disasm.json
+B9A7B7      13  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A7C4       4  data read by the code ; read/anims ; ShowWalking $B9A763 (anims)
+B9A7C8      12  open ; unknown/bank_F9 ; 
+B9A7D4      79  code ; code/bank_B9 ; build/disasm.json
+B9A823       4  data read by the code ; read/anims ; ShowRunning $B9A7D4 (anims)
+B9A827       8  not read: between bytes that are read ; read/anims ; data read by the code
+B9A82F       4  data read by the code ; read/anims ; ShowRunning $B9A7D4 (anims)
+B9A833      39  code ; code/bank_B9 ; build/disasm.json
+B9A85A       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A863      22  code ; code/bank_B9 ; build/disasm.json
+B9A879      42  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A8A3      23  code ; code/bank_B9 ; build/disasm.json
+B9A8BA      12  table of routines ; code/tables ; build/disasm.json
+B9A8C6      67  code ; code/bank_B9 ; build/disasm.json
+B9A909       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A90C       3  code ; code/bank_B9 ; build/disasm.json
+B9A90F      25  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A928      58  code ; code/bank_B9 ; build/disasm.json
+B9A962      11  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A96D      14  code ; code/bank_B9 ; build/disasm.json
+B9A97B       8  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9A983     177  code ; code/bank_B9 ; build/disasm.json
+B9AA34      56  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AA6C      40  code ; code/bank_B9 ; build/disasm.json
+B9AA94      16  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AAA4      29  code ; code/bank_B9 ; build/disasm.json
+B9AAC1      11  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AACC      99  code ; code/bank_B9 ; build/disasm.json
+B9AB2F      16  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AB3F      57  code ; code/bank_B9 ; build/disasm.json
+B9AB78       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AB7B     266  code ; code/bank_B9 ; build/disasm.json
+B9AC85       5  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AC8A     117  code ; code/bank_B9 ; build/disasm.json
+B9ACFF       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AD02      12  code ; code/bank_B9 ; build/disasm.json
+B9AD0E      18  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AD20       8  code ; code/bank_B9 ; build/disasm.json
+B9AD28       7  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AD2F      15  code ; code/bank_B9 ; build/disasm.json
+B9AD3E       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AD41      14  code ; code/bank_B9 ; build/disasm.json
+B9AD4F       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AD53      25  code ; code/bank_B9 ; build/disasm.json
+B9AD6C      61  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9ADA9       1  open ; unknown/bank_F9 ; 
+B9ADAA      29  code ; code/bank_B9 ; build/disasm.json
+B9ADC7      11  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9ADD2      15  code ; code/bank_B9 ; build/disasm.json
+B9ADE1       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9ADE4      44  code ; code/bank_B9 ; build/disasm.json
+B9AE10       1  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AE11      40  code ; code/bank_B9 ; build/disasm.json
+B9AE39      19  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AE4C      11  code ; code/bank_B9 ; build/disasm.json
+B9AE57       6  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AE5D      80  code ; code/bank_B9 ; build/disasm.json
+B9AEAD     239  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9AF9C     143  code ; code/bank_B9 ; build/disasm.json
+B9B02B      17  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B03C      22  code ; code/bank_B9 ; build/disasm.json
+B9B052      17  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B063      22  code ; code/bank_B9 ; build/disasm.json
+B9B079      17  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B08A      24  code ; code/bank_B9 ; build/disasm.json
+B9B0A2      27  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B0BD      38  code ; code/bank_B9 ; build/disasm.json
+B9B0E3       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B0E6      80  code ; code/bank_B9 ; build/disasm.json
+B9B136      13  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B143      13  code ; code/bank_B9 ; build/disasm.json
+B9B150      99  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B1B3       2  data read by the code ; read/engine ; SetMountAnimation $B9A035 (engine)
+B9B1B5       2  not read: between bytes that are read ; read/engine ; data read by the code
+B9B1B7       4  data read by the code ; read/engine ; SetMountAnimation $B9A035 (engine)
+B9B1BB       8  data read by the code ; read/engine ; SetKongAnimationAsAnimal $B9A067 (engine)
+B9B1C3      14  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B1D1      19  code ; code/bank_B9 ; build/disasm.json
+B9B1E4      11  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B1EF       7  code ; code/bank_B9 ; build/disasm.json
+B9B1F6       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B1F9       5  code ; code/bank_B9 ; build/disasm.json
+B9B1FE      14  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B20C       4  code ; code/bank_B9 ; build/disasm.json
+B9B210       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B214       7  code ; code/bank_B9 ; build/disasm.json
+B9B21B      20  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B22F       8  code ; code/bank_B9 ; build/disasm.json
+B9B237     109  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B2A4       1  code ; code/bank_B9 ; build/disasm.json
+B9B2A5      66  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B2E7      43  code ; code/bank_B9 ; build/disasm.json
+B9B312      96  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B372      39  code ; code/bank_B9 ; build/disasm.json
+B9B399     197  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B45E      76  code ; code/bank_B9 ; build/disasm.json
+B9B4AA       8  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B4B2      30  code ; code/bank_B9 ; build/disasm.json
+B9B4D0      15  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B4DF      70  code ; code/bank_B9 ; build/disasm.json
+B9B525      34  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B547       4  code ; code/bank_B9 ; build/disasm.json
+B9B54B       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B54F      64  code ; code/bank_B9 ; build/disasm.json
+B9B58F       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B592       6  code ; code/bank_B9 ; build/disasm.json
+B9B598       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B59A      30  open ; unknown/bank_F9 ; 
+B9B5B8       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B5BA       6  not read: between bytes that are read ; read/items ; data read by the code
+B9B5C0      22  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B5D6       2  not read: between bytes that are read ; read/items ; data read by the code
+B9B5D8       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B5DA      10  not read: between bytes that are read ; read/items ; data read by the code
+B9B5E4       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B5E6       2  not read: between bytes that are read ; read/items ; data read by the code
+B9B5E8      18  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B5FA      30  open ; unknown/bank_F9 ; 
+B9B618       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B61A       2  not read: between bytes that are read ; read/items ; data read by the code
+B9B61C       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B61E      10  not read: between bytes that are read ; read/items ; data read by the code
+B9B628       2  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B62A      10  not read: between bytes that are read ; read/items ; data read by the code
+B9B634       6  data read by the code ; read/items ; func_BECF8F $BECF8F (items)
+B9B63A      30  open ; unknown/bank_F9 ; 
+B9B658       4  data read by the code ; read/kongs ; ShowMountIcon $B8ED11 (kongs)
+B9B65C       6  data read by the code ; read/items ; func_BEC8E0 $BEC8E0 (items)
+B9B662      41  code ; code/bank_B9 ; build/disasm.json
+B9B68B      41  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B6B4      51  code ; code/bank_B9 ; build/disasm.json
+B9B6E7       2  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B6E9       2  not read: between bytes that are read ; read/engine ; colours of objects
+B9B6EB      62  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B729       2  not read: between bytes that are read ; read/engine ; colours of objects
+B9B72B       2  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B72D       2  not read: between bytes that are read ; read/engine ; colours of objects
+B9B72F      14  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B73D       2  data read by the code ; read/world ; DrawLives $BBB16C (world)
+B9B73F       2  data read by the code ; read/kongs ; StateRocket $B8B115 (kongs)
+B9B741       2  open ; unknown/bank_F9 ; 
+B9B743       4  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B747       2  data read by the code ; read/kongs ; AnimalCrate $B8EE88 (kongs)
+B9B749       2  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B74B       2  not read: between bytes that are read ; read/engine ; colours of objects
+B9B74D       6  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B753       2  data read by the code ; read/items ; ScenePlate $BBD97E (items)
+B9B755      18  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B767       2  not read: between bytes that are read ; read/engine ; colours of objects
+B9B769      12  colours of objects ; read/engine ; TakeTwoPalettes $BB9148 (engine)
+B9B775       2  open ; unknown/bank_F9 ; 
+B9B777      24  table ; sprites/picture_sets ; load_picture_set $BBBAAE
+B9B78F     168  list ; sprites/picture_sets ; load_picture_set $BBBAAE
+B9B837      30  code ; code/bank_B9 ; build/disasm.json
+B9B855       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B858      43  code ; code/bank_B9 ; build/disasm.json
+B9B883       7  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B88A     199  code ; code/bank_B9 ; build/disasm.json
+B9B951       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B954      37  code ; code/bank_B9 ; build/disasm.json
+B9B979       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B97C      30  code ; code/bank_B9 ; build/disasm.json
+B9B99A       8  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B9A2      10  code ; code/bank_B9 ; build/disasm.json
+B9B9AC       1  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9B9AD      44  code ; code/bank_B9 ; build/disasm.json
+B9B9D9      74  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BA23      71  code ; code/bank_B9 ; build/disasm.json
+B9BA6A      44  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BA96      55  code ; code/bank_B9 ; build/disasm.json
+B9BACD       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BAD1      24  code ; code/bank_B9 ; build/disasm.json
+B9BAE9       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BAED      89  code ; code/bank_B9 ; build/disasm.json
+B9BB46       6  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BB4C      14  code ; code/bank_B9 ; build/disasm.json
+B9BB5A      12  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BB66      18  code ; code/bank_B9 ; build/disasm.json
+B9BB78      18  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BB8A      24  code ; code/bank_B9 ; build/disasm.json
+B9BBA2       1  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BBA3      66  code ; code/bank_B9 ; build/disasm.json
+B9BBE5       5  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BBEA      40  code ; code/bank_B9 ; build/disasm.json
+B9BC12       5  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BC17      20  code ; code/bank_B9 ; build/disasm.json
+B9BC2B      10  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BC35      33  code ; code/bank_B9 ; build/disasm.json
+B9BC56       5  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BC5B      10  code ; code/bank_B9 ; build/disasm.json
+B9BC65      10  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BC6F      69  code ; code/bank_B9 ; build/disasm.json
+B9BCB4       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BCB7      14  code ; code/bank_B9 ; build/disasm.json
+B9BCC5       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BCCE     189  code ; code/bank_B9 ; build/disasm.json
+B9BD8B      16  data read by the code ; read/anims ; AnimateByAngle $B9BD33 (anims)
+B9BD9B      60  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BDD7       8  code ; code/bank_B9 ; build/disasm.json
+B9BDDF      35  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BE02       1  code ; code/bank_B9 ; build/disasm.json
+B9BE03      21  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BE18      13  code ; code/bank_B9 ; build/disasm.json
+B9BE25     175  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BED4       8  code ; code/bank_B9 ; build/disasm.json
+B9BEDC      75  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BF27      16  open ; unknown/bank_F9 ; 
+B9BF37      34  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9BF59     302  open ; unknown/bank_F9 ; 
+B9C087    3205  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9CD0C     756  open ; unknown/bank_F9 ; 
+B9D000     482  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9D1E2       1  open ; unknown/bank_F9 ; 
+B9D1E3    1728  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9D8A3       1  open ; unknown/bank_F9 ; 
+B9D8A4     113  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9D915       1  open ; unknown/bank_F9 ; 
+B9D916      72  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9D95E       1  open ; unknown/bank_F9 ; 
+B9D95F      73  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9D9A8       1  open ; unknown/bank_F9 ; 
+B9D9A9      54  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9D9DF       1  open ; unknown/bank_F9 ; 
+B9D9E0     133  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9DA65      44  open ; unknown/bank_F9 ; 
+B9DA91     705  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9DD52       1  open ; unknown/bank_F9 ; 
+B9DD53     655  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F9 ; 
+B9DFE2      30  open ; unknown/bank_F9 ; 
+B9E000      21  code ; code/bank_B9 ; build/disasm.json
+B9E015       3  open ; unknown/bank_F9 ; 
+B9E018       3  code ; code/bank_B9 ; build/disasm.json
+B9E01B       6  open ; unknown/bank_F9 ; 
+B9E021       3  code ; code/bank_B9 ; build/disasm.json
+B9E024       3  open ; unknown/bank_F9 ; 
+B9E027      27  code ; code/bank_B9 ; build/disasm.json
+B9E042     166  table of routines ; code/tables ; build/disasm.json
+B9E0E8      86  code ; code/bank_B9 ; build/disasm.json
+B9E13E       4  table of routines ; code/tables ; build/disasm.json
+B9E142      82  code ; code/bank_B9 ; build/disasm.json
+B9E194       4  table of routines ; code/tables ; build/disasm.json
+B9E198      87  code ; code/bank_B9 ; build/disasm.json
+B9E1EF       4  table of routines ; code/tables ; build/disasm.json
+B9E1F3      42  code ; code/bank_B9 ; build/disasm.json
+B9E21D       4  table of routines ; code/tables ; build/disasm.json
+B9E221      80  code ; code/bank_B9 ; build/disasm.json
+B9E271      41  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E29A      42  code ; code/bank_B9 ; build/disasm.json
+B9E2C4       3  open ; unknown/bank_F9 ; 
+B9E2C7      44  code ; code/bank_B9 ; build/disasm.json
+B9E2F3      16  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E303      73  code ; code/bank_B9 ; build/disasm.json
+B9E34C      22  table of routines ; code/tables ; build/disasm.json
+B9E362      27  code ; code/bank_B9 ; build/disasm.json
+B9E37D      24  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E395      28  code ; code/bank_B9 ; build/disasm.json
+B9E3B1      34  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E3D3     153  code ; code/bank_B9 ; build/disasm.json
+B9E46C       4  table of routines ; code/tables ; build/disasm.json
+B9E470      27  code ; code/bank_B9 ; build/disasm.json
+B9E48B       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E48F       4  table of routines ; code/tables ; build/disasm.json
+B9E493      91  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E4EE     154  code ; code/bank_B9 ; build/disasm.json
+B9E588       4  table of routines ; code/tables ; build/disasm.json
+B9E58C     154  code ; code/bank_B9 ; build/disasm.json
+B9E626      14  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E634       4  table of routines ; code/tables ; build/disasm.json
+B9E638     109  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E6A5      29  code ; code/bank_B9 ; build/disasm.json
+B9E6C2      79  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E711     215  code ; code/bank_B9 ; build/disasm.json
+B9E7E8       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E7EC       4  table of routines ; code/tables ; build/disasm.json
+B9E7F0     103  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E857       4  table of routines ; code/tables ; build/disasm.json
+B9E85B      19  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E86E      53  code ; code/bank_B9 ; build/disasm.json
+B9E8A3       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E8A7      48  code ; code/bank_B9 ; build/disasm.json
+B9E8D7       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E8DB      95  code ; code/bank_B9 ; build/disasm.json
+B9E93A      20  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9E94E       4  table of routines ; code/tables ; build/disasm.json
+B9E952     193  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EA13       4  table of routines ; code/tables ; build/disasm.json
+B9EA17     137  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EAA0       4  table of routines ; code/tables ; build/disasm.json
+B9EAA4     125  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EB21      22  code ; code/bank_B9 ; build/disasm.json
+B9EB37      47  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EB66      50  code ; code/bank_B9 ; build/disasm.json
+B9EB98      25  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EBB1       4  table of routines ; code/tables ; build/disasm.json
+B9EBB5      67  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EBF8     100  code ; code/bank_B9 ; build/disasm.json
+B9EC5C       6  table of routines ; code/tables ; build/disasm.json
+B9EC62      88  code ; code/bank_B9 ; build/disasm.json
+B9ECBA       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9ECBE      20  code ; code/bank_B9 ; build/disasm.json
+B9ECD2       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9ECD5      39  code ; code/bank_B9 ; build/disasm.json
+B9ECFC      30  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9ED1A      64  code ; code/bank_B9 ; build/disasm.json
+B9ED5A      48  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9ED8A      15  code ; code/bank_B9 ; build/disasm.json
+B9ED99      15  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EDA8      18  code ; code/bank_B9 ; build/disasm.json
+B9EDBA      15  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EDC9     122  code ; code/bank_B9 ; build/disasm.json
+B9EE43       8  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EE4B       1  code ; code/bank_B9 ; build/disasm.json
+B9EE4C      24  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EE64      44  code ; code/bank_B9 ; build/disasm.json
+B9EE90      16  open ; unknown/bank_F9 ; 
+B9EEA0     120  code ; code/bank_B9 ; build/disasm.json
+B9EF18       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EF21      77  code ; code/bank_B9 ; build/disasm.json
+B9EF6E       9  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9EF77     354  code ; code/bank_B9 ; build/disasm.json
+B9F0D9      64  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9F119      13  code ; code/bank_B9 ; build/disasm.json
+B9F126      14  data read by the code ; read/engine ; MoveWithGround $B9EEA0 (engine)
+B9F134       2  open ; unknown/bank_F9 ; 
+B9F136      22  code ; code/bank_B9 ; build/disasm.json
+B9F14C      18  open ; unknown/bank_F9 ; 
+B9F15E      21  code ; code/bank_B9 ; build/disasm.json
+B9F173      14  open ; unknown/bank_F9 ; 
+B9F181      40  code ; code/bank_B9 ; build/disasm.json
+B9F1A9       4  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9F1AD       1  code ; code/bank_B9 ; build/disasm.json
+B9F1AE      50  open ; unknown/bank_F9 ; 
+B9F1E0     152  code ; code/bank_B9 ; build/disasm.json
+B9F278     512  data read by the code ; read/sound ; SwayWithPicture $B28F5C (sound)
+B9F478     120  code ; code/bank_B9 ; build/disasm.json
+B9F4F0      52  table of routines ; code/tables ; build/disasm.json
+B9F524      83  code ; code/bank_B9 ; build/disasm.json
+B9F577       4  open ; unknown/bank_F9 ; 
+B9F57B      23  code ; code/bank_B9 ; build/disasm.json
+B9F592      17  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9F5A3      24  code ; code/bank_B9 ; build/disasm.json
+B9F5BB      44  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9F5E7      15  code ; code/bank_B9 ; build/disasm.json
+B9F5F6      27  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9F611     201  code ; code/bank_B9 ; build/disasm.json
+B9F6DA       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F6DC       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F6E0       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F6E2       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F6E6       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F6E8       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F6EC       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F6EE       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F6F2       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F6F4       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F6F8       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F6FA       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F6FE       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F700       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F704       6  not read: between bytes that are read ; read/engine ; data read by the code
+B9F70A       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F70C       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F710       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F712       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F716       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F718       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F71C       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F71E       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F722       6  not read: between bytes that are read ; read/engine ; data read by the code
+B9F728       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F72A       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F72E       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F730       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F734      54  open ; unknown/bank_F9 ; 
+B9F76A       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F76C       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F770       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F772       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F776       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F778       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F77C       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F77E       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F782       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F784       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F788       6  not read: between bytes that are read ; read/engine ; data read by the code
+B9F78E       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F790       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F794       6  not read: between bytes that are read ; read/engine ; data read by the code
+B9F79A       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F79C       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F7A0       2  data read by the code ; read/engine ; PlainSlopePush $B9F65E (engine)
+B9F7A2       4  data read by the code ; read/engine ; LimitedSpeed $B9F6C1 (engine)
+B9F7A6       1  not read: zeros ; unknown/bank_F9 ; 
+B9F7A7      35  open ; unknown/bank_F9 ; 
+B9F7CA      94  code ; code/bank_B9 ; build/disasm.json
+B9F828       3  code, never seen running ; code/bank_B9 ; build/disasm.json
+B9F82B     220  code ; code/bank_B9 ; build/disasm.json
+B9F907    1784  open ; unknown/bank_F9 ; 
+B9FFFF       1  animation scripts ; read/engine ; AnimScriptNext $B9A11A (engine)

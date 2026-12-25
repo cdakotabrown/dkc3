@@ -1,0 +1,536 @@
+# The Kongs, $B88000-$B8FA1C. Names as in c/kong*.c; docs/kongs.md
+B88000 KongRequestTable ; 45 routines, for the requests $01-$2D
+B8809C FreePartnerToo ; a barrel sets the partner free: it jumps out of the object being run in an arc to the active Kong
+B880C0 TakeFromLivesShown
+B880CE AddLivesShown
+B880DB AddLives ; more lives, without the display counting
+B880F1 LoseLife ; a life is lost, once in a level
+B880FA TakeLife
+B8810B LoseLifeWithMusic ; the same with the music for it
+B8813B LandOnFoot ; on foot
+B8821D LandRiding ; with an animal
+B8829F SetOrderX ; the drawing order; bit 6 (nearer than something of the level, probably) stays
+B882A9 SetOrderY ; the drawing order; bit 6 (nearer than something of the level, probably) stays
+B882B6 FileRequest ; files a request
+B88307 ActiveLeaves ; true = the level is being left by the active Kong
+B8831A NotThePartner ; OtherObject is the partner, and it does not fly
+B8833B RequestNothing ; number $2B: nothing, but it keeps lower ones away
+B8833C BonusLost ; a bonus level is lost
+B88352 WaitForEnd
+B88368 LeaveAtOnce ; the same from the pause and out of a barrel that leads away: no Kong is seen any more
+B8837A LeaveLevel ; the picture goes dark, once
+B8838A BonusWon ; a bonus level is won: out of the picture, to the side that the first argument names
+B883E9 LeaveAfterGlide ; the active Kong flies to the partner, and both leave (probably; asked for by bit 2 of GameFlags2)
+B88417 LeaveThrough
+B8845C LeaveSwimOrWalk ; on foot, swimming or with an animal, towards the way out
+B884C1 LeaveRequest ; leaves the level: arguments: how, X and Y of the way out
+B884F8 FellOut ; fallen out of the picture
+B8852A MountRequest ; jumps on an animal
+B88557 MountAnimal ; the active Kong sits on the animal Mount
+B885D5 MountElephant
+B885F8 MountBird ; the bird: half of a fall is left
+B8860B MountSwordfish
+B8863A MountSpider
+B88643 SlowToQuarter ; for one who begins or ends riding: a quarter of the speeds is left
+B88660 MountBeaten ; the animal is beaten: it flies away, the Kong falls off
+B88693 Dismount ; jumps off
+B88721 ExchangeWithMount ; the active Kong and the animal change places; the Kong keeps its flips but takes the rest of the animal's OBJ_ATTR
+B88783 MountPlaces ; x, y of the riders: 4 animals, 2 Kongs
+B887A3 CompanionLeaves ; the bird that flies with the Kongs has to go
+B887CC NoAnimals ; a sign that lets no animal past: it is gone; the reward for it stays
+B88860 ThrownOff
+B88888 PartnerIsBack
+B888D9 MakeReward ; what an animal is turned into at a "no animals" sign
+B88978 EnterBarrel ; into a barrel
+B88A0A HideKongAndMount ; not seen
+B88A23 PartnerEntersBarrel ; the partner, thrown, has got into a barrel: the active Kong flies after it
+B88A97 EnterBarrelAtOnce ; into a barrel at once, both
+B88AD4 BarrelFires
+B88B5F SmokeOffset ; 1/16 of the speed that the smoke gets is how far from the barrel's middle it begins (24 pixels at most)
+B88B6F BarrelFiresUp ; a barrel whose numbers are constants of its kind: straight up (probably)
+B88BD8 LeaveBarrel ; out of the barrel
+B88CBD TurnIntoAnimal ; a barrel turns the Kongs into animal 1 (elephant) to 4 (spider)
+B88D13 AimShot ; the speed that the barrel gives: angle in +$49, speed in the high byte of +$36
+B88D72 PartOfSpeed ; part (1/256, with sign) of the speed in the high byte of $1A
+B88D94 GrabLevelRopeFromUpright ; from an upright one
+B88DA1 GrabLevelRope ; grabs a level rope: arguments: its place
+B88DDD GrabHook ; a hook or another thing, which is the third argument
+B88E1E GrabUprightRopeFromLevel ; from a level one; Kong 1 a little higher
+B88E3A GrabUprightRope ; an upright rope
+B88E80 GrabRopeObject ; climbs on an object: a rope that hangs (probably), or one of type $124, whose handle has a box of its own
+B88F10 RopeFalls ; the rope is gone
+B88F2F PushRequest ; pushed: arguments: the speeds
+B88FB7 JumpWith ; thrown up by something: argument: the speed
+B89001 Stomp ; has jumped on an enemy
+B8906D ApplyStompSpeedFar ; jumps off an enemy: the speed upwards for this Kong, with the partner on the shoulders, or for this animal
+B89071 ApplyStompSpeed ; jumps off an enemy: the speed upwards for this Kong, with the partner on the shoulders, or for this animal
+B8909A RollHit ; has rolled into an enemy: with Y held the roll goes on, a pixel a frame faster, and for a time without falling
+B890F2 DazedPartnerTouched ; a partner that lies there after a throw is touched: it goes back; in $B890F2 one that is dazed is hit
+B89107 PartnerBackRequest ; a partner that lies there after a throw is touched: it goes back; in $B890F2 one that is dazed is hit
+B8910F BounceOff ; has run into something hard or strong: thrown back
+B89243 CallPartnerBack ; a partner that stands about after a throw comes back; then the active Kong is selected
+B89256 PartnerFetched
+B8926B BothLost ; both are lost at once
+B892DD Die ; the same, but the hurt one does not come back (probably)
+B89302 Hit
+B89422 StartFallen ; falls out of the level
+B895E0 StartFallenInWater ; falls off the beaten swordfish
+B8967C CrashInVehicle
+B8972D TeamUp ; the partner climbs on the shoulders
+B8979C ThrownReached ; the active Kong has reached the partner that it threw: up on the shoulders, or, when it carries something, back behind it
+B89812 CatchThrown
+B8985A PutPartnerDown ; the partner gets off
+B898AB SendPartnerBack ; a partner that is carried or flies goes back behind the active Kong
+B898ED GetInVehicle ; a Kong gets into the vehicle ($220): arguments: the vehicle, which Kong
+B8995F IntoUpdraft ; into an updraft (probably): argument: X where it is
+B89995 CarriedAway
+B899B3 SwapInWater ; under water
+B89A13 SwimTowards ; a speed that brings the selected Kong to the other one in 32 frames
+B89A2C SwapOnLand ; on land
+B89B7B WayIsFree ; goes along the ground from WayX, WayY, pixel by pixel
+B89BC3 AfterBoss ; the boss is beaten: the script of this level
+B89BEA WalkScript
+B89C01 LetGoOfCarried ; what is carried falls down in front of the Kong
+B89C2C ConstantOf
+B89C37 SelectKong
+B89C3C SelectOtherKong
+B89C4C SelectActiveKong
+B89C5C SwapActiveKong
+B89C62 SetActiveKong ; 0: Kong 1 is the active one, else Kong 2
+B89CBD StartKongs ; makes both Kongs, whom they ride, the bird that comes along
+B89E33 MountStartTable ; state and animation for each animal
+B89E43 StartTable1 ; spawn numbers of Kong 1
+B89E63 StartTable2 ; spawn numbers of Kong 2
+B89E83 StartPlace
+B89EAC BothTurnLeft
+B89EBE TurnLeft
+B89EC6 MakeKongs1 ; both Kongs as they stand about elsewhere: on the map of the world and in a scene (probably)
+B89EFB MakeKongs2 ; both Kongs as they stand about elsewhere: on the map of the world and in a scene (probably)
+B89F1E AbsentThis
+B89F20 Absent ; not in the level
+B89F50 FlyMove ; the bird: it does not come out of the water at the top
+B89F76 SwimMove ; swims; walks when it has come out on ground
+B89FAE FallAndMove
+B89FB1 MoveToGoal
+B89FB4 MoveOnGround
+B89FBC FinishMove
+B89FC6 BoxAsIs
+B89FCB Stay ; stands still, also while the things are frozen
+B89FED FallWithoutBox ; without a box; in the second the animation may not change the state
+B8A011 LeaveFalling ; without a box; in the second the animation may not change the state
+B8A027 LeaveSwimming
+B8A035 KongGravity
+B8A04C ApproachGoal ; OBJ_XSPEED goes a part of the way to its goal; on slippery ground a smaller part
+B8A075 EndTurn
+B8A09B EndTurnShort ; the things to hang on to are filed anew by the objects that run after the Kongs
+B8A0A7 CallLevelHook ; the level's own routine for each Kong; it is told which one: 0 = the active one
+B8A0C5 RememberHeight ; heights that the camera goes by: of the active Kong while it stands or jumps up, not while it falls
+B8A0F7 MoveWithCurrent ; with the ground, and in a current the more of it is felt the slower the Kong swims
+B8A191 KongStateTable ; 120 states: routine, flags
+B8A371 FlagsOfActive
+B8A37E KongStateFreeFlight ; left over from development; broken (jsr to an rtl)
+B8A39C StateWalk ; 01
+B8A3AE StateAir ; 02, 07
+B8A3C6 StateRoll ; 03, 04, 0E
+B8A3F2 RollGravity ; a roll does not fall for KD_ROLL_TIME frames, so it goes over gaps and the edge of the ground
+B8A43A State05 ; 05
+B8A44C StateAbsent ; 06: not there
+B8A44F StateAir2
+B8A452 StateRopeAcross ; 08: on a level rope
+B8A493 ClimbAlong ; true = the rope goes on
+B8A4C9 MoveAlongRope ; moves along the rope
+B8A532 CountRopeWait ; OBJ_5E: frames until it may change to another rope
+B8A53B StateRopeAcrossEnd ; 09: at the end of a level rope
+B8A57C State0a ; 0A
+B8A591 StateRopeUp ; 0B: on an upright rope
+B8A5D2 ClimbUpOrDown ; true = the rope goes on; its ends come from the map ($3A above, $3C below, 0 = not here)
+B8A613 StateRopeUpEnd ; 0C
+B8A669 StateFallen ; 0D: has lost its last life here: falls through everything (probably)
+B8A676 StateBounce ; 0F: has jumped on something
+B8A68E StateCarry ; 10, 11
+B8A6A6 StateCarryAir
+B8A6BB StateSetDown ; 12: sets down what it carries (Down and Y let go)
+B8A6C7 StateThrow ; 13: picks something up, puts it down or throws it: with it in the hands the Kong does not move, except on an object that moves
+B8A6EB StateHook ; 14: on a hook
+B8A724 State15 ; 15
+B8A72D StateHandleUp ; 16
+B8A763 ClimbObject ; climbs on such an object
+B8A7CB RopeObjectPlace ; where the rope hangs that an object is: X -> $3E, highest and lowest place for the Kong's Y -> $3A, $3C
+B8A805 StateHandleUpEnd ; 17
+B8A85F StateSwim ; 18
+B8A874 StateSkipWater ; 19: Kong 2 comes down on the water in a roll and skips over it like a flat stone, twice at most
+B8A8E0 StateLeaveFall ; 1A: falls down to the ground first
+B8A903 StateLeaveWalk ; 1B: on foot
+B8A955 StateLeaveSwim ; 1E: swims or flies: first to the right height
+B8A9AF AtHeightOfWayOut ; towards the height of the way out, 2 pixels a frame at most
+B8A9DE AtWayOut ; goes on with the speed in OBJ_5E
+B8AA07 StateInBarrel ; 1C: inside, not seen
+B8AA2F StateBarrelShot ; 1D: shot out of a barrel
+B8AB80 StateWaitFade ; 1F
+B8AB97 StateWaitBonusEnd ; 20
+B8ABB3 StatePushed ; 21: thrown back
+B8ABCF StateHandleLift ; 22: on the handle of a thing of type $124 that lifts it
+B8AC29 StateRideWalk ; 23, 24, 26, 27, 28: the elephant
+B8AC3E StateRideAir ; 23, 24, 26, 27, 28: the elephant
+B8AC56 StateRideSurface ; 25: swims
+B8AC78 TakeInWater ; the elephant takes in water, one more every 8 frames, up to 7
+B8AC94 StateRideCarry ; 23, 24, 26, 27, 28: the elephant
+B8ACA9 StateRideCarryAir ; 23, 24, 26, 27, 28: the elephant
+B8ACC1 StateRideDuck ; 23, 24, 26, 27, 28: the elephant
+B8ACD6 StateRideThrow ; 29: takes something up or throws it
+B8ACFA StateRideSuck ; 2A: draws things near with its trunk
+B8AD12 StateRideCry ; 2B
+B8AD28 StateRideCharge ; 2C
+B8AD3A StateFly ; 2D: the bird flies
+B8AD5C ChargeAt2f8 ; only in level $2A of the map: charging into a thing of type $2F8 at one place asks for number $16
+B8ADC5 HurtByTouch ; the animal's body hurts
+B8ADD8 HurtByFlying ; the animal's body hurts
+B8ADF5 StrikeFromFlight ; the bird has flown into something (message $80)
+B8AE19 StateFlyStrike ; 2E
+B8AE2C StateFlyTurn ; 2F
+B8AE4E StateFlyPushed ; 30: darts forwards with the speed OBJ_5C until it hits a wall
+B8AE81 StateFlyHurt ; 31
+B8AE94 StateRideFallen ; 32: the animal that the Kongs were falls out of the level
+B8AEB5 StateFollow ; 33: follows the active Kong; on an object that moves it catches up two steps at a time
+B8AEDB StateFollowInto ; 34: follows into the barrel or the rocket
+B8AF11 StateWithOther ; 35: is where OBJ_5C is
+B8AF27 StateHurt ; 36
+B8AF3D StateHurtRun ; 37: runs away to the right, faster and faster, jumps over walls; when it has not got anywhere for 8 frames it goes up and away
+B8AFBF StateHurtFlee ; 38
+B8AFD8 StateTakeoverWait ; 39: the partner waits OBJ_5C frames before it takes over
+B8AFEF StateTakeover ; 3A: flies there and is the active one from then on
+B8B086 TakeoverThere ; true: is where the hurt Kong was
+B8B0A3 TakeoverSpeed ; a speed for the way: 64 pixels a frame when far (128 pixels), else a sixteenth, 3 pixels at least, so it comes there exactly
+B8B0D3 StateTagArc ; 3B: the partner jumps out of a barrel in an arc to its place: OBJ_5C frames, height OBJ_5E, speed OBJ_60, OBJ_62 is added to it
+B8B115 StateRocket
+B8B235 RocketLandsItself ; the rocket flies by itself to its place at $0210, $02C0, brakes and lands: the level's end
+B8B30E RocketGravity ; without fuel it falls faster (it always keeps 1)
+B8B32D RocketCamera ; the picture looks ahead: to the side by the speed; up or down when the speed has kept its direction (OBJ_60, since OBJ_5E) for 15 frames.
+B8B3CE RocketMove ; moves; what the ground makes of the speed is judged by how fast it was: down slower than KC_ROCKET_LAND_MAX (1.5 pixels are left of it at mo
+B8B461 RocketThrust ; the engines: speeds and fuel: 6 a frame, 21 more for the main one, 16 for each side one
+B8B585 SlopeOfGround ; what the slope does to a rocket that touches the ground: a table with two words for each slope: greatest speed down it -> $1A, added each fr
+B8B5D5 StateTeamWait ; 3D: waits for the partner
+B8B5F0 StateClimbShoulders ; 3E
+B8B614 StateTeamWalk ; 3F
+B8B627 StateOnShoulders ; 40: the active Kong's turn does the work
+B8B62A StatePutDown ; 41
+B8B630 StateGetDown ; 42: the partner jumps down; when it is as low as the active Kong both walk on
+B8B67B StateTeamCatch ; 43, 44: in the air
+B8B694 StateTeamAir ; 43, 44: in the air
+B8B6AD StateTeamThrow ; 45: throws
+B8B6C0 State46 ; 46
+B8B6CC StateThrownAway ; 47: thrown and has hit something (probably): lies dazed when it comes to the ground
+B8B729 KeepThrownInPicture ; not out of the picture to the sides
+B8B74F BelowPicture ; below the picture (above it counts as inside)
+B8B75D StateThrowerWaits ; 48: the active Kong while the thrown one flies
+B8B76F StateThrown ; 49: thrown up: Kong 1's flight is steered
+B8B89D ActiveNear ; the active Kong is near
+B8B8C0 StateThrownLanded ; 4A: lies or stands dazed until the active Kong comes
+B8B923 ActiveVeryNear ; the active Kong is near
+B8B946 SendCatchUp ; back to the active Kong: from the edge of the picture at most
+B8B97C StateCatchUp ; 4B: comes back along a trail
+B8B9C6 StateThrownFetched ; 4C: the active Kong has touched the partner: up on the shoulders
+B8B9DF AimAtShoulders ; the goal is the place on the shoulders
+B8B9F3 GlideActiveToOther
+B8B9FB GlideOtherToActive
+B8BA01 Glide ; `object` a step nearer to `to` (+ GlideX, GlideY)
+B8BA5B PartOfGlide
+B8BA6A PartOfWay ; way * step / steps, on the calculator of the console: the way is halved until it fits 8 bits, and the result doubled as often
+B8BAB2 StateThrownStands ; 4D: waits there for the active Kong, state 4E
+B8BAB8 KongStateFlyToThrown ; state 4E: two of its ends are rtl instead of jml [$04F5]
+B8BBE4 StateThrownHeavy ; 4F: Kong 2 is heavy: falls twice as fast, shakes the ground when it comes down, and comes back by itself
+B8BD06 ActiveNearToo ; the active Kong is near
+B8BD29 StateThrownFell ; 50: Kong 2 thrown forwards: rolls when it comes down or against a wall
+B8BDD7 StateThrownRolls ; 51: rolls like a ball
+B8BE24 StandOnBall ; when all objects have run: the active Kong stands on the ball when its feet are 8 to 24 pixels above and 16 to the side
+B8BE76 MoveBall ; moves the ball and swaps the two places again
+B8BEAC StateOnBall ; 52, 57: the active Kong on the ball or on a thing of type $2D4
+B8BEE8 RollOffWall ; from a wall it rolls back: the speeds that the move has kept for it, with the sign of the new facing
+B8BF19 StateThrownHolds ; 53: hangs on to something and waits for the active Kong
+B8BF20 StateFlyToLeaver ; 54: the active Kong flies to the partner; then it leaves as usual, after a boss with the walk script
+B8BF97 StateLeaverWaits ; 55: the partner sinks to the ground
+B8BFB4 StateStill ; 56: nothing at all
+B8BFB7 StateInVehicle ; 58: the active Kong sits in the vehicle ($220), which moves it
+B8BFD3 StateInVehicleOther ; 59: the partner in it
+B8BFDA StateWaitStart ; 5A: after a change
+B8C037 StateWaitStart2 ; 5B: the state before goes on
+B8C04A StateVehicleOut ; 5C, 5D: the level or bonus level is won in the vehicle: left when the Kong is out of the picture
+B8C06E StateVehicleGone ; 5C, 5D: the level or bonus level is won in the vehicle: left when the Kong is out of the picture
+B8C07C StateMountLost ; 5E: falls off the beaten swordfish
+B8C09D StateHandleOther ; 5F: the partner while the active Kong is on a handle that lifts it
+B8C0A4 StateUpdraft ; 60: goes up in the shaft between $18A7 and $18A9; out of it, after OBJ_5C frames, with the elephant again
+B8C0D4 StateSwap1
+B8C15A TakesOver ; stands there and is the active one
+B8C181 StateSwap2 ; steps 0-2 for Kong 1, 3-5 for Kong 2, who jumps over
+B8C232 Divide
+B8C265 StateDive ; 63: near the surface of water that does not fill the level the fish is beaten (seen in no play)
+B8C28B StateDivePick ; 64: takes something in its mouth: glides to it, then goes a pixel a frame to where there is room for both
+B8C328 StateDiveCarry ; 65, 66
+B8C334 StateDiveTurn ; 65, 66
+B8C33A Dive
+B8C369 SlowFins ; its fins get slower down to 1.25 of the normal speed; a stroke sets them faster
+B8C383 KeepBelowTop ; not above the top of the level
+B8C392 BounceInWater ; bounces a little off the bottom (sooner with something in its mouth or a rider) and hard off the ceiling
+B8C3FA StateRide67
+B8C40C StateRide68
+B8C421 State69
+B8C433 StateDuck
+B8C442 State6b
+B8C451 State6c
+B8C45D State6d
+B8C469 StateSwapWater1
+B8C476 StateSwapWater2
+B8C483 CountSwap ; Kong 2's turn (the later one) counts and makes the change
+B8C4F8 CheckGroundBelow ; hurt by the ground, or fallen out of the picture ($120 pixels below its top): that costs a life, in a bonus level only the bonus.
+B8C56B CheckDeadlyGround ; the thrown partner asks
+B8C5A0 Protect ; after a hit: 112 frames, 96 of them blinking; in deep water half as long again
+B8C5C7 ProtectFor ; without blinking; a longer protection stays
+B8C5D9 Blink ; each frame: two frames seen, two not
+B8C607 ShowKong ; seen again
+B8C616 Shock ; the active Kong flashes for ShockTime frames
+B8C647 CountProtection
+B8C663 Suck ; draws it: 2 pixels a frame more towards the elephant
+B8C681 EnterWaterToo
+B8C687 EnterWater ; true = it is in the water now
+B8C6BF StartSwimming
+B8C6DE WaterGravity ; gravity and largest fall in the water
+B8C73A WaterZone ; where the feet are
+B8C75A GrabHandles ; takes hold of the first thing in reach: a rope of the map, then the objects that have reported themselves
+B8C793 GrabHandle ; hangs on to a small one, climbs on a high one (8 pixels or more)
+B8C874 GrabRope ; a rope of the map
+B8C8CD FileUprightRope ; files the request; near an end only when the hands can reach it
+B8C911 HandsFull
+B8C91E HeightAtFar
+B8C926 HeightAt
+B8C92C HeightUnder
+B8C932 HeightAtFeet
+B8C949 MapHeightAtFeet
+B8C94B MapHeightUnder
+B8C94F MapHeight ; the height that the map gives for a place in the level; negative = none
+B8C959 RopeAtHands ; while it hangs there
+B8C990 LevelRopeHere ; true: the hands are at a rope or have passed one in this frame
+B8CA00 RopeAt ; does the rope go on at this X?
+B8CA0D UprightRopeHere ; at the Kong's own X, while it climbs
+B8CA3C UprightRopeAhead ; a little in front of it (4 pixels to the right, 8 when it looks there: the rope is not in the middle of its tile, probably)
+B8CA55 UprightRopeAt ; the rope at X = $3E
+B8CB00 UprightAt ; is there one at this height, at X = $3E? TileBelow stays as it was
+B8CB19 HandleInReach ; the thrown partner: is a small one in reach? Then it hangs there
+B8CB37 ThrownReaches ; the thrown partner: is a small one in reach? Then it hangs there
+B8CBB2 CheckEdge ; the ground is 4 pixels or more below, or there is none
+B8CBCB FallOff ; goes over an edge, lets go of a rope
+B8CC29 ReadButtons ; does what the buttons say in this set
+B8CCEC WatchY ; remembers when Y was pressed and let go, the last two times
+B8CD13 ActSide
+B8CD2C ActUpdown
+B8CD45 ActB
+B8CD56 ActY
+B8CD67 ActionsLeft ; 38 routines for each: one for a set of actions
+B8CDB3 ActionsRight
+B8CDFF ActionsUp
+B8CE4B ActionsDown
+B8CE97 ActionsA
+B8CEE3 ActionsB
+B8CF2F ActionsX
+B8CF7B ActionsY
+B8CFC7 ActionsL
+B8D013 ActionsR
+B8D05F ActionsStart
+B8D0AB ActionsSelect
+B8D0F7 ActionsNoSide
+B8D143 ActionsNoUpDown
+B8D18F ActionsNoB
+B8D1DB ActionsNoY
+B8D227 Nothing
+B8D228 NothingToo
+B8D229 DismountButton ; jumps off the animal; in the second not in the first steps of bobbing on the water: the press is kept
+B8D23A DismountInWater ; jumps off the animal; in the second not in the first steps of bobbing on the water: the press is kept
+B8D247 XPressed ; X pressed now or in the last 16 frames
+B8D26D PauseButton ; asks for the pause; not in the dark, not while the picture changes, not after a life is lost
+B8D28F TakeOverStart ; two players: the other one takes over, not before 32 frames
+B8D298 TakeOverY ; two players: the other one takes over, not before 32 frames
+B8D2BB SwapButtonInWater ; Select: the two change places, when the partner is right behind
+B8D2C0 SwapButtonOnFoot ; Select: the two change places, when the partner is right behind
+B8D2EF UpToRope ; Up on foot or on a level rope: climbs an upright one
+B8D30C ClimbUp
+B8D329 RopeEndUp ; at an end
+B8D338 FlyUp
+B8D340 Duck ; ducks, stands up
+B8D359 ClimbDown
+B8D376 PushPicture ; moves the picture ahead of a climbing Kong (probably): step by step between $D800 and 0
+B8D395 RopeEndDown ; at an end
+B8D3A4 SinkFaster ; Down in the water, in a skip or jump: sinks, falls faster
+B8D3AF FallFaster ; Down in the water, in a skip or jump: sinks, falls faster
+B8D3BA FlyDown
+B8D3C2 WalkLeft
+B8D3CE RollLeft ; turns a roll round, but not on the ground of the steepest slope
+B8D3F3 SwimLeft ; in the water, on its surface with the elephant
+B8D410 SurfaceLeft
+B8D42D FlyLeft ; the bird; $B8D435, $B8D48A: against its flight ends its dash
+B8D435 EndDashLeft ; against its flight ends its dash
+B8D448 WalkRight
+B8D450 SwimRight
+B8D469 SurfaceRight
+B8D482 FlyRight ; the bird; $B8D435, $B8D48A: against its flight ends its dash
+B8D48A EndDashRight ; against its flight ends its dash
+B8D49D RollRight ; turns a roll round, but not on the ground of the steepest slope
+B8D4C2 WalkSpeed ; speed on foot, with something in the hands, with an animal; faster while Y is held
+B8D512 ClimbRopeLeft
+B8D51E RopeEndLeft ; at its end (OBJ_5C: -1 left, 1 right): back, or further when the button is pressed anew
+B8D52D ClimbRopeRight
+B8D535 RopeEndRight ; at its end (OBJ_5C: -1 left, 1 right): back, or further when the button is pressed anew
+B8D544 RopeSpeed ; on a level rope
+B8D55C UprightRopeLeft ; from an upright rope to a level one that begins 4 pixels beside it
+B8D566 UprightRopeRight ; from an upright rope to a level one that begins 4 pixels beside it
+B8D5BE NoSide
+B8D5C3 SkipLeft ; while it skips over the water: faster forwards, slower with the button against it; half of it without Y
+B8D5D1 SkipRight ; while it skips over the water: faster forwards, slower with the button against it; half of it without Y
+B8D5DF SkipNoSide ; while it skips over the water: faster forwards, slower with the button against it; half of it without Y
+B8D5FF ShotLeft ; after a shot out of a barrel: the pad's speed is added to the shot's
+B8D60E ShotRight ; after a shot out of a barrel: the pad's speed is added to the shot's
+B8D619 ShotNoSide ; after a shot out of a barrel: the pad's speed is added to the shot's
+B8D620 StandUp ; ducks, stands up
+B8D628 ClimbStop ; neither: B climbs, too
+B8D63E RopeEndStop ; neither: B climbs, too
+B8D659 FlyLevel ; neither: B climbs, too
+B8D65E Jump
+B8D75D TurnCarried ; turns the thing in the hands to the other side of the Kong while it jumps (probably)
+B8D795 RememberJump ; in the air: only remembered
+B8D7A5 JumpOffRope ; off a level rope; with Down it only lets go
+B8D7DB JumpOffUprightRope
+B8D7EC JumpOffRopeEnd ; at its end; also upwards at the upper one, and down at the lower one
+B8D86E SwimStroke ; a stroke under water; on the surface it jumps out
+B8D8D7 SkipAgain ; skips over the water once more: B pressed just above it
+B8D910 JumpOutOfWater ; the elephant jumps out of the water
+B8D95A FlyStrike ; B or Y: the bird strikes, or turns over when it is striking
+B8D96C ShortJump ; B is not held: falls faster than while it rises with B
+B8D971 ShortJumpOrDown ; B is not held: falls faster than while it rises with B
+B8D97C RideY ; Y with an animal; only the elephant picks up and sucks
+B8D9A0 PickUpOrRoll ; on the ground: picks up, else rolls: pressed now or less than 12 frames ago
+B8D9E9 HairSpin ; in the air: Kong 1 spins her hair and falls slowly, at least 24 pixels above the ground, in the 16 frames after Y was pressed.
+B8DA33 RunToo
+B8DA37 ThrowPartner ; throws the partner
+B8DA4F Run ; runs while a side is held, too
+B8DA6D PickUpOnFoot
+B8DA83 PickUpRiding
+B8DA99 PickUp ; something to pick up in the box `kind`, that stands on the ground, as the Kong does
+B8DABF Take ; takes `thing` up; most buttons do nothing more in this frame
+B8DB0F PickUpInWater ; the swordfish takes something in its mouth that is at most 8 pixels higher than its own box ends
+B8DB56 FindToSuck ; the elephant, standing still with Y held for 30 frames: finds the nearest thing in front of it to draw near -> SuckTarget
+B8DBBC StartSucking
+B8DC59 ClimbFast ; the same on an upright rope
+B8DC77 RunNoMore ; Y is let go
+B8DC89 ThrowThing ; Y let go: throws what is in the hands; with Down puts it down; $B8DCBB with an animal
+B8DCBB ThrowThingRiding
+B8DCED TeamButton ; A: takes the partner on the shoulders, or lets it down
+B8DD20 TeamUpRefused
+B8DD31 FlyTurn ; the bird turns round in the air (probably)
+B8DD50 RideA
+B8DD6D RideR
+B8DD82 RideAirA
+B8DDA3 RideAirR
+B8DDFC RideL
+B8DE1F RocketBoth ; Up: both side engines, but not the one whose side is held already
+B8DE36 RocketLeft
+B8DE55 RocketRight
+B8DE74 RocketMain
+B8DE93 DiveLeft
+B8DE9F DiveRight
+B8DEA7 DiveSpeed ; the swordfish, faster without a load
+B8DEC6 DiveFloat ; the swordfish: only Down lets it sink fast
+B8DECF DiveDown ; the swordfish: only Down lets it sink fast
+B8DED8 DiveStroke ; a stroke of the swordfish
+B8DF20 DiveY ; the swordfish: takes up in the levels with 0010, else thrusts
+B8DF5E DropInWater ; the swordfish lets go of it
+B8DF90 Shoot ; the spider shoots: every 16 frames, 3 at once
+B8DFF5 MakeWeb ; A, L or R: the spider makes a web to stand on: every 12 frames; with two out the older one goes
+B8E080 CountWebs ; how many webs are out -> $1A, the oldest that does not end yet -> $1E, its age -> $1C
+B8E0AE FaceGoal ; looks where it wants to go; without a goal nothing changes
+B8E0BF GravityWhenFalling
+B8E0CA MoveXFreely ; by the speed, without looking at the map
+B8E0E4 MoveYFreely ; by the speed, without looking at the map
+B8E0FE KeepInPicture ; the active Kong stays 16 pixels inside the picture; both stay above and below what $C6 and $C8 say (0 = no limit)
+B8E15A GravityRising
+B8E179 GravityFalling
+B8E198 NormalFallMax
+B8E1BE SinkingFallMax
+B8E1E4 PutDownGravity ; for the partner that jumps off the shoulders
+B8E1EF PutDownFallMax ; for the partner that jumps off the shoulders
+B8E1FB MoveFreely ; both
+B8E22A OtherObjectHasFlag ; OtherObject is a Kong whose state has one of the flags
+B8E24E ActiveHasFlag
+B8E25D NoTagNow ; true = the partner cannot come out of a barrel now
+B8E271 StartRoll ; starts a roll
+B8E2B4 SetRollGoal ; the speed of the roll, forwards
+B8E2DD EndCameraLock ; the camera follows as usual again
+B8E2E8 PlaceMarker
+B8E2FE BlinkingPlace
+B8E31E PlaceA
+B8E32D PlaceB
+B8E334 ShowOrHidePlace ; blinks when it is the one that is meant ($05A3)
+B8E369 BeginFreeFlight ; the active Kong flies about, state 00
+B8E3A3 FreeFlight ; with B held it moves by whole pixels through everything, else with a speed; Y: fast, X: one step for each press
+B8E432 Elephant ; type $234, the elephant
+B8E4D3 StartsToFloat ; the elephant floats as soon as it touches the water
+B8E4FF WalkAndTurn ; walks to and fro (state 4): when its program has set the goal to 0 it turns round
+B8E522 MoveAndSplash ; moves with its program
+B8E551 Vanishes ; the message 3 (from a sign for "no animal"): it goes up in smoke
+B8E587 StartBob ; begins to bob on the water: one of six kinds (table $FF1C18, kind * 2), y = where it was before it fell in
+B8E5A6 EndBob ; it is gone from the water in a moment (probably)
+B8E5B3 Bob
+B8E5E1 BobFallIn
+B8E618 BobSink ; sinks
+B8E642 BobRise ; comes up
+B8E670 BobDown ; goes down a little,
+B8E6A2 BobUp ; ..
+B8E6D9 BobPushed ; pushed under
+B8E6FF Sprayed ; types $078, $07C: what the elephant sprays (probably): goes when it hits something or falls into the water
+B8E73C Bird ; type $238, the bird
+B8E78D PlaceThisMount
+B8E78F PlaceMount ; puts the ridden animal under the active Kong
+B8E7BF PlacePartner ; ..
+B8E7DF IsMounted ; does a Kong mount it now? True = the request is filed; it may have been refused
+B8E881 Swordfish ; type $23C, the swordfish
+B8E8E6 SpatBall ; type $080: something thrown (probably what the elephant spits): bounces off once, up and at half its speed, then falls out of the level
+B8E961 Spider ; type $240, the spider
+B8E9F4 SpiderShot ; type $248: the shot
+B8EA23 Bend ; the spider's shot and web: OBJ_62 bends their way up or down, up to 6 pixels a frame
+B8EA41 FlyToWall ; moves as if there were no water; true: a wall
+B8EA5B Web ; type $24C: the web: flies (0), opens (1; an animation sets that), stands and carries the Kongs for 350 frames (2), closes (3).
+B8EAEC WebAsGround ; called when all objects have run: is somebody on it?
+B8EB00 RunCompanion
+B8EBA9 CompanionSpeed
+B8EC24 WhereToFly ; the active Kong's place, 32 bits: X -> $1C/$1A, Y -> $20/$1E; held above the water, and in level $29 inside a part of it
+B8EC6A CompanionLayer ; in front of the level when the Kong is; always in the two worlds 2 and $11 (probably)
+B8EC88 CopyLayer ; takes over priority and bit 6 of the drawing order
+B8ECA5 RunMountIcon ; type $254: the picture: flies to its place (0), stays as long as there is a partner and the animal is the same (1), blinks and goes (2)
+B8ED11 ShowMountIcon ; makes it, when both Kongs are in one animal
+B8ED4B NoAnimalSign ; type $258: the sign "no such animal": OBJ_5C is the type that it stops
+B8EDF1 SignArguments ; what the request needs to know: a prize (probably) and its place, two signed bytes from the sign, mirrored with the Kong
+B8EE58 AnimalToBe ; type $25C: moves to its place, then becomes the animal itself: the spawn number is in the level's table, at OBJ_5C
+B8EE88 AnimalCrate ; type $250: the crate with an animal's picture
+B8EF45 MakeThing ; makes the animal `type` (or the companion): spawn numbers $60, $62, ..
+B8EF54 FreePartner ; a barrel sets the partner free: it jumps out of the object being run in an arc to the active Kong
+B8EFE7 CarryPartner ; the partner on the shoulders goes with the active Kong
+B8F028 NewTrail
+B8F02A NewTrailUp ; a new trail from the partner to the active Kong (`up` = added to its height), a straight line in `steps` steps, all with the same animation
+B8F0AE TrailStep ; how far one of the steps goes, 1/256 pixel; distances above 255 pixels count as 255
+B8F0E0 StepOnTrail ; takes the present step and goes on to the next one
+B8F179 AskToTurn ; does the partner have to turn round? Towards the active Kong, and when that is less than 4 pixels away, as that one looks
+B8F1A2 ShowTrailStep ; which animation goes with the present step: the table $F90000 sorts what the active Kong did there into ten kinds
+B8F245 TurnsOrStops ; true = it turns round or stops, nothing else to show
+B8F271 FaceAsTrail
+B8F285 NormalLook ; no special way of drawing (but a second palette stays), and seen, unless it was hidden
+B8F299 CarriesAway ; type $13C: who comes past it is carried away
+B8F2BB StateScriptHidden
+B8F2C1 StateScriptStand
+B8F2CB StateScriptJump
+B8F2CE StateScriptFloat
+B8F2E2 StateScriptWalk
+B8F2F6 StateScriptOther
+B8F339 StateScriptStart
+B8F348 StateScriptCheer
+B8F35B RunScript ; a step lasts until the goal is reached or passed, until the Kong stands on the ground, or some frames
+B8F39B StartScript
+B8F3F5 WalkScripts ; addresses of 15 scripts
+B8F62C PartnerFollowsNow
+B8F994 OwnPalette

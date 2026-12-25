@@ -1,0 +1,34 @@
+# What lies in bank $E9 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+E9230A    1009  packed tiles ; packed/E9230A ; the call at $B4C979
+E926FB     155  packed tiles ; packed/E926FB ; the call at $B4CAFF
+E92796     129  packed tiles ; packed/E92796 ; the call at $B4CB0D
+E92817     124  packed tiles ; packed/E92817 ; the call at $B4CB1B
+E92893     128  packed tiles ; packed/E92893 ; the call at $B4CB29
+E92913    1792  tiles or tile map, as it is ; tiles/set_40_3 ; load_tiles $BB8CF6, set 40
+E93013      71  packed tiles ; tiles/set_40_4 ; load_tiles $BB8CF6, set 40
+E9305A     835  packed tile map ; tiles/set_34_6 ; load_tiles $BB8CF6, set 34
+E9339D       1  data read by the code ; read/world ; func_BB8C76 $BB8C76 (world)
+E9339E     144  packed tile map ; tiles/set_54_1 ; load_tiles $BB8CF6, set 54
+E9342E    4494  packed tiles ; tiles/set_54_0 ; load_tiles $BB8CF6, set 54
+E945BC     454  packed tile map ; tiles/set_18_0 ; load_tiles $BB8CF6, set 18
+E94782     154  packed tile map ; tiles/set_18_1 ; load_tiles $BB8CF6, set 18
+E9481C       1  data read by the code ; read/world ; func_BB8C76 $BB8C76 (world)
+E9481D   14227  packed tiles ; tiles/set_18_2 ; load_tiles $BB8CF6, set 18
+E97FB0     128  tiles or tile map, as it is ; tiles/set_67_1 ; load_tiles $BB8CF6, set 67
+E98030    1312  tiles or tile map, as it is ; tiles/set_67_0 ; load_tiles $BB8CF6, set 67
+E98550     138  tiles or tile map, as it is ; tiles/set_25_2 ; load_tiles $BB8CF6, set 25
+E985DA     462  tiles or tile map, as it is ; tiles/set_25_3 ; load_tiles $BB8CF6, set 25
+E987A8    1386  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+E98D12    3488  tiles or tile map, as it is ; tiles/set_25_1 ; load_tiles $BB8CF6, set 25
+E99AB2     329  packed tile map ; tiles/set_26_1 ; load_tiles $BB8CF6, set 26
+E99BFB    5314  packed tiles ; tiles/set_26_2 ; load_tiles $BB8CF6, set 26
+E9B0BD    1539  packed tile map ; tiles/set_05_1 ; load_tiles $BB8CF6, set 5
+E9B6C0    2030  packed tiles ; tiles/set_05_2 ; load_tiles $BB8CF6, set 5
+E9BEAE     270  packed tile map ; tiles/set_27_1 ; load_tiles $BB8CF6, set 27
+E9BFBC    6090  packed tiles ; tiles/set_27_2 ; load_tiles $BB8CF6, set 27
+E9D786    1536  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+E9DD86     992  tiles or tile map, as it is ; tiles/set_28_6 ; load_tiles $BB8CF6, set 28
+E9E166    4576  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+E9F346    1234  packed tiles ; tiles/set_02_1 ; load_tiles $BB8CF6, set 2
+E9F818    3184  tiles or tile map, as it is ; tiles/set_02_2 ; load_tiles $BB8CF6, set 2

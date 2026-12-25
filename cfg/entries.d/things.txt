@@ -1,0 +1,163 @@
+# Entry points in $B58000-$B5FC78, $B2B000-$B2FBFF, $ACB000-$ACB29D that only tables, stored addresses or deferred calls reach. Owner: things. docs/things.md
+# <CPU address> [m8|m16] [x8|x16]
+ACB1C2 m16 x16 ; deferred call from $ACB158
+B2D10C m16 x16 ; pointer taken by jmp ($001A), $B2C63F
+B58000 m16 x16 ; jump of the list $B58000
+B58009 m16 x16 ; jump of the list $B58000
+B58015 m16 x16 ; jump of the list $B58000
+B58018 m16 x16 ; jump of the list $B58000
+B5801B m16 x16 ; jump of the list $B58000
+B58033 m16 x16 ; jump of the list $B58000
+B5803F m16 x16 ; jump of the list $B58000
+B5824C m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B582D2 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B582DD m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58354 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58355 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B5835D m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B5835E m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58450 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B5849C m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B5852D m16 x16 ; table $B5850F
+B58541 m16 x16 ; table $B5850F
+B58547 m16 x16 ; table $B5850F
+B58634 m16 x16 ; table $B5850F
+B5863F m16 x16 ; table $B5850F
+B58685 m16 x16 ; table $B5850F
+B586AF m16 x16 ; table $B5850F
+B586C0 m16 x16 ; table $B5850F
+B58726 m16 x16 ; table $B5850F
+B58881 m16 x16 ; address in the lists of prizes, table $B5FD15
+B588AD m16 x16 ; address in the lists of prizes, table $B5FD15
+B588DC m16 x16 ; address in the lists of prizes, table $B5FD15
+B588F0 m16 x16 ; address in the lists of prizes, table $B5FD15
+B588FE m16 x16 ; address in the lists of prizes, table $B5FD15
+B5891C m16 x16 ; address in the lists of prizes, table $B5FD15
+B5892A m16 x16 ; address in the lists of prizes, table $B5FD15
+B58C76 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58C9D m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58CB9 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58DE4 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58E0F m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58E47 m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B58E4E m16 x16 ; address in the three games of the sideshow, table $B5FC85
+B59F74 m16 x16 ; table $B59CA3
+B59F78 m16 x16 ; table $B59CA3
+B59F80 m16 x16 ; table $B59CA3
+B5A022 m16 x16 ; table $B59FF1
+B5A0F4 m16 x16 ; table $B5A0AA
+B5D319 m16 x16 ; table $B5D221
+B5D348 m16 x16 ; table $B5D221
+B5D35B m16 x16 ; table $B5D221
+B5D37C m16 x16 ; table $B5D221
+B5D38B m16 x16 ; table $B5D221
+B5D3BE m16 x16 ; table $B5D221
+B5D3FD m16 x16 ; table $B5D221
+B5D44E m16 x16 ; table $B5D221
+B5D473 m16 x16 ; table $B5D221
+B5D486 m16 x16 ; table $B5D221
+B5D4B1 m16 x16 ; table $B5D221
+B5D4D8 m16 x16 ; table $B5D221
+B5D4F0 m16 x16 ; table $B5D221
+B5D507 m16 x16 ; table $B5D221
+B5D51E m16 x16 ; table $B5D221
+B5D532 m16 x16 ; table $B5D221
+B5D546 m16 x16 ; table $B5D221
+B5D587 m16 x16 ; table $B5D221
+B5D59F m16 x16 ; table $B5D221
+B5D5B5 m16 x16 ; table $B5D221
+B5D5D5 m16 x16 ; table $B5D221
+B5D5F0 m16 x16 ; table $B5D221
+B5D611 m16 x16 ; table $B5D221
+B5D62C m16 x16 ; table $B5D221
+B5D651 m16 x16 ; table $B5D221
+B5D654 m16 x16 ; table $B5D221
+B5D6A4 m16 x16 ; table $B5D221
+B5D6B9 m16 x16 ; table $B5D221
+B5D6D8 m16 x16 ; table $B5D221
+B5D710 m16 x16 ; table $B5D221
+B5D71E m16 x16 ; table $B5D221
+B5D721 m16 x16 ; table $B5D221
+B5D747 m16 x16 ; table $B5D221
+B5D781 m16 x16 ; table $B5D221
+B5D856 m16 x16 ; table $B5D221
+B5D86D m16 x16 ; table $B5D221
+B5D87B m16 x16 ; table $B5D221
+B5D88F m16 x16 ; table $B5D221
+B5D8AE m16 x16 ; table $B5D221
+B5D8DE m16 x16 ; table $B5D221
+B5D8FC m16 x16 ; table $B5D221
+B5D8FF m16 x16 ; table $B5D221
+B5D90B m16 x16 ; table $B5D221
+B5D936 m16 x16 ; table $B5D221
+B5D952 m16 x16 ; table $B5D221
+B5D982 m16 x16 ; table $B5D221
+B5D9AE m16 x16 ; table $B5D221
+B5D9B9 m16 x16 ; table $B5D221
+B5D9D6 m16 x16 ; table $B5D221
+B5D9F7 m16 x16 ; table $B5D221
+B5D9FE m16 x16 ; table $B5D221
+B5DA1D m16 x16 ; table $B5D221
+B5DA4D m16 x16 ; table $B5D221
+B5DA8F m16 x16 ; table $B5D221
+B5DAC4 m16 x16 ; table $B5D221
+B5DADB m16 x16 ; table $B5D221
+B5DB1C m16 x16 ; table $B5D221
+B5DB3A m16 x16 ; table $B5D221
+B5DBB3 m16 x16 ; table $B5D221
+B5DBF9 m16 x16 ; table $B5D221
+B5DC2F m16 x16 ; table $B5D221
+B5DC5D m16 x16 ; table $B5D221
+B5DC8C m16 x16 ; table $B5D221
+B5E9C1 m16 x16 ; address kept in $1BC1 or $1BC7
+B5E9F5 m16 x16 ; address kept in $1BC1 or $1BC7
+B5EA0F m16 x16 ; address kept in $1BC1 or $1BC7
+B5EA3B m16 x16 ; address kept in $1BC1 or $1BC7
+B5EA73 m16 x16 ; address kept in $1BC1 or $1BC7
+B5EA8C m16 x16 ; address kept in $1BC1 or $1BC7
+B5EA93 m16 x16 ; address kept in $1BC1 or $1BC7
+B5EAA0 m16 x16 ; address kept in $1BC1 or $1BC7
+B5EB5B m16 x16 ; address kept in $1BC1 or $1BC7
+B5EB93 m16 x16 ; address kept in $1BC1 or $1BC7
+B5EBC2 m16 x16 ; address kept in $1BC1 or $1BC7
+B5EF0A m16 x16 ; table $B5ED49
+B5EF5E m16 x16 ; table $B5D221
+B5EF7D m16 x16 ; table $B5D221
+B5EFC0 m16 x16 ; table $B5D221
+B5EFC3 m16 x16 ; table $B5D221
+B5F641 m16 x16 ; table $B5F35F
+B5F65E m16 x16 ; table $B5F35F
+B5F676 m16 x16 ; table $B5F35F
+B5F681 m16 x16 ; table $B5F35F
+B5F692 m16 x16 ; table $B5F35F
+B5F6C9 m16 x16 ; table $B5F35F
+B5F6FF m16 x16 ; table $B5F35F
+B5F72C m16 x16 ; table $B5F35F
+B5F73D m16 x16 ; table $B5F737
+B5F776 m16 x16 ; table $B5F737
+B5F7A3 m16 x16 ; table $B5F737
+B5F903 m16 x16 ; table $B5F35F
+B5F908 m16 x16 ; table $B5F35F
+B5F90D m16 x16 ; table $B5F35F
+B5F993 m16 x16 ; table $B5F35F
+B5FA89 m16 x16 ; table $B5F35F
+B5FA8D m16 x16 ; table $B5F35F
+B5FA96 m16 x16 ; table $B5F35F
+B5FB18 m16 x16 ; table $B5F35F
+B5FBB0 m16 x16 ; table $B5F35F
+B5FBB7 m16 x16 ; table $B5F35F
+B5FBC9 m16 x16 ; table $B5F35F
+B5FBDA m16 x16 ; table $B5F35F
+B5FBE0 m16 x16 ; table $B5F35F
+B5FBE8 m16 x16 ; table $B5F35F
+B5FC0F m16 x16 ; table $B5F35F
+B5FC1A m16 x16 ; table $B5F35F
+B5FC1E m16 x16 ; table $B5F35F
+B5FC49 m16 x16 ; table $B5F35F
+B5FC4D m16 x16 ; table $B5F35F
+B5FC51 m16 x16 ; table $B5F35F
+B5FC59 m16 x16 ; table $B5F35F
+B5EAA7 m16 x16
+B5EABB m16 x16
+B5EB25 m16 x16
+B5EB2B m16 x16

@@ -1,0 +1,16 @@
+# Jumps to a computed address: jmp (dp), or an address pushed and taken by rts. Read by tools/ccheck.py (Extent), so by progress.py, too.
+# <the jumps, comma> words <table> <count> <step>            the addresses are words in a table of the ROM
+# <the jumps, comma> code <first entry> <count> <step>       the entries lie at even distances in the code itself
+# returns: the return address was pushed before (pea), so the code goes on behind the jump
+B7D078 words B7D07B 84 2             # ground: the shape of half a block, jmp ($9E)
+BB869F code BB8001 16 4              # unpacker: a command's upper half, pei ($36), rts; at each entry a jmp
+BB86AC,BB86B9 code BB8040 16 4       # unpacker: a command's lower half, pei ($32), rts
+BB8CA2 code BB8CA7 8 2               # bit reader: a row of lsr, entered where the shift fits; the address is $BB8CA5 + 2 to 16
+B7D670,B7D684 code B7D78E 6 1 returns        # camera zones: a row of lsr; entries in the records at $B7D73E
+B7E56C code B7E783 6 1 returns       # bananas: a row of lsr; entries in the records at $B7E747 ($E783 to $E788)
+B2B734 code BCE58E 2 16 returns      # things: jml [$1864], the same pointer as $BEC17F: only $BCE59E and $BCE58E are ever stored there ($BCE313, $BCE335, $BCE357, $BCE421). Was "B2B737 1 1", the return address (world, 12-25)
+B2C649 code B2D0EC 2 32 returns      # things
+B59F9E code B59FAF 1 1               # things
+B59FEE code B59FFF 2 35              # things
+B5A0A7 code B5A0B8 2 60              # things
+BEC17F,BEC30E code BCE58E 2 16 returns       # engine (23:10)

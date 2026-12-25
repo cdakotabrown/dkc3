@@ -1,0 +1,13 @@
+# area things: bosses, sideshow, map. Only what is the same for all; $1B6D-$1C0F means something else for each boss (top of each c/things_*.c)
+0533 2 RaceState ; 2 and more: the clock stands (probably)
+0601 2 OpenedOnMap ; low byte: open, high byte: to be opened now (probably)
+0607 2 GivenAway
+0609 2 CarriedRow ; four words, a bit each: the things in the row
+1B6B 2 BossObject
+1B75 2 HitsLeft ; what is left of the boss
+1C33 2 BossFlags ; 0010 he cannot be hurt now
+1C71 2 BirdsGame ; bits 0-3 buttons pressed now, 20 a mistake, 50 done, 8000 none shines (on the map: StateBefore)
+1C81 2 WantedAngle
+1C8F 2 WakeObject
+1C9D 2 TrailLeft
+1D35 2 ThingsToMove

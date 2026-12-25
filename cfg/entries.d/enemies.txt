@@ -1,0 +1,171 @@
+# Entry points in $B68000-$B6FFFF that only tables, `plp` or pushed addresses reach. Owner: enemies. docs/enemies.md
+# <CPU address> [m8|m16] [x8|x16]
+
+# the bank's list of jumps for callers in other banks ($B68000-$B68056)
+B68003 m16 x16
+B6F359 m16 x16
+B68006 m16 x16
+B69232 m16 x16
+B68009 m16 x16
+B6F3DA m16 x16
+B6800C m16 x16
+B6F3E7 m16 x16
+B6800F m16 x16
+B6F3F8 m16 x16
+B68012 m16 x16
+B6F3AB m16 x16
+B68015 m16 x16
+B6840E m16 x16
+B6801E m16 x16
+B68081 m16 x16
+B68021 m16 x16
+B680A5 m16 x16
+B68024 m16 x16
+B680C9 m16 x16
+B6802D m16 x16
+B6F2AD m16 x16
+B68030 m16 x16
+B6F2C5 m16 x16
+B68033 m16 x16
+B6AFB5 m16 x16
+B68036 m16 x16
+B6B3C6 m16 x16
+B68039 m16 x16
+B68360 m16 x16
+B6803C m16 x16
+B683AF m16 x16
+B6803F m16 x16
+B6F1EA m16 x16
+B68042 m16 x16
+B6F0C6 m16 x16
+B68045 m16 x16
+B6F532 m16 x16
+B68048 m16 x16
+B6F4E0 m16 x16
+B6804B m16 x16
+B6F108 m16 x16
+B6804E m16 x16
+B6DFF9 m16 x16
+B68051 m16 x16
+B6F186 m16 x16
+B68054 m16 x16
+B6F272 m16 x16
+
+# called when all objects have run (DeferCall with this address)
+B68356 m16 x16
+B69668 m16 x16
+B6A48C m16 x16
+B6AFF0 m16 x16
+B6BB10 m16 x16
+B6BD63 m16 x16
+B6BD81 m16 x16
+B6C3FF m16 x16
+B6D859 m16 x16
+B6E686 m16 x16
+B6EE09 m16 x16
+
+# behind a `plp` of flags pushed in the same routine: the widths do not change
+B6858A m16 x16
+B68689 m16 x16
+B6B850 m16 x16
+B6B860 m16 x16
+B6C198 m16 x16
+B6C94D m16 x16
+B6CFBB m16 x16
+
+# others: a state of type $0B8, the two ways of type $4DC (jmp ($E314,x)), where jml [$1864] at $B6F1BD returns to
+B6B35E m16 x16
+B6E31A m16 x16
+B6E333 m16 x16
+B6F1C7 m16 x16
+
+# steps that animation scripts call by number: table $B6F553, 91 entries, dispatcher $B6F54C
+B6F609 m16 x16 ; number 00
+B6F63C m16 x16 ; number 01
+B6F659 m16 x16 ; number 03
+B6F6D2 m16 x16 ; number 04
+B6F6E1 m16 x16 ; number 05
+B6F707 m16 x16 ; number 06
+B6F75C m16 x16 ; number 07
+B6F783 m16 x16 ; number 08
+B6F7C7 m16 x16 ; number 09
+B6F7F3 m16 x16 ; number 0A
+B6F80C m16 x16 ; number 0B
+B6F814 m16 x16 ; number 0C
+B6F839 m16 x16 ; number 0D
+B6F848 m16 x16 ; number 0E
+B6F85F m16 x16 ; number 0F
+B6F88E m16 x16 ; number 10
+B6F8A9 m16 x16 ; number 11
+B6F8AF m16 x16 ; number 12
+B6F8C5 m16 x16 ; number 13
+B6F8CB m16 x16 ; number 14
+B6F8E0 m16 x16 ; number 15
+B6F93F m16 x16 ; number 16
+B6F978 m16 x16 ; number 17
+B6F98F m16 x16 ; number 18
+B6F993 m16 x16 ; number 19
+B6F9B8 m16 x16 ; number 1A
+B6F9BF m16 x16 ; number 1B
+B6F9C6 m16 x16 ; number 1C
+B6F9DE m16 x16 ; number 1D
+B6F9EF m16 x16 ; number 1E
+B6FA1D m16 x16 ; number 1F
+B6FA24 m16 x16 ; number 20
+B6FA4E m16 x16 ; number 21
+B6FA5A m16 x16 ; number 22
+B6FA61 m16 x16 ; number 23
+B6FA68 m16 x16 ; number 24
+B6FA7E m16 x16 ; number 25
+B6FA84 m16 x16 ; number 26
+B6FA8A m16 x16 ; number 27
+B6FA90 m16 x16 ; number 28
+B6FA96 m16 x16 ; number 29
+B6FAC7 m16 x16 ; number 2A
+B6FACD m16 x16 ; number 2B
+B6FAD3 m16 x16 ; number 2C
+B6FAE8 m16 x16 ; number 2D
+B6FAFF m16 x16 ; number 2E
+B6FB7A m16 x16 ; number 2F
+B6FB1E m16 x16 ; number 30
+B6FB28 m16 x16 ; number 31
+B6FB32 m16 x16 ; number 32
+B6FB3C m16 x16 ; number 33
+B6FB46 m16 x16 ; number 34
+B6FB74 m16 x16 ; number 35
+B6FB80 m16 x16 ; number 36
+B6FB98 m16 x16 ; number 37
+B6FB9E m16 x16 ; number 38
+B6FBA4 m16 x16 ; number 39
+B6FBC7 m16 x16 ; number 3A
+B6FC60 m16 x16 ; number 3B
+B6FC6B m16 x16 ; number 3C
+B6FCAD m16 x16 ; number 3D
+B6FCC0 m16 x16 ; number 3E
+B6FCD6 m16 x16 ; number 3F
+B6FCDF m16 x16 ; number 40
+B6FCE7 m16 x16 ; number 41
+B6FCFA m16 x16 ; number 42
+B6FD3D m16 x16 ; number 43
+B6FD88 m16 x16 ; number 44
+B6FD8C m16 x16 ; number 45
+B6FD91 m16 x16 ; number 46
+B6FD95 m16 x16 ; number 47
+B6F9E5 m16 x16 ; number 48
+B6F9EA m16 x16 ; number 49
+B6FD9A m16 x16 ; number 4A
+B6FDB3 m16 x16 ; number 4B
+B6FDCC m16 x16 ; number 4C
+B6FDE1 m16 x16 ; number 4D
+B6FDEC m16 x16 ; number 4F
+B6FDF9 m16 x16 ; number 50
+B6FE02 m16 x16 ; number 51
+B6FE08 m16 x16 ; number 52
+B6FE28 m16 x16 ; number 53
+B6FE31 m16 x16 ; number 54
+B6FE46 m16 x16 ; number 55
+B6FE83 m16 x16 ; number 56
+B6FE95 m16 x16 ; number 57
+B6FEA7 m16 x16 ; number 58
+B6FEB4 m16 x16 ; number 59
+B6FB0F m16 x16 ; number 5A

@@ -1,0 +1,661 @@
+# What lies in bank $FC of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+FC0000    3840  tiles or tile map, as it is ; tiles/set_31_3 ; load_tiles $BB8CF6, set 31
+FC0F00     768  tiles or tile map, as it is ; tiles/set_31_7 ; load_tiles $BB8CF6, set 31
+FC1200     672  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+FC14A0    1600  tiles or tile map, as it is ; tiles/set_23_4 ; load_tiles $BB8CF6, set 23
+FC1AE0      96  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+FC1B40     352  tiles or tile map, as it is ; tiles/set_33_1 ; load_tiles $BB8CF6, set 33
+FC1CA0     480  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+FC1E80      64  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+FC1EC0      96  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+FC1F20     640  sent to VRAM as it is: tiles or tile map ; read/kernel ; func_808799 $808799 (kernel)
+FC21A0     288  tiles or tile map, as it is ; tiles/set_36_0 ; load_tiles $BB8CF6, set 36
+FC22C0    1152  tiles or tile map, as it is ; tiles/set_36_1 ; load_tiles $BB8CF6, set 36
+FC2740     768  tiles or tile map, as it is ; tiles/set_36_3 ; load_tiles $BB8CF6, set 36
+FC2A40      64  tiles or tile map, as it is ; tiles/set_32_4 ; load_tiles $BB8CF6, set 32
+FC2A80      32  tiles or tile map, as it is ; tiles/set_32_3 ; load_tiles $BB8CF6, set 32
+FC2AA0      32  tiles or tile map, as it is ; tiles/set_32_2 ; load_tiles $BB8CF6, set 32
+FC2AC0       2  data read by the code ; read/world ; LoadTiles $BB8CF6 (world)
+FC2AC2     638  open ; unknown/bank_FC ; 
+FC2D40     512  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+FC2F40     224  sent to VRAM as it is: tiles or tile map ; read/kernel ; func_808799 $808799 (kernel)
+FC3020    1920  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+FC37A0     352  data read by the code ; read/world ; func_BB9CED $BB9CED (world)
+FC3900    5792  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+FC4FA0     984  open ; unknown/bank_FC ; 
+FC5378      19  not read: zeros ; unknown/bank_FC ; 
+FC538B      21  open ; unknown/bank_FC ; 
+FC53A0    3744  sent to VRAM as it is: tiles or tile map ; read/scene ; SendUploads $B3D843 (scene)
+FC6240     627  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FC ; 
+FC64B3      19  not read: filled with one other value ; unknown/bank_FC ; 
+FC64C6    1338  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FC ; 
+FC6A00      64  open ; unknown/bank_FC ; 
+FC6A40    2076  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FC ; 
+FC725C      16  not read: filled with one other value ; unknown/bank_FC ; 
+FC726C    2928  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_FC ; 
+FC7DDC     548  open ; unknown/bank_FC ; 
+BC8000   17405  table ; sprites/picture_list ; draw_object $B78857: 5 bytes a picture
+BCC3FD     240  open ; unknown/bank_FC ; 
+BCC4ED       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC4F5       6  not read: between bytes that are read ; read/engine ; hit boxes
+BCC4FB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC503      24  open ; unknown/bank_FC ; 
+BCC51B       8  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCC523      39  open ; unknown/bank_FC ; 
+BCC54A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC552      33  open ; unknown/bank_FC ; 
+BCC573       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC57B      66  open ; unknown/bank_FC ; 
+BCC5BD       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC5C5     135  open ; unknown/bank_FC ; 
+BCC64C       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC654      31  open ; unknown/bank_FC ; 
+BCC673       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC67B     139  open ; unknown/bank_FC ; 
+BCC706       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC70E     212  open ; unknown/bank_FC ; 
+BCC7E2       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC7EA      35  open ; unknown/bank_FC ; 
+BCC80D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC815       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCC819       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC821      49  open ; unknown/bank_FC ; 
+BCC852       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC85A       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCC863       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC86B       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCC874       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC87C       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCC885       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC88D      11  open ; unknown/bank_FC ; 
+BCC898       2  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCC89A       2  not read: between bytes that are read ; read/engine ; data read by the code
+BCC89C       2  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCC89E       9  not read: between bytes that are read ; read/engine ; data read by the code
+BCC8A7       8  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCC8AF       9  not read: between bytes that are read ; read/engine ; data read by the code
+BCC8B8       8  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCC8C0       9  not read: between bytes that are read ; read/engine ; data read by the code
+BCC8C9       8  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCC8D1     146  open ; unknown/bank_FC ; 
+BCC963       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC96B       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCC970       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC978       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCC97D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC985       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCC98A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC992       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCC997       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC99F       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCC9A7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC9AF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCC9B7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC9BF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCC9C7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC9CF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCC9D7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC9DF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCC9E7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC9EF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCC9F7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCC9FF       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA08       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA10       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA17       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA1F       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA26       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA2E       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA35       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA3D       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA44       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA4C       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA55       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA5D       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA66       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA6E       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA77       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA7F       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA86       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA8E       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCA95       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCA9D       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCAA5       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCAAD       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCAB5       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCABD       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCCAC6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCACE       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCCAD7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCADF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCAE7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCAEF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCAF7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCAFF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB07       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB0F       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB17       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB1F       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB26       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB2E       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB35       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB3D       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB44       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB4C       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB53       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB5B       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB62       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB6A       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB71       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB79       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB80       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB88       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCB8F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCB97      22  open ; unknown/bank_FC ; 
+BCCBAD       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCBB5       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCCBBC       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCBC4      23  open ; unknown/bank_FC ; 
+BCCBDB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCBE3      23  open ; unknown/bank_FC ; 
+BCCBFA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCC02      24  open ; unknown/bank_FC ; 
+BCCC1A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCC22      24  open ; unknown/bank_FC ; 
+BCCC3A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCC42       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCC4A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCC52      23  open ; unknown/bank_FC ; 
+BCCC69       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCC71       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCC79       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCC81       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCC89       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCC91       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCC99       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCCA1       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCCA9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCCB1       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCCB9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCCC1       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCCC9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCCD1       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCCD9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCCE1       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCCE9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCCF1      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCCFB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD03      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD0D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD15      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD1F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD27      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD31       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD39      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD43       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD4B      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD55       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD5D      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD67       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD6F      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD79       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD81      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD8B       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCD93      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCD9D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCDA5      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCDAF       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCDB7      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCDC1       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCDC9      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCCDD3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCDDB       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCDE3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCDEB       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCDF3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCDFB       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCE03       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE0B       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCE13       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE1B      26  open ; unknown/bank_FC ; 
+BCCE35       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE3D       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCE45       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE4D       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCE55       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE5D       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCE65       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE6D       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCE75       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE7D       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCCE86       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCE8E      42  open ; unknown/bank_FC ; 
+BCCEB8       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCEC0       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCEC8       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCED0       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCED8       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCEE0       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCEE8       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCEF0       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCCEF8       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCF00     173  open ; unknown/bank_FC ; 
+BCCFAD       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCCFB5     194  open ; unknown/bank_FC ; 
+BCD077       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD07F       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD087       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD08F       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCD096       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD09E       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD0A6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD0AE       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCD0B5       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD0BD      56  open ; unknown/bank_FC ; 
+BCD0F5       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD0FD       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD106       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD10E      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCD118       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD120      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCD12A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD132      40  open ; unknown/bank_FC ; 
+BCD15A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD162       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD16A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD172       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD17A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD182       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCD189       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD191       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD199       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD1A1       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD1A9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD1B1      24  open ; unknown/bank_FC ; 
+BCD1C9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD1D1       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD1DA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD1E2       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD1EB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD1F3       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD1FB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD203       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD20B       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD213       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCD21A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD222       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCD229       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD231      52  open ; unknown/bank_FC ; 
+BCD265       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD26D       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD276       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD27E       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD287       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD28F       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD298       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD2A0       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD2A9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD2B1       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD2BA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD2C2      26  open ; unknown/bank_FC ; 
+BCD2DC       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD2E4       9  open ; unknown/bank_FC ; 
+BCD2ED       8  data read by the code ; read/engine ; BoxAt $BCE8A3 (engine)
+BCD2F5      90  open ; unknown/bank_FC ; 
+BCD34F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD357      39  open ; unknown/bank_FC ; 
+BCD37E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD386       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD38E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD396      40  open ; unknown/bank_FC ; 
+BCD3BE       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD3C6       6  not read: between bytes that are read ; read/engine ; hit boxes
+BCD3CC       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD3D4       6  not read: between bytes that are read ; read/engine ; hit boxes
+BCD3DA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD3E2      26  open ; unknown/bank_FC ; 
+BCD3FC       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD404       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD40C       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD414       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD41C       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD424       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD42C       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD434       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD43C       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD444     115  open ; unknown/bank_FC ; 
+BCD4B7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD4BF       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD4C7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD4CF       6  not read: between bytes that are read ; read/engine ; hit boxes
+BCD4D5       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD4DD       6  not read: between bytes that are read ; read/engine ; hit boxes
+BCD4E3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD4EB       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD4F0       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD4F8       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD4FD       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD505      24  open ; unknown/bank_FC ; 
+BCD51D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD525      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCD52F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD537       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD540       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD548      26  open ; unknown/bank_FC ; 
+BCD562       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD56A      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCD574       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD57C      27  open ; unknown/bank_FC ; 
+BCD597       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD59F      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCD5A9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD5B1       9  not read: between bytes that are read ; read/engine ; hit boxes
+BCD5BA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD5C2       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD5C7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD5CF       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD5D4       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD5DC      10  not read: between bytes that are read ; read/engine ; hit boxes
+BCD5E6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD5EE       7  not read: between bytes that are read ; read/engine ; hit boxes
+BCD5F5       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD5FD       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD605       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD60D      22  open ; unknown/bank_FC ; 
+BCD623       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD62B       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD633       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD63B       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD643       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD64B      24  open ; unknown/bank_FC ; 
+BCD663       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD66B       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD673       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD67B       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD683       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD68B       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD68F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD697       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD69B       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6A3       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6A7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6AF       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6B3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6BB       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6BF       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6C7       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6CB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6D3       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6D7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6DF       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6E3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6EB       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6EF       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD6F7       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD6FB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD703       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD707       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD70F       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD713       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD71B       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD71F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD727       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD72B       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD733       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD737       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD73F       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD743       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD74B       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD750       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD758       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD75D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD765       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD76A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD772       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD777       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD77F       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD784       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD78C       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD791       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD799       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD79D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD7A5       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD7A9       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD7B1       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCD7B6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD7BE       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD7C2       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD7CA      28  open ; unknown/bank_FC ; 
+BCD7E6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD7EE       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD7F2       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD7FA       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD7FE       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD806       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD80A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD812       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD816       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD81E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD822       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD82A       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD82E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD836       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD83A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD842       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD846       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD84E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD852       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD85A      16  not read: between bytes that are read ; read/engine ; hit boxes
+BCD86A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD872       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD876       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD87E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD882       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD88A       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD88E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD896       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD89A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD8A2       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD8A6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD8AE       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD8B2       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD8BA       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD8BE       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD8C6       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD8CA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD8D2       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD8D6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD8DE       4  open ; unknown/bank_FC ; 
+BCD8E2       8  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCD8EA       6  not read: between bytes that are read ; read/engine ; data read by the code
+BCD8F0       2  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCD8F2      10  not read: between bytes that are read ; read/engine ; data read by the code
+BCD8FC       2  data read by the code ; read/engine ; FindNextTouching $BCE779 (engine)
+BCD8FE       8  open ; unknown/bank_FC ; 
+BCD906       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD90E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD912       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD91A       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD91E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD926      16  not read: between bytes that are read ; read/engine ; hit boxes
+BCD936       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD93E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD942       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD94A       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD94E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD956       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD95A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD962       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCD966       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD96E      45  open ; unknown/bank_FC ; 
+BCD99B       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD9A3      20  open ; unknown/bank_FC ; 
+BCD9B7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD9BF       6  open ; unknown/bank_FC ; 
+BCD9C5       8  data read by the code ; read/engine ; BoxAt $BCE8A3 (engine)
+BCD9CD       7  open ; unknown/bank_FC ; 
+BCD9D4       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD9DC       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD9E4       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD9EC       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCD9F4       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCD9FC       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCDA04       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDA0C       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCDA14       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDA1C      39  open ; unknown/bank_FC ; 
+BCDA43       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDA4B      18  open ; unknown/bank_FC ; 
+BCDA5D       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDA65      70  open ; unknown/bank_FC ; 
+BCDAAB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDAB3       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDAB7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDABF       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDAC3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDACB      16  not read: between bytes that are read ; read/engine ; hit boxes
+BCDADB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDAE3       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDAE7       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDAEF       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDAF3       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDAFB       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDAFF       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB07       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB0B       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB13       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB17       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB1F       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB23       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB2B       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB2F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB37       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB3B       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB43       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB47       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB4F       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB54       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB5C       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB61       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB69       5  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB6E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB76       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB7A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB82       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB86       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB8E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB92       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDB9A       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDB9E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDBA6       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDBAA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDBB2       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDBB6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDBBE      28  open ; unknown/bank_FC ; 
+BCDBDA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDBE2       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDBE6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDBEE       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDBF2       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDBFA       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDBFE       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC06      28  open ; unknown/bank_FC ; 
+BCDC22       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC2A       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC2E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC36       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC3A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC42       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC46       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC4E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC52       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC5A       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC5E       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC66       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC6A       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC72       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC76       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC7E       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDC82       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDC8A      28  open ; unknown/bank_FC ; 
+BCDCA6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDCAE       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDCB2       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDCBA       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDCBE       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDCC6       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDCCA       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDCD2       4  not read: between bytes that are read ; read/engine ; hit boxes
+BCDCD6       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDCDE      29  open ; unknown/bank_FC ; 
+BCDCFB       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDD03      52  open ; unknown/bank_FC ; 
+BCDD37       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDD3F      16  not read: between bytes that are read ; read/engine ; hit boxes
+BCDD4F       8  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCDD57    1020  open ; unknown/bank_FC ; 
+BCE153      56  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCE18B       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCE193      32  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCE1B3       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCE1BB      48  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCE1EB      16  not read: between bytes that are read ; read/engine ; hit boxes
+BCE1FB      24  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCE213       8  not read: between bytes that are read ; read/engine ; hit boxes
+BCE21B     136  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCE2A3      16  not read: between bytes that are read ; read/engine ; hit boxes
+BCE2B3      24  hit boxes ; read/engine ; HitBoxOfFrame $BCE535 (engine)
+BCE2CB       6  code ; code/bank_BC ; build/disasm.json
+BCE2D1       3  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE2D4       6  code ; code/bank_BC ; build/disasm.json
+BCE2DA       3  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE2DD       6  code ; code/bank_BC ; build/disasm.json
+BCE2E3       3  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE2E6      12  code ; code/bank_BC ; build/disasm.json
+BCE2F2       3  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE2F5      78  code ; code/bank_BC ; build/disasm.json
+BCE343      34  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE365     102  code ; code/bank_BC ; build/disasm.json
+BCE3CB      48  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE3FB      13  code ; code/bank_BC ; build/disasm.json
+BCE408       3  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE40B      72  code ; code/bank_BC ; build/disasm.json
+BCE453      48  open ; unknown/bank_FC ; 
+BCE483      24  not read: bytes that DKC2's ROM has at another place ; unknown/bank_FC ; 
+BCE49B      10  open ; unknown/bank_FC ; 
+BCE4A5      99  code ; code/bank_BC ; build/disasm.json
+BCE508      17  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE519     185  code ; code/bank_BC ; build/disasm.json
+BCE5D2       2  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE5D4      55  code ; code/bank_BC ; build/disasm.json
+BCE60B      67  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE64E     138  code ; code/bank_BC ; build/disasm.json
+BCE6D8      35  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE6FB     171  code ; code/bank_BC ; build/disasm.json
+BCE7A6      23  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE7BD      98  code ; code/bank_BC ; build/disasm.json
+BCE81F      13  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE82C       3  code ; code/bank_BC ; build/disasm.json
+BCE82F       8  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE837      16  code ; code/bank_BC ; build/disasm.json
+BCE847       8  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE84F      44  code ; code/bank_BC ; build/disasm.json
+BCE87B       3  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE87E      47  code ; code/bank_BC ; build/disasm.json
+BCE8AD      14  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE8BB      20  code ; code/bank_BC ; build/disasm.json
+BCE8CF      11  code, never seen running ; code/bank_BC ; build/disasm.json
+BCE8DA     100  code ; code/bank_BC ; build/disasm.json
+BCE93E    2998  open ; unknown/bank_FC ; 
+BCF4F4     260  not read: filled with $FF ; unknown/bank_FC ; 
+BCF5F8     520  open ; unknown/bank_FC ; 
+BCF800      96  code ; code/bank_BC ; build/disasm.json
+BCF860       3  code, never seen running ; code/bank_BC ; build/disasm.json
+BCF863     115  code ; code/bank_BC ; build/disasm.json
+BCF8D6     200  code, never seen running ; code/bank_BC ; build/disasm.json
+BCF99E       9  code ; code/bank_BC ; build/disasm.json
+BCF9A7      36  code, never seen running ; code/bank_BC ; build/disasm.json
+BCF9CB      27  code ; code/bank_BC ; build/disasm.json
+BCF9E6      94  code, never seen running ; code/bank_BC ; build/disasm.json
+BCFA44    1468  open ; unknown/bank_FC ; 

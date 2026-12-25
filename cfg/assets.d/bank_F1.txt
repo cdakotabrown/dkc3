@@ -1,0 +1,76 @@
+# What lies in bank $F1 of the ROM. Written by tools/assets_map.py: addresses, sizes, kinds and the routines that read them; no contents.
+# address, bytes (decimal), kind ; name ; who loads it (routine, area) or how it is known. docs/assets.md
+F101B8     446  sound: sample ; sound/sample_164 ; the loader of samples $B28366
+F10376     580  sound: sample ; sound/sample_165 ; the loader of samples $B28366
+F105BA     994  sound: sample ; sound/sample_166 ; the loader of samples $B28366
+F1099C    1823  sound: sample ; sound/sample_167 ; the loader of samples $B28366
+F110BB    1193  sound: sample ; sound/sample_168 ; the loader of samples $B28366
+F11564     527  sound: sample ; sound/sample_169 ; the loader of samples $B28366
+F11773    1283  sound: sample ; sound/sample_170 ; the loader of samples $B28366
+F11C76     535  sound: sample ; sound/sample_171 ; the loader of samples $B28366
+F11E8D      59  sound: sample ; sound/sample_172 ; the loader of samples $B28366
+F11EC8    1444  sound: sample ; sound/sample_173 ; the loader of samples $B28366
+F1246C     985  sound: sample ; sound/sample_174 ; the loader of samples $B28366
+F12845      32  sound: sample ; sound/sample_175 ; the loader of samples $B28366
+F12865      32  sound: sample ; sound/sample_176 ; the loader of samples $B28366
+F12885    3560  sound: sample ; sound/sample_177 ; the loader of samples $B28366
+F1366D    3983  sound: sample ; sound/sample_178 ; the loader of samples $B28366
+F145FC    1192  sound: sample ; sound/sample_179 ; the loader of samples $B28366
+F14AA4     751  sound: sample ; sound/sample_180 ; the loader of samples $B28366
+F14D93    1876  sound: sample ; sound/sample_181 ; the loader of samples $B28366
+F154E7     680  sound: sample ; sound/sample_182 ; the loader of samples $B28366
+F1578F    1031  sound: sample ; sound/sample_183 ; the loader of samples $B28366
+F15B96    1760  sound: sample ; sound/sample_184 ; the loader of samples $B28366
+F16276      59  sound: sample ; sound/sample_185 ; the loader of samples $B28366
+F162B1     500  sound: sample ; sound/sample_186 ; the loader of samples $B28366
+F164A5    2750  sound: sample ; sound/sample_187 ; the loader of samples $B28366
+F16F63    3911  sound: sample ; sound/sample_188 ; the loader of samples $B28366
+F17EAA    1778  sound: sample ; sound/sample_189 ; the loader of samples $B28366
+F1859C    1733  sound: sample ; sound/sample_190 ; the loader of samples $B28366
+F18C61    1741  sound: sample ; sound/sample_191 ; the loader of samples $B28366
+F1932E     329  sound: sample ; sound/sample_192 ; the loader of samples $B28366
+F19477    1579  sound: sample ; sound/sample_193 ; the loader of samples $B28366
+F19AA2     526  sound: sample ; sound/sample_194 ; the loader of samples $B28366
+F19CB0     346  sound: sample ; sound/sample_195 ; the loader of samples $B28366
+F19E0A     859  sound: song ; sound/song_32 ; load_song $B28003, song 32
+F1A165      20  list ; sound/song_samples ; load_song $B28003, song 32
+F1A179    2019  sound: song ; sound/song_33 ; load_song $B28003, song 33
+F1A95C      56  list ; sound/song_samples ; load_song $B28003, song 33
+F1A994    1191  sound: song ; sound/song_35 ; load_song $B28003, song 35
+F1AE3B      36  list ; sound/song_samples ; load_song $B28003, song 35
+F1AE5F    2004  sound: song ; sound/song_42 ; load_song $B28003, song 42
+F1B633      48  list ; sound/song_samples ; load_song $B28003, song 42
+F1B663    2560  sound: effects ; sound/common_effects ; init_sound $B28000
+F1C063       5  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1C068     620  sound: effects ; sound/effects_17 ; load_song $B28003, song 17
+F1C2D4     582  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1C51A     408  sound: effects ; sound/effects_01 ; load_song $B28003, song 1
+F1C6B2     293  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1C7D7     478  sound: effects ; sound/effects_06 ; load_song $B28003, song 6
+F1C9B5     198  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1CA7B     270  sound: effects ; sound/effects_07 ; load_song $B28003, song 7
+F1CB89     382  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1CD07     204  sound: effects ; sound/effects_10 ; load_song $B28003, song 10
+F1CDD3     478  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1CFB1     348  sound: effects ; sound/effects_30 ; load_song $B28003, song 30
+F1D10D     491  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1D2F8     484  sound: effects ; sound/effects_28 ; load_song $B28003, song 28
+F1D4DC     291  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1D5FF     164  sound: effects ; sound/effects_29 ; load_song $B28003, song 29
+F1D6A3     507  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1D89E     206  sound: effects ; sound/effects_20 ; load_song $B28003, song 20
+F1D96C     116  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1D9E0     290  sound: effects ; sound/effects_22 ; load_song $B28003, song 22
+F1DB02     456  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1DCCA     618  sound: effects ; sound/effects_31 ; load_song $B28003, song 31
+F1DF34     588  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1E180     480  sound: effects ; sound/effects_04 ; load_song $B28003, song 4
+F1E360     289  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1E481     470  sound: effects ; sound/effects_02 ; load_song $B28003, song 2
+F1E657     613  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1E8BC     394  sound: effects ; sound/effects_26 ; load_song $B28003, song 26
+F1EA46     495  sound: what an upload reads behind its block ; read/sound ; UploadToApu $B28485 (sound)
+F1EC35    2577  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F1 ; 
+F1F646       2  open ; unknown/bank_F1 ; 
+F1F648    2486  not read: the same bytes as DKC2's ROM has at the same place ; unknown/bank_F1 ; 
+F1FFFE       2  open ; unknown/bank_F1 ; 

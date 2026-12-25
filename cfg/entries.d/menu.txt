@@ -1,0 +1,40 @@
+# Code in the menu's range that no recording had run when it was read. Owner: menu. docs/menu.md
+# <address> m16 x16
+# player 1 as the file has him
+8093AD m16 x16
+# player 2 as the file has him
+8093BA m16 x16
+# sprite text
+80A511 m16 x16
+# large text by number, far
+80A588 m16 x16
+# mode: what a game has collected
+80AE3E m16 x16
+80AF3E m16 x16
+80AFDF m16 x16
+80B054 m16 x16
+80B076 m16 x16
+80B098 m16 x16
+# its frame
+80B1ED m16 x16
+80B264 m16 x16
+80B282 m16 x16
+# mode: the next of the cast
+80B2C8 m16 x16
+80B31B m16 x16
+80B32B m16 x16
+# mode: the cast is over
+80B33D m16 x16
+80B363 m16 x16
+# mode: a name screen of the cast
+80B378 m16 x16
+# its frame
+80B45D m16 x16
+80B4A0 m16 x16
+# frame of the music test
+80B714 m16 x16
+80B7ED m16 x16
+# mode: a game by turns is won
+80C114 m16 x16
+# its frame
+80C1AA m16 x16

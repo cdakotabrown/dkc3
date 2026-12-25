@@ -1,0 +1,120 @@
+# Entry points of area scene that only tables reach. Owner: scene. docs/scene.md, docs/map.md
+# <CPU address> [m8|m16] [x8|x16]
+#
+# The screens inside places of the map: table $B4F638 (records: music.., +6 routine that makes the screen, +8 its mode), and their steps:
+# 3 bytes each from $B4F77A (address, next step), one run of them for each of 13 places (record +$0B at $B4F6AA + 16 * place), taken by $B48E00 with jmp ($0042).
+B4811C m16 x16 ; jump at $B4801E
+B4813A m16 x16 ; screen 1: mode
+B483FD m16 x16 ; step of screen 1, table $B483F3
+B4845A m16 x16 ; step of screen 1, table $B483F3
+B48497 m16 x16 ; step of screen 1, table $B483F3
+B48661 m16 x16 ; step of screen 1, table $B483F3
+B486A9 m16 x16 ; step, table $B4F77A and others
+B4874E m16 x16 ; screen 2: mode
+B48AA9 m16 x16 ; step of screen 2, table $B48A8A and others
+B48AD1 m16 x16 ; step of screen 2, table $B48A8A and others
+B48AE7 m16 x16 ; step of screen 2, table $B48A8A and others
+B48AF7 m16 x16 ; step of screen 2, table $B48A8A and others
+B48B3C m16 x16 ; step of screen 2, table $B48A8A
+B48BC8 m16 x16 ; step of screen 2, table $B48A8A
+B48C6B m16 x16 ; step of screen 2, table $B48A8A and others
+B48CBA m16 x16 ; step of screen 2, table $B48A8A and others
+B48D82 m16 x16 ; screen 5: mode
+B48F58 m16 x16 ; step, table $B4F786 and others
+B48FC7 m16 x16 ; step, table $B4F7D7 and others
+B48FDD m16 x16 ; step, table $B4F79E and others
+B48FE9 m16 x16 ; step, table $B4F780 and others
+B48FF9 m16 x16 ; step, table $B4F78F and others
+B4901A m16 x16 ; step, table $B4F77D and others
+B49113 m16 x16 ; step, table $B4F783
+B4914A m16 x16 ; step, table $B4F78C
+B49167 m16 x16 ; step, table $B4F789
+B49184 m16 x16 ; step, table $B4F792
+B4919B m16 x16 ; step, table $B4F795
+B491B5 m16 x16 ; step, table $B4F798
+B491BB m16 x16 ; step, table $B4F79B
+B491C1 m16 x16 ; step, table $B4F7A1
+B491D2 m16 x16 ; step, table $B4F7A7
+B491E6 m16 x16 ; step, table $B4F7A4
+B491F1 m16 x16 ; step, table $B4F7AD
+B49205 m16 x16 ; step, table $B4F7AA
+B4920B m16 x16 ; step, table $B4F7B6
+B49233 m16 x16 ; step, table $B4F7B3
+B4928A m16 x16 ; step, table $B4F7CB
+B492B7 m16 x16 ; step, table $B4F7C8
+B492C8 m16 x16 ; step, table $B4F7D1
+B492E4 m16 x16 ; step, table $B4F7DA
+B492EA m16 x16 ; step, table $B4F7D4
+B492F3 m16 x16 ; step, table $B4F7EC
+B4932C m16 x16 ; step, table $B4F7E9
+B4935F m16 x16 ; step, table $B4F7F2
+B49371 m16 x16 ; step, table $B4F7F5
+B4937A m16 x16 ; step, table $B4F7F8
+B49384 m16 x16 ; step, table $B4F807
+B4938B m16 x16 ; step, table $B4F7FB
+B49394 m16 x16 ; step, table $B4F7FE
+B493B7 m16 x16 ; step, table $B4F801
+B493C0 m16 x16 ; step, table $B4F819
+B493D7 m16 x16 ; step, table $B4F816
+B493E8 m16 x16 ; step, table $B4F81F
+B493FD m16 x16 ; step, table $B4F822
+B49406 m16 x16 ; step, table $B4F82E
+B4945E m16 x16 ; step, table $B4F840
+B49489 m16 x16 ; step, table $B4F83D
+B494A4 m16 x16 ; step, table $B4F83A
+B494B0 m16 x16 ; step, table $B4F855
+B494C7 m16 x16 ; step, table $B4F852
+B494E0 m16 x16 ; step, table $B4F85B
+B494F7 m16 x16 ; step, table $B4F85E
+B49500 m16 x16 ; step, table $B4F870
+B49526 m16 x16 ; step, table $B4F876
+B49535 m16 x16 ; step, table $B4F879
+B4953E m16 x16 ; step, table $B4F88B
+B49541 m16 x16 ; step, table $B4F894
+B49553 m16 x16 ; step, table $B4F897
+B4955C m16 x16 ; step, table $B4F8A9
+B4956D m16 x16 ; step, table $B4F8A6
+B4959E m16 x16 ; step, table $B4F8AF
+B495DC m16 x16 ; step, table $B4F8B2
+B495EB m16 x16 ; step, table $B4F8B5
+B4960B m16 x16 ; step, table $B4F8B8
+B49614 m16 x16 ; step, table $B4F8CD
+B4964D m16 x16 ; step, table $B4F8CA
+B4967A m16 x16 ; step, table $B4F8D3
+B4968F m16 x16 ; step, table $B4F8E8
+B49698 m16 x16 ; step, table $B4F8D6
+B496A1 m16 x16 ; step, table $B4F8D9
+B496AE m16 x16 ; step, table $B4F8DC
+B496B7 m16 x16 ; step, table $B4F8DF
+B496DD m16 x16 ; step, table $B4F8E2
+B496E6 m16 x16 ; step, table $B4F8FD
+B49709 m16 x16 ; step, table $B4F8FA
+B4982C m16 x16 ; step, table $B4F8F7
+B49856 m16 x16 ; step, table $B4F903
+B498BF m16 x16 ; step, table $B4F906
+B498F9 m16 x16 ; step, table $B4F90C
+B49930 m16 x16 ; screen 0: mode
+B49A1F m16 x16 ; step of screen 0, table $B49A15
+B49A41 m16 x16 ; step of screen 0, table $B49A15
+B49B3A m16 x16 ; step of screen 0, table $B49A15
+B49B97 m16 x16 ; step of screen 0, table $B49A15
+B49CD3 m16 x16 ; screen 3: mode
+B49ED0 m16 x16 ; screen 4: mode
+B4A0DF m16 x16 ; jump at $B48003
+B4A656 m16 x16 ; jump at $B48006
+B4A8F1 m16 x16 ; screen 1: made by
+B4A9F1 m16 x16 ; screen 2: made by
+B4AB46 m16 x16 ; screen 0: made by
+B4AD50 m16 x16 ; screen 3: made by
+B4AD89 m16 x16 ; screen 5: made by
+B4AF94 m16 x16 ; screen 4: made by
+B4B087 m16 x16 ; jump at $B48009
+B4B81E m16 x16 ; jump at $B4800F
+B4B826 m16 x16 ; jump at $B48012
+B4B889 m16 x16 ; jump at $B4801B
+B4B965 m16 x16 ; jump at $B48018
+B4BA36 m16 x16 ; jump at $B48015
+B4BC2B m16 x16 ; jump at $B4800C
+B4C685 m16 x16 ; $52 during the big map (upload in a late frame)
+B49790 m16 x16 ; after a plp in the wheel step of bear 12, $B4977D
+B49922 m16 x16 ; after a plp in the next step of bear 12, $B4990B
