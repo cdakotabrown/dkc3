@@ -99,12 +99,16 @@ static bool active_kong_is_a_block(void)
     return ActiveKong == 0 || (ActiveKong >= OBJECTS_FIRST && ActiveKong < OBJECTS_END && (ActiveKong - OBJECTS_FIRST) % OBJECT_SIZE == 0);
 }
 
+/* The other Kong is one of the two Kongs' blocks, or nobody yet: only $B89C7B and $B89C95 write OtherKong, both a constant. Invented: $01E6 (the stack
+ * page: 266 differences in 309275 invented calls of $BB85C1, replay placesa, seed 2). */
+
 /* back: the address behind the loop's `jsl $B8806C`. false: the level is left (kongs' run_request(): REQ_LEFT, or the picture has gone dark
  * while leaving). That does not come back: the jsl's three bytes stay on the stack, three more are taken below them, and nothing of this
  * loop goes on. The C of it says where the frame ends (leave_to()), and this file only has to stop. */
 static bool after_objects(u16 back)
 {
     ASSUME(active_kong_is_a_block());
+    ASSUME(OtherKong == 0 || OtherKong == 0x0878 || OtherKong == 0x08E6);
     push8(0xBB); push16((u16)(back - 1));
     u16 s = cpu.s;
     kongs_after_objects();
@@ -145,6 +149,25 @@ static bool runs_when_frozen(u16 o)
     return type_flags(W16(o)) & TYPE_RUNS_WHEN_FROZEN;
 }
 
+/* A state of the Kongs ends the loop from inside: $4E has two ends that are `rtl` and not `jml [$04F5]` ($B8BBCB, $B8BBE3), and that takes the return address of this loop. So the loop's
+ * caller goes on: no other object has a turn in this frame, and nothing of after_objects() is done. The C of that state cannot take the return address, since this loop is C and stands in the
+ * middle of its own; it asks here. True: the state ends like any other, and the loop stops behind it. False: the loop is not running as C (the check of a single routine, where original()
+ * runs without any C, and the Kongs' C alone in a play): then the state has to run the original's `rtl`. */
+static bool loop_runs, loop_cut;
+bool end_objects_loop(void)
+{
+    if (!loop_runs || native_mode != 1 /* the C is in place, not compared: a cut-off comparison leaves loop_runs set */) return false;
+    return loop_cut = true;
+}
+/* one object's turn; true: the loop is over with it */
+static bool last_turn(u16 o)
+{
+    loop_runs = true; loop_cut = false;
+    run_object(o);
+    loop_runs = false;
+    return loop_cut;
+}
+
 /* false: the level was left (after_objects()) */
 static bool run_objects_frozen(void)
 {
@@ -156,7 +179,7 @@ static bool run_objects_frozen(void)
             if (W16(o) == 0) continue;
             CurObject = o;
             if (o != OBJECTS_FIRST) cpu.v = 0;  /* as in run_objects() */
-            if (runs_when_frozen(o)) run_object(o);
+            if (runs_when_frozen(o) && last_turn(o)) return true;
             o = CurObject;                      /* the original goes on from CurObject: a routine that changes it changes the loop */
             ASSUME(is_object(o));
         }
@@ -194,7 +217,7 @@ static bool run_objects_from(bool as_a_frames_part)
     for (u16 o = OBJECTS_FIRST; o != OBJECTS_END; o += OBJECT_SIZE) {
         if (W16(o) == 0) continue;
         if (o != OBJECTS_FIRST) cpu.v = 0;      /* from the addition that went on to this block; a routine does not read it, but an invented state runs bytes that do (`bvs`) */
-        run_object(o);
+        if (last_turn(o)) return true;
         o = CurObject;
         ASSUME(is_object(o));
     }

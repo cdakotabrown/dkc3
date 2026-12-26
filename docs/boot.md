@@ -49,7 +49,9 @@ In C that is a call of the routine followed by fade_timed_play() (written 2026-1
 
 ## Not in C, and why
 - The frame routines $808344, $808362, $808370, $8083CC: they set the stack and go on in the mode's routine. $808384, $80839D, $8083C3: they end in `wai`. $80832B: the
-  inner NMI (`rti`).
+  inner NMI (`rti`). C for all of them is written and waits for a change of the runtime: docs/kernel.md, last section.
+- $808286-$8082EB, the middle of the start, was counted as the original's, but is in start_console: the `rts` of ClearVram goes there (`pea $8285`). Shown 2026-12-25: 43 of its 45 instructions ran in the comparison
+  (not $8082E1, $8082E6), and a fault planted there ($04 = $3126) is found.
 - A play with a time limit (`GameFlags2` bit $2000, `$1D89`/`$1D8B`; seen running in the scenario leave_done23, so my first reading "dead" was wrong):
   the frame routine $8083CC counts `$F4` against `$053D` and fades out, or sets `$1D89` after `EnemiesToBeat` frames; run_fade then goes on at $808550.
   $808550-$808659, $80865A, $8086C9-$808768, $808769-$808798, $8087F9-$808829, $80882A-$808982 belong to it; all are in C now (see "The white flash").

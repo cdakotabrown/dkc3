@@ -81,11 +81,11 @@ static u16 times_radius(u16 value)
 }
 static u16 sine(u16 angle) { return rom16(SINES + (angle & 0x00FF) * 2); }
 static void leave_sine(u16 angle) { cpu.x = (angle & 0x00FF) * 2; cpu.a = sine(angle); cpu.c = 0; set_nz(cpu.a); }
-/* $B9F260, $B9F26A for the other banks ($B9E009, $B9E00C): the word of the table for the angle in A, without a radius */
-NATIVE(0xB9F260, sine_of, RTL, A | X | C | Z | N) { leave_sine(cpu.a); }
-NATIVE(0xB9F26A, cosine_of, RTL, A | X | C | Z | N) { leave_sine(cpu.a + 0x0040); }
-NATIVE(0xB9E009, enter_sine_of, RTL, A | X | C | Z | N) { native_sine_of(); }
-NATIVE(0xB9E00C, enter_cosine_of, RTL, A | X | C | Z | N) { native_cosine_of(); }
+/* $B9F260, $B9F26A for the other banks ($B9E009, $B9E00C): the word of the table for the angle in A, without a radius; Y is kept (enemies read it) */
+NATIVE(0xB9F260, sine_of, RTL, A | X | Y | C | Z | N) { leave_sine(cpu.a); }
+NATIVE(0xB9F26A, cosine_of, RTL, A | X | Y | C | Z | N) { leave_sine(cpu.a + 0x0040); }
+NATIVE(0xB9E009, enter_sine_of, RTL, A | X | Y | C | Z | N) { native_sine_of(); }
+NATIVE(0xB9E00C, enter_cosine_of, RTL, A | X | Y | C | Z | N) { native_cosine_of(); }
 
 /* $B9E4EE: the place on a circle round +5C/+5E: radius the high byte of +62, angle the byte +61. Leaves the data bank at $B9. */
 void place_on_circle(u16 o)

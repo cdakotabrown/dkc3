@@ -104,13 +104,24 @@ static uint32_t kernel_end(uint32_t pc)     /* one name for both entries of each
     case 0x808003: case 0x8083C3: return 0x808003;
     case 0x80803C: case 0x80839D: return 0x80803C;
     case 0x808006: case 0x808384: return 0x808006;       /* the plain end of a frame: the mode stays */
-    case 0x808387: return 0x808387;                      /* the same without the next random number ($80B33D) */
+    case 0x808387: return 0x808387;                      /* the same without the DMA for the sprites ($80B33D) */
     case 0x8082EC: return 0x8082EC;                      /* the game begins again with the logos ($80B711, $B49D38) */
     }
     return 0;
 }
 static uint32_t leaves_to;
 void leave_to(uint32_t addr) { leaves_to = addr; }
+
+/* GO, IRQ (c/game.h; from ../dkc1, docs/frames.md there): the machinery around a frame. Such a routine never returns; its C sets g_pc, cpu.k and cpu.s itself. The original's run of a GO
+ * routine is over at a `wai` (not run: there the game sleeps), at the entry of another GO routine and behind `jml [$004E]`, which begins the mode; that of an IRQ routine behind
+ * its `jmp (address)` or its `rti`. Then the place, all registers and flags, S and all memory must be equal, but for the stack that is free again. */
+enum { GO = 4, IRQ = 5 };
+#define NEVER(n) ((n)->ret == GO || (n)->ret == IRQ)
+/* What the translated code tells the program (tools/recomp.py: hook_logic_done, HOOKS) and the interpreter does not: the C of a GO routine says it at the same places. Inside a
+ * comparison it is only noted, and native_call() passes it on when the call is done. */
+static uint32_t over_at; static int mode_was_set;
+void native_frame_over(uint32_t last) { if (guarded) over_at = last; else hook_logic_done(last); }
+void native_mode_is_set(void) { if (guarded) mode_was_set = 1; else hook_mode_change(); }
 
 /* An object can end the level from inside of the objects' loop: it jumps to the kernel, and whoever called the loop is never returned to. If C called it (original()),
  * that C is left in the middle, too: original_pushed() sees the kernel's address and jumps back here, to the outermost C routine that is running (found by scene, 2026-12-24). */
@@ -122,10 +133,10 @@ extern uint8_t sound_echo; extern int sound_echoed;                 /* bus.c */
 
 static void run_c(const Native *n)
 {
-    uint32_t back = n->ret == 1 ? 0 : return_address(n->ret);
+    uint32_t back = n->ret == 1 || NEVER(n) ? 0 : return_address(n->ret);
     int outermost = !in_c, mode = native_mode, watch = bus_watch;
     if (outermost) {
-        in_c = 1; outer_back = back; outer_s = cpu.s + n->ret; outer_ret = n->ret;
+        in_c = 1; outer_back = back; outer_s = cpu.s + n->ret; outer_ret = NEVER(n) ? 1 : n->ret;
         if (sigsetjmp(leave_buf, 0)) {
             in_c = 0; native_mode = mode; bus_watch = watch; cpu.k = leaves_to >> 16; g_pc = leaves_to;
             return;
@@ -134,6 +145,7 @@ static void run_c(const Native *n)
     leaves_to = 0;
     n->fn();
     if (outermost) in_c = 0;
+    if (NEVER(n)) return;
     if (n->ret == 1 || leaves_to) {             /* a routine that returns on some ways only may use leave_to(), too, as the last thing it does ($808769) */
         if (!kernel_end(leaves_to)) cpu_fail("LEAVE without leave_to($808003, $80803C, $808006, $808387 or $8082EC)", n->addr);
         back = leaves_to;
@@ -149,16 +161,29 @@ static int results_of(const Native *n)
 /* the original, one instruction after the other, to its return; 0 = it did not come back */
 uint8_t *native_cover;                      /* by ROM offset: instructions of the original that ran in a comparison (NATIVE_COVER=file) */
 static int new_path;                        /* the last run reached some for the first time */
+static int low_1, low_2;                    /* GO, IRQ: the lowest S that run had before it set a new stack (-1: it set none), and since then */
 static int run_original(const Native *n, unsigned long limit)
 {
     new_path = 0;
-    uint32_t back = n->ret == 1 ? 0 : return_address(n->ret); uint16_t s = cpu.s + n->ret;
+    const int never = NEVER(n);
+    low_1 = -1; low_2 = cpu.s;
+    uint32_t back = n->ret == 1 || never ? 0 : return_address(n->ret); uint16_t s = cpu.s + n->ret;
     if ((cpu.k ^ n->addr >> 16) != 0x80) cpu.k = n->addr >> 16;             /* just after reset the same ROM runs in bank $00: it goes on there */
     g_pc = (uint32_t)cpu.k << 16 | (n->addr & 0xFFFF);
     for (unsigned long i = 0; i < limit; i++) {
         if (g_pc & 0x8000 || (g_pc >> 16 & 0x7F) >= 0x40) {
             uint8_t *c = &native_cover[g_pc & 0x3FFFFF];
             if (!*c) *c = new_path = 1;
+        }
+        if (never) {
+            uint32_t k = rom_key(g_pc); uint8_t op = k == ~0u ? 0 : snes.rom[k];
+            if (n->ret == GO && (op == 0xCB || (i && op && is_native[k] == 2))) return 1;
+            int ends = n->ret == GO ? op == 0xDC && snes.rom[k + 1] == 0x4E && snes.rom[k + 2] == 0x00 : op == 0x6C || op == 0x40;
+            interp_one();
+            if (op == 0x1B || (op == 0x9A && !cpu.xf)) { if (low_1 < 0) low_1 = low_2; low_2 = cpu.s; }         /* tcs, txs */
+            if (cpu.s < low_2) low_2 = cpu.s;
+            if (ends) return 1;
+            continue;
         }
         interp_one();
         if (kernel_end(g_pc) || (n->ret != 1 && cpu.s == s && g_pc == back)) return 1;          /* any routine can be left for good: an object ends the level */
@@ -222,12 +247,13 @@ void native_assume(const char *what, const char *file, int line)
     siglongjmp(out, 1);
 }
 
+static int free_from, free_to;              /* a second part of the stack that is free again (GO) */
 static int diff_mem(char *msg, size_t n, const char *area, const uint8_t *orig, const uint8_t *mine, const uint8_t *was, int len, int skip_from, int skip_to)
 {
     if (!memcmp(orig, mine, len)) return 0;
     int bad = 0; size_t at = strlen(msg);
     for (int i = 0; i < len; i++) {
-        if (orig[i] == mine[i] || (i >= skip_from && i < skip_to)) continue;
+        if (orig[i] == mine[i] || (i >= skip_from && i < skip_to) || (area[0] == 'W' && i >= free_from && i < free_to)) continue;
         if (bad++ < 8 && at < n) at += snprintf(msg + at, n - at, " %s%04X:%02X/%02X(was %02X)", area, i, orig[i], mine[i], was[i]);
     }
     return bad;
@@ -277,7 +303,7 @@ static int compare(const Native *n, Stat *st, int fuzz)
         return -1;
     }
     guarded = 0; bus_watch = 0;
-    uint32_t left_at = kernel_end(g_pc);
+    uint32_t left_at = NEVER(n) ? 0 : kernel_end(g_pc);
     keep(&truth);
     put(&before); next_event = UINT64_MAX;
     /* What the original writes without having read it does not depend on what was there. So the C finds something else there than what has to come out: a write that it forgets shows in every
@@ -305,6 +331,15 @@ static int compare(const Native *n, Stat *st, int fuzz)
     if (ok) {
         int bad = 0, low = before.c.s >= 0x100 && before.c.s < 0x2000 ? before.c.s + 1 : 0;       /* the stack below the entry's S */
         int stack_floor = low > 0x100 ? low - 0x100 : 0;
+        free_from = free_to = 0;
+        if (NEVER(n)) {
+            /* Where only the original's `jsr`, `jsl`, `phk` and `pea` wrote and what is free again when it is over; the C has no return addresses to put there. For GO: from the lowest S up to the S at
+             * the end, and where a frame's routine sets a new stack, below the S it was entered with. What the NMI had pushed above that is compared, and for IRQ everything is. */
+            stack_floor = low = 0;
+            if (n->ret == GO) { stack_floor = low_2 + 1; low = truth.c.s + 1; if (low_1 >= 0) { free_from = low_1 + 1; free_to = before.c.s + 1; } }
+            if ((truth.pc ^ g_pc) & 0xFFFF) { bad++; snprintf(msg + strlen(msg), sizeof msg - strlen(msg), " goes on at $%06X/$%06X", truth.pc, g_pc); }
+            if (truth.s.nmi_flag != snes.nmi_flag || truth.s.irq_flag != snes.irq_flag) { bad++; snprintf(msg + strlen(msg), sizeof msg - strlen(msg), " $4210/$4211 read by one side only"); }
+        }
         bad += diff_mem(msg, sizeof msg, "W", truth.s.wram, snes.wram, before.s.wram, 0x20000, stack_floor, low);
         bad += diff_mem(msg, sizeof msg, "S", truth.s.sram, snes.sram, before.s.sram, 0x800, 0, 0);
         bad += diff_mem(msg, sizeof msg, "V", truth.s.vram, snes.vram, before.s.vram, 0x10000, 0, 0);
@@ -313,13 +348,13 @@ static int compare(const Native *n, Stat *st, int fuzz)
         bad += diff_mem(msg, sizeof msg, "R21", truth.s.ppureg, snes.ppureg, before.s.ppureg, 0x40, 0, 0);
         bad += diff_mem(msg, sizeof msg, "DMA", truth.s.dmareg[0], snes.dmareg[0], before.s.dmareg[0], 0x80, 0, 0);
         size_t at = strlen(msg);
-        if (kernel_end(g_pc) != left_at) { bad++; at += at < sizeof msg ? snprintf(msg + at, sizeof msg - at, " leaves to $%06X/$%06X", left_at, kernel_end(g_pc)) : 0; }
+        if (!NEVER(n) && kernel_end(g_pc) != left_at) { bad++; at += at < sizeof msg ? snprintf(msg + at, sizeof msg - at, " leaves to $%06X/$%06X", left_at, kernel_end(g_pc)) : 0; }
         for (int i = 0, said = 0; i < dirty; i++) {
             uint32_t a = fresh[i];
             if ((a >= 0x20000 ? snes.sram[a & 0x7FF] : snes.wram[a]) != junk[a]) continue;
             if (said++ < 4) at += at < sizeof msg ? snprintf(msg + at, sizeof msg - at, " NOT WRITTEN BY THE C: %s%04X", a >= 0x20000 ? "S" : "W", a >= 0x20000 ? a & 0x7FF : a) : 0;
         }
-        int results = results_of(n);
+        int results = NEVER(n) ? 0x7F : results_of(n);
 #define REG(cond, name, f) if ((cond) && truth.c.f != cpu.f) { bad++; at += at < sizeof msg ? snprintf(msg + at, sizeof msg - at, " %s:%04X/%04X", name, truth.c.f, cpu.f) : 0; }
         /* A routine that left to the kernel through the mirror (an invented object routine in a bank below $40) stands at $00xxxx on the original's side and at $80xxxx on the C's:
            kernel_end() takes both for the same place, so K is compared the same way there. Only with invented values (engine, 23:10 on 2026-12-24: run_objects, level 40, 29 differences -> 0). */
@@ -513,13 +548,21 @@ int native_call(uint32_t pc)
     Stat *st = &stat[n - native_table];
     if (st->off) return 0;
     st->calls++;
-    if (native_mode == NATIVE_ON) { run_c(n); if (poison) spoil_unnamed(n); return 1; }
+    if (native_mode == NATIVE_ON) {
+        /* the frame is over while C waits for original() to return: as in original_pushed(), seen here when the translated code gets there without a step in between */
+        if (n->ret == GO && in_c) { leaves_to = (uint32_t)cpu.k << 16 | (pc & 0xFFFF); siglongjmp(leave_buf, 1); }
+        run_c(n);
+        if (poison && !NEVER(n)) spoil_unnamed(n);      /* GO, IRQ: all registers are results */
+        return 1;
+    }
     /* the first calls all, later ones now and then; a quarter is left alone, so that routines called from here are met in play themselves */
     if (st->checked >= 3 && !every && rnd() % 4 == 0) return 0;           /* NATIVE_EVERY=1: none is left alone (a call that matters, as the one frame with a new button, is then never missed by chance) */
     if (st->checked >= samples && rnd() % (1 + st->calls / samples)) return 0;
     g_pc = pc; keep(&before);
     static Machine real; real = before;
+    over_at = 0; mode_was_set = 0;
     int r = compare(n, st, 0);
+    const uint32_t over = n->ret == GO && snes.rom[g_pc & 0x3FFFFF] == 0xCB ? over_at ? over_at : g_pc : 0; const int set = mode_was_set;
     if (r < 0) { st->off = 2; put(&real); return 0; }          /* the check cannot be used here (it waits, or never returns) */
     st->checked++;
     static Machine result; keep(&result);
@@ -556,6 +599,8 @@ int native_call(uint32_t pc)
         if (new_path) { base = tried; note_seen(&of_base); if (rounds < fuzz_n * 20) rounds += fuzz_n; }
     }
     put(&result);
+    if (set) hook_mode_change();
+    if (over) hook_logic_done(over);            /* after the last instruction, not before it as the translated code has it */
     return 1;
 }
 
@@ -605,6 +650,7 @@ void native_force(void)
     int kept = 0;
     for (int i = 0; i < native_count; i++) {
         const Native *n = &native_table[i]; Stat *st = &stat[i];
+        if (NEVER(n)) continue;                 /* the stack and what the NMI interrupts cannot be made up; each of them has real calls in every play */
         if (st->off == 1 || st->checked >= force_n || st->forced >= most) continue;
         if (!kept) { keep(&real); kept = 1; }
         for (int k = 0; k < 4; k++) {
@@ -677,7 +723,7 @@ void native_init(void)
     stat = calloc(native_count + 1, sizeof *stat);
     links = calloc(native_count + 1, sizeof *links);
     is_native = calloc(0x400000, 1);
-    for (int i = 0; i < native_count; i++) is_native[native_table[i].addr & 0x3FFFFF] = 1;
+    for (int i = 0; i < native_count; i++) is_native[native_table[i].addr & 0x3FFFFF] = native_table[i].ret == GO ? 2 : 1;
     poison = getenv("NATIVE_POISON") != NULL;
     clean = getenv("NATIVE_CLEAN") != NULL;
     every = getenv("NATIVE_EVERY") != NULL;

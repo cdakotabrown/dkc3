@@ -56,6 +56,9 @@ void show_standing(void);
 static inline void land(void)              { ASSUME(animation_ends()); show_landing(); }      /* $B9A595: state and animation that fit the ground, what is carried and ridden */
 static inline void stand(void)             { ASSUME(animation_ends()); show_standing(); }      /* $B9A598 */
 
+/* before a step of a walk script ($B8F2C1): the step may choose the other Kong, which writes AnimKong; when nothing has read it before, the check finds other values there (k_script32) */
+static inline void run_animation_before_step(void) { ASSUME(animation_known() && is_kong(ActiveKong) && is_kong(OtherKong) && animation_ends_at_start()); animate_keep_state(); }
+
 /* ---- movement, $B9E000 ---- */
 static inline void run_movement(void)      { ASSUME((OBJ_MOVEMENT(CurObject) & 0xFF) < 83); move_by_program(); }      /* the program in OBJ_MOVEMENT */
 static inline void run_movement_number(u16 n) { move_by(n); }

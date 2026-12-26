@@ -50,8 +50,10 @@ class Extent:
         for line in open(path) if os.path.exists(path) else []:
             f = line.split("#")[0].split()
             if not f: continue
-            first, count, step = int(f[2], 16) & 0x3FFFFF, int(f[3]), int(f[4])
-            to = [first + step * k for k in range(count)]
+            if f[1] == "list": to = [int(x, 16) & 0x3FFFFF for x in f[2].split(",") if x != "-"]          # the addresses themselves; "-": none
+            else:
+                first, count, step = int(f[2], 16) & 0x3FFFFF, int(f[3]), int(f[4])
+                to = [first + step * k for k in range(count)]
             if f[1] == "words": to = [first & ~0xFFFF | self.rom[t] | self.rom[t + 1] << 8 for t in to]
             for d in f[0].split(","):
                 d = int(d, 16) & 0x3FFFFF; self.computed[d] = to

@@ -5,7 +5,8 @@
 #include "engine_level.h"
 
 /* ---- routines of the others that are not to be had as C functions yet ---- */
-static void run_objects(void)           { run_objects_of_level(); }     /* scene.h */
+/* scene.h. back: the address behind the original's `jsl $BB85C1` in this program (bank $B3), which lies on the stack while the objects run */
+static bool run_objects(u16 back)       { return run_objects_of_level(0xB30000 | back); }
 static void draw_drops(void)            { original(0xB6804E, RTL); }
 static void draw_texts(void)            { original(0xB6804B, RTL); }
 static void draw_two_long_texts(void)   { original(0x80804E, RTL); }    /* $8086C9: two texts that run by themselves ($1D8B, $1D8F), over the level that stands still */
@@ -42,45 +43,46 @@ static bool level_runs(void)
     level_frozen();
     return false;
 }
-static void run_and_follow(void) { spawn_from_level(); run_objects(); update_camera(); }
-static void follow_and_run(void) { spawn_from_level(); update_camera(); run_objects(); }        /* the objects see where the camera is now */
+/* false in all three: the level was left, and the frame is already over */
+static bool run_and_follow(u16 back) { spawn_from_level(); if (!run_objects(back)) return false; update_camera(); return true; }
+static bool follow_and_run(u16 back) { spawn_from_level(); update_camera(); return run_objects(back); }        /* the objects see where the camera is now */
 static void sprites_end(void)    { hide_unused_sprites(); }
 static void fade_and_end(void)   { run_fade(); frame_ends(); }
 
 /* ---- levels with nothing of their own ---- */
-static void plain_level(void (*layer)(void), bool bubbles)
+static void plain_level(void (*layer)(void), bool bubbles, u16 back)
 {
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(back)) return;
     layer();
     draw_level_sprites();
     if (bubbles) run_particles();
     sprites_end();
     fade_and_end();
 }
-NATIVE(0xB3B226, logic_unused_03, LEAVE, 0) { FRAME_IS_SANE(); plain_level(update_layer_32, true); }
-NATIVE(0xB3B253, logic_coral, LEAVE, 0)     { FRAME_IS_SANE(); plain_level(update_layer_80, true); }
-NATIVE(0xB3C396, logic_plain, LEAVE, 0)     { FRAME_IS_SANE(); plain_level(update_layer_sideways, false); }
+NATIVE(0xB3B226, logic_unused_03, LEAVE, 0) { FRAME_IS_SANE(); plain_level(update_layer_32, true, 0xB234); }
+NATIVE(0xB3B253, logic_coral, LEAVE, 0)     { FRAME_IS_SANE(); plain_level(update_layer_80, true, 0xB261); }
+NATIVE(0xB3C396, logic_plain, LEAVE, 0)     { FRAME_IS_SANE(); plain_level(update_layer_sideways, false, 0xC3A4); }
 
 /* ---- levels whose blocks change ---- */
-static void changing_level(void (*layer)(void))
+static void changing_level(void (*layer)(void), u16 back)
 {
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(back)) return;
     change_block();
     layer();
     draw_level_sprites();
     sprites_end();
     fade_and_end();
 }
-NATIVE(0xB3AC96, logic_brown_woods, LEAVE, 0)  { FRAME_IS_SANE(); changing_level(update_layer_96); }
-NATIVE(0xB3B2E8, logic_white_cliffs, LEAVE, 0) { FRAME_IS_SANE(); changing_level(update_layer_32); }
-NATIVE(0xB3B314, logic_blue_cliffs, LEAVE, 0)  { FRAME_IS_SANE(); changing_level(update_layer_80); }
+NATIVE(0xB3AC96, logic_brown_woods, LEAVE, 0)  { FRAME_IS_SANE(); changing_level(update_layer_96, 0xACA4); }
+NATIVE(0xB3B2E8, logic_white_cliffs, LEAVE, 0) { FRAME_IS_SANE(); changing_level(update_layer_32, 0xB2F6); }
+NATIVE(0xB3B314, logic_blue_cliffs, LEAVE, 0)  { FRAME_IS_SANE(); changing_level(update_layer_80, 0xB322); }
 NATIVE(0xB3B340, logic_red_factory, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(0xB34E)) return;
     change_block();
     update_layer_sideways();
     draw_level_sprites();
@@ -98,7 +100,7 @@ NATIVE(0xB3A6C1, logic_lake, LEAVE, 0)
     if (!level_runs()) return;
     ripple_the_lake();
     watch_surface();
-    run_and_follow();
+    if (!run_and_follow(0xA6D5)) return;
     change_block();
     update_layer_sideways();
     draw_level_sprites();
@@ -110,7 +112,7 @@ NATIVE(0xB3ACC2, logic_woods, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(0xACD0)) return;
     change_block();
     update_layer_high();
     draw_level_sprites();
@@ -129,7 +131,7 @@ NATIVE(0xB3B934, logic_night, LEAVE, 0)
     cpu.db = 0xB3;
     if (paused) { level_frozen(); return; }
     watch_surface();
-    run_and_follow();
+    if (!run_and_follow(0xB948)) return;
     change_block();
     fetch_top_column();
     update_layer_sideways();
@@ -139,10 +141,10 @@ NATIVE(0xB3B934, logic_night, LEAVE, 0)
     fade_and_end();
 }
 /* the caves; those with water have it at the bottom */
-static void cave_level(void (*layer)(void))
+static void cave_level(void (*layer)(void), u16 back)
 {
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(back)) return;
     layer();
     draw_level_sprites();
     if (!(WaterLevel & 0x8000)) {
@@ -153,29 +155,29 @@ static void cave_level(void (*layer)(void))
     sprites_end();
     fade_and_end();
 }
-NATIVE(0xB3C281, logic_unused_0c, LEAVE, 0)       { FRAME_IS_SANE(); cave_level(update_layer_80); }
-NATIVE(0xB3C23E, logic_cave, LEAVE, 0)            { FRAME_IS_SANE(); ripple_pool(); cave_level(update_layer_80); }
-NATIVE(0xB3C243, logic_flooded_cave, LEAVE, 0)    { FRAME_IS_SANE(); ripple_pool(); cave_level(update_layer_96); }
-NATIVE(0xB3C262, logic_flooded_cave_23, LEAVE, 0) { FRAME_IS_SANE(); ripple_pool(); cave_level(update_layer_80); }
+NATIVE(0xB3C281, logic_unused_0c, LEAVE, 0)       { FRAME_IS_SANE(); cave_level(update_layer_80, 0xC28F); }
+NATIVE(0xB3C23E, logic_cave, LEAVE, 0)            { FRAME_IS_SANE(); ripple_pool(); cave_level(update_layer_80, 0xC28F); }
+NATIVE(0xB3C243, logic_flooded_cave, LEAVE, 0)    { FRAME_IS_SANE(); ripple_pool(); cave_level(update_layer_96, 0xC254); }
+NATIVE(0xB3C262, logic_flooded_cave_23, LEAVE, 0) { FRAME_IS_SANE(); ripple_pool(); cave_level(update_layer_80, 0xC273); }
 
-static void waterfall_level(void (*layer)(void))
+static void waterfall_level(void (*layer)(void), u16 back)
 {
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(back)) return;
     layer();
     draw_level_sprites();
     sprites_end();
     run_waterfall();
     fade_and_end();
 }
-NATIVE(0xB3C3BF, logic_waterfalls_56, LEAVE, 0) { FRAME_IS_SANE(); waterfall_level(update_layer_32); }
-NATIVE(0xB3C3EB, logic_waterfalls, LEAVE, 0)    { FRAME_IS_SANE(); waterfall_level(update_layer_80); }
+NATIVE(0xB3C3BF, logic_waterfalls_56, LEAVE, 0) { FRAME_IS_SANE(); waterfall_level(update_layer_32, 0xC3CD); }
+NATIVE(0xB3C3EB, logic_waterfalls, LEAVE, 0)    { FRAME_IS_SANE(); waterfall_level(update_layer_80, 0xC3F9); }
 
 /* the reefs that a fish lights. Quirk: place_spot() ends with rts and is called with jsl: one byte stays on the stack until the next frame sets it up again */
-static void dark_reef(void (*layer)(void))
+static void dark_reef(void (*layer)(void), u16 back)
 {
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(back)) return;
     run_reef_light();
     place_spot();
     cpu.s--;
@@ -185,15 +187,15 @@ static void dark_reef(void (*layer)(void))
     sprites_end();
     fade_and_end();
 }
-NATIVE(0xB3B280, logic_dark_reef_22, LEAVE, 0) { FRAME_IS_SANE(); dark_reef(update_layer_80); }
-NATIVE(0xB3B2B4, logic_dark_reef, LEAVE, 0)    { FRAME_IS_SANE(); dark_reef(update_layer_32); }
+NATIVE(0xB3B280, logic_dark_reef_22, LEAVE, 0) { FRAME_IS_SANE(); dark_reef(update_layer_80, 0xB28E); }
+NATIVE(0xB3B2B4, logic_dark_reef, LEAVE, 0)    { FRAME_IS_SANE(); dark_reef(update_layer_32, 0xB2C2); }
 
 /* ---- mills, pipes, trees, snow, garden ---- */
 NATIVE(0xB3B402, logic_pipes, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(0xB410)) return;
     update_layer_80();
     draw_level_sprites();
     sprites_end();
@@ -206,7 +208,7 @@ NATIVE(0xB3B555, logic_mill, LEAVE, 0)
     if (!level_runs()) return;
     Platform2 = Platform1;              /* the objects enter theirs again in each frame */
     Platform1 = 0;
-    run_and_follow();
+    if (!run_and_follow(0xB569)) return;
     update_layer_80();
     open_door();
     draw_level_sprites();
@@ -218,7 +220,7 @@ NATIVE(0xB3C639, logic_lamp_mill, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(0xC647)) return;
     cpu.db = 0xB3;
     choose_lamp();
     swing_lamp();
@@ -233,7 +235,7 @@ NATIVE(0xB3BF82, logic_tree_house, LEAVE, 0)
     FRAME_IS_SANE();
     if (!level_runs()) return;
     run_tree_house();
-    run_and_follow();
+    if (!run_and_follow(0xBF93)) return;
     open_tree();
     update_layer_32();
     draw_level_sprites();
@@ -244,7 +246,7 @@ NATIVE(0xB3BC48, logic_snow, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(0xBC56)) return;
     find_weather(OBJ_X(ActiveKong));
     run_snow(true);
     cpu.db = 0xB3;
@@ -257,7 +259,7 @@ NATIVE(0xB3C4B4, logic_garden, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    follow_and_run();
+    if (!follow_and_run(0xC4C6)) return;
     update_layer_32();
     draw_level_sprites();
     sprites_end();
@@ -271,7 +273,7 @@ NATIVE(0xB3C48B, logic_booth, LEAVE, 0)
     FRAME_IS_SANE();
     if (!level_runs()) return;
     spawn_from_level();
-    run_objects();
+    if (!run_objects(0xC499)) return;
     begin_sprites();
     draw_texts();
     draw_all_objects();
@@ -283,7 +285,7 @@ NATIVE(0xB3CB21, logic_snowballs, LEAVE, 0)
     FRAME_IS_SANE();
     if (!level_runs()) return;
     spawn_from_level();
-    run_objects();
+    if (!run_objects(0xCB2F)) return;
     begin_sprites();
     draw_screen_sprites();
     sprites_end();
@@ -295,7 +297,7 @@ NATIVE(0xB3C417, logic_waterfall_boss, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    run_and_follow();
+    if (!run_and_follow(0xC425)) return;
     update_layer_80();
     begin_sprites();
     draw_drops();
@@ -309,7 +311,7 @@ NATIVE(0xB3CB46, logic_laboratory, LEAVE, 0)
     FRAME_IS_SANE();
     if (!level_runs()) return;
     update_camera();
-    run_objects();
+    if (!run_objects(0xCB54)) return;
     begin_sprites();
     draw_screen_sprites();
     sprites_end();
@@ -321,7 +323,7 @@ NATIVE(0xB3CF8B, logic_factory_boss, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    follow_and_run();
+    if (!follow_and_run(0xCF9D)) return;
     update_layer_80();
     begin_sprites();
     draw_screen_sprites();
@@ -334,7 +336,7 @@ NATIVE(0xB3D174, logic_mill_boss, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    follow_and_run();
+    if (!follow_and_run(0xD186)) return;
     spot_on_boss();
     cpu.s--;                            /* as in dark_reef() */
     update_layer_80();
@@ -347,7 +349,7 @@ NATIVE(0xB3D1A4, logic_reef_boss, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (!level_runs()) return;
-    follow_and_run();
+    if (!follow_and_run(0xD1B6)) return;
     draw_reef_boss();
     update_layer_32();
     draw_level_sprites();
@@ -360,7 +362,7 @@ NATIVE(0xB3D5B1, logic_castle, LEAVE, 0)
     FRAME_IS_SANE();
     if (!level_runs()) return;
     update_camera();
-    run_objects();
+    if (!run_objects(0xD5BF)) return;
     begin_sprites();
     draw_screen_sprites();
     sprites_end();
@@ -375,7 +377,7 @@ NATIVE(0xB3A678, logic_room, LEAVE, 0)          /* cannot be paused */
     FRAME_IS_SANE();
     cpu.db = 0x80;
     read_pads();
-    run_objects();
+    if (!run_objects(0xA680)) return;
     begin_sprites();
     draw_all_objects();
     sprites_end();
@@ -385,7 +387,7 @@ NATIVE(0xB3D552, logic_still, LEAVE, 0)         /* does not read the pads itself
 {
     FRAME_IS_SANE();
     if (GameFlags & FLAG_PAUSED) { level_frozen(); return; }
-    run_objects();
+    if (!run_objects(0xD55E)) return;
     draw_level_sprites();
     sprites_end();
     fade_and_end();
@@ -394,7 +396,7 @@ NATIVE(0xB3D820, logic_room_19, LEAVE, 0)
 {
     FRAME_IS_SANE();
     if (GameFlags & FLAG_PAUSED) { level_frozen(); return; }
-    run_objects();
+    if (!run_objects(0xD82C)) return;
     update_camera();
     draw_level_sprites();
     sprites_end();
@@ -419,7 +421,7 @@ NATIVE(0xB3D571, logic_lake_view, LEAVE, 0)
     read_pads();
     ripple_the_lake();
     update_camera();
-    run_objects();
+    if (!run_objects(0xD580)) return;
     begin_sprites();
     draw_all_objects();
     sprites_end();

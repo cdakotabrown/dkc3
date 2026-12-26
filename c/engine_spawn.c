@@ -97,7 +97,7 @@ static void report_fault(u16 number) { u8 db = cpu.db; cpu.db = ENGINE_BANK; cpu
 
 /* $BB95C8: one of the 8 sprite palettes with the colours `number`. One that holds them already is shared; otherwise the first free one is taken and
  * the colours are queued for CGRAM. *bits = the palette as bits of OBJ_ATTR. False: all 8 are in use (fault $20; palette 0 is then used). */
-static bool find_palette(u16 number, u16 *bits)
+bool find_palette(u16 number, u16 *bits)
 {
     u16 slot;
     PaletteWanted = number;

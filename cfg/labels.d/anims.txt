@@ -1,4 +1,4 @@
-# Routines that animation scripts name, $B9A641-$B9BF68. Names as in c/anims_*.c; docs/anims.md. Wait...: routines of command $80, not in C.
+# Routines that animation scripts name, $B9A641-$B9BF68. Names as in c/anims_*.c; docs/anims.md. Wait...: routines of command $80 (c/anims_waits.c).
 B9A65D WalkWhenWanted ; anims_walk.c
 B9A683 StandWhenSlow ; anims_walk.c
 B9A6A0 WalkOn ; anims_walk.c

@@ -5,7 +5,7 @@ C: c/kernel.c. Start, frames, modes, pads and pause, random numbers, brightness,
 The game has no main loop outside the NMI.
 1. NMI $80CA49: saves registers, switches the picture off for the uploads, counts `$5A`, `jmp ($004A)` (FrameRoutine).
 2. The frame routine sets the stack back to $01FF, sets `$4A` to $832B, counts `$00`, and goes to the mode with `jml [$004E]` (ModeRoutine).
-   $808344 fades and counts the time in the level; $808362 only counts `$00`; $808370 also counts `$F4`/`$F6`; $8083CC (demonstrations, probably) also watches `$F4` against $053D and $051D.
+   $808344 fades and counts the time in the level; $808362 only counts `$00`; $808370 also counts `$F4`/`$F6`; $8083CC (a play with a time limit: the ending with the cast) also watches `$F4` against $053D and $051D.
 3. The mode ends with `jmp $808006`: the DMA for the sprites is made ready, `$4A` = `$4C` again, NMI allowed, `wai` at $80839A. The handler never returns.
 While the logic runs, `$4A` = $832B: an NMI then only calls `[$0052]` (normally $808337: brightness) and returns. The picture stays, the logic goes on: that is the game's lag.
 
@@ -39,7 +39,7 @@ $808C60: 32 bits in $02-$05, started with $3127/$3127. $808EBE draws numbers 0-1
 ## Checked by
 `tools/ccheck.py kernel --levels 41,72,88 --frames 3000`: 16 PASS, 3 FORCED, 0 FAIL, 1 NODATA of 20; `tools/results.py kernel`: 0 of 20; `tools/playcheck.py --only kernel`: 6 of 6 plays identical, 2400 fingerprints.
 NODATA: pause_sounds ($808B0B) waits for the sound CPU in invented calls and no run has paused yet. FORCED only (no real call in these runs): pause_menu, polar, play_demo_pad.
-Not in C: start ($8080C4-$808343), the switching of modes, the rest of the fade ($808550-$808658), $80865A-$808768, $80882A, $808EE6 (which demonstration comes next).
+Not in C at that time: start ($8080C4-$808343), the switching of modes, the rest of the fade ($808550-$808658), $80865A-$808768, $80882A, $808EE6 (which demonstration comes next). Today: the last section.
 
 ## What the 20 routines were compared with (2026-12-24, 16:30; the stricter rules of tools/ccheck.py)
 - `START_EVERY=200 tools/ccheck.py kernel --levels 41` (the game is paused again and again): 17 PASS, 1 FORCED, 2 THIN, 0 FAIL, 0 NODATA of 20 routines; 693 of 738 instructions.
@@ -65,3 +65,29 @@ forget_missing_pads and play_demo_pad name Y as a result: "3 PASS, 0 FORCED, 0 T
 ## Repeated with the stricter comparison (2026-12-24, 20:30)
 native.c since 20:13 fills what the original writes without having read it with junk before the C runs (docs/PORT.md). `START_EVERY=300 tools/ccheck.py kernel --levels attract,53,3,58,100 --replays exitpause,levelw_died --seeds 3 --fuzz 30`:
 "20 PASS, 0 FORCED, 1 THIN, 0 WEAK, 0 FAIL, 0 NODATA of 21 routines; 7 runs, 0 broken; 304881 comparisons; 873 of 911 instructions run". THIN was copy_to_vram (other C calls it directly); alone: "1 PASS ... 345 comparisons; 10 of 10 instructions run".
+
+## The machinery around a frame as C (2026-12-25): written and compared in a private copy, NOT in this tree yet
+None of these routines returns, so the forms RTS, RTL, OBJ and LEAVE do not fit. ../dkc1 (docs/frames.md there) has two more, taken over with the same names: **GO** (ends at a `wai`, at the entry of the next GO
+routine, and here also behind `jml [$004E]`, the jump into the mode) and **IRQ** (ends behind `jmp ($004A)` or `rti`). Compared: where the game goes on, all registers and flags, S, all memory and the hardware
+writes; left out is only the stack that is free again. They need a change of pc/src/native.c, c/game.h, tools/stage.py and tools/results.py, which is the lead's to install. Until then the 195 bytes in bank $80 are the original's.
+
+| piece | what it is | C (c/kernel_frames.c) |
+|---|---|---|
+| $808003, $808006, $80803C | jumps to $8083C3, $808384, $80839D for other banks | enter_set_mode, enter_end_frame, enter_set_frame_routine, GO |
+| $808286-$8082EB | the middle of the start, reached by `pea $8285` and the `rts` of ClearVram | was C before: start_console (c/boot.c). The tool could not follow the pushed address; line `8081BF` in cfg/computed_jumps.txt |
+| $80832B-$808336 | an NMI while the logic runs: calls `[$0052]`, takes the registers back, `rti` | nmi_while_logic_runs, IRQ |
+| $808344, $808348 | frame with play time; $808344 fades first. $808348 is also entered by itself | frame_timed_with_fade, frame_timed, GO |
+| $808362, $808370 | frame; frame that counts `$F4`/`$F6` | frame_plain, frame_of_screen, GO |
+| $808384, $808387 | end of a frame with and without the DMA for the sprites; `wai` $80839A | end_frame, end_frame_same_sprites, GO |
+| $80839D | another frame routine; `wai` $8083C0 | set_frame_routine, GO |
+| $8083C3 | another mode, then $808384 | set_mode, GO |
+| $8083CC-$808410 | frame of a play with a time limit | frame_with_time_limit, GO |
+| $80CA45-$80CA6D | the NMI | nmi, IRQ |
+
+`$52` can only be $808337, $B394FF or $B4C685 (eight places write it, all constants): an ASSUME of nmi_while_logic_runs.
+Short checks in the private copy, `--fuzz 60 --timeout 400 --jobs 1`:
+- `tools/ccheck.py kernel_frames --levels 58`: "8 PASS, 0 FORCED, 0 THIN, 3 WEAK, 0 FAIL, 3 NODATA of 14 routines; 1 runs, 0 broken; 67234 comparisons". WEAK are the three jumps: they change no memory, only the place is compared.
+- the three without data and $80832B, `--replays attract,placesa,end_cast`: "4 PASS, 0 FORCED, 0 THIN, 0 WEAK, 0 FAIL, 0 NODATA of 4 routines; 3 runs, 0 broken; 37858 comparisons; 62 of 62 instructions run".
+- `NATIVE_POISON=1 tools/playcheck.py --levels 58 --seeds 1 --replays m_save,end_cast`: "4 of 4 plays identical, 4160 fingerprints".
+- One planted fault in each of the 14: found in all 14. One more, the read of $4211 left out in $80839D, was not found: the game uses no IRQ, so that read changes nothing that can be compared.
+$80832B has few real calls (2 to 4 in a run): lag is rare. No long run was made.

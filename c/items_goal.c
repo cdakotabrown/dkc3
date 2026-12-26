@@ -38,8 +38,9 @@ static void place_flag(void)
 NATIVE(0xBBC982, place_flag, RTS, X) { place_flag(); cpu.x = CurObject; }
 
 /* the level's record as the original reads it: `lda $0632,x` through the data bank. With a level number that is none (invented: $E9xx)
- * the address is no longer memory but the bank's ROM; this, not the Kongs' code, was the pole's difference with invented values */
-static u16 record_read(u16 level) { u16 at = 0x0632 + level; return at < 0x1FFF ? W16(at) : mem16((u32)cpu.db << 16 | at); }
+ * the address is no longer memory but the bank's ROM, or a place where nothing answers (invented: $2Bxx): there the bus still holds the
+ * operand's high byte, $06, and the level counts as done */
+static u16 record_read(u16 level) { u16 at = 0x0632 + level; return at < 0x1FFF ? W16(at) : word_after(0x06, (u32)cpu.db << 16 | at); }
 
 /* $BBC9E4: the pole's program moves its home; the pole itself stays where it is drawn */
 static void move_home(void)
@@ -204,7 +205,9 @@ static void mix_with_color(u16 amount, u16 color, u16 last)
     set_amount(amount & 0x3F);
     ASSUME(!(last & 0x8000));
     /* the colours are read from the ROM or from memory, never from the registers between them: the callers ($80870E, $808737, $B2DF25) point at palettes */
-    ASSUME(W8(0x44) == 0x7E || W8(0x44) == 0x7F || W8(0x44) >= 0xC0 || (W8(0x44) >= 0x80 && Source >= 0x8000 && Source + last < 0xFFFF));
+    ASSUME(Source + last < 0xFFFF && (((W8(0x44) == 0x7E || W8(0x44) == 0x7F) && Source >= 0x2000) || W8(0x44) >= 0xC0 || (W8(0x44) >= 0x80 && Source >= 0x8000)));
+    ASSUME(pointer_1a() >= 0x7E2000 && pointer_1a() + last < 0x7FFFFF);              /* they store at $7E2F80 and $7E3140 */
+    /* below $7E2000 lie the scratch words that the mixing itself writes */
     for (int y = last; y >= 0; y -= 2) {
         ColorB = mem16(((u32)W8(0x44) << 16 | Source) + y);
         store_far(pointer_1a() + y, mix_color());

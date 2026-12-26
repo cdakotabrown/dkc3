@@ -112,6 +112,8 @@ Round window: left and right side per line from a table of circles, cut at the p
 - $B3A8E4: every 4th step of the reflection is left out.
 - $B3CB76: the liquid's picture goes on even when the last one still waits for its upload.
 - $B38609, the waterfall's column for layer 3, in level 125: the map's line for it ($B387AA) is one column too short. With the camera at its right end ($0160) the column that comes in takes the first byte of the pictures ($B387B6, $A9) for a waterfall's number; its "pictures" are at $B32FF6, where nothing answers, and 64 bytes of what the bus still holds go into VRAM. Seen in play with seeds 1 and 4, once each; the other waterfall levels (31, 56, 57, 58, 102, 103, 106, 107, 124; seeds 1, 3, 4) never leave their lines. An ASSUME had said that the pictures are in the ROM; it was wrong (world found it: "ASSUME BROKEN in play", level 125). It now allows the ROM and the place where nothing answers.
+  Repaired on 2026-12-25: the C did not say which byte the bus holds when this transfer begins (`snes.next_op`: the opcode behind the write to $420B, $A9), and an invented map line where nothing answers gave
+  another byte than `lda ($1E)`. `tools/ccheck.py send_waterfall_column,upload_waterfalls,upload_waterfall_boss --levels 104,125 --fuzz 60`: "2 PASS, 1 FORCED, 0 THIN, 0 WEAK, 0 FAIL" (it was 3 FAIL).
 - $B3D5DC: of four uploads only the last one's result is looked at; the budget runs out for all that follow, so that is enough.
 
 ## Never used
@@ -198,6 +200,19 @@ Results of 2026-12-25, 00:11, native.c of 21:10 (build/scratch/scene/):
 | logic_waterfalls_56: `$7A-$7C`, `$0479`, `$08FA/$08FB`, `$0A30`, `$0B4E`, `$A6C6/$A6C7`, `$A6FA/$A6FB` together | level 56 | Companion as above; the rest not taken apart |
 | logic_white_cliffs: `$09B0` = 8 (+5C of block `$0954`); logic_night: `$04BC/$04BD` = $016F (CameraMaxX) with `$0A68` | levels 34, 35 | not looked at |
 
+### The frames' objects (2026-12-25, afternoon)
+"So these FAILs stay" above is out of date. Two causes, both in how the frames' C called the loop of objects, `original(0xBB85C1)`:
+- under original() no C runs in a comparison, so nobody asked for an object's state at its turn. Now `run_all_objects()` (c/engine_run.c) is called, and a frame returns when that says that the level was left;
+- original() leaves a made-up return address on the stack. What is no code reads the stack, so the two sides did different things. Each of the 36 programs, the seven frames of the map and `begin_camera`
+  now hand over the address behind their own `jsl $BB85C1` (all 44 compared with the ROM: the four bytes before are that `jsl`).
+The earlier trials without gain (docs/objects.md) had only one of the two. Measured with `tools/ccheck.py scene_frames --fuzz 60`:
+- 15 levels, the true address alone: 5 FAIL and 278 differences before, 2 FAIL and 73 after, 453856 comparisons both times;
+- level 58, k_fly58, k_fly29: the address alone "2 FAIL", 119533 comparisons, 22.5 % of the invented calls impossible; both "3 PASS, 33 FORCED, 3 THIN, 0 WEAK, 0 FAIL", 114862 comparisons, 22.8 % impossible.
+  So it is not that more is thrown away.
+- Plays that leave a level in each way (13 levelw_), the flights, a boss, endings, the map, with everybody's C: "25 of 25 plays identical, 15791 fingerprints, 2230109 calls of C, 0 places where the game
+  itself breaks an ASSUME".
+- Owed (long): the whole scene run and all levels and tours with this C.
+
 ### The weather's time (2026-12-25, after the lead's note)
 A play broke `SceneTime < $100` in run_snow() and change_weather(): the replay k_vehicle45, level 45, frame 2736, weather 2 on its way to 3 (SceneStart 4), times $100 to
 $193. The bound was wrong, the C was not: the line that moves down the screen counts two frames a line up to line $FE, so the time ends at $194 (2 to 3) or $1FC (to 1).
@@ -206,7 +221,7 @@ WEAK, 0 FAIL, 0 NODATA of 4 routines; 4 runs, 0 broken; 87814 comparisons; 529 o
 "14 of 14 plays identical, 6491 fingerprints, 1139659 calls of C, 0 places where the game itself breaks an ASSUME".
 
 ## Open
-- scene_frames with invented values: the table of 07:15; three rows not looked at, and every run brings other samples. An object's state can only be asked in the engine's loop.
+- scene_frames with invented values: see "The frames' objects" above; the run over scene's 14 levels and the tours has not been made with it (owed).
 - What the things on the screen really are: nobody has looked at each level.
 - Who sets SceneWanted and the others: objects, not traced here.
 - Which weather number looks how (0-3 differ in light, 4 and 5 snow behind and in front, probably).

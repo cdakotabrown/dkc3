@@ -258,7 +258,7 @@ Never tried by a person; pace and sound were measured on a machine with a load o
 | check | left out | reason | evidence |
 |---|---|---|---|
 | tools/pclockstep.py (program in parity mode against Mesen2) | nothing of WRAM, VRAM, CGRAM, OAM, battery memory, beam; the big ones only every 30th logic frame | cost | a difference in between shows at the next 30th frame unless it is undone before (par_anim3b: VRAM found at frame 6270, made at 6249) |
-| the same | the sound CPU (no `--apu` in any run here) | the echo buffer is known to differ (CLAUDE.md, phase 10) | not compared by me: nothing is said here about sound |
+| the same | the sound CPU (no `--apu` in any run here) | the echo buffer differed then; repaired since, and compared in every frame: docs/runtime.md, "The sound chip against Mesen2" | not compared in these runs |
 | tools/playcheck.py (C in place against the original's code, both in the program) | `$0100-$01FF`; `$5A/$5B` are set to the number of the logic frame on both sides; only every 10th logic frame | the C pushes no return addresses; the count of NMIs depends on how long a load takes | the tool's own text and docs/kernel.md (the lead's; not tested again by me) |
 | the same | **the console's timing and Mesen2 altogether**: it compares the program with itself | | so a fault of the runtime shows in pclockstep only |
 | tools/check_video.py | pictures between the 200th logic frames; the pictures after the program's last logic frame (their number is printed: none here); scenarios with SRAM_FROM | cost; the run may end a frame early; not built into the tool | - |
@@ -343,8 +343,9 @@ That run still played the fr_* copies made before RPOKE (tools/pads.py kept a co
 | boss29 | 158 | 37 | **157** | 29 | 158 | 2280/4320/360/- |
 | m_music | 57 | 55 | 57 | 29 | 57 | 2820/-/360/- |
 
-The echo buffer differs as known. "RAM without the present echo buffer" differs where the buffer lay before (a song with another echo length): that follows from the echo buffer and is no second fault, as "never echo buffer" is identical throughout.
-Open: boss29's registers differ in one sample, at video frame 4320; not looked into.
+**These are the numbers of the program before the sound chip was replaced (2026-12-25); now every sample is identical: docs/runtime.md, "The sound chip against Mesen2".**
+The echo buffer differed as known. "RAM without the present echo buffer" differs where the buffer lay before (a song with another echo length): that follows from the echo buffer and is no second fault, as "never echo buffer" is identical throughout.
+boss29's one register at video frame 4320 was ENDX; the cause is there, too, and it is repaired.
 
 **brk and cop** (`--scenario par_anim11:37,par_anim11:40,par_anim11:43,par_anim11:47,par_anim3b:37,par_anim3b:40`; pc/brk3.txt): "4 of 6 runs identical".
 - par_anim3b:37 "OK   6577 logic frames identical (219 of all memory) | beam identical" (section 9 (a): repaired), par_anim3b:40 OK 6587.

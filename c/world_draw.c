@@ -88,7 +88,11 @@ static void assume_picture(u16 picture, bool two_parts, bool plain)
 static bool take_upload_time(u16 picture)
 {
     picture_address(picture);
-    u16 cost = (u8)(picture_byte(5) + picture_byte(7)) * 32 + 50 + UploadUsed;     /* oddity: the upper half of +7 is counted, too */
+    /* `lda [$28],y` and `adc [$28],y`: the last byte on the bus before the data is the pointer's bank byte from $2A. The number $8000 (none, of a set) has an entry like
+     * any other, and without a set it can say an address where nothing answers: that byte is read then (map_frame, $1561:00/0D) */
+    u32 at = (u32)W8(0x2A) << 16 | PictureAt;
+    u8 tiles = word_after(W8(0x2A), at + 5) + word_after(W8(0x2A), at + 7);         /* oddity: the upper half of +7 is counted, too */
+    u16 cost = tiles * 32 + 50 + UploadUsed;
     if (cost >= UploadLimit) return false;
     UploadUsed = cost;
     return true;

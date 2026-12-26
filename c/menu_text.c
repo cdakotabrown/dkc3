@@ -4,7 +4,7 @@
 #include "menu_screen.h"
 
 /* a string of the menus lies in bank $80 or in low memory; the tiles are its letters minus $20 */
-static inline u8 str8(u16 a) { return mem8(0x800000 | a); }
+static inline u8 str8(u16 a) { return tab8(0x0000, a); }
 /* A string lies in the ROM or in low memory and ends there. Between them, from $2000 on, are the console's registers: what they answer depends on the clock
  * and on what was read before, and the original reads a word where the C reads a byte. An invented string without an end runs into them. */
 #define IN_STACK(a) ((u16)(a) >= 0x0100 && (u16)(a) < 0x0200)
@@ -420,9 +420,8 @@ NATIVE(0x80A6A9, split_time, RTS, C) { split_time(); cpu.c = 1; }
 /* $80A697: the time of the player's part at SavePtr */
 void split_time_of_file(void)
 {
-    u32 part = save_ptr();
-    Tmp1A = W16(0x0026) = mem16(part + PL_TIME);
-    Tmp1C = W16(0x0028) = mem16(part + PL_TIME + 2);
+    Tmp1A = W16(0x0026) = save16(PL_TIME);
+    Tmp1C = W16(0x0028) = save16(PL_TIME + 2);
     split_time();
 }
 NATIVE(0x80A697, split_time_of_file, RTS, C) { split_time_of_file(); cpu.c = 1; }

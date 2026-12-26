@@ -631,8 +631,8 @@ static void cast_next(void)
     W16(0x007E) = 0;
     TextList = 0x1D93;
     W16(0x053D) = 0x0040;
-    u32 entry = 0x80C67B + (u16)(ScreenNumber << 3);
-    u16 time = mem16(entry + 4);
+    u16 entry = ScreenNumber << 3;
+    u16 time = tab16(0xC67F, entry);
     if (time & 0x8000) {
         cpu.x = ModeRoutine = 0xB33D;
         cpu.y = W16(0x0050) = 0x0080;
@@ -642,10 +642,10 @@ static void cast_next(void)
         return;
     }
     W16(0x051D) = time;
-    LevelNumber = mem16(entry + 2) & 0x00FF;
+    LevelNumber = tab16(0xC67D, entry) & 0x00FF;
     W16(0x05B7) = 0;
-    W16(0x00BE) = mem16(entry) - 0x039A;
-    u16 kind = mem16(entry + 3) & 0x00FF;
+    W16(0x00BE) = tab16(0xC67B, entry) - 0x039A;
+    u16 kind = tab16(0xC67E, entry) & 0x00FF;
     if (kind == 0) { next_mode_and_frame(0x8493, 0x83CC); return; }
     W16(0x00BA) = kind;
     next_mode_and_frame(0xB378, 0x8370);

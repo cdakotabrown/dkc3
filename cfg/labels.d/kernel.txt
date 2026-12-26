@@ -1,0 +1,15 @@
+80832B NmiWhileLogicRuns ; c/kernel_frames.c
+808344 FrameTimedWithFade ; the frame routines: what the NMI jumps to ($4A)
+808348 FrameTimed
+808362 FramePlain
+808370 FrameOfScreen
+8083CC FrameWithTimeLimit
+808384 EndFrame ; the ends of a frame
+808387 EndFrameSameSprites
+80839D SetFrameRoutine
+8083C3 SetMode
+808003 SetModeJ
+808006 EndFrameJ
+80803C SetFrameRoutineJ
+80CA49 Nmi
+80805A EnterTimesBegin ; jmp TimesBegin

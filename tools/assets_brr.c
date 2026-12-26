@@ -24,9 +24,10 @@ int main(int argc, char **argv)
         for (unsigned block = 0; block + 9 <= n; block += 9) {
             memcpy(apu->ram, rom + at + block, 9);       /* one block at a time, so that any length fits */
             c->decodeOffset = 0;
-            c->brrHeader = apu->ram[0];
+            dsp->brrHeader = apu->ram[0];
             for (c->blockOffset = 1; c->blockOffset <= 7; c->blockOffset += 2) {
                 int from = c->bufferOffset;
+                dsp->brrByte = apu->ram[c->blockOffset];     /* the chip reads the first of the two bytes some clocks earlier */
                 dsp_decodeBrr(dsp, 0);
                 fwrite(c->decodeBuffer + from, 2, 4, stdout);
             }

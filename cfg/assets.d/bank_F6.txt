@@ -748,7 +748,7 @@ B6F2C5       4  code, never seen running ; code/bank_B6 ; build/disasm.json
 B6F2C9      90  code ; code/bank_B6 ; build/disasm.json
 B6F323      61  code, never seen running ; code/bank_B6 ; build/disasm.json
 B6F360       1  open ; unknown/bank_F6 ; 
-B6F361      16  data read by the code ; read/enemies ; BitOf $B6F348 (enemies)
+B6F361      16  data read by the code ; read/enemies ; MaskOfBit $B6F359 (enemies)
 B6F371     105  code ; code/bank_B6 ; build/disasm.json
 B6F3DA      13  code, never seen running ; code/bank_B6 ; build/disasm.json
 B6F3E7      17  code ; code/bank_B6 ; build/disasm.json

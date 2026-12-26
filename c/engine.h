@@ -22,6 +22,7 @@ void remove_object(void);                              /* $BB9482: the object be
 void forget_place(void);                               /* $BBAD15: the object being run will not come back */
 /* c/engine_run.c */
 bool run_all_objects(u32 back);                        /* $BBB8A5 for the C of a frame that has `jsl $BB85C1`; back: the address behind that jsl. false: the level was left, do nothing more (c/engine_run.c) */
+bool end_objects_loop(void);                            /* for the Kongs' state $4E, which ends run_objects() from inside: true = the loop stops behind this object, false = run the original's `rtl` (c/engine_run.c) */
 bool object_routine_exists(u16 routine, u8 bank);          /* a routine that the game gives to a block (address - 1 and bank): a type's, or one of three written directly */
 /* The table of the groups' lists ($1780): only the loading of a level sets it ($BBA5A9, c/world_things.c), to a place in the lists'
  * area $7E4180-$7E617F, 32 words long. With an invented address the original reads something else, perhaps on into $7F. */

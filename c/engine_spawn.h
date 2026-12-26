@@ -16,6 +16,7 @@ bool find_object_with_slot(void);                      /* $BB8F78 */
 bool find_object_with_slots(u16 count);                /* $BB8FC8 */
 bool take_sprite_slots(u16 object, u16 count, u16 *end);   /* $BB9529 */
 u16  take_palette(u16 number);                         /* $BB95C8 ($BB859A): its bits for OBJ_ATTR; 0 also when all 8 are in use */
+bool find_palette(u16 number, u16 *bits);               /* the same; false: none was free */
 void palette_source(void);                             /* $BB9644 */
 void remove_other_object(u16 object);                  /* $BB9474 */
 #endif

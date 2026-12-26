@@ -725,3 +725,6 @@ B5B3BC SpawnSplashFar
 B5CC29 MoveAlongFar
 B5F0F7 LeaveWhenDarkFar
 B5F182 BareRtl
+B58033 LeaveWhenDarkJ ; -> $B5F0F7
+B58039 SpawnSplashJ ; -> $B5B3BC
+B58045 MoveAlongJ ; -> $B5CC29

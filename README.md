@@ -11,9 +11,9 @@ either, which `make disasm` writes from your ROM. The ROM that fits has the SHA-
 | part | state |
 |---|---|
 | ROM rebuilt byte for byte | `make`: "OK: build/game.sfc matches" |
-| the game's code in readable C (`c/`) | 3024 routines, 98.3 % of the code's bytes; the rest still runs as translated machine code |
-| C against the original | each routine is compared with the original's code while the game is played; whole plays with and without the C are compared too. No difference is known in a state the game itself makes. Last run of everything (2026-12-25, 13:30): all levels with two seeds "323 of 323 plays identical", all replays "247 of 248"; the one writes a state into memory that the game probably cannot make. C changed after that run was checked on a sample only |
-| PC program against the emulator (Mesen2) | logic and pictures identical in every play that was compared; the sound's echo buffer still differs |
+| the game's code in readable C (`c/`) | all of it: 3303 routines, 99277 instructions |
+| C against the original | each routine is compared with the original's code while the game is played, and whole plays with and without the C are compared: all levels with two seeds "323 of 323 plays identical", all replays "253 of 254" (made before the last two changes, the sound chip and five routines; to be repeated); the one writes a state into memory that the game probably cannot make. Compared is not the same as proven: some routines were met only with invented values, and of 76 planted faults ten were found by neither check ([docs/acceptance.md](docs/acceptance.md)) |
+| PC program against the emulator (Mesen2) | logic and pictures identical in every play that was compared; the sound processor's memory, registers and echo buffer too, in the scenarios compared. The finished sound was not compared |
 | the window program | passes its scripted tests; **nobody has played it yet** |
 | assets as files | the program can start from a folder extracted from your ROM (`tools/assets_extract.py`) |
 | packages | not released |
@@ -26,13 +26,14 @@ readable C in `c/` replaces the translated routines one by one, and `pc/src/nati
 processor is emulated (LakeSnes, MIT).
 
 ## Building
-Linux, or Windows with WSL; `gcc`, `make`, `python3`, SDL2 for the window.
+Linux, or Windows with WSL. Needed: `git`, `curl`, `make`, `gcc`, `clang` (C++17), `python3` with venv, `pkgconf`, and the development packages of SDL2 (`sdl2-config`) and X11.
 1. Put your ROM into `baserom/` as `game.sfc`.
-2. `tools/setup.sh` builds the assembler (and the emulator for the comparisons) inside the project.
+2. `tools/setup.sh` downloads and builds the assembler (cc65) and the emulator for the comparisons (Mesen2, with .NET) inside the project: about 10 minutes and over a gigabyte.
 3. `make disasm`, then `make`: the disassembly, and the proof that it gives your ROM back.
-4. `make pc` gives `build/pc/dkc3_headless`; `make window` gives `build/pc/dkc3`.
+4. `make pc` gives `build/pc/dkc3_headless` (3 to 10 minutes); `make window` gives `build/pc/dkc3`. Start the game with `build/pc/dkc3 baserom/game.sfc`.
+5. `make test` runs the checks in a short form. Those of the assets also need `tools/assets_probe.py build` and `tools/assets_map.py watch`, and one needs the ROM of a sister project; without them they are reported as SKIP.
 
-This way was only walked on the computer the project was made on; a fresh checkout has not been tried.
+Steps 1 to 4 were walked in a fresh checkout on 2026-12-25, on a computer that already had the packages.
 
 ## Where things are
 | folder | holds |

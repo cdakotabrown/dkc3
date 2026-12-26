@@ -292,6 +292,7 @@ static bool path_is_open(u16 *end)
     find_new_place(record);
     ShownPlace = place_flags(record, &index);
     if ((ShownPlace & 0x84) == 0x84) {
+        ASSUME(HiddenPath == 0 || HiddenPath == 0xD6AE);          /* each area writes it when it begins (c/map_areas.c): one area has such a path */
         if (HiddenPath != 0) *end = Tmp1A = HiddenPath;
         return true;
     }

@@ -11,7 +11,7 @@ static u16 state_index(int count)
     ASSUME(!(cpu.x & 1) && cpu.x < 2 * count);          /* the loop gives X = state * 2; the states are set here, from the tables' range */
     return cpu.x >> 1;
 }
-static bool file_is_used(void) { return mem16(save_ptr()) != 0; }
+static bool file_is_used(void) { return save16(0) != 0; }
 
 /* ================= type $1A4: the menu itself ================= */
 
@@ -34,7 +34,7 @@ static u16 code_buttons(u16 y)
     MenuFlags |= MENU_CODE;
     point_to_file(Cursor);
     if (!file_is_used()) { TwoPlayerMode = 0; arrows_one(); return Cursor; }
-    TwoPlayerMode = mem8(save_ptr() + SAVE_PLAYERS);
+    TwoPlayerMode = save8(SAVE_PLAYERS);
     return 5;
 }
 
@@ -75,7 +75,7 @@ static void menu_chooses(u16 o)
         return;
     }
     if (pad & (PAD_B | PAD_START | PAD_SELECT | PAD_A)) {
-        if ((s16)(cursor - 5) < 0) { OBJ_STATE(y) = mem8(0x809DA7 + (u16)(cursor + MenuTask)); return; }
+        if ((s16)(cursor - 5) < 0) { OBJ_STATE(y) = tab8(0x9DA7, cursor + MenuTask); return; }
         pad = cursor;                                   /* quirk: on the two options the original goes on testing the cursor's number for left and right: nothing happens */
     }
     if (cursor >= 3) {
@@ -113,7 +113,7 @@ static void menu_panel(void)
             u16 entry = NewObject;
             W16(0x1CAA) = OBJ_ATTR(entry) & 0x0E00;
             W16(0x1CA6) = OBJ_VISIBLE(entry) & 0x0E00;
-            OBJ_Y(entry) = mem16(0x80C322 + (u16)(Cursor * 2));
+            OBJ_Y(entry) = tab16(0xC322, Cursor * 2);
             OBJ_5C(entry) = OBJ_6A(entry) = MenuCount;
             OBJ_X(entry) = 0x0120;
             OBJ_STATE(entry) = 2;
@@ -162,15 +162,15 @@ static bool find_code(u16 *value)
     for (;;) {
         u16 code = Tmp1A;
         bool same = true;
-        for (int i = 0; i < 4 && same; i++) same = W16(NAME_TEXT + i) == mem16(0x809A02 + code + i);
+        for (int i = 0; i < 4 && same; i++) same = W16(NAME_TEXT + i) == tab16(0x9A02, code + i);
         if (same) {
             queue_effect(0x0705);
-            *value = mem16(0x809A02 + code + 5);
+            *value = tab16(0x9A07, code);
             return true;
         }
         Tmp1A += 7;
         Tmp1C++;
-        if (mem16(0x809A02 + Tmp1A) == 0) break;
+        if (tab16(0x9A02, Tmp1A) == 0) break;
     }
     refuse();
     return false;
@@ -386,7 +386,7 @@ NATIVE(0x80B28E, auto_repeat, RTS, 0) { auto_repeat(); }
 static void letters_to_text(void)
 {
     for (int i = 5; i >= 0; i--) {
-        u8 letter = mem8(0x80C650 + W8(NAME_LETTERS + i));
+        u8 letter = tab8(0xC650, W8(NAME_LETTERS + i));
         W8(NAME_TEXT + i) = letter ? letter : 0x20;
     }
     if (W8(0x1C91) != 5) W8(NAME_TEXT + 5) = 0x20;
@@ -630,9 +630,9 @@ NATIVE(0x80A9EC, entry_is_lit, RTS, X) { ASSUME(cpu.x < 0x1F00); entry_colours(c
 static void move_strip(u16 o, s16 by, u16 *x, u16 *y)
 {
     u16 file = PanelFile(o);
-    u16 a = mem8(0x80C343 + file);
+    u16 a = tab8(0xC343, file);
     W16(0xA18C + a) += by;
-    u16 b = mem8(0x80C346 + file);
+    u16 b = tab8(0xC346, file);
     W16(0xA1B0 + b) += by;
     W16(0xA1B5 + b) += by;
     W16(0xA1AD + b) -= by;
@@ -645,7 +645,7 @@ static void move_strip_more(u16 x, u16 y)
 {
     W16(0xA1AE + x)--;
     W16(0xA1B3 + x)--;
-    W16(0xA18A + mem8(0x80C343 + y))--;
+    W16(0xA18A + tab8(0xC343, y))--;
 }
 
 /* state 1, $80A862: the picture of a used file waits to be chosen, or erased */
@@ -812,9 +812,9 @@ static void hand(u16 state)
     }
     u16 entry = MenuTask * 4;
     OBJ_FRAME(o) = entry + MenuTask + OBJ_5C(o);
-    OBJ_X(o) = mem16(0x80C32E + entry);
-    Tmp1A = mem16(0x80C330 + entry);
-    OBJ_Y(o) = mem16(0x80C322 + (u16)(Cursor * 2)) + Tmp1A;
+    OBJ_X(o) = tab16(0xC32E, entry);
+    Tmp1A = tab16(0xC330, entry);
+    OBJ_Y(o) = tab16(0xC322, Cursor * 2) + Tmp1A;
     if (MenuFlags & MENU_TO_MAP) OBJ_X(o) |= 0x0100;
     else if (!(FrameCount & 0x0010)) OBJ_X(o) ^= 0x0100;
 }

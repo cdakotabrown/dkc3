@@ -234,7 +234,7 @@ def check_wav():
     src = os.path.join(game.ROOT, "tools/assets_brr.c")
     lake = os.path.join(game.ROOT, "pc/3rd/lakesnes")
     if not os.path.exists(exe) or os.path.getmtime(exe) < max(os.path.getmtime(src), os.path.getmtime(os.path.join(lake, "dsp.c"))):
-        subprocess.run(["gcc", "-O1", "-w", "-I" + lake, "-o", exe, src] + [os.path.join(lake, x) for x in ("apu.c", "spc.c", "statehandler.c")], check=True)
+        subprocess.run(["gcc", "-O1", "-w", "-I" + lake, "-o", exe, src] + [os.path.join(lake, x) for x in ("apu.c", "spc.c", "statehandler.c")] + ["-lm"], check=True)
     items, there = [], set()
     for i in range(assets.sample_count()):
         a = assets.l(assets.SAMPLES + 3 * i)

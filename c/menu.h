@@ -47,6 +47,12 @@ enum { TIMES_COPY = 0xA8DE, TIME_PLAYERS = 0, TIME_NAME = 1, TIME_TIME = 0x0B, T
 #define SWAP_BUFFER   0x2900           /* $7E2900: the variables of the player who waits; $FA bytes for each */
 
 static inline u32 save_ptr(void)   { return (u32)(SavePtrBank & 0xFF) << 16 | SavePtr; }
+/* Where nothing answers (only invented numbers and pointers lead there) a read gives the last byte that was on the bus. `lda $C322,y`: the operand's high
+ * byte; `lda [$84],y`: the pointer's bank. The sum goes on into the next bank. */
+static inline u16 tab16(u16 table, u16 x) { return word_after(table >> 8, 0x800000 + (u32)table + x); }
+static inline u8  tab8(u16 table, u16 x)  { snes.open_bus = table >> 8; return mem8(0x800000 + (u32)table + x); }
+static inline u16 save16(u16 at) { return word_after(SavePtrBank & 0xFF, save_ptr() + at); }
+static inline u8  save8(u16 at)  { snes.open_bus = SavePtrBank & 0xFF; return mem8(save_ptr() + at); }
 static inline u32 player_ptr(void) { return (u32)(PlayerPtrBank & 0xFF) << 16 | PlayerPtr; }
 static inline void put8(u32 a, u8 v)   { bus_write(a & 0xFFFFFF, v); }
 static inline void put16(u32 a, u16 v) { put8(a, v & 0xFF); put8(a + 1, v >> 8); }

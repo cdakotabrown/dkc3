@@ -291,7 +291,8 @@ bool send_waterfall_column(void)
     u16 column = Tmp1A >> 3 & 0x3F;
     reg16(VMADDL, 0x7000 + column + (column & 0x20 ? 0x03E0 : 0));
     Tmp1E = (((Tmp1A - 0x0100) & 0xFFE0) >> 5) + SceneNow;
-    u16 tiles = mem16(0xB30000 | Tmp1E) & 0xFF00;
+    ASSUME(Tmp1E >= 0x8000);       /* a line in the ROM: SceneNow comes from the table at $B3869B, $86AE to $875A. (Seen invented: an address in the stack, where the original's `phk` leaves $B3) */
+    u16 tiles = word_after(Tmp1E >> 8, 0xB30000 | Tmp1E) & 0xFF00;       /* `lda ($1E)` */
     if (tiles != 0) {
         Tmp1C = tiles;
         tiles += ((Tmp1A & 0x18) << 3) - 0xC0;
@@ -309,6 +310,7 @@ bool send_waterfall_column(void)
     reg16(DMA_SIZE(7), 0x40);
     reg16(DMA_MODE(7), 0x1801);
     reg8(DMA_BANK(7), 0xB3);
+    snes.next_op = code_byte(0xB38693);         /* what the bus holds when the transfer begins: the opcode behind the write (pc/src/snes.h) */
     reg8(MDMAEN, 0x80);
     reg8(VMAIN, 0x80);
     return true;

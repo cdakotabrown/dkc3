@@ -131,17 +131,13 @@ static inline bool objects_have_routines(void)
 }
 /* for the map and its screens. In a level the question about the state is wrong in real calls of the comparison and never in play (levels 31, 34, 75: blocks of
  * types $0054 and $03C4 with states like $73B9 and $A3ED): the comparison's junk in the state of a thing that the level has just made. So a level's frame asks
- * for the routines only, and an invented state stays a difference there. */
-static inline void run_objects_checked(void)
-{
-    for (u16 o = OBJECTS_FIRST; o < OBJECTS_END; o += OBJECT_SIZE) ASSUME(object_can_run(o));
-    original(0xBB85C1, RTL);
-}
-static inline void run_objects_of_level(void)
-{
-    ASSUME(objects_have_routines());
-    original(0xBB85C1, RTL);
-}
+ * for the routines only; the state is asked at the object's turn, in engine's loop. */
+static inline void ask_objects(void) { for (u16 o = OBJECTS_FIRST; o < OBJECTS_END; o += OBJECT_SIZE) ASSUME(object_can_run(o)); }
+/* The loop is engine's C (run_all_objects(), c/engine_run.c), which asks for each object at its turn. Called as original(0xBB85C1) the frame's side of a comparison had
+ * none of those questions, and an invented state then ran what is no code. back: the address behind the frame's own `jsl $BB85C1`; it lies on the stack while the
+ * objects run, and what is no code reads it. false: the level was left from in there; its C has said where the frame ends (leave_to()), and the frame must do nothing more. */
+static inline bool run_objects_checked(u32 back)  { ask_objects(); return run_all_objects(back); }
+static inline bool run_objects_of_level(u32 back) { ASSUME(objects_have_routines()); return run_all_objects(back); }
 
 /* What a level's frame may rely on besides. Each line is here because an invented value made the original's code and the C differ, in code that the frame calls and that
  * is not this area's; where the C of that code has the same ASSUME it is named. All of it holds in every real call (docs/scene.md, Checked by).
@@ -149,13 +145,13 @@ static inline void run_objects_of_level(void)
  *   spawn_from_level() (c/engine_level.c) reads the square's list at $15FE + 2 * square through the data bank. Seen: $1600 columns, level 71, another place in $F2.
  * - The table of the groups' lists lies where pack_groups() (c/world_things.c) puts it, between $4180 and $6580 of bank $7E (0: no level was sorted yet). Seen: $FFEC,
  *   level 47: the original reads on in bank $7F, the C of c/engine_level.c at the start of $7E.
- * NOT asked, and still differences of invented calls. The frame runs the objects as the original's code on both sides; with these values that code reads the stack
- * page or runs what is no code, and the stack below the frame is not the same on both sides (the C's own calls push nothing). The C of the objects asks each where the
- * value is used. The first three were asked here, at the frame's head: wrong in real calls of the comparison (levels 35 and 71; 47 and 56; 30) and never in play with all
- * C in place (the same levels). Probably the comparison's junk: it is planted where the original writes before it reads, and the frame's code writes all three.
+ * NOT asked here. With these values the objects' code reads the stack page or runs what is no code. engine's loop asks for the first at each object's turn
+ * (run_all_objects() above), and with the frame's true return address on the stack the rest reads the same bytes on both sides. The first three were asked here, at the
+ * frame's head: wrong in real calls of the comparison (levels 35 and 71; 47 and 56; 30) and never in play with all C in place (the same levels). Probably the
+ * comparison's junk: it is planted where the original writes before it reads, and the frame's code writes all three.
  * - A state (+38) that the object's type does not have: the jump through the type's table of states leaves the table. Seen: a Kong's $78 and $0236 (120 states,
  *   c/kong.h), levels 56 and 43, "brk executed at $B80007"; state $0B in level 34.
- *   Asked before the loop instead (as run_objects_checked()) it is wrong in real calls, too: levels 31, 34, 75 (see run_objects_of_level()).
+ *   Asked before the loop instead (as ask_objects()) it is wrong in real calls, too: levels 31, 34, 75 (see run_objects_of_level()).
  * - The routine after an animation's step (+48) that is none of bank $B9's (is_after_step_routine(), c/engine_anim.c). Seen: $B96B for $B960, level 43: "more
  *   hardware writes than can be kept at $B62023".
  * - The Kong's data ($04FB, $04FF) outside low memory (is_data(), c/kong.h): the original reads them through the data bank $80. Seen: $2114, a register there,

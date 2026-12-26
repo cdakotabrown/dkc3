@@ -256,3 +256,4 @@ BEC027 ContactFollowsJ ; -> contact_follows
 BEC042 CarryRiderFarJ ; -> $BEC0CB
 BEC04B ActiveKongIsOutOfReachJ ; -> $BEC2DD
 BEC379 ContactFollows ; what follows from ContactKind
+B9A5E3 Stop2A ; +2A = 0 (c/engine_anim.c, stop_2a)

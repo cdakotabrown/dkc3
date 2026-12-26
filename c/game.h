@@ -37,8 +37,9 @@ static inline u8   regr8(u16 r)        { return bus_read(r); }
  * registers into arguments and results back. tools/stage.py finds these lines by itself, and the program calls the body in place of the
  * original wherever the game enters that address. S, D, DB and the M/X widths are always compared, A/X/Y and flags only if named: name
  * everything a caller uses. */
-enum { OBJ = 0 /* jml [$04F5]: the end of an object's routine */, LEAVE = 1 /* never returns: ends in the kernel's jump that files what the next frame runs; the C says which with leave_to() */, RTS = 2, RTL = 3 };
-void leave_to(u32 addr);        /* 0x808003 ($808003: A = the mode's routine, X = its bank: results A | X) or 0x80803C (A = the frame routine: result A) or 0x808006 (the frame is over, the mode stays: no result), 0x808387 (the same without the next random number) or 0x8082EC (the game begins again with the logos), as the last thing the body does */
+enum { OBJ = 0 /* jml [$04F5]: the end of an object's routine */, LEAVE = 1 /* never returns: ends in the kernel's jump that files what the next frame runs; the C says which with leave_to() */, RTS = 2, RTL = 3,
+       GO = 4 /* never returns: a frame routine or the end of a frame; the C says where the game goes on (c/kernel_frames.c) */, IRQ = 5 /* the NMI's own routines */ };
+void leave_to(u32 addr);        /* 0x808003 ($808003: A = the mode's routine, X = its bank: results A | X) or 0x80803C (A = the frame routine: result A) or 0x808006 (the frame is over, the mode stays: no result), 0x808387 (the same without the DMA for the sprites) or 0x8082EC (the game begins again with the logos), as the last thing the body does */
 enum { A = 1, X = 2, Y = 4, C = 8, Z = 16, N = 32, V = 64, AL = 128 /* the low byte of A only */ };
 #define NATIVE(addr, name, ret, results) void native_##name(void)
 

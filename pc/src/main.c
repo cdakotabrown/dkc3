@@ -203,8 +203,10 @@ void hook_logic_done(uint32_t pc)
     } else if (logic_frames % 60 == 0) fingerprint();
 }
 
+static void apu_show(void);
 void frontend_vblank(void)
 {
+    apu_show();
     static int span;
     if (hash_every && (frame_by_wai || logic_over)) { waits++; counted = 1; } else counted = 0;
     logic_over = 0;
@@ -303,40 +305,58 @@ static void apply_lpokes(void)
     for (; lpoke_next < nlpokes && lpokes[lpoke_next].at <= logic_frames; lpoke_next++)
         snes.wram[lpokes[lpoke_next].addr & 0x1FFFF] = lpokes[lpoke_next].val;
 }
-/* APU_LOG=n (env): every n frames at line 0, "APU <frame> <SPC RAM hash> <DSP register hash> <echo buffer
- * hash> <hash of the RAM that has never been echo buffer>": the sound driver's state (RAM without the I/O registers and the echo buffer, DSP registers without
- * the voices' ENVX/OUTX), and separately the DSP's echo output (the same
- * as tools/lua/apu_log.lua; both emulators have the SPC caught up to the same point there) */
+/* APU_LOG=n (env): every n frames, "APU <frame> <SPC RAM hash> <DSP register hash> <echo buffer hash> <hash of the RAM that has never been echo buffer>":
+ * the sound driver's state (RAM without the I/O registers and the echo buffer), all 128 registers of the DSP, and separately what the DSP writes by itself, the
+ * echo buffer (the same as tools/lua/apu_log.lua). Shown when line 225 begins (frontend_vblank): with --parity the SPC has just been caught up to the clock of
+ * that line's start, as Mesen2's has (apu_glue.c, apu_sync_line); it is the one moment of a frame at which both stand at the same clock without the game having
+ * touched a port (found by dkc1). Without --parity: as far as the SPC has been run by then. The frame's number is the one that line 0 behind it has. */
 const uint8_t *apu_debug_ram(void), *apu_debug_dsp(void);
+uint8_t *apu_debug_ram_w(void);
 static unsigned long apu_log;
-static long apu_dump = -1;                /* APU_DUMP=frame: "APUDUMP <hex SPC RAM><hex DSP regs>" */
-static void apply_pokes(void);
-static void line0_hook(void)
+static long apu_dump[64], apu_dumps;      /* APU_DUMP=frame[,frame...]: "APUDUMP <hex SPC RAM><hex DSP regs>" in each, in rising order */
+static int apu_dump_next;
+/* APU_POKE=frame:kind:address:value[,...] (kind r = the sound CPU's memory, d = a register of the sound chip, through the chip's write): written at the
+ * moment of the look in that frame, behind the look; tools/lua/apu_log.lua does the same in Mesen2 at the same clock of the sound CPU. For constructed cases only. */
+static struct { long frame; int kind; unsigned addr, val; } apu_poke[1024];
+static int apu_pokes;
+void apu_debug_dsp_write(uint8_t adr, uint8_t val);
+static void apu_show(void)          /* frontend_vblank: line 225 has begun */
 {
-    if (npokes) apply_pokes();
-
-    if (apu_dump == (long)snes.frame) {
+    if (!apu_log && !apu_dumps && !apu_pokes) return;
+    long frame = (long)snes.frame + (sw[SW_CYCLE_TIMING] != 0);       /* parity: the counter goes on at line 0; otherwise it has already */
+    while (apu_dump_next < apu_dumps && apu_dump[apu_dump_next] < frame) apu_dump_next++;
+    if (apu_dump_next < apu_dumps && apu_dump[apu_dump_next] == frame) {
         printf("APUDUMP ");
         for (int i = 0; i < 0x10000; i++) printf("%02X", apu_debug_ram()[i]);
         for (int i = 0; i < 0x80; i++) printf("%02X", apu_debug_dsp()[i]);
         printf("\n");
     }
-    if (!apu_log) return;
-    static uint8_t was_echo[0x10000];           /* every frame: where the sound chip may write now */
-    const uint8_t *r = apu_debug_ram(), *d = apu_debug_dsp();
-    unsigned echo = d[0x6D] << 8, echo_end = echo + (d[0x7D] & 15 ? (d[0x7D] & 15) * 2048 : 4);
-    if (!(d[0x6C] & 0x20)) for (unsigned i = echo; i < echo_end; i++) was_echo[i & 0xFFFF] = 1;
-    if (snes.frame % apu_log == 0) {
-        uint32_t hr = 0, he = 0, hd = 0, hn = 0;
-        for (unsigned i = 0; i < 0x10000; i++) {
-            if (i >= 0xF0 && i <= 0xFF) continue;               /* I/O registers */
-            int in_echo = (i >= echo && i < echo_end) || (echo_end > 0x10000 && i < echo_end - 0x10000);
-            if (!was_echo[i]) hn = hn * 31 + r[i];
-            if (in_echo) he = he * 31 + r[i]; else hr = hr * 31 + r[i];
+    if (apu_log) {
+        static uint8_t was_echo[0x10000];           /* every frame: where the sound chip may write now */
+        const uint8_t *r = apu_debug_ram(), *d = apu_debug_dsp();
+        unsigned echo = d[0x6D] << 8, echo_end = echo + (d[0x7D] & 15 ? (d[0x7D] & 15) * 2048 : 4);
+        if (!(d[0x6C] & 0x20)) for (unsigned i = echo; i < echo_end; i++) was_echo[i & 0xFFFF] = 1;
+        if (frame % (long)apu_log == 0) {
+            uint32_t hr = 0, he = 0, hd = 0, hn = 0;
+            for (unsigned i = 0; i < 0x10000; i++) {
+                if (i >= 0xF0 && i <= 0xFF) continue;               /* I/O registers */
+                int in_echo = (i >= echo && i < echo_end) || (echo_end > 0x10000 && i < echo_end - 0x10000);
+                if (!was_echo[i]) hn = hn * 31 + r[i];
+                if (in_echo) he = he * 31 + r[i]; else hr = hr * 31 + r[i];
+            }
+            for (int i = 0; i < 0x80; i++) hd = hd * 31 + d[i];     /* ENVX and OUTX, too */
+            printf("APU %ld %08X %08X %08X %08X\n", frame, hr, hd, he, hn);
         }
-        for (int i = 0; i < 0x80; i++) if ((i & 15) != 8 && (i & 15) != 9) hd = hd * 31 + d[i];   /* not ENVX/OUTX */
-        printf("APU %lu %08X %08X %08X %08X\n", snes.frame, hr, hd, he, hn);
     }
+    for (int i = 0; i < apu_pokes; i++) if (apu_poke[i].frame == frame) {
+        if (apu_poke[i].kind == 'r') apu_debug_ram_w()[apu_poke[i].addr & 0xFFFF] = (uint8_t)apu_poke[i].val;
+        else apu_debug_dsp_write(apu_poke[i].addr & 0x7F, (uint8_t)apu_poke[i].val);
+    }
+}
+static void apply_pokes(void);
+static void line0_hook(void)
+{
+    if (npokes) apply_pokes();
 }
 
 static void apply_pokes(void)
@@ -444,7 +464,22 @@ int main(int argc, char **argv)
     if (getenv("HASH_EVERY")) hash_every = strtoul(getenv("HASH_EVERY"), NULL, 10);
     if (getenv("DUMP_AT")) dump_at = atol(getenv("DUMP_AT"));
     if (getenv("APU_LOG")) apu_log = atol(getenv("APU_LOG"));
-    if (getenv("APU_DUMP")) apu_dump = atol(getenv("APU_DUMP"));
+    for (char *p = getenv("APU_DUMP"); p && *p && apu_dumps < 64; ) {
+        apu_dump[apu_dumps++] = strtol(p, &p, 10);
+        if (*p == ',') p++; else break;
+    }
+    for (char *p = getenv("APU_POKE"); p && *p; ) {         /* a write that is not understood or has no room is an error, never a shorter test */
+        char *q = p;
+        if (apu_pokes == 1024) { fprintf(stderr, "APU_POKE: more than 1024 writes\n"); return 2; }
+        apu_poke[apu_pokes].frame = strtol(p, &p, 10);
+        if (p == q || *p != ':' || (p[1] != 'r' && p[1] != 'd') || p[2] != ':') { fprintf(stderr, "APU_POKE: not understood at \"%.20s\"\n", q); return 2; }
+        apu_poke[apu_pokes].kind = p[1];
+        apu_poke[apu_pokes].addr = (unsigned)strtoul(p + 3, &p, 16);
+        if (*p != ':') { fprintf(stderr, "APU_POKE: not understood at \"%.20s\"\n", q); return 2; }
+        apu_poke[apu_pokes].val = (unsigned)strtoul(p + 1, &p, 16);
+        apu_pokes++;
+        if (*p == ',') p++; else if (*p) { fprintf(stderr, "APU_POKE: not understood at \"%.20s\"\n", q); return 2; }
+    }
     if (getenv("STATE_TEST")) {
         char *p = getenv("STATE_TEST");
         st_at = strtoul(p, &p, 10);

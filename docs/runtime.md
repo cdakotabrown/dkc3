@@ -65,7 +65,7 @@ Three more things had to be right before program and Mesen2 stayed together thro
 
 ## Saved states
 A state is taken only at a checkpoint: the game stands in a `wai` at a frame's end (or at reset). No DMA runs there and no instruction is half done.
-What a state holds, in the order of the file (the table `fields` in pc/src/savestate.c, version 3):
+What a state holds, in the order of the file (the table `fields` in pc/src/savestate.c, version 4):
 - the CPU's registers and flags;
 - the clocks and what is due: `mclk`, `next_event`, `frame_target`, `beam_event`, `irq_at`, `fastrom`, the mosaic counter, the kind of the next event; NMI and IRQ lines and their
   delays, the pending HDMA;
@@ -75,8 +75,11 @@ What a state holds, in the order of the file (the table `fields` in pc/src/saves
   state (`dma_last`): scene saw the comparison of level 125 differ by it. All five lie in `Snes`, which native.c keeps and puts back whole (`keep()`, `put()`), and rewind.c
   uses `state_save`;
 - the line counters, the pad-reading window, the NMI and IRQ flags, `$4207-$420A`, the frame's number;
-- behind them the sound CPU between two instructions (LakeSnes's own state), its cycle count and the port writes still on their way.
-A state of version 2 is refused ("older_state" of tools/check_window.py passes).
+- new in version 4: `apu_sync_due` (timing.c: the sound CPU's second catch-up at line 225 is still to come);
+- behind them the sound CPU between two instructions (the chip's part has a new layout since version 4), its cycle count and the port writes still on their way.
+
+**States of version 3 load**: `from_version_3` rewrites one as version 4 (every field as it is, the chip's part by `dsp_loadOldState`), then it is checked like any other. Tested with 21 states saved by the
+program of before (three plays, 7 moments each): "0 of n pictures differ" up to frame 3300, and there all 200122 bytes of the machine (everything but the sound CPU's part) are the same. States of version 2 are refused.
 
 Not in a state, and why that is right as far as looked at: `product_read` (bus.c: the moment of the last read of `$4217`; counts for one CPU cycle), `dma_active`, `dma_clocks`
 (timing.c: 0 outside a DMA), `in_hdma`, `hdma_cost` (ppu.c: inside one line), `cycle_locked` (set anew by each cycle), `interrupt_entered` and its two companions (timing.c: count
@@ -92,35 +95,51 @@ saving run's frame 1200 in place the loading run is the same in every frame. Wha
 With it in the environment of the loading runs (a private copy of the test, one line changed): "ok states_play 72.3 s 6619 frames of logic", memory, pictures and sound.
 
 ## The sound chip against Mesen2 (area `apu`, 2026-12-25)
-**The program in the tree still differs from Mesen2 as described here. The repair exists in ../dkc2 (its docs/parity.md, "Sound") and was only tried here, in a private build.** It rewrites the vendored
-chip (pc/3rd/lakesnes/dsp.c); whether its knowledge of the chip's timing may go into a published program is the user's decision, open as ../dkc2/docs/DECISIONS.md 7. Until then nothing of it is in this tree.
+**In the tree since 2026-12-25, the merged version of the three projects** (the MERGED line of ../dakotas-picks/docs/dkc-board.md; docs/DECISIONS.md 6): the chip is ../dkc2's rewrite
+(pc/3rd/lakesnes; its README.md says what was changed and where the knowledge of the timing comes from), the moment of catching up at line 225 and the rule of comparing are ../dkc1's.
+With it the sound CPU's memory, all 128 registers of the chip and the echo buffer are what Mesen2 has in every video frame looked at.
 
-What differs, measured with the tree's program, the repaired one and Mesen2's memory (`APU_DUMP`):
-- **The echo buffer.** In attract, seed 1, looked at in every video frame, the first difference is in frame 326: `$FB00-$FB03` (the buffer has only these 4 bytes then, EDL = 0) hold `96 FB 96 FB`, ours `02 FC 02 FC`.
+**How it is compared:** `tools/pclockstep.py --apu N`, every N video frames, when line 225 begins. Mesen2 has then just caught its sound CPU up to the clock of that line's start, and so has the program
+(`apu_sync_line`, pc/src/apu_glue.c); it is the one moment of a frame at which both stand at the same clock without the game having touched a port. A difference, a missing sample or no sample is a FAIL.
+A second catch-up when the instruction of that moment is over (`unit_end`, `apu_sync_due`, pc/src/timing.c) decides only where the sound CPU stands in a saved state.
+
+Seed 1, `--frames 2400 --apu 1` (tours, bosses and steps run to their own end), a private build with the same code as the tree's; every sample identical in all four columns, beam and logic identical:
+
+| run | samples | what it is |
+|---|---|---|
+| attract | 2399 | title and demonstrations |
+| m_save | 4482 | title, menu, new game, cave, saving, map |
+| m_music | 3448 | the music test |
+| areasa | 7434 | tour of the map |
+| level:40 | 2399 | a level |
+| level:39 | 2399 | a level with water |
+| level:84 | 2399 | a bonus room with water |
+| level:100 | 2399 | a bonus room |
+| boss29 | 9499 | a boss |
+| end_cast | 39999 | the ending with the cast |
+
+"6 of 6", "3 of 3", "1 of 1 runs identical". Two planted faults (a rate counter with 30721 states; key-on read on the other sample): "0 of 10 runs identical" each.
+Constructed cases in attract, the same writes on both sides (`APU_POKE`, pc/src/main.c): sample blocks with shift 13; the echo filter's last tap with -32768 in the buffer; the sound program writing to ENVX and OUTX;
+noise with pitch modulation; the GAIN modes. Each "1 of 1 runs identical", and each changes the program's samples against the run without the writes.
+After the installation, the tree's own build: attract, boss29, level:125 with `--apu 1` "3 of 3 runs identical" (2399, 9499, 2399 samples); without `--apu` level:1, level:58, areasa, m_save "4 of 4 runs identical".
+
+**The game's part:** `GAME_APU_EFFECT_FLAGS` = $01E0. DKC3's sound program is DKC2's: in sound memory at frame 1500 of attract `$0660-$12FF` are the same bytes in both games, with the same 12 places that
+touch `$01E0 + voice`, and in play 19 of 20 effects looked at in level 40 and 2 of 3 in attract had set the flag of their voice within three frames (the one left over in each is a word of the upload at frame 1295, no effect).
+Only separate volumes for tune and effects need it, and the front end has none yet.
+
+What was wrong before, with LakeSnes's chip (`APU_DUMP` on both sides):
+- **The echo buffer.** In attract, seed 1, looked at in every video frame, the first difference is in frame 326: `$FB00-$FB03` (the buffer has only these 4 bytes then, EDL = 0) held `96 FB 96 FB`, ours `02 FC 02 FC`.
   Several causes, all in LakeSnes's chip:
   1. Its counter for envelopes and noise has 30721 states instead of 30720, so an envelope's steps come one sample later with every round. First echo value that is wrong by it: sample 173314 since
      power-on, -356 in the repaired chip, -354 in ours (voice 0's envelope 640 against 608). With only this put right 3588 of the last 85823 samples of that run still differ, the first at 199163:
   2. a note is keyed on two samples too early there (voice 2);
   3. LakeSnes works out a whole sample at one instant every 32 cycles of the sound CPU; the chip spreads it over them, so what has been written when somebody looks differs.
-- **boss29's register at video frame 4320 is `$7C` (ENDX): `$80` in Mesen2, `$88` here**, voice 3's bit "the sample has ended". It is cause 3: the frame's start falls on sound CPU cycle 73696386; ours had set the
-  bit at 73696384, the repaired chip sets it at 73696395. Beside it ENVX and OUTX of some voices differ, which the tool leaves out because they change with every sample.
-- **How far the sound CPU is when it is looked at.** Mesen2 lets it catch up at the start of line 225 and once more when its CPU is done with the instruction it was in; pc/src/timing.c does only the first.
-  The game cannot tell. With the repaired chip alone, frames 449 and 469 of attract's first 2400 still differ in the echo buffer; with ../dkc2's second catch-up as well, none.
+- **boss29's register at video frame 4320 was `$7C` (ENDX): `$80` in Mesen2, `$88` here**, voice 3's bit "the sample has ended". It is cause 3: the frame's start falls on sound CPU cycle 73696386; ours had set the
+  bit at 73696384, the repaired chip sets it at 73696395. Beside it ENVX and OUTX of some voices differ, which the tool left out then because they change with every sample.
+- **How far the sound CPU is when it is looked at.** Mesen2 lets it catch up at the start of line 225 and once more when its CPU is done with the instruction it was in; pc/src/timing.c did only the first.
+  The game cannot tell. With the new chip alone, looked at at line 0, frames 449 and 469 of attract's first 2400 still differed in the echo buffer.
 
-What the repaired private program gave (`tools/pclockstep.py --apu 60 --frames 3400`, seed 1; every column "identical"; in brackets the tree's program, docs/parity.md section 13):
-
-| run | samples | registers | RAM without the present echo buffer | echo buffer | RAM that was never echo buffer |
-|---|---|---|---|---|---|
-| attract | 56 | 56 (56) | 56 (56) | 56 (25) | 56 (56) |
-| level:40 | 56 | 56 (56) | 56 (37) | 56 (24) | 56 (56) |
-| level:100 | 56 | 56 (56) | 56 (45) | 56 (26) | 56 (56) |
-| areasa | 123 | 123 (123) | 123 (102) | 123 (69) | 123 (123) |
-| boss29 | 158 | 158 (157) | 158 (37) | 158 (29) | 158 (158) |
-| m_music | 57 | 57 (57) | 57 (55) | 57 (29) | 57 (57) |
-
-"6 of 6 runs identical". Denser: attract, each of 2399 frames, and level:40, every 7th of 3400 frames: all four columns identical. Its logic: "12 of 12 runs identical" (level:1, 40, 58, 100, 125, 77, areasa, attract,
-boss31, m_save, two_team:40, bear3sale); `NATIVE_POISON=1 tools/playcheck.py --levels 1,40,58,100,125,9 --seeds 3`: "7 of 7 plays identical, 3300 fingerprints, 496725 calls of C, 0 places where the game itself breaks an ASSUME".
-Taking it changes the sound chip's part of a saved state and adds a field: states of version 3 would no longer load. Not compared: noise and pitch modulation, the finished sound samples themselves, Mesen2 against a console.
+Not compared: other seeds than 1; the finished sound samples with Mesen2's; Mesen2 with a console. Measurements of both sisters' chips on this ROM: build/handoff/soundchip_dkc3.md (not in git).
 
 ## The jump into a level (LEVEL, DKC3_LEVEL)
 pc/src/main.c, pc/src/sdl_main.c and tools/lua/random_input.lua must do the same. Rooms have no song of their own (the music byte of the records of levels 26-28 is 0) and keep

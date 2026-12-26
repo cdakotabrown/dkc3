@@ -13,6 +13,7 @@ void refill_bag(void);                                 /* $808EA8 */
 void set_brightness(u16 brightness_and_fade);          /* $808501 */
 void run_fade(void);                                   /* $808508 */
 void hide_unused_sprites(void);                        /* $808992 */
+void prepare_oam_dma(void);                            /* $808C43 */
 void copy_to_vram(u16 source, u8 bank, u16 size);      /* $8087E0 */
 u16  clear_memory(u16 address, u8 bank, u16 size);     /* $808CEC; size 0 = 64 KiB */
 void send_palette(void);                               /* $808799 */

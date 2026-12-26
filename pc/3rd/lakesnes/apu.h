@@ -37,6 +37,7 @@ Apu* apu_init(LakeHost* snes);
 void apu_free(Apu* apu);
 void apu_reset(Apu* apu);
 void apu_handleState(Apu* apu, StateHandler* sh);
+void apu_loadOldState(Apu* apu, StateHandler* sh); // libble: a state from before the DSP was rewritten
 int apu_runCycles(Apu* apu, int wantedCycles);
 uint8_t apu_read(Apu* apu, uint16_t adr);
 void apu_write(Apu* apu, uint16_t adr, uint8_t val);

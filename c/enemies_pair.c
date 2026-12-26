@@ -178,7 +178,8 @@ static bool pair_is_away(u16 o)
 {
     if (W8(o + 0x0B) & 0x1F) return false;
     if (!is_away()) return false;
-    if (other_object(OBJ_5E(o)) != 0) { CurObject = OBJ_5E(o); if (!is_away()) return false; }
+    u16 run = this_object();            /* `jsl IsAwayFar` leaves the object being run in Y, and +5E is read from that; it is the leader in play */
+    if (other_object(OBJ_5E(run)) != 0) { CurObject = OBJ_5E(run); if (!is_away()) return false; }
     if (other_object(OBJ_60(o)) != 0) { CurObject = OBJ_60(o); if (!is_away()) return false; }
     return true;
 }

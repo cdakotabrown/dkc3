@@ -79,3 +79,10 @@ cover:
 	$(MAKE) pc PCB=build/pc-cover PC_DEFS=-DPC_COVER
 	$(PY) tools/cover.py
 .PHONY: cover
+
+# every check, short and long form (tools/test.py, taken over from ../dkc1): make test JOBS=2 ONLY=<name>
+test:
+	$(PY) tools/test.py $(if $(JOBS),--jobs $(JOBS)) $(if $(ONLY),--only $(ONLY))
+test-long:
+	$(PY) tools/test.py --long $(if $(JOBS),--jobs $(JOBS)) $(if $(ONLY),--only $(ONLY))
+.PHONY: test test-long

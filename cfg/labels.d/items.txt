@@ -94,3 +94,6 @@ BFF000 LevelSoundJ ; -> $BFF00C
 BFF003 PlayLevelSoundAtOnceJ ; -> $BFF02E
 BFF006 PlayLevelSoundJ ; -> $BFF053
 BFF009 HoldLevelSoundJ ; -> $BFF078
+BED4B9 NoteRidersBarrel ; begun through its address, given to DeferCallJ at $BED4AC
+BED843 NoteRidersKeg ; the same, at $BED836
+BEDECA KongGetsIntoGaugeBarrel ; begun through its address, stored at $BEDDAA

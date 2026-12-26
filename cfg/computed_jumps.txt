@@ -14,3 +14,22 @@ B59F9E code B59FAF 1 1               # things
 B59FEE code B59FFF 2 35              # things
 B5A0A7 code B5A0B8 2 60              # things
 BEC17F,BEC30E code BCE58E 2 16 returns       # engine (23:10)
+B8A7E5,B8C7A4,B8CB48 code BEC161 1 1 returns       # kongs (restb8, 2026-12-25): tried on a private copy
+B8CC85,B8CC96,B8CCA7,B8CCB8,B8CCC9,B8CCDA code B8CC88 0 1 returns       # kongs (restb8, 2026-12-25)
+B9A149,B9A1D0,B9A20F,B9A242 list - returns         # the script reader's calls and the routine after a step: jmp ($42) behind a pushed address
+B9A1AD list B9A96D,B9A97B,B9A99A,B9A9B3,B9A9BA,B9A9C1,B9A9CB,B9A9F5,B9AA6C,B9AD9E,B9B08A,B9B3D2,B9B582,B9B662,B9B68B,B9B85B,B9B879,B9B883,B9B8FF,B9B94D,B9B9C4,B9BA29,B9BA6A         # command $80: the waits (c/anims_waits.c)
+BBB8EB list - returns         # the objects' loop: rtl into the object's routine, back through jml [$04F5]
+BBDA9D,BED02B,BEE155,B6F1C4 code BCE58E 2 16 returns         # the same pointer $1864 as $BEC17F
+BEE11D list BCE58E,BCE59E,BEE125 returns         # and here: five bytes that no play ran lie between ($BEE120)
+BBCA0D list BBCA16,BBCA21         # the goal's flag: the table's first word is 0
+B6E311 list B6E31A,B6E333         # the same
+B6B240 list B6B24D,B6B294,B6B34E,B6B35E         # the bomb: state 3's word is 0
+B5ED46 list B5EEE2,B5EF0A         # the lab: words behind an empty one
+BBD43A words BBD4B7 6 16 returns         # what is won: the first word of each kind's 16 bytes; pushed, then jmp ($1A)
+B5883E,B587B3 list B58354,B58355,B5835D         # the sideshow's games: words +2A and +2C of their records ($B5FC8B, 46 bytes each)
+B58CE7 list B58E40,B58E47,B58E4E         # the same, word +0C
+B59C9D list B59F74,B59F78,B59F80         # the snowman's rest: words behind an empty one ($B59CA3)
+8081BF list 808286         # the start: pea $8285, taken by the rts of ClearVram ($80825E has a NATIVE of its own); its C is start_console() (kernelrest, 2026-12-25)
+80832F list - returns         # an NMI while the logic runs: jml [$0052] behind a pushed address, then ply plx pla pld rti (kernelrest)
+80CA45 list 80CA49         # the NMI's vector: jml $80CA49 (kernelrest)
+B581DD list B58547,B5863F,B58634,B58685,B58544,B58541,B586AF,B586C0,B58726,B5852D         # the sideshow's opponent: table $B5850F, its first word is 0; all states in opponent(), c/things_sideshow.c (kernelrest)

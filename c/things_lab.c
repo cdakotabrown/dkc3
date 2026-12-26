@@ -77,19 +77,19 @@ static void set_state_of(u16 object, u16 state) { OBJ_STATE(held(object)) = stat
 static void set_course(u16 record)
 {
     u16 o = this_object();
-    OBJ_XTARGET(o) = toward(o, b5w(record));
-    OBJ_5E(o) = b5w(record + 2);
-    OBJ_6A(o) = b5w(record + 4);
-    TurnRate = b5w(record + 6);
+    OBJ_XTARGET(o) = toward(o, rec16(record, 0));
+    OBJ_5E(o) = rec16(record, 2);
+    OBJ_6A(o) = rec16(record, 4);
+    TurnRate = rec16(record, 6);
 }
 NATIVE(0xB5DD92, lab_set_course, RTS, X | Y) { ASSUME(cpu.x == CurObject && cpu.y >= 0x8000); set_course(cpu.y); }
 /* $B5DE08: the same from the end of the stage's record, without the rate */
 static void set_course_of_stage(void)
 {
     u16 o = this_object(), record = stage();
-    OBJ_5E(o) = b5w(record + 9);
-    OBJ_6A(o) = b5w(record + 11);
-    OBJ_XTARGET(o) = toward(o, b5w(record + 7));
+    OBJ_5E(o) = rec16(record, 9);
+    OBJ_6A(o) = rec16(record, 11);
+    OBJ_XTARGET(o) = toward(o, rec16(record, 7));
 }
 NATIVE(0xB5DE08, lab_set_course_of_stage, RTS, X | Y) { ASSUME(cpu.x == CurObject); RANGES; set_course_of_stage(); cpu.y = stage(); }
 /* $B5DDB0: to and fro between the two ends */
@@ -188,8 +188,8 @@ static void begin_swooping(void)
 {
     u16 o = this_object(), record = stage();
     bool right_of_kong = OBJ_X(o) >= OBJ_X(held(ActiveKong));
-    OBJ_XTARGET(o) = right_of_kong ? negate(b5w(record)) : b5w(record);
-    TurnRate = b5w(record + 14);
+    OBJ_XTARGET(o) = right_of_kong ? negate(rec16(record, 0)) : rec16(record, 0);
+    TurnRate = rec16(record, 14);
     SWING_WAY(o) = 0;
     animation_if_other(0x2A9);
 }
@@ -199,15 +199,15 @@ static bool swoop(void)
 {
     u16 o = this_object(), record = stage();
     if (SWING_WAY(o) == 0) {
-        bool at_end = minus(OBJ_XTARGET(o)) ? OBJ_X(o) < b5w(record + 10) : OBJ_X(o) >= b5w(record + 12);
+        bool at_end = minus(OBJ_XTARGET(o)) ? OBJ_X(o) < rec16(record, 10) : OBJ_X(o) >= rec16(record, 12);
         if (!at_end) return minus(OBJ_XTARGET(o));
         SWING_WAY(o) = 1;
         boss_begin_swing(record);
     }
     if (!boss_swings()) return false;
     if (!minus(SWING_WAY(o))) { SWING_WAY(o) = 0; return true; }
-    TurnRate = b5w(record + 14);                /* turns round and comes up */
-    OBJ_XTARGET(o) = minus(OBJ_XTARGET(o)) ? b5w(record) : negate(b5w(record));
+    TurnRate = rec16(record, 14);                /* turns round and comes up */
+    OBJ_XTARGET(o) = minus(OBJ_XTARGET(o)) ? rec16(record, 0) : negate(rec16(record, 0));
     return boss_begin_swing(record + 3);
 }
 NATIVE(0xB5DD10, lab_swoop, RTS, X | C) { ASSUME(cpu.x == CurObject); RANGES; cpu.c = swoop(); cpu.x = CurObject; }
@@ -451,7 +451,7 @@ static void look_for_contact_1(void)
     OBJ_XTARGET(o) = OBJ_YSPEED(o) = 0;
     Timer = 30;
     OBJ_MOVEMENT(o) = 2;
-    if (HitsLeft >= 8) { Bounces = b5w(stage() + 0x18); hit_1(9); }
+    if (HitsLeft >= 8) { Bounces = rec16(stage(), 0x18); hit_1(9); }
     else hit_1(HitsLeft >= 4 ? 0x13 : 0x1C);
 }
 NATIVE(0xB5DEB7, lab_look_for_contact_1, RTS, 0) { RANGES; look_for_contact_1(); }
@@ -517,7 +517,7 @@ NATIVE(0xB5DF8E, lab_keep_barrel_1, RTS, C) { cpu.c = keep_barrel_1(cpu.c); }
 
 /* $B5E81D: the lightning on the ground: gets brighter; on and off with random times */
 static u16 current_step(void) { return b5b(0xED2E + HitsLeft); }
-static void set_current_time(u16 record) { CurrentTime = random_between(b5w(record + 8), b5w(record + 10)); }                  /* $B5E911 */
+static void set_current_time(u16 record) { CurrentTime = random_between(rec16(record, 8), rec16(record, 10)); }                  /* $B5E911 */
 static bool current_on(bool carry)              /* $B5E845 */
 {
     u16 light = current_step() + CurrentLight;
@@ -582,9 +582,9 @@ static void smoke(bool carry)
     if (!minus(--BlinkTime)) return;
     OBJ_ANIMATION(o) = 0;
     u16 record = 0xE9A9 + random_below(3, carry) * 8;
-    OBJ_FRAME(o) = b5w(record);
-    BlinkTime = random_between(b5w(record + 4), b5w(record + 6));
-    swap_palette(b5w(record + 2));
+    OBJ_FRAME(o) = rec16(record, 0);
+    BlinkTime = random_between(rec16(record, 4), rec16(record, 6));
+    swap_palette(rec16(record, 2));
 }
 NATIVE(0xB5E924, lab_smoke, RTS, 0) { smoke(cpu.c); }
 
@@ -609,7 +609,7 @@ static void run_suction(void)
     if (SuctionState == 2) {
         spawn(0x1C6);
         Suction = NewObject;
-        SuctionTime = b5w(stage_gun() + 0x10);
+        SuctionTime = rec16(stage_gun(), 0x10);
         SuctionState = 4;
     }
     if (!minus(--SuctionTime)) { hold_sound(0x46F); return; }
@@ -625,7 +625,7 @@ static void gun_shoots(void)                    /* $B5E32A */
 {
     u16 record = stage_gun();
     if (!minus(--GunWait)) {
-        if (b5w(record + 4) >> 1 == GunWait) {  /* halfway to the next shot it turns */
+        if (rec16(record, 4) >> 1 == GunWait) {  /* halfway to the next shot it turns */
             u16 aim = aim_record();
             OBJ_FRAME(held(Gun)) = b5w(aim + 2);
             GunFrom = b5w(aim + 4);
@@ -636,17 +636,17 @@ static void gun_shoots(void)                    /* $B5E32A */
     play_sound(0x60C);
     u16 shot = NewObject;
     OBJ_X(shot) = GunFrom;
-    OBJ_66(shot) = b5w(record + 10);
-    OBJ_6A(shot) = b5w(record + 12);
-    OBJ_ANIM_SPEED(shot) = hw_divide(0x1D00, b5w(record + 12), NULL);
+    OBJ_66(shot) = rec16(record, 10);
+    OBJ_6A(shot) = rec16(record, 12);
+    OBJ_ANIM_SPEED(shot) = hw_divide(0x1D00, rec16(record, 12), NULL);
     OBJ_62(shot) = GunTo;
     if (--GunShots == 0) {                      /* and back the other way */
         GunStep = -GunStep;
         if (--GunRounds == 0) { GunState = 0; return; }
-        GunShots = b5w(record + 2) - 1;
+        GunShots = rec16(record, 2) - 1;
     }
     GunTo += GunStep;
-    GunWait = b5w(record + 4);
+    GunWait = rec16(record, 4);
 }
 static void run_gun(void);
 static void gun_turns(void)                     /* $B5E2DF */
@@ -667,11 +667,11 @@ static void run_gun(void)                       /* $B5E27E */
     case 0: return;
     case 1: {
         u16 record = stage_gun();
-        GunRounds = b5w(record);
-        W8(0x1BE1) = b5b(record + 2);
-        GunStep = hw_divide(b5w(record + 8) - b5w(record + 6), b5b(record + 2) - 1, NULL);
-        if (OBJ_X(held(ActiveKong)) <= 0x200) { GunStep = -GunStep; GunTo = b5w(record + 8); } else GunTo = b5w(record + 6);
-        GunWait = b5w(record + 14);
+        GunRounds = rec16(record, 0);
+        W8(0x1BE1) = rec8(record, 2);
+        GunStep = hw_divide(rec16(record, 8) - rec16(record, 6), rec8(record, 2) - 1, NULL);
+        if (OBJ_X(held(ActiveKong)) <= 0x200) { GunStep = -GunStep; GunTo = rec16(record, 8); } else GunTo = rec16(record, 6);
+        GunWait = rec16(record, 14);
         GunState++;
         gun_turns();
         return;
@@ -760,7 +760,7 @@ static u16 start_beam(bool from_right)
     W16(0xA256) = from_right ? 1 : 2;
     BeamGoal = from_right ? 0x120 : 0x2D0;
     u16 record = stage_beam();
-    W16(0x1BF5) = b5b(record + 1);
+    W16(0x1BF5) = rec8(record, 1);
     Current = 2;
     return record;
 }
@@ -807,7 +807,7 @@ NATIVE(0xB5E6C2, lab_beam_meets_barrel, RTS, 0) { beam_meets_barrel(); }
 static void next_beam(void)                     /* $B5E677 */
 {
     u16 record = start_beam(random_below(2, false) & 1);
-    CurrentTime = b5w(record + 4);
+    CurrentTime = rec16(record, 4);
 }
 static void run_beam(void)                      /* $B5E588 */
 {
@@ -815,12 +815,12 @@ static void run_beam(void)                      /* $B5E588 */
     case 0: return;
     case 1:
         CurrentTime = 1;
-        GunShots = b5b(start_beam(Barrel != 0 && OBJ_X(held(Barrel)) >= 0x200));
+        GunShots = rec8(start_beam(Barrel != 0 && OBJ_X(held(Barrel)) >= 0x200), 0);
         return;
     case 2:
         if (--CurrentTime != 0) return;
         RoomFlags |= 2;
-        CurrentTime = b5w(stage_beam() + 2);
+        CurrentTime = rec16(stage_beam(), 2);
         Current++;
         spawn(0x1E4);
         BeamMark1 = NewObject;
@@ -848,8 +848,8 @@ static void run_beam(void)                      /* $B5E588 */
         }
         u16 record = stage_beam();
         if (--GunShots != 0) { next_beam(); return; }
-        GunShots = b5b(record);
-        CurrentTime = b5w(record + 6);
+        GunShots = rec8(record, 0);
+        CurrentTime = rec16(record, 6);
         ColumnState = 6;
         Current++;
         return;
@@ -873,15 +873,15 @@ static void run_belt(void)
     case 0: return;
     case 1: {
         u16 record = stage_belt();
-        BeltSpeed = BossFlags & SIDE ? b5w(record) : negate(b5w(record));
-        BeltTime = b5w(record + 2);
+        BeltSpeed = BossFlags & SIDE ? rec16(record, 0) : negate(rec16(record, 0));
+        BeltTime = rec16(record, 2);
         BeltState++;
         return;
     }
     case 2:
         if (!minus(--BeltTime)) return;
         BeltSpeed = -BeltSpeed;
-        BeltTime = b5w(stage_belt() + 2);
+        BeltTime = rec16(stage_belt(), 2);
         return;
     case 3: BeltSpeed = BeltState = 0; return;
     default: ASSUME(!"a state of the belt: 0-3");
@@ -965,7 +965,7 @@ static void choose_next_1(void)                 /* table $B5ED62 */
         BossFlags |= HURTABLE;
         set_state(0x12);
         set_course_of_stage();
-        TurnRate = b5w(stage() + 5);
+        TurnRate = rec16(stage(), 5);
         end_smoking();
         set_animation(0x2B6);
         break;
@@ -1000,7 +1000,7 @@ static void choose_next_1(void)                 /* table $B5ED62 */
         end_smoking();
         start_swing(1, stage() + 14);
         set_course(stage());
-        Timer = b5w(stage() + 0x13);
+        Timer = rec16(stage(), 0x13);
         set_state(0x1F);
         set_animation(0x2B6);
         BossFlags |= HURTABLE;
@@ -1099,7 +1099,7 @@ static void is_thrown(void)                     /* $B5D3BE, state 9 */
     else { end_frame(); return; }
     TurnRate = 5;
     OBJ_STATE(o)++;
-    u16 speed = b5w(stage() + 0x10);
+    u16 speed = rec16(stage(), 0x10);
     OBJ_XTARGET(o) = minus(OBJ_XSPEED(o)) ? negate(speed) : speed;
     OBJ_MOVEMENT(o) = 1;
     end_frame();
@@ -1107,8 +1107,8 @@ static void is_thrown(void)                     /* $B5D3BE, state 9 */
 static void bounces_about(void)                 /* $B5D3FD, state 10 */
 {
     u16 o = this_object(), record = stage();
-    if (OBJ_Y(o) >= 0x1D2) OBJ_YSPEED(o) = -random_between(b5w(record + 0x14), b5w(record + 0x16));
-    OBJ_YSPEED(o) += b5w(record + 0x12);
+    if (OBJ_Y(o) >= 0x1D2) OBJ_YSPEED(o) = -random_between(rec16(record, 0x14), rec16(record, 0x16));
+    OBJ_YSPEED(o) += rec16(record, 0x12);
     if (bounces_off_wall()) { Bounces--; set_animation(0x2AF); }
     if (Bounces == 0 && !minus((OBJ_X(o) - 0x200) ^ OBJ_XSPEED(o))) { HitsLeft--; choose_next(); return; }
     end_frame();
@@ -1116,7 +1116,7 @@ static void bounces_about(void)                 /* $B5D3FD, state 10 */
 static void rests_then_rises(void)              /* $B5D44E, state 11 */
 {
     if (!comes_to_rest()) {
-        if (prepare_swing_to(b5w(stage() + 8))) { boss_begin_swing(0x1C15); set_state(12); } else set_state(7);
+        if (prepare_swing_to(rec16(stage(), 8))) { boss_begin_swing(0x1C15); set_state(12); } else set_state(7);
     }
     end_frame();
 }
@@ -1140,9 +1140,9 @@ static void goes_up_to_middle(void)             /* $B5D4D8, state 15 */
 static void starts_to_middle(void)              /* $B5D4B1, state 14 */
 {
     u16 record = stage();
-    head_for_middle(b5w(record));
-    TurnRate = b5w(record + 5);
-    prepare_swing_to(b5w(record + 3));
+    head_for_middle(rec16(record, 0));
+    TurnRate = rec16(record, 5);
+    prepare_swing_to(rec16(record, 3));
     boss_begin_swing(0x1C15);
     set_state(15);
     OBJ_5E(this_object()) = 0x200;
@@ -1229,7 +1229,7 @@ static void lies_until_current_ends(bool carry) /* $B5D6A4, state $1E */
 static void waits_then_flies(void)              /* $B5D6B9, state $1F */
 {
     u16 o = this_object();
-    if (--Timer == 0) { OBJ_XTARGET(o) = toward(o, b5w(stage() + 0x15)); set_state(0x12); }
+    if (--Timer == 0) { OBJ_XTARGET(o) = toward(o, rec16(stage(), 0x15)); set_state(0x12); }
     flies_between();
 }
 static void first_is_beaten(void)               /* $B5D6D8, state $20 */

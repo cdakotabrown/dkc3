@@ -4,7 +4,6 @@
 static void stop(u16 k) { OBJ_XSPEED(k) = 0; OBJ_XTARGET(k) = 0; }
 static void fall_by_buttons(u16 buttons) { read_buttons(buttons); face_goal(); gravity_when_falling(); fall_and_move(); }
 static bool trail_is_over(void) { return ((TrailTail + 2) & 0x3F) == TrailHead; }
-static void hide(u16 k) { OBJ_FRAME(k) = 0; OBJ_FRAME_SHOWN(k) = 0; }
 enum { ANIM_TUMBLE = 0x37, HURTS_THROWN = 0x06 };
 
 /* ---- up on the shoulders ------------------------------------------------------------------------------------ */
@@ -343,8 +342,8 @@ static void fly_on(u16 k, u16 partner)
 
 /* A bug of the original: two ends of state 4E are `rtl` and not the jump back to the objects' loop. An object's routine is not called, so this takes the return address of
  * the loop itself: the frame's logic goes on behind its `jsl` to the loop. For one frame the objects behind this Kong have no turn, no request is carried out, no deferred
- * call and no step of the trail is made. original() runs that rtl and what the frame still does, up to its end. */
-static void end_all_turns(void) { original(0xB8BBCB, OBJ); }
+ * call and no step of the trail is made. When the loop is C (engine's run_objects()), it is told to stop; else original() runs that rtl and what the frame still does, up to its end. */
+static void end_all_turns(void) { if (!end_objects_loop()) original(0xB8BBCB, OBJ); }
 
 /* the active Kong takes over the partner's hold on the handle, and the partner follows again */
 static void take_the_handle(void)

@@ -12,7 +12,9 @@ called "<name>:n" there: the new game goes to level n, then its steps.
 Scenarios with STEPS (tools/lua/steps.lua) must get to their last step, otherwise they FAIL; --frames is only a limit for them (at least 30000).
 RULE, FRAMES: Lua that writes to memory when something is reached (tools/lua/rule.lua). TOUR, STEP, FIRST: jumps from place to place of the map (tour() here), TAPS, PERIOD, HOLD: buttons during them (tools/lua/writes.lua); --frames does not count for them.
 SRAM_FROM names the scenario whose battery memory at its end is there at the start; PADS 2 plugs a second pad in; LIMIT: video frames that
-it may take (default 30000)."""
+it may take (default 30000).
+--apu N: every N video frames, when line 225 begins (tools/lua/apu_log.lua), also the sound CPU's memory, all 128 registers of the sound chip and the
+echo buffer. A difference there, a sample the program lacks, or no sample at all, is a FAIL like any other (dkc1's rule)."""
 import argparse, glob, hashlib, importlib.util, json, os, re, shutil, subprocess, sys, uuid
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,7 +22,8 @@ import mesen
 from cdl import SCENARIOS
 
 ROOT = mesen.ROOT
-LOGS = os.path.join(ROOT, "build/lockstep")
+LOGS = os.environ.get("LOCK_DIR") or os.path.join(ROOT, "build/lockstep")       # LOCK_DIR: logs and replays of a private trial
+APU_LUA = os.environ.get("APU_LOG_LUA") or os.path.join(ROOT, "tools/lua/apu_log.lua")      # APU_LOG_LUA: a trial version of the probe
 PROBE = os.path.join(ROOT, "tools/lua/lockstep.lua")
 STEPS = os.path.join(ROOT, "tools/lua/steps.lua")
 WAITS = os.path.join(ROOT, "build/logic_done.json")
@@ -112,7 +115,9 @@ def original(sc, seed, frames, extra=None):
             cfg["SRAM_HEX"] = end[0] if end else "00" * 2048
     if "TOUR" in cfg: frames = tour(cfg); probe += open(os.path.join(ROOT, "tools/lua/writes.lua")).read()
     if "RULE" in cfg: frames = max(frames, cfg.pop("FRAMES", 0)); probe += open(os.path.join(ROOT, "tools/lua/rule.lua")).read()
-    if "APU_LOG" in cfg: probe += open(os.path.join(ROOT, "tools/lua/apu_log.lua")).read()
+    if "APU_LOG" in cfg:
+        probe += open(APU_LUA).read()
+        if os.environ.get("APU_POKE"): cfg["APU_POKE"] = os.environ["APU_POKE"]      # a constructed case: the same writes on both sides (main.c)
     if cfg.get("PADS") == 2: m = two_pads()
     lua = {k: (json.dumps(v) if isinstance(v, str) else v) for k, v in cfg.items()}
     key = hashlib.sha1((repr((sc, seed, frames, sorted(lua.items()))) + probe + open(mesen.PRELUDE).read()).encode()).hexdigest()[:16]
@@ -123,7 +128,7 @@ def original(sc, seed, frames, extra=None):
         os.makedirs(LOGS, exist_ok=True)
         script = "%s.%s.lua" % (path[:-4], uuid.uuid4().hex[:8])     # two runs may want the same log at the same time
         open(script, "w").write(probe + END_MARK)
-        out = m.run(script, seed, frames, lua, timeout=max(300, frames // 10))
+        out = m.run(script, seed, frames, lua, timeout=max(300, frames // 10) * (4 if cfg.get("APU_LOG", 99) < 10 else 1))    # the probe reads 64 KiB for each look
         os.unlink(script)
         if "STEPS" in cfg and not re.search(r"^(STEPS|STEPFAIL|LUAERR)", out, re.M): return out          # cut off: not kept
         if "STEPS" not in cfg and not re.search(r"^LOGEND", out, re.M): return out + "\nCUTOFF\n"                  # the same
@@ -230,12 +235,17 @@ def compare(sc, seed, frames, shots, exe, apu=0):
                 rgbpng.write_png(os.path.join(shot_dir, "%d_mesen.png" % k), w, 224, m)
                 rgbpng.write_png(os.path.join(shot_dir, "%d_pc.png" % k), w, 224, pc)
         pic = " | pictures %d/%d identical" % (same, same + len(wrong)) + ("; wrong pixels: " + ", ".join("%d:%d" % x for x in wrong[:8]) if wrong else "")
+    sound = []                      # why the sound CPU is not identical: it decides like memory, beam and pictures
     if apu:
-        pairs = [(k, spc[k], v[2:]) for k, v in ((l.split()[1], l.split()) for l in out.splitlines() if l.startswith("APU ")) if k in spc]
-        pairs = [(k, a, b) for k, a, b in pairs if int(k) <= tm[ref[n - 1][0]][2]]
+        mine = {l.split()[1]: l.split()[2:] for l in out.splitlines() if l.startswith("APU ")}
+        want = [k for k in spc if int(k) <= tm[ref[n - 1][0]][2]] if n else []
+        pairs = [(k, spc[k], mine[k]) for k in want if k in mine]
         k3 = [sum(a[i] == b[i] for _, a, b in pairs) for i in range(4)]
         first = [next((k for k, a, b in pairs if a[i] != b[i]), "-") for i in range(4)]
         pic += " | sound CPU, %d samples identical: RAM without the present echo buffer %d, registers %d, echo buffer %d, RAM that was never echo buffer %d; first difference in video frame %s" % (len(pairs), *k3, "/".join(first))
+        if not pairs: sound.append("no sample of the sound CPU was compared")
+        elif len(pairs) < len(want): sound.append("the program has only %d of the %d samples of the sound CPU" % (len(pairs), len(want)))
+        if pairs and min(k3) < len(pairs): sound.append("the sound CPU differs")
     head = "%-14s seed %d: " % (sc, seed)
     if said: pic += " | reached: " + "; ".join(said)
     if still:
@@ -245,6 +255,7 @@ def compare(sc, seed, frames, shots, exe, apu=0):
         if frames - last > 600:          # both hang alike: that says nothing about what the scenario was made for
             return False, head + "HANG %d logic frames identical, then%s" % (n, pic) if bad is None else head + "FAIL first difference at logic frame %s, and%s" % (ref[bad][0], pic)
     if bad is None and n >= len(ref) - 1:
+        if sound: return False, head + "FAIL %s; %d logic frames identical (%d of all memory) | %s%s" % (", ".join(sound), n, n // 30, timing, pic)
         return not (shots and wrong), head + "OK   %d logic frames identical (%d of all memory) | %s%s" % (n, n // 30, timing, pic)
     if bad is None:
         return False, head + "FAIL the program stopped after %d of %d logic frames | %s%s\n    %s" % (n, len(ref), timing, pic, err.strip()[-900:])
@@ -278,7 +289,7 @@ def main():
     ap.add_argument("--shots", default="")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--exe", default=os.path.join(ROOT, "build/pc/dkc3_headless"))
-    ap.add_argument("--apu", type=int, default=0, help="compare the sound CPU's RAM and registers, too, every so many video frames")
+    ap.add_argument("--apu", type=int, default=0, help="compare the sound CPU's RAM, all registers of the sound chip and the echo buffer, too, every so many video frames, as they are when line 225 begins; a difference is a FAIL")
     ap.add_argument("--waits", default=WAITS, help="where a frame's logic ends: the file tools/recomp.py wrote when the program was made")
     a = ap.parse_args()
     globals()["WAITS"] = os.path.abspath(a.waits)

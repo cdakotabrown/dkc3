@@ -73,7 +73,7 @@ def main():
     for f in sorted(use):
         if not f.startswith("c/") or not f.endswith(".c"): continue
         for m in re.finditer(r"^NATIVE\((.*)", open(use[f]).read(), re.M):
-            g = re.match(r"0x([0-9A-F]{6}),\s*(\w+),\s*(RTS|RTL|OBJ|LEAVE),\s*([\w |]+)\)", m.group(1))
+            g = re.match(r"0x([0-9A-F]{6}),\s*(\w+),\s*(RTS|RTL|OBJ|LEAVE|GO|IRQ),\s*([\w |]+)\)", m.group(1))
             if not g: sys.exit("stage.py: %s: cannot read NATIVE(%s" % (f, m.group(1)))
             a = int(g.group(1), 16)
             if a in rows: sys.exit("stage.py: %s: $%06X is already in %s" % (f, a, rows[a][1]))

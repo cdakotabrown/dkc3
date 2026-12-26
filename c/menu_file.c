@@ -105,7 +105,7 @@ NATIVE(0x809DE3, light_file_row, RTS, 0) { light_file_row(cpu.a); }
 /* $809DEE: the window that shows which word of the lower row the cursor is on (table $80C33E: left and right edge) */
 void option_window(u16 option)
 {
-    u16 edges = mem16(0x80C33E + (u16)(option - 3));
+    u16 edges = tab16(0xC33E, option - 3);
     reg8(0x2126, edges & 0xFF);
     reg8(0x2127, edges >> 8);
     queue_effect(0x0565);
@@ -239,13 +239,13 @@ NATIVE(0x80A113, option_words, RTS, 0) { option_words(); }
 /* $809734, $809731 */
 void point_to_file(u16 file)
 {
-    SavePtr = mem16(SLOT_TABLE + (u16)(file * 2));
+    SavePtr = tab16(SLOT_TABLE & 0xFFFF, file * 2);
     SavePtrBank = SRAM_BANK;
 }
 NATIVE(0x809734, point_to_file, RTS, X) { point_to_file(cpu.a); }             /* X is kept: the code that opens the code entry goes on with it */
 NATIVE(0x809731, point_to_cursor_file, RTS, X) { point_to_file(Cursor); }
 
-void row_of_cursor(void) { TextRow = mem16(0x80C328 + (u16)(Cursor * 2)); }
+void row_of_cursor(void) { TextRow = tab16(0xC328, Cursor * 2); }
 NATIVE(0x80A35A, row_of_cursor, RTS, 0) { row_of_cursor(); }
 void next_row(void) { TextRow += 0x40; }
 NATIVE(0x80A369, next_row, RTS, 0) { next_row(); }
@@ -266,10 +266,10 @@ NATIVE(0x80A188, empty_file_text, RTS, 0) { empty_file_text(); }
 static void name_from_file(u16 offset)
 {
     SavePtr += offset;
-    u32 name = 0xB00000 + SavePtr;
-    W16(NAME_TEXT) = mem16(name);
-    W16(NAME_TEXT + 2) = mem16(name + 2);
-    W16(NAME_TEXT + 3) = mem16(name + 3) | 0x8000;
+    u32 name = 0xB00000 + SavePtr;              /* `lda $B00000,x`: the operand's bank is on the bus */
+    W16(NAME_TEXT) = word_after(0xB0, name);
+    W16(NAME_TEXT + 2) = word_after(0xB0, name + 2);
+    W16(NAME_TEXT + 3) = word_after(0xB0, name + 3) | 0x8000;
 }
 NATIVE(0x80A286, name_from_file, RTS, 0) { name_from_file(cpu.a); }
 
@@ -279,7 +279,7 @@ NATIVE(0x80A2A5, put_name, RTS, 0) { put_name(); }
 /* $80A2BE: the per cent of the player's part at SavePtr */
 static void put_percent(void)
 {
-    u16 percent = mem8(save_ptr() + PL_PERCENT);
+    u16 percent = save8(PL_PERCENT);
     TextShift = TextRow;
     text_number(percent, 3, 0xA2);
     put_text_row(0xC369, 0xA8);
@@ -290,7 +290,7 @@ NATIVE(0x80A2BE, put_percent, RTS, 0) { put_percent(); }
 void arrows_one(void)
 {
     cpu.y = Cursor;
-    u16 x = mem8(0x80C346 + Cursor);
+    u16 x = tab8(0xC346, Cursor);
     cpu.x = x;
     W16(0xA1B0 + x) = 0xFFFA;
     W16(0xA1B5 + x) = 0xFFFA;
@@ -299,7 +299,7 @@ NATIVE(0x80A257, arrows_one, RTS, X | Y) { arrows_one(); }
 void arrows_two(void)
 {
     cpu.y = Cursor;
-    u16 x = mem8(0x80C346 + Cursor);
+    u16 x = tab8(0xC346, Cursor);
     W16(0xA1B0 + x) = 0xFFF7;
     W16(0xA1B5 + x) = 0xFFFD;
 }
@@ -312,16 +312,15 @@ void show_file(void)
     row_of_cursor();
     TextAttr = 0x2400;
     if (!slot_is_valid()) put16(save_ptr(), 0);
-    u32 file = save_ptr();
-    FilePlayers = mem8(file + SAVE_PLAYERS);
-    FileUsed = mem16(file);
+    FilePlayers = save8(SAVE_PLAYERS);
+    FileUsed = save16(0);
     if (FileUsed == 0) { empty_file_text(); return; }
     if (!(MenuFlags & (MENU_ERASED | MENU_CODE))) {
         spawn(0x024C);
         TextAt = TILEMAP;
         u16 o = NewObject;
         OBJ_6A(o) = Cursor;
-        OBJ_Y(o) = mem16(0x80C322 + (u16)(Cursor * 2));
+        OBJ_Y(o) = tab16(0xC322, Cursor * 2);
         OBJ_5C(o) = FilePlayers;
     }
     if (FilePlayers == 0) {
@@ -392,7 +391,7 @@ NATIVE(0x80A2DE, panel_words, RTS, 0) { panel_words(); }
 bool erase_file(void)
 {
     point_to_file(Cursor);
-    if (mem16(save_ptr()) == 0) { refuse(); return false; }
+    if (save16(0) == 0) { refuse(); return false; }
     put16(save_ptr(), 0);
     MenuFlags |= MENU_ERASED;
     return true;
@@ -441,9 +440,8 @@ static void draw_file_times(u16 file, u16 place)
     W16(0x0032) = 0;
     SavePtr = file;
     W16(0x0034) = place;
-    u32 at = save_ptr();
-    W16(0x0032) = mem8(at + SAVE_PLAYERS);              /* $80A0D7 */
-    W16(0x0030) = mem16(at);
+    W16(0x0032) = save8(SAVE_PLAYERS);              /* $80A0D7 */
+    W16(0x0030) = save16(0);
     bool two = W16(0x0030) != 0 && W16(0x0032) == 2;
     ASSUME(W16(0x0030) == 0 || W16(0x0032) <= 2);       /* show_file() has made every file empty that is not 0-2 players */
     if (two) W16(0x0034) -= 0x0800;
@@ -478,7 +476,7 @@ static void draw_name_line(void)
 {
     ASSUME(OamPos >= OAM_BUFFER && OamPos + 20 <= OAM_BUFFER_END);
     Tmp1C = TwoPlayerMode ? NameCursorY : 0x0500;
-    Tmp1A = mem16(0x80A644 + (u16)(Cursor * 2));
+    Tmp1A = tab16(0xA644, Cursor * 2);
     for (int i = 0; i < 5; i++) {
         W16(OamPos) = Tmp1A + Tmp1C;
         W16(OamPos + 2) = 0x31FF;

@@ -5,7 +5,8 @@
 
 A routine's own instructions are those tools/ccheck.py counts: from the NATIVE address along branches and jumps; here also into calls of code that is neither a NATIVE
 routine nor named with its address elsewhere in the C as code of the original's that is still called. The whole is every instruction of the disassembly (build/disasm.json), also those never seen running, so 100 % may not be reachable:
-some code is probably never used. In C is not the same as checked: docs/coverage.md, CLAUDE.md."""
+some code is probably never used. In C is not the same as checked: docs/acceptance.md. C at a place
+without a label is never called by the translated code: the last line names such routines."""
 import argparse, collections, fnmatch, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import game
@@ -13,7 +14,8 @@ import ccheck
 ap = argparse.ArgumentParser(formatter_class=argparse.RawDescriptionHelpFormatter, description=__doc__)
 ap.add_argument("--tree", action="store_true"); ap.add_argument("--banks", action="store_true"); a = ap.parse_args()
 os.chdir(game.ROOT)
-size = {o: s for o, s, *_ in json.load(open("build/disasm.json"))["insns"]}
+dis = json.load(open("build/disasm.json")); size = {o: s for o, s, *_ in dis["insns"]}
+named = {int(k) & 0x3FFFFF for k in dis["labels"]}
 areas = [(f[0], f[1:]) for l in open("cfg/owners.txt") for f in [l.split("#")[0].split()] if f and f[0] not in ("all", "lead")]
 def entries(root):
     r = collections.defaultdict(list)
@@ -57,3 +59,5 @@ if a.banks:
     for b in sorted({o >> 16 for o in size}):
         al = sum(s for o, s in size.items() if o >> 16 == b); lf = sum(s for o, s in size.items() if o >> 16 == b and o not in done)
         print("  $%02X %6d of %6d" % (b + 0x80 if b < 0x40 else b, lf, al))
+dead = sorted(x for l in entries("." if a.tree else "build/good").values() for x in l if x & 0x3FFFFF not in named)
+if dead: print("NOT CALLED: %d routines in C have no label in build/disasm.json, so the program runs the original there: %s. Add names in cfg/labels.d, then make disasm" % (len(dead), " ".join("$%06X" % x for x in dead)))

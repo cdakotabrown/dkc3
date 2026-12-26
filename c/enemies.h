@@ -98,7 +98,9 @@ static inline u16  sign_extend(u16 v)               { call_a(0xB58021, v); retur
 
 static inline void play_music(u16 n)                { call_a(0xB2800F, n); }          /* (probably) */
 static inline void play_sound_at_once(u16 n)        { call_a(0xB28018, n); }          /* the high byte: which channel */
-static inline void win_prize(u16 n)                 { call_a(0xBBC800, n); }          /* (probably) */
+/* (probably) n: one of the six kinds of collect() (c/items_collect.c, table $BBD4B7: a routine for each; an invented $1203 jumped through what lies behind it).
+ * It is a constant, or +6C of types 464 and 468, which only their spawn scripts set: 2 in the four of 464, 0 in the twelve of 468. */
+static inline void win_prize(u16 n)                 { ASSUME(n < 6); call_a(0xBBC800, n); }
 static inline bool taken_by_active_kong(void)       { original(0xB880B7, RTL); return cpu.c; }      /* it was not the other Kong that touched it */
 
 /* the console's divider: the writes are part of what the program does */

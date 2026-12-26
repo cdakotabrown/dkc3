@@ -1,7 +1,7 @@
 # Code by others in this project
 | what | where | licence |
 |---|---|---|
-| LakeSnes: SPC700 and S-DSP emulation | pc/3rd/lakesnes | MIT, pc/3rd/lakesnes/LICENSE.txt |
+| LakeSnes: SPC700 and S-DSP emulation, changed here (pc/3rd/lakesnes/README.md) | pc/3rd/lakesnes | MIT, pc/3rd/lakesnes/LICENSE.txt |
 | Umihara Kawase project (same author): tools and parts of the front end | tools/, pc/src (each file names it) | umihara-kawase.txt |
 | snes-libble (same author, unpublished): recompiler, runtime | tools/recomp.py, pc/src | the author's own |
 

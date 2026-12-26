@@ -216,26 +216,32 @@ NATIVE(0xBB9726, give_palette_back, RTS, Y | C) { cpu.c = give_palette_back(cpu.
 
 /* $BB9785: the object gives its palette back and takes the colours `number` again. If nobody else used the palette, the colours are queued
  * for CGRAM once more (and the first free palette may be another one). A palette that holds the colours $38CB only loses a user (never seen
- * running). Returns the object's new OBJ_ATTR. */
-static u16 renew_palette(u16 object, u16 number)
+ * running). False: no palette was free (the callers read it as the carry). */
+static bool renew_palette(u16 object, u16 number)
 {
     ASSUME(in_low_memory(object));
     u16 index = OBJ_ATTR(object) >> 8 & 0x000E;
     if (W16(PALETTE_LOADED + index) == 0x38CB) W16(PALETTE_USERS + index)--;
     else release_palette(index);
-    return OBJ_ATTR(object) = (OBJ_ATTR(object) & ~0x0E00) | (take_palette(number) & 0x0E00);
+    u16 bits;
+    bool found = find_palette(number, &bits);
+    OBJ_ATTR(object) = (OBJ_ATTR(object) & ~0x0E00) | (bits & 0x0E00);
+    return found;
 }
-NATIVE(0xBB9785, renew_palette, RTL, A | X | Y) { u16 object = cpu.x; cpu.a = renew_palette(object, cpu.a); cpu.x = cpu.y = object; }
-NATIVE(0xBB85A0, enter_renew_palette, RTL, A | X | Y) { native_renew_palette(); }
+NATIVE(0xBB9785, renew_palette, RTL, A | X | Y | C) { u16 object = cpu.x; ASSUME(object == 0x080A || is_object(object)); /* every caller has a block in X, the empty one when a spawning failed */ cpu.c = !renew_palette(object, cpu.a); cpu.a = OBJ_ATTR(object); cpu.x = cpu.y = object; }
+NATIVE(0xBB85A0, enter_renew_palette, RTL, A | X | Y | C) { native_renew_palette(); }
 static u16 palette_of(u16 object) { ASSUME(in_low_memory(object)); return W16(PALETTE_LOADED + (OBJ_ATTR(object) >> 8 & 0x000E)); }
 
 /* $BB975F (others call $BB860F), $BB9776 ($BB8600), $BB9772 ($BB85FD): the colours of the other Kong, of the active Kong, of both are sent again */
-u16 renew_other_kong_palette(void)  { return renew_palette(OtherKong, palette_of(OtherKong)); }
-u16 renew_active_kong_palette(void) { return renew_palette(ActiveKong, palette_of(ActiveKong)); }
+u16 renew_other_kong_palette(void)  { renew_palette(OtherKong, palette_of(OtherKong)); return OBJ_ATTR(OtherKong); }
+u16 renew_active_kong_palette(void) { renew_palette(ActiveKong, palette_of(ActiveKong)); return OBJ_ATTR(ActiveKong); }
 u16 renew_kong_palettes(void)       { renew_other_kong_palette(); return renew_active_kong_palette(); }
 NATIVE(0xBB975F, renew_other_kong_palette, RTL, A | X | Y)  { cpu.a = renew_other_kong_palette(); cpu.x = cpu.y = OtherKong; }
 NATIVE(0xBB9776, renew_active_kong_palette, RTL, A | X | Y) { cpu.a = renew_active_kong_palette(); cpu.x = cpu.y = ActiveKong; }
 NATIVE(0xBB9772, renew_kong_palettes, RTL, A | X | Y)       { cpu.a = renew_kong_palettes(); cpu.x = cpu.y = ActiveKong; }
+
+/* what stands in the list: the 29 blocks from clear_order_list(), which are only ever exchanged */
+static bool is_listed(u16 a) { return is_object(a) || a == OBJECTS_FIRST - OBJECT_SIZE; }
 
 /* $BB90BC: NewObject has a new drawing order: it is moved in the list until it stands right again. Towards the front while its order is not smaller than
  * that of the one before (the first word of the list is never compared); otherwise towards the back while it is smaller than that of the next. */
@@ -246,12 +252,12 @@ void insert_in_order(void)
     Tmp1A = order;
     u16 at = ORDER_LIST;
     while (W16(at) != object) { at += 2; ASSUME(at <= ORDER_LIST + 2 * OBJECT_COUNT); }       /* every block is in the list (clear_order_list) */
-    ASSUME(at >= ORDER_LIST + 2 * OBJECT_COUNT || W16(at + 2) < 0x1F00);
+    ASSUME(at >= ORDER_LIST + 2 * OBJECT_COUNT || is_listed(W16(at + 2)));
     bool back = at == ORDER_LIST || (at < ORDER_LIST + 2 * OBJECT_COUNT && order < OBJ_ORDER(W16(at + 2)));
     if (back) {
         do {
             u16 next = W16(at + 2);
-            ASSUME(next < 0x1F00);               /* a block in low memory: its order is read through the data bank */
+            ASSUME(is_listed(next));
             if (order >= OBJ_ORDER(next)) break;
             W16(at) = next;
             W16(at + 2) = object;
@@ -262,7 +268,7 @@ void insert_in_order(void)
             at -= 2;
             if (at == ORDER_LIST) break;
             u16 before = W16(at);
-            ASSUME(before < 0x1F00);
+            ASSUME(is_listed(before));
             if (order < OBJ_ORDER(before)) break;
             W16(at + 2) = before;
             W16(at) = object;

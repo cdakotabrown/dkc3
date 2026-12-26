@@ -1,63 +1,58 @@
-# TODO: work put aside, to be picked up later
-Written 2026-12-24, 21:00, when the user had half of the running tasks stopped (too many at once). Strike a point out when its check has passed, with the date and the command's last line.
-Rules for whoever goes on: build/scratch/brief_new.md (common brief), docs/PORT.md, docs/TRAPS.md. **At most five agents at once** until the user says otherwise.
+# TODO
+Rewritten 2026-12-25, 22:10; the list of 2026-12-24 (work put aside) is done but for what stands here. Strike a point out when its check has passed, with the date and the command's last line.
+Finished means (the user, 2026-12-25): the owed runs are made and pass; the front end has all seven Enhanced features, the wide view included, and the comforts; the first start takes the data from the
+player's ROM and later starts need none; packages for Linux and Windows; the user has played it.
 
-State at 21:04 (things published all its files): published 78.7 % of the code's bytes, written 91.0 % (`tools/progress.py --tree --banks`). The ROM is rebuilt byte for byte.
-Since 20:13 the comparison is stricter (docs/PORT.md, last entries): a PASS from before does not count.
+## State (2026-12-25, 23:40: work put aside by the user's wish; nothing is running)
+Every instruction is readable C ("published: 3303 routines, 99277 of 99277 instructions in C, 235346 of 235346 bytes (100.0 %)"). The merged sound chip is in.
+The closing run (all levels, seeds 3 and 4: "323 of 323 plays identical"; all replays: "253 of 254 plays identical", the one, par_anim3b37, writes a state the game probably cannot make) was made BEFORE two changes: the sound chip,
+and the names of five routines whose C no play had called until then ($B9A5E3, $BED4B9, $BED843, $BEDECA, $80805A; docs/TRAPS.md). All five are now compared in real calls: over 253 replays "4 PASS, 0 FORCED, 1 THIN, 0 WEAK, 0 FAIL",
+and the thin one (kong_gets_into_gauge_barrel) passes in level 76.
 
-## Still running at 21:11: engine only (its last round). enemies, things and scene were stopped by the user, menu ended.
+## Pick up here, in this order
+1. The closing run again on the present state (first point of the next section).
+2. The checkers' merge: go on from the candidate (section "With the sister projects").
+3. The program for players: the Enhanced features and the first start, taken over from ../dkc2. The biggest piece; needs no result of 1 or 2.
+4. Packages, then the full amount of checks on exactly that state, then a person plays it.
 
-## Closest to being done: pick these up first
-### menu (nothing published; 152 routines, about 5 % of the code)
-- Last complete run: "menu: 51 PASS, 69 FORCED, 14 THIN, 0 WEAK, 13 FAIL, 3 NODATA of 150 routines; 18 runs, 0 broken; 1847455 comparisons". All 13 with invented values only. Repairs are written and built, NOT run.
-- Next: `tools/ccheck.py menu --exe build/menu/dkc3_headless --replays <m_*>,boss31,leave_done23,leave_done23two --levels 41 --seeds 1 --fuzz 60 --jobs 1 --timeout 1500 -v`; then results.py, ccov.py, planted faults (two for leave_to), playcheck, publish.
-- No real call yet: best times, music test, code entry, the cast's end $80B33D, the winner's screen, two players. docs/menu.md, "Checked by", is empty.
-### enemies (five files not published: boss, deep, parts, text, waterboss; about 4 % of the code)
-- The swarm file is out. The other files in c/ are newer than the published ones (among them the ASSUME at enemies.h:23, is_object(a), which play breaks in areasa and level 111). Its gate (build/scratch/enemies/gate.sh) was cut off: run the checks again, then publish one by one.
-### scene
-- Published: a level's frame and its 37 logic programs. c/map_*.c in the tree were being corrected (three files differ); the strict comparison of map_* over the tours was running.
-- The map's frames (c/map_frames.c, if it is there) were never run. Open: watch_surface, leave_lake_view (level 18, 9000 frames), logic_room and logic_unused_03 without real calls, invented calls with the strict comparison.
-### things
-- All published. Not done: invented calls (--fuzz 40) with the strict comparison; things_sea, _land, _machine, _snowman, _travel in the tree are newer than the published ones and unchecked; never reached for real: $B2F962, $B5C09B, $B586C0; $B58F52 only 2 real calls.
+## Runs that are owed
+- [ ] Closing run: `NATIVE_POISON=1 tools/playcheck.py --levels all --seeds 3-4` and the same with `--replays <all but par_anim3b37>`. On the project's computer the chain build/scratch/lead/after_labels.sh does it with the checks below;
+      it was stopped in part c (the five routines over all levels), parts d to f (repaired checks, replays, levels) did not run.
+- [ ] `make test JOBS=2`: "35 checks: 30 PASS, 5 FAIL, 0 SKIP" (22:32). assets-wav and assets-map repaired and passing; engine ($B9A5F7) and scene ($B38609) repaired and compared by themselves, not yet with their whole areas; par_anim3b37 is the known one.
+- [ ] `make test-long JOBS=2`: never finished (stopped at lockstep-07 on older C).
+- [ ] Planted faults: 43 of 120 not run: `build/scratch/accept/owed.sh <area>`, then `... extra`. Ten of the 76 that count were found by neither check (docs/acceptance.md). Only the kernel is accepted.
+- [ ] Scene and map after the frames' repair: `tools/ccheck.py scene --levels 104 --replays areasa --timeout 1500 --jobs 1`, again with `--fuzz 60`;
+      `tools/ccheck.py scene_frames --levels 26,30,31,34,35,36,37,43,47,56,71,75,77,96,125 --fuzz 60 --timeout 600 --jobs 1`;
+      `tools/ccheck.py map_frames,map_areas --replays areasa,placesa,talka,th_tent0,bearsa,tov --fuzz 60 --timeout 900`.
+- [ ] Kernel: `tools/ccheck.py kernel_frames --levels 58,40,84,125 --seeds 1-3 --replays attract,placesa,end_cast,leave_done23,m_save,exitpause --fuzz 60 --timeout 600 --jobs 1`;
+      `tools/ccheck.py kernel --levels 58,40,84,125 --replays m_save,end_cast,toa,th_bird --fuzz 60 --timeout 600 --jobs 1`; `tools/pclockstep.py --scenario level:58,level:41,attract,end_cast --seeds 1`.
+- [ ] The objects' loop: `tools/ccheck.py enter_run_objects,run_objects --levels 58,41,84,7,113 --seeds 1-3 --replays placesa,k_fly58,areasa,boss29 --fuzz 60 --timeout 900 --jobs 1`.
+- [ ] Sound with other seeds than 1, and in all levels (`tools/pclockstep.py --apu 1`).
 
-Whether the unpublished files of kongs, sound, items and anims compile as they lie in c/ was not found out (the build ran into its time limit of 200 s). `make publish` refuses what does not compile.
+## Checks: known gaps
+- [ ] A result dropped from a NATIVE line is seen by neither ccheck nor playcheck: `tools/results.py <area> --pushed` after every change of such a line. (The candidate of the merge finds the one planted.)
+- [ ] A new fault hides in a routine that already fails in invented calls (one number for real and invented differences).
+- [ ] No real call: Kong state $54, 13 of the Kongs' jumps for other banks (docs/kongs.md).
+- [ ] menu's run_objects and sound's run_screen_objects still run the objects' loop as original(); scene's repair (call the C, true return address) not tried there.
+- [ ] `tools/assets_check.py map` needs the ROM of ../dkc2: a checkout elsewhere reports it as SKIP.
 
-## Stopped, in the order in which to pick up
-### 1. items: the largest piece not written ($BEC873-$BEE9FF, about 8800 bytes)
-- Not in C: types $2B4, $280, the carried things $BED326-$BEDAC8, about 14 more (docs/items.md, "Not in C yet"); $030 and $164 were written once, differed, taken out.
-- c/items_collect.c is not published: room_prize $BBD2CB differs in 3 of 6525 invented calls (boss33), 90 real calls identical. Repeat after engine has published engine_anim.c.
-- The pole $BBC897 was never touched in play; scenarios itemb, itemc, itemvb-vf never run.
-- Files: build/handoff/items_lead.md, items.md. The successor had only just begun.
-### 2. anims: $B9A641-$B9BFFF, routines the Kongs' animation scripts call (up to 4955 bytes left in bank $B9)
-- Only c/anims.h was begun (not read by the lead). Files: build/handoff/items_lead.md, docs/engine.md.
-### 3. sound: title, screens, the rest of the start
-- c/sound_intro.c (logos, title) not published: frame_title, frame_scene differ in invented calls only, cause open.
-- $B29578-$B2A126 (screens of map and conversations): c/screens.c was begun, never checked. $B28F5C-$B2935B, $B2935C, the play with a time limit $808550-$808982: not in C.
-- c/sound_window.c in the tree uses c/screens.h and is newer than the published one: check both together.
-- The area's whole check has not been repeated after the last repairs; no real call for window_circle, record_demo_pad, load_song, start_song, show_brightness, begin_level_mode. Files: build/handoff/sound.md.
-### 4. kongs: published (20:47), second round of checks
-- c/kong_calls.h was cut off in the middle of a change: sounds called through c/sound.h instead of by address. For each place, does a caller read a register that the old call left? Otherwise take the published file back.
-- 278 of 510 routines had no real comparison of their own (helpers called by C): the pass by layers was running. Fuzz runs by file with the strict comparison are still to do.
-- 15 routines failed only by engine_anim.c:118: repeat after engine's next publication.
-### 5. world: published; closing pass with the strict comparison
-- Done: unpacker (2951 of 2951 instructions), leave_by_reason (165 of 165). It was at the loader. Then the rest of the area, then the lead's own planted faults.
-- 41 FORCED, 12 NODATA of 115 in the lead's short run: real calls for them.
-### 6. parity: program against Mesen2 (docs/parity.md has every result)
-- Done, all identical: ways out of levels, file menu and saving (15 scenarios), French (12 runs), the ending with the cast (end_cast, end_turns, end_again: "3 of 3 runs identical").
-- Open: two players. two_contest does not reach its end (step 41, the scenario's fault, not a difference); the team scenarios' and the ending with buttons' results are not written down.
-- Open: all these replays with everybody's C in place (playcheck); pictures (tools/check_video.py); the window program without a display (tools/check_window.py).
+## With the sister projects (the board)
+- [ ] The checkers' merge (this project judges). The candidate (build/handoff/checkers/candidate/) is on the present C and compiles for all three games; its author was stopped before a report. On disk: of 12 planted faults run with both,
+      the tree's checker found 4 and the candidate 9; none was found by the tree's alone; three by neither (o2, o3, sound4) (build/scratch/checkers/f1.txt, res3.jsonl; not checked by the lead). Missing: the whole areas old against new,
+      playcheck with the candidate, the sisters' versions on the same faults, README for the sisters (the one there is of 15:56), their runs, then installing.
+- [ ] `make test`: take the merged runner of ../dkc1 (its MERGED line of 21:43).
+- [ ] pc/src as one set of files, the saved state's format, packages: ../dkc2 judges.
 
-## The lead's own
-- **Level 27, seed 1, stands still.** `LEVEL=27 SEED=1 RIGHT=1 FRAMES=4200 build/lead/dkc3_headless --enhanced <rom>`: from logic frame 3272 on it waits in the sound upload $B28485 (mode $808493, loading a level). The original's translated code does it too, with exact timing as well, so the C is not the
-  cause. Mesen's own play of level 27, seed 1, has other buttons and goes on: "3642 logic frames identical", so nothing is proven about the original yet. Next: which level and song is loaded (`DUMP_AT=3271`, `APU_PORTS=3280`), then the same buttons in Mesen. Do not call it the game's fault before that.
-- kongs' and scene's areas to be accepted with the lead's own planted faults (so far only the kernel is).
-- All levels and all tours again with everybody's newest published C (last: 323 of 323 and 136 of 137, C of 20:00).
-- Names: `make disasm` stops at doubled names; two were repaired at 20:50.
-- Handoff for ../dkc1 and ../dkc2: build/handoff/for_dkc1_and_dkc2.md is ready; the user has to pass it on.
+## The program for players
+- [ ] The seven Enhanced features with the wide view, and the comforts, from ../dkc2.
+- [ ] First start that takes the data from the player's ROM.
+- [ ] Packages again on the final state; which kind may be passed on is the user's decision (docs/release.md).
+- [ ] A person plays it: display, sound by ear, controller, Windows. A fresh build first: the one handed out is older than the sound chip and the last C.
 
-## Later phases (nothing begun)
-- The game's compression and the asset files.
-- The echo buffer of the sound (the repair is being made in ../dkc2). Writes to video memory outside of the blank are not modelled.
-- A person has to try the program with window and sound.
-- A short list of Enhanced features for the user to choose from, only when the port plays like the original.
-- Packages; publishing and commits only when the user says so.
+## The user decides
+- How the program plays; whether an agent is started for the players' features; which packages may be passed on.
+
+## Documents
+- [ ] README, "Building": the packages that are needed, as walked in a fresh checkout.
+- [ ] Tracked files that point to files which are not public or do not exist (docs/coverage.md).
+- Writes to video memory outside of the blank are not modelled.

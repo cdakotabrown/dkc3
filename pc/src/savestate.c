@@ -8,15 +8,16 @@
 #include "profile.h"
 #include "savestate.h"
 #include "apu.h"
+#include "dsp.h"
 #include "statehandler.h"
 
 #define MAGIC 0x33434B44u            /* "DKC3" */
-#define VERSION 3                    /* one more whenever the table below changes */
+#define VERSION 4                    /* one more whenever the table below changes */
 
 /* what the runtime keeps outside cpu and snes */
 extern uint64_t frame_target, beam_event, irq_at;
 extern int ppu_mosaic_counter, ev_kind;
-extern uint8_t hdma_delay, irq_step;
+extern uint8_t hdma_delay, irq_step, apu_sync_due;
 void apu_glue_state(StateHandler *sh);
 void timing_resume(int saved_cycle_timing);
 
@@ -30,7 +31,7 @@ static const Field fields[] = {
     ONE(cpu.a), ONE(cpu.x), ONE(cpu.y), ONE(cpu.s), ONE(cpu.d), ONE(cpu.db), ONE(cpu.k),
     ONE(cpu.n), ONE(cpu.v), ONE(cpu.m), ONE(cpu.xf), ONE(cpu.dec), ONE(cpu.i), ONE(cpu.z), ONE(cpu.c), ONE(cpu.e),
     ONE(mclk), ONE(next_event), ONE(frame_target), ONE(beam_event), ONE(irq_at), ONE(fastrom), ONE(ppu_mosaic_counter), ONE(ev_kind),
-    ONE(nmi_count), ONE(nmi_lock), ONE(nmi_ready), ONE(hdma_pending), ONE(hdma_delay), ONE(irq_line), ONE(irq_ready), ONE(irq_step),
+    ONE(nmi_count), ONE(nmi_lock), ONE(nmi_ready), ONE(hdma_pending), ONE(hdma_delay), ONE(irq_line), ONE(irq_ready), ONE(irq_step), ONE(apu_sync_due),
     ROW(snes.wram), ROW(snes.vram), ROW(snes.cgram), ROW(snes.oam), ROW(snes.sram), ROW(snes.ppureg),
     ONE(snes.vram_addr), ONE(snes.vmain), ONE(snes.oam_addr), ONE(snes.oam_latch), ONE(snes.oam_reload), ONE(snes.vram_latch),
     ROW(snes.m7), ONE(snes.m7hofs), ONE(snes.m7vofs), ONE(snes.m7_latch),
@@ -116,36 +117,81 @@ const char *state_difference(const uint8_t *a, const uint8_t *b, size_t n)
     return NULL;
 }
 
+/* A second sound CPU beside the one in use, for looking into states without changing anything, and the sizes of its part of a state */
+enum { GLUE = 8 + 8 + 5 };                              /* apu_glue_state adds these behind it */
+static Apu *spare;
+static int sound_size, dsp_size;                        /* in a state of this version, with GLUE; the DSP alone */
+static void spare_ready(void)
+{
+    static LakeHost host;
+    if (spare) return;
+    spare = apu_init(&host);
+    apu_reset(spare);
+    StateHandler *sh = sh_init(true, NULL, 0);
+    apu_handleState(spare, sh);
+    sound_size = sh->offset + GLUE;
+    sh_free(sh);
+    sh = sh_init(true, NULL, 0);
+    dsp_handleState(spare->dsp, sh);
+    dsp_size = sh->offset;
+    sh_free(sh);
+}
+
 /* The sound CPU's part, unpacked beside the one in use: numbers the emulation uses as an index must be in range. */
 static int sound_part_good(const uint8_t *b, size_t n)
 {
-    static LakeHost host;
-    static Apu *spare;
-    enum { GLUE = 8 + 8 + 5 };                          /* apu_glue_state adds these behind it */
-    static int wanted;
-    if (!spare) {
-        spare = apu_init(&host);
-        apu_reset(spare);
-        StateHandler *sh = sh_init(true, NULL, 0);
-        apu_handleState(spare, sh);
-        wanted = sh->offset + GLUE;
-        sh_free(sh);
-    }
-    if (n != (size_t)wanted) return 0;
+    spare_ready();
+    if (n != (size_t)sound_size) return 0;
     StateHandler *sh = sh_init(false, b, (int)n);
     apu_handleState(spare, sh);
     sh_free(sh);
-    const Dsp *d = spare->dsp;
-    int good = d->noiseRate < 32 && d->firBufferIndex < 8;
-    for (int i = 0; i < 8; i++) {
-        const DspChannel *c = &d->channel[i];
-        good &= c->bufferOffset < 12 && c->adsrState < 4 && c->startDelay <= 5;
-        for (int k = 0; k < 4; k++) good &= c->adsrRates[k] < 32;
-    }
-    return good;
+    return dsp_stateValid(spare->dsp);
 }
 
-const char *state_problem(const uint8_t *b, size_t n)
+/* ---- states of version 3 ----
+ * Version 3 had the sound chip of LakeSnes as it came (a whole sample at one instant) and no apu_sync_due. Such a state is rewritten as one
+ * of this version and then checked and loaded like any other: every field of the table is taken as it is, apu_sync_due is 0 (no second
+ * catch-up of the sound CPU pending), the sound CPU and its RAM are taken as they are, and the sound chip is built from the old one
+ * (dsp_loadOldState, pc/3rd/lakesnes/dsp.c). NULL: not a state of version 3, or not of its size. The result is malloc'ed. */
+enum { VERSION_3 = 3 };
+static uint8_t *from_version_3(const uint8_t *b, size_t n, size_t *out_n)
+{
+    const uint8_t *p = b;
+    spare_ready();
+    size_t fields_3 = fields_size() - sizeof apu_sync_due, sound_3 = (size_t)(sound_size - dsp_size + DSP_OLD_STATE_SIZE);
+    if (n != HEAD + fields_3 + sound_3 || get(&p, 4) != MAGIC || get(&p, 4) != VERSION_3) return NULL;
+    p = b + 20;
+    if (get(&p, 4) != sound_3) return NULL;
+    *out_n = HEAD + fields_size() + (size_t)sound_size;
+    uint8_t *c = malloc(*out_n), *to = c;
+    if (!c) return NULL;
+    memcpy(to, b, HEAD);
+    to += 4; put(&to, VERSION, 4);
+    to = c + 20; put(&to, (uint64_t)sound_size, 4);
+    for (const Field *f = fields; f < fields + FIELDS; f++) {
+        size_t size = (size_t)f->size * f->count;
+        if (f->at == &apu_sync_due) *to++ = 0;
+        else { memcpy(to, p, size); to += size; p += size; }
+    }
+    StateHandler *sh = sh_init(false, p, (int)(sound_3 - GLUE));
+    apu_loadOldState(spare, sh);
+    int read = sh->offset;
+    sh_free(sh);
+    sh = sh_init(true, NULL, 0);
+    apu_handleState(spare, sh);
+    if (read != (int)(sound_3 - GLUE) || sh->offset != sound_size - GLUE) { sh_free(sh); free(c); return NULL; }
+    memcpy(to, sh->data, (size_t)sh->offset);
+    memcpy(to + sh->offset, p + read, GLUE);
+    sh_free(sh);
+    return c;
+}
+static int is_version_3(const uint8_t *b, size_t n)
+{
+    const uint8_t *p = b;
+    return n >= HEAD && get(&p, 4) == MAGIC && get(&p, 4) == VERSION_3;
+}
+
+static const char *problem(const uint8_t *b, size_t n)
 {
     static const char broken[] = "The state is damaged.";
     const uint8_t *p = b;
@@ -166,6 +212,16 @@ const char *state_problem(const uint8_t *b, size_t n)
     return sound_part_good(b + n - sound, sound) ? NULL : broken;
 }
 
+const char *state_problem(const uint8_t *b, size_t n)
+{
+    if (!is_version_3(b, n)) return problem(b, n);
+    size_t m;
+    uint8_t *c = from_version_3(b, n, &m);              /* the same checks, on what would be loaded */
+    const char *what = c ? problem(c, m) : "The state is damaged.";
+    free(c);
+    return what;
+}
+
 /* ---- going on from a state ---- */
 static jmp_buf top;
 static uint32_t resume_at, resume_kind;
@@ -183,13 +239,18 @@ void game_top(uint32_t reset_pc)
 
 static int load(const uint8_t *b, size_t n, int keep_battery)
 {
-    const uint8_t *p = b;
     uint8_t battery[sizeof snes.sram];
+    uint8_t *made = NULL;
+    if (is_version_3(b, n)) {
+        if (!(made = from_version_3(b, n, &n))) return 0;
+        b = made;
+    }
+    const uint8_t *p = b;
     if (n < HEAD || get(&p, 4) != MAGIC || get(&p, 4) != VERSION) return 0;
     resume_at = (uint32_t)get(&p, 4); resume_kind = (uint32_t)get(&p, 4);
     int timing = (int)get(&p, 4);
     size_t sound = (size_t)get(&p, 4);
-    if (n != HEAD + fields_size() + sound) return 0;
+    if (n != HEAD + fields_size() + sound) { free(made); return 0; }
     memcpy(battery, snes.sram, sizeof battery);
     for (const Field *f = fields; f < fields + FIELDS; f++) {
         if (f->size == 1) { memcpy(f->at, p, f->count); p += f->count; continue; }
@@ -206,6 +267,7 @@ static int load(const uint8_t *b, size_t n, int keep_battery)
     StateHandler *sh = sh_init(false, p, (int)sound);
     apu_glue_state(sh);
     sh_free(sh);
+    free(made);
     if (resume_kind == IN_WAI) timing_resume(timing);   /* the wai's own work is still to do */
     longjmp(top, 1);
 }

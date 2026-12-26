@@ -70,10 +70,10 @@ C07FFC       7  open ; unknown/bank_C0 ;
 80835F      32  code ; code/bank_80 ; build/disasm.json
 80837F       2  code, never seen running ; code/bank_80 ; build/disasm.json
 808381      26  code ; code/bank_80 ; build/disasm.json
-80839B       1  data read by the code ; read/kernel ; ShowBrightness $808337 (kernel)
+80839B       1  data read by the code ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 80839C       1  open ; unknown/bank_C0 ; 
 80839D      36  code ; code/bank_80 ; build/disasm.json
-8083C1       1  data read by the code ; read/kernel ; ShowBrightness $808337 (kernel)
+8083C1       1  data read by the code ; read/kernel ; SetFrameRoutine $80839D (kernel)
 8083C2       1  open ; unknown/bank_C0 ; 
 8083C3       9  code ; code/bank_80 ; build/disasm.json
 8083CC      69  code, never seen running ; code/bank_80 ; build/disasm.json
@@ -336,7 +336,13 @@ C07FFC       7  open ; unknown/bank_C0 ;
 80C0B8      57  code, never seen running ; code/bank_80 ; build/disasm.json
 80C0F1      35  code ; code/bank_80 ; build/disasm.json
 80C114     250  code, never seen running ; code/bank_80 ; build/disasm.json
-80C20E     130  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+80C20E       3  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
+80C211       1  HDMA table ; read/kernel ; EndFrame $808384 (kernel)
+80C212      41  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
+80C23B       3  HDMA table ; read/kernel ; EndFrame $808384 (kernel)
+80C23E      20  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
+80C252       1  HDMA table ; read/kernel ; EndFrame $808384 (kernel)
+80C253      61  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 80C290     138  data read by the code ; read/menu ; StartHdma $809E3B (menu)
 80C31A       8  data read by the code ; read/menu ; ShowTotals $80B098 (menu)
 80C322       6  data read by the code ; read/menu ; func_809884 $809884 (menu)

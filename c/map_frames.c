@@ -26,7 +26,8 @@ void native_leave_area(void), native_keep_kongs(void), native_enter_place(void),
      native_draw_smoke(void), native_draw_waves(void);
 
 /* ---- routines of the others that are not to be had as C functions yet ---- */
-static void run_objects(void)           { run_objects_checked(); }      /* scene.h */
+/* scene.h. back: the address behind the original's `jsl $BB85C1` in this frame, in bank $B4 */
+static bool run_objects(u16 back)       { return run_objects_checked(0xB40000 | back); }
 static void draw_texts(void)            { original(0xB6804B, RTL); }
 /* $BBADD4. The counter, the pair and the clock are objects or none; the display reads their blocks through the address (c/world_status.c). Seen invented:
  * $18DF = $01xx, a block in the stack page, which the original's code and the C do not share */
@@ -137,7 +138,7 @@ NATIVE(0xB4813A, workshop_frame, LEAVE, 0)
     if (step_is_due()) run_step(STEPS, ScreenStep * 2);
     if (workshop_is_left()) return;
 
-    run_objects();
+    if (!run_objects(0x8237)) return;
     begin_sprites();
     draw_all_objects();
     cpu.db = 0xB4;
@@ -192,7 +193,7 @@ NATIVE(0xB4874E, booths_frame, LEAVE, 0)
     if (booths_are_left()) return;
 
     W8(0xA190) = 0x6C - W8(0xA18C);
-    run_objects();
+    if (!run_objects(0x8884)) return;
     update_bananas();
     begin_sprites();
     if (!(BoothFlags & 0x10)) draw_marker(0xFC2B, 0);
@@ -255,7 +256,7 @@ NATIVE(0xB48D82, cabin_frame, LEAVE, 0)
     if (ScreenFlags & SCREEN_BIT_1 && !(FrameCount & 0x10)) draw_marker(0xFCB7, 0xB800);
     draw_status_of_map();
     W16(0x46) = 0x0200;
-    run_objects();
+    if (!run_objects(0x8EAF)) return;
     draw_all_objects();
     frame_ends();
 }
@@ -291,7 +292,7 @@ NATIVE(0xB49930, cave_frame, LEAVE, 0)
     if (step_is_due()) run_step(STEPS, ScreenStep * 2);
     if (cave_is_left()) return;
 
-    run_objects();
+    if (!run_objects(0x99FD)) return;
     begin_sprites();
     draw_texts();
     draw_all_objects();
@@ -318,7 +319,7 @@ NATIVE(0xB49CD3, opening_frame, LEAVE, 0)
         go_to_map();
         return;
     }
-    run_objects();
+    if (!run_objects(0x9D40)) return;
     begin_sprites();
     draw_all_objects();
     frame_ends();
@@ -335,7 +336,7 @@ NATIVE(0xB49ED0, bird_cave_frame, LEAVE, 0)
     cpu.db = 0x80;
     read_pads();
     if (PadNew & 0x0600) ScreenFlags |= 0x20;
-    run_objects();
+    if (!run_objects(0x9F10)) return;
     begin_sprites();
     if (CounterObject != 0) draw_status_of_map();
     draw_all_objects();
@@ -451,7 +452,10 @@ NATIVE(0xB4B179, map_frame, LEAVE, 0)
         if (!waits && !(MapFlags & 0x2000)) native_enter_place();
     }
     begin_sprites();
-    run_objects();
+    /* The list of paths belongs to the area's record: only $B4B0CE and $B4B436 write it, each together with the record (c/things_map.h asks the same). The Kong's own code
+     * walks along it. Seen invented: $1C4F = $03 for $12; the records read from there are no paths, and the points copied (walk_path(), c/map_walk.c) run on through low memory */
+    ASSUME(AreaPaths == rom16(B4(AreaRecord + 8)));
+    if (!run_objects(0xB225)) return;
     draw_texts();
     draw_all_objects();
     cpu.db = 0xB4;

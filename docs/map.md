@@ -205,7 +205,11 @@ The workshop's frame did not end a demonstration that way ($B48201-$B48207 never
   calls of C, 0 places where the game itself breaks an ASSUME" (pa44_alevels.txt).
 
 ## Open
-- map_frames, map_areas with invented values: cave_frame (+48 of an object), begin_camera (one sample, not examined); see the results of 07:15.
+- map_frames, map_areas with invented values: cave_frame (+48 of an object), begin_camera (one sample, not examined); see the results of 07:15. Since the afternoon of 2026-12-25 the frames call engine's
+  loop as C, with their true return address (docs/scene.md, "The frames' objects"); "So these FAILs stay" above is out of date. Not run over the tours again (owed).
+- map_frame, two differences of invented calls, both examined on 2026-12-25: `$1561` 00/0D and 02/0F was the C's (the drawing, docs/world_pictures.md); `$7EB80A` 33/41 was `AreaPaths` ($1C4F) with a value
+  that does not belong to the area's record: ASSUME before the objects run, since $B4B0CE and $B4B436 write the two together. With `$xx03` nearly every record read there is a "path" through low
+  memory, thousands of bytes long. Which byte the two sides read differently was not traced (probably a dead one in the stack page).
 - Not reached by a real call: the wreck's second picture ($B4B240), a place of the big map whose kind has bit 7 ($B4B364), $B4B2B3-$B4B2B9, find_new_place_far, late_frame, the demonstration's end in the workshop ($B48201).
 - Nobody has looked at the screens; what is said about birds, wheels, gifts and vehicles is read from code and texts' numbers.
 - The step bytes of a path. What `$0630` counts.

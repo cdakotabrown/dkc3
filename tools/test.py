@@ -42,7 +42,7 @@ KNOWN = [
 
 # tools/ccheck.py, short form: one run for each area, a level or a recording in which the area's code runs
 C_SHORT = {"kernel": "--levels attract,58", "engine": "--levels 58", "kongs": "--levels 27", "enemies": "--levels 58", "things": "--levels 36", "world": "--levels 58",
-           "scene": "--levels 104 --replays areasa --samples 60", "menu": "--replays m_save,m_options", "sound": "--levels attract", "items": "--levels 58", "anims": "--levels 41"}
+           "scene": "--levels 104 --replays areasa", "menu": "--replays m_save,m_options", "sound": "--levels attract", "items": "--levels 58", "anims": "--levels 41"}
 C_LONG_REPLAYS = "areasa,placesa,talka,bear3sale,th_side,th_throws,m_save,m_codes,m_winner,boss29,boss33,boss35,end_cast,two_contest,exitpause,k_charge"
 REPLAY_SHORT = ["areasa", "m_save", "boss29", "two_team40"]
 LOCK_SHORT = "attract,level:27,level:58,areasa,m_save,m_options,boss29,two_team:40,par_anim3b:37,par_anim3b:40,m_lang2"      # the last three: what KNOWN plays with the C is identical here
@@ -128,6 +128,7 @@ def checks(long, o):
         return lockstep("known-" + name, what, 3600, line=r" seed 1: ", ok=fits)
 
     watched = ["build/assets/romwatch.npz"]                          # what plays read: without it fewer things are known as pictures, and the map is another one
+    sister = ["../dkc2/baserom/game.sfc"]                            # tools/assets_account.py finds parts of that ROM in unused space here; without it cfg/assets.d comes out differently
     probe = ["build/assets/probe/dkc3_probe"]
     packages = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "build/packages/dkc3-*"))) or ["build/packages"]
     if not long: packages = [p for p in packages if "-translated" not in p] or packages      # 11 minutes with them; docs/release.md recommends to pass on the others only
@@ -137,7 +138,7 @@ def checks(long, o):
         Check("results", P + "tools/results.py", 120, line=r"^results: ", want=r"^results: 0 of [1-9]\d* routines", program=False),
         Check("assets-unpack", NPY + "tools/assets_check.py unpack", 1800, want=r": OK$", lock="assets", program=False, needs=probe),
         Check("assets-pack", NPY + "tools/assets_check.py pack", 1800, want=r": OK$", lock="assets", program=False, needs=probe),
-        Check("assets-map", NPY + "tools/assets_check.py map", 1800, want=r": OK$", lock="assets", program=False, needs=watched),
+        Check("assets-map", NPY + "tools/assets_check.py map", 1800, want=r": OK$", lock="assets", program=False, needs=watched + sister),
         Check("assets-extract", NPY + "tools/assets_check.py extract", 1800, want=r": OK$", lock="assets", program=False),
         Check("assets-wav", NPY + "tools/assets_check.py wav", 1800, want=r": OK$", lock="assets", program=False, needs=probe),
         Check("assets-load", NPY + "tools/check_assets_load.py --exe " + exe, 3600, want=r"OK$", lock="assets", needs=["build/assets/files/contents.txt"] + watched),
@@ -214,7 +215,8 @@ def skip_reason(c, wait):
         if not glob.glob(os.path.join(ROOT, "src/bank*.s")): return "no listing in src/ (make disasm)"
     for n in c.needs:
         if not os.path.exists(os.path.join(ROOT, n)): return "no " + n + (" (tools/pclockstep.py makes the recordings)" if n.startswith("build/lockstep/") else " (tools/assets_probe.py build)" if "probe" in n else
-                                                                      " (tools/assets_extract.py)" if "assets/files" in n else " (tools/assets_map.py)" if "romwatch" in n else " (tools/package.py)")
+                                                                      " (tools/assets_extract.py)" if "assets/files" in n else " (tools/assets_map.py)" if "romwatch" in n else
+                                                                      " (the user's ROM of the sister project)" if n.startswith("../") else " (tools/package.py)")
     if c.emulator:
         if not os.path.exists(os.path.join(ROOT, "tools/src/Mesen2/bin/linux-x64/Release/Mesen")): return "no emulator (tools/setup.sh)"
         end = time.time() + wait

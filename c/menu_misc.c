@@ -27,10 +27,10 @@ static void page_makes_note(void)
 {
     TextList = 0x1D93;
     u16 from = Language == 0 ? 0 : Language == 1 ? 0x0C : 0x1C, to = 0;
-    u16 letter = mem16(0x80BEDB + from);
+    u16 letter = tab16(0xBEDB, from);
     do {
         W16(0xFFE0 + to++) = letter;
-        letter = mem8(0x80BEDB + ++from);
+        letter = tab8(0xBEDB, ++from);
     } while (letter != 0);
     W16(0xFFE0 + to) = 0;
     if (spawn(0x035A)) remove_object();
@@ -42,10 +42,10 @@ static void page_begins(u16 o)
 {
     PageLine(o) = 0;
     OBJ_STATE(o)++;
-    u16 record = mem16(0x80BE77 + (u16)(PageNumber(o) * 2));
+    u16 record = tab16(0xBE77, PageNumber(o) * 2);
     PageTimes(o) = record + 3;
-    PageLeft(o) = mem8(0x800000 | record);
-    PageText(o) = mem16(0x800000 | (u16)(record + 1));
+    PageLeft(o) = tab8(0x0000, record);
+    PageText(o) = tab16(0x0001, record);
     if (OBJ_MESSAGE(o) == 0) {
         Tmp1E = 0;
         Tmp20 = 0;
@@ -82,7 +82,7 @@ static void page_runs(u16 o)
         PageText(o) += 2;
         Tmp1A = PageTimes(o);
         PageTimes(o) += 2;
-        u16 times = mem16(0x800000 | Tmp1A);
+        u16 times = word_after(Tmp1A >> 8, 0x800000 | Tmp1A);
         OBJ_6C(line) = (times >> 8) * 2;
         PageWait(o) = (times >> 8) * 2 + 0x10;
         W16(0x1D47) = times & 0x00FF;

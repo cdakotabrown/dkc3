@@ -166,3 +166,33 @@ What to do: the C sets `snes.open_bus` to that byte before the read (c/world_lea
 Symptom: on a computer where Mesen2 was never started, tools/mesen.py stops ("no Mesen settings yet"); with a small settings file the battery memory differed from run to run.
 Cause: tools/mesen.py wrote "RecentFiles": [] when the key was absent; Mesen2 then drops the whole settings file silently (leaves settings.<date>.bak) and runs with its defaults.
 What to do: mesen.py starts from {"Snes": {"Port1": {}, "Port2": {}}} when there are no settings and touches RecentFiles only if it is there. On the board for the sisters.
+
+## The bus byte, instruction by instruction; and three more of the checks (restother, 2026-12-25)
+- Where nothing answers, a read returns the instruction's last bus byte: `abs,x` the operand's high byte; `long,x` the operand's bank; `[dp],y` the pointer's bank; `(dp)` the pointer's high byte; `dp,x` the operand.
+  C that starts a DMA from such a place must set `snes.next_op` first.
+- "All instructions run" does not prove the C was compared: an ASSUME can throw every state away. Plant a state and invert the answer.
+- A bare `rtl` as NATIVE must name every register and flag.
+- A copied tools/recomp.py newer than its stamp regenerates the shared build/pc/gen: private builds copy the stamp too.
+
+## original() on a routine that is already C; a loop ended by rtl (restb8, 2026-12-25)
+- `original()` on a routine that is already readable C drops that C's ASSUMEs: invented values then look like faults of the caller ("brk executed", bytes that are no code). Call the C.
+- An object routine that ends the objects' loop with `rtl` (Kong state $4E) works with one area's C and breaks once the loop and its caller are both C ("cpu_fail: stp executed at $128832", replay k_fly32).
+  Only a play with everybody's C shows it. Here: end_objects_loop()/last_turn() in c/engine.h.
+- One ccheck run that hits its time limit is printed as two "RUN BROKEN" lines; boss33 needs `--timeout 1400`.
+
+## C that the count calls "the original's"; a cause believed too early (kernelrest, 2026-12-25)
+- A jump table whose first word is empty, and a `pea` taken by an `rts`, stop tools/ccheck.py's walk: C looks like the original's in tools/progress.py. A line in cfg/computed_jumps.txt, not new C.
+- A documented cause of a rare FAIL is planted again before it is believed: the door $BB85C1 gave 0 fails with seed 1 and 266 with seed 2, and the cause was an invented block pointer in the stack page, not the one written down.
+- `make pc AREA=<area>` takes c/game.h and pc/src from build/good: a change of the lead's files needs a build without AREA, then `make publish AREA=lead` before the area's.
+
+## A planted fault in the sound chip that nobody sees (lead, 2026-12-25)
+`tools/pclockstep.py --apu 1` looks once per video frame, about every 534 samples. A fault that moves a volume step by a few samples (slow rates: 1536 -> 1535, 640 -> 639) falls between two looks and passes;
+rate 28 (4 -> 5) is found in attract. Before calling the comparison blind, or a chip right, compare the program's own APU_LOG lines with and without the fault.
+
+## Readable C that no play ever calls (checkers2 and lead, 2026-12-25)
+The translated code asks for the C only at places that have a label. Five NATIVE lines ($B9A5E3, $BED4B9, $BED843, $BEDECA, $80805A) had none: begun through an address the game stores, or never seen as a target.
+`tools/progress.py` counted them as C, invented calls compared them, and every play ran the original there. Cure: a name in `cfg/labels.d`, `make disasm`. Test: every address of a NATIVE line is in the labels of build/disasm.json.
+
+## A condition that hides the routine from the invented calls (lead, 2026-12-25)
+After `ASSUME(Tmp1E >= 0x8000)` the FAIL of $B38609 was gone in level 104, and so was every invented call that did anything ("0 changed something"): that level has no waterfall. A repair by ASSUME counts only with a run in which the routine
+really works (here levels 125 and 56: 1 PASS, 71 of 71 instructions).

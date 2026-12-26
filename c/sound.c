@@ -61,6 +61,7 @@ static u32 in_bank(u32 address, u16 step) { return (address & 0xFF0000) | (u16)(
 
 /* $B28485: words from anywhere to the sound CPU's memory, for its loader. No words at all: the loader jumps to the address.
  * Leaves its pointer in $1A-$1C (moved on by whole pages), $1D the target, $1F 0 and $21 the number of words. */
+#define IS_DATA(a) ((((a) & 0x8000) || ((a) & 0x400000)) && ((a) & 0xFFE000) != 0x7E0000)
 static void upload_to_apu(u32 from, u16 to, u16 words)
 {
     W16(0x1A) = from; W8(0x1C) = from >> 16;
@@ -73,7 +74,7 @@ static void upload_to_apu(u32 from, u16 to, u16 words)
     for (u8 at = 0; words != 0; W16(0x1F) = --words) {
         u32 source = upload_source() + at;
         /* what is sent lies in the ROM ($ED-$F1) or in the buffer at $7E2000; registers and the stack give the C other values than the original */
-        ASSUME(((source & 0x8000) || (source & 0x400000)) && (source & 0xFFE000) != 0x7E0000);
+        ASSUME(IS_DATA(source) && IS_DATA(source + 1));
         u16 word = mem8(source & 0xFFFFFF) | mem8((source + 1) & 0xFFFFFF) << 8;
         at += 2;
         if (at == 0) W16(0x1B)++;

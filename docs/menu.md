@@ -199,3 +199,9 @@ ASSUMEs for invented values, each with its reason in the C: strings among the re
 return pointer at $04F5 (tile_at); the file address of draw_file_times; `$04F9` in the stack page; a language above 2 (unpack_menu_texts). show_totals no longer has one: the difference seen on 2026-12-24 with
 an invented shift was the large letters' table pointer at $46-$48 overwritten by a digit's lower tile at $47 (shift $0E39: the bear coins' number begins at $7E0007), after which the next digits were read from
 an address among the registers; that is excluded where it happens, in large_letter. Whole plays report no ASSUME as broken.
+
+Repaired on 2026-12-25: reads where nothing answers. `tools/ccheck.py menu --replays m_save,m_options`: 12 FAIL before, "33 PASS, 89 FORCED, 18 THIN, 0 WEAK, 0 FAIL, 10 NODATA of 150 routines; 2 runs, 0 broken;
+49526 comparisons" after. The tables of bank $80 are read by `tab16()`, `tab8()` (the operand's high byte is left on the bus), the file by `save16()`, `save8()` (the pointer's bank), both in c/menu.h. In
+invented calls only: a file or a line that is none. The sum of table and index goes on into bank $81, it does not wrap. file_picture's differences at `$A20C`-`$A270` were this, too
+(PanelFile invented as $B187; $C3 is read). `tools/ccheck.py menu --replays m_save,m_options --fuzz 60`: "35 PASS, 87 FORCED, 17 THIN, 0 WEAK, 0 FAIL, 11 NODATA of 150 routines; 2 runs, 0 broken; 157834
+comparisons".

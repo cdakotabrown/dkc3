@@ -2,7 +2,7 @@
 C: c/kong.h (memory, constants, states, requests), c/kong.c (shared parts), c/kong_requests.c, c/kong_states.c, c/kong_team.c, c/kong_more_states.c, c/kong_rocket.c, c/kong_buttons.c,
 c/kong_grab.c, c/kong_things.c, c/kong_start.c, c/kong_script.c, c/kong_turn.c (the turn and the table of the states), c/kong_entries.c (the jumps for other banks); calls into other areas: c/kong_calls.h.
 Everything that the two Kongs do, on foot, in water, on ropes, in barrels, with the partner on the shoulders, with the four animals and in the rocket; what the buttons mean in each case; the animals themselves.
-The meanings are read from the code; what was watched in the emulator says so. Which numbers were compared: docs/coverage.md.
+The meanings are read from the code; what was watched in the emulator says so. What the checks see and do not see: docs/acceptance.md.
 
 ## How a frame goes
 1. The object loop (docs/objects.md) runs the two Kongs like all objects. `$B89F2C` (type $22C) and `$B89F34` (type $230) set AnimKong ($72) to the block of data beside the object ($1480 or $14D2) and jump
@@ -236,7 +236,18 @@ ever filed: $BEC161 (by $BEC122) and $BBDD25 (by $BBDD04). A new handle moves th
 List $B8F3F5: 15 addresses, number 4 is 0. A step: word of time, address of its routine, 0-2 words. The time is in frames; a step can also last until X is reached ($1941) or the Kong has landed ($1945).
 Steps and their arguments: the table `steps[]` in c/kong_script.c.
 
-## State of the checks (published 2026-12-25, 12:05; 512 routines)
+## State of the checks (published 2026-12-25 after 14:00; 581 routines)
+Fourth round: the last code of the bank, and the three FAILs of 12:46 (both below). Logs: build/scratch/restb8. All with `--fuzz 60`.
+- Levels 35, 58, 40, 84, 37 and the replays toa, animal58, boss33, with everybody's C: "116 PASS, 237 FORCED, 174 THIN, 7 WEAK, 0 FAIL, 47 NODATA of 581 routines; 8 runs, 0 broken; 1645922 comparisons".
+- Real comparisons of the new code: state 4E, state 00, both turns, and all 32 steps in k_fly, k_free, k_script (all PASS). Of the 33 jumps in kong_entries.c some are reached by invented calls only: "What the count misses".
+- `tools/playcheck.py --only kongs`, NATIVE_POISON=1: levels 0, 9, 27, 29, 32, 35, 37, 39, 42, 45, 58, 64, 76, 84 with seeds 1-3 "43 of 43 plays identical", 24 replays "24 of 24 plays identical", 0 places where an ASSUME breaks.
+  The same with everybody's C: "43 of 43" and first "21 of 24" (k_fly29, k_fly32, k_fly58: "The rtl of state 4E"); after the repair "24 of 24 plays identical, 20913
+  fingerprints, 3251393 calls of C, 0 places", and k_swap39, k_past73, k_friend, k_charge "4 of 4".
+- Open: state_in_vehicle_other has 1 difference in another sample (level 58, k_fly58; `$0042`: 00/BB), with an invented WallBank ($89 for $FD): world's hook_walls() in c/world_load.c does not say where the list of walls can lie. `ASSUME(WallBank == 0x00FD)` there,
+  tried in a private build, takes it away (17 of 17 plays keep to it); WallList itself can be any address of that bank ($17xx in level 58).
+- Thirteen planted faults (entries, steps, state 4E, turns, state 00, level_hook(), body_box(), the end of the loop): thirteen found.
+
+### Third round's numbers (12:05; 512 routines)
 Commands and logs: build/scratch/kongs (fz2.sh with lf.txt -> r8_*.log; layers2-5.sh -> L1-L5; plant6.py -> plant7.txt, plant8.txt; pk_q.txt, pw_all_q.txt; covw5.txt; push_check.log). Details: "Third round" below.
 - Each file with `--fuzz 60 --force 15 --samples 200` in its levels and replays: together 211 PASS, 199 FORCED, 56 THIN, 14 WEAK, 30 NODATA, 2 FAIL (stay and level_left with invented values: both explained and
   proven below, neither is this area's C). The 56 THIN and 30 NODATA are listed one by one below.
@@ -470,10 +481,29 @@ How the last 1436 bytes became C:
 - **State 4E** ($B8BAB8): the active Kong flies to the partner in a straight way of GlideSteps frames (glide()). When it is there, what the partner does decides: 53 (hangs on a handle): it takes over the handle; 35 (in a
   barrel): it is in it, too; 59 (in the vehicle): the partner stays there; else (4D): the partner follows again. In the last two the active Kong stands where the partner stood.
 
+Without a real comparison after 31 more replays (`kong_entries`: "0 FAIL"), and where each is called from, that is, what a play would have to reach:
+
+| entry | callers |
+|---|---|
+| $B88063, $B88066 (free flight), $B8808D (take_life) | none found |
+| $B88078 gravity_falling | $B9B3E2 |
+| $B88081 add_lives | $BBB2DB |
+| $B8808A lose_life | $B5F9CE |
+| $B88096 start_bob, $B88099 bob, $B880AE end_bob | $BED38B-$BEDA82 (items: things that float, probably) |
+| $B8809F select_active_kong | $BEDD10, $BEDED2, $BEDF01 |
+| $B880A8 leave_at_once | $BECBA8 |
+| $B880B1 height_at_far | $B2F209, $B9B263 |
+| $B880B7 not_the_partner (an answer only: writes nothing) | $B6A772, $B6C7D2, $B6C807 |
+
+State 54 (state_fly_to_leaver) has none either: leave_after_glide() ($B883E9) begins it when bit 2 of GameFlags2 is set as the partner leaves the level (probably); no play had that.
+
 ### The rtl of state 4E: what it does
 The objects' loop ($BBB8CE) reaches an object's routine with its address pushed and `rtl`, and the routine ends with `jml [$04F5]`, back into the loop. So nothing of the loop's own lies on the stack while an object runs, and
 the two `rtl` ($B8BBCB and $B8BBE3, with 53 and with 35) take the return address of the loop: the frame goes on behind the `jsl` to the loop. For that one frame the objects behind the Kong get no turn, no request is carried out,
 no deferred call is made and the trail gets no entry. Watched in Mesen2 by scenario k_fly. The C runs the original's `rtl` (end_all_turns()), because what follows is the rest of the frame.
+With everybody's C the loop itself is C (engine's run_objects()), called by scene's frame through original(). An `rtl` inside of it finds no way back that the runtime follows, and the game ran astray (replays k_fly29,
+k_fly32, k_fly58; not with the kongs' C alone). So end_all_turns() asks engine's end_objects_loop() (c/engine_run.c): when the loop is C, it stops behind this object, as the `rtl` would make it, and returns to its caller. With only
+the kongs' C (4 of 4 plays) or only engine's (k_fly32) the runtime follows the `rtl` itself. Scene's and engine's C together without the kongs' would probably still go astray: there nobody asks (not tried).
 
 ## Dead code
 $B8A003-$B8A010, $B8A570, $B8D64E, $B8E2C4, $B8A8D2 (does nothing), $B8E1FA (one rts), the script steps $B8F692, $B8F6BD, $B8F74D, $B8F75F, $B8F796, $B8F7E8 (no script has them), everything from $B8FA1D (not looked at).

@@ -121,7 +121,7 @@ bool leave_when_dark(void)                      /* true: left */
     return false;
 }
 NATIVE(0xB5F0FB, leave_when_dark, RTS, 0) { leave_when_dark(); }
-NATIVE(0xB5F0F7, leave_when_dark_far, RTL, 0) { cpu.s -= 2; leave_when_dark(); cpu.s += 2; }       /* for another bank ($B58045); the `jsr`'s two bytes are on the stack */
+NATIVE(0xB5F0F7, leave_when_dark_far, RTL, 0) { cpu.s -= 2; if (!leave_when_dark()) cpu.s += 2; }       /* for another bank ($B58033); the `jsr`'s two bytes are on the stack */
 
 /* $B680C9 (area enemies) and $B5F172, which moves it first */
 void fall_out_and_end(void) { original(0xB680C9, OBJ); }
@@ -136,9 +136,12 @@ NATIVE(0xB5F152, clear_collides_bit, RTL, X) { OBJ_COLLIDES(held(cpu.x)) &= ~1; 
 /* $B5F348, $B5F350: a push: added to the speed, which becomes the target, too */
 /* X need not be an object: $B6CEFD calls push_y with what $1B89 holds, and in the sideshow's game 1 that is 4, so the push goes into $0032 and $0038
  * (th_tent1; a bug of the original, kept). Hence the plain "dp,x" of the original and not held(). */
-static void push_at(u16 speed, u16 target) { cpu.a += mem16(speed); reg16(speed, cpu.a); reg16(target, cpu.a); }      /* bank 0, whatever is there */
-NATIVE(0xB5F348, push_x, RTL, A | X) { push_at(cpu.x + 0x2A, cpu.x + 0x30); }
-NATIVE(0xB5F350, push_y, RTL, A | X | Y) { push_at(cpu.x + 0x2E, cpu.x + 0x34); }
+static void push_at(u8 speed, u8 target)         /* bank 0, whatever is there; where nothing answers the bus still holds the operand */
+{
+    cpu.a += word_after(speed, (u16)(cpu.x + speed)); reg16((u16)(cpu.x + speed), cpu.a); reg16((u16)(cpu.x + target), cpu.a);
+}
+NATIVE(0xB5F348, push_x, RTL, A | X) { push_at(0x2A, 0x30); }
+NATIVE(0xB5F350, push_y, RTL, A | X | Y) { push_at(0x2E, 0x34); }
 
 /* $B5F31C: A / Y with 8 bits behind the point (the high byte of the result is the whole part, as long as it fits) */
 static u16 divide_fixed(u16 a, u8 b)

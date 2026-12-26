@@ -147,7 +147,7 @@ def main():
             o = canon(int(m.group(1), 16))
             named = 0
             for w in re.findall(r"\w+", m.group(4)): named |= AL if w in ("A8", "AL") else LETTER.get(w, 0)
-            if m.group(3) in ("OBJ", "LEAVE"): continue          # LEAVE: A and X are compared by ccheck when named, and poison finds it when they are not
+            if m.group(3) in ("OBJ", "LEAVE", "GO", "IRQ"): continue          # GO, IRQ: all registers are compared by ccheck. LEAVE: A and X are compared by ccheck when named, and poison finds it when they are not
             if not any(sites[f] for f in belongs[o]): alone.append(m.group(2))
             need, why = [0, 0], {}
             for f in belongs[o] | ({o} if o in sites else set()):

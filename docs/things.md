@@ -224,8 +224,10 @@ Found with invented calls (--fuzz 60) and repaired in the C:
 Not counted as C by tools/progress.py although they are (the tool does not follow these jumps; the lines belong into cfg/computed_jumps.txt or cfg/jump_tables.txt, the lead's):
 $B2B737-$B2B7A1 and $B2B7F5-$B2B812 (behind `pea $B736; jml [$1864]`), $B2C64C-$B2C68A (behind `pea $C64B; jmp ($001A)`), the snowman's $B59F74-$B59F9A, $B59FAF-$B59FE7,
 $B59FFF-$B5A073, $B5A0B8-$B5A10F (tables by HitsLeft with empty entries: $B59CA3, $B59FA1, $B59FF1, $B5A0AA), $B58E40-$B58E57 and $B58354-$B5835D (routines of the games' table:
-show_game, time_blinks_begin), $B5EEE2-$B5EF18 (choose_next_2 with 10 hits left, table $B5ED49). The jumps of the list $B58000 are in c/things_entries.c since 2026-12-25, the three `jsr; rtl` at $B5B3BC, $B5CC29, $B5F0F7 beside their routines.
-Not in C, with the reason: $B58541 and $B58685 (jumps to $B581E3 of the unfinished variant with two tents, which is no code).
+show_game, time_blinks_begin), $B5EEE2-$B5EF18 (choose_next_2 with 10 hits left, table $B5ED49). The jumps of the list $B58000 are in c/things_entries.c since 2026-12-25, the three `jsr; rtl` at $B5B3BC, $B5CC29, $B5F0F7 (doors $B58039, $B58045, $B58033) beside their routines.
+$B58541, $B58544 and $B58685 (corrected 2026-12-25; "no code" was wrong): states 7, 8, 10, 14 / 6 / 5 of the sideshow's opponent (table $B5850F, whose first word is 0, so the tool did not follow it). All three
+jump to $B581E3, which only runs the animation. They are C: the `default` of opponent() (c/things_sideshow.c). `tools/ccheck.py opponent --replays th_sidewon --fuzz 60`: PASS, 0 differences, the three ran in the comparison
+($B58541 and $B58544 in calls of the game itself, $B58685 there only with invented values); state 5 without its animation, planted, is found.
 
 ## Second round, 2026-12-25 from 04:30 (results: build/scratch/things/w_all.txt, f_all.txt, c2_all.txt, c3_all.txt, pushsites.txt)
 
@@ -338,3 +340,11 @@ Counts: FAIL real: 1, FORCED inside: 31, FORCED never: 10, FORCED real: 11, NODA
   the sea boss's shots that come back, the rider's script steps, Cranky's other last words (cranky_walks_out, cranky_with_prize, state 10), the part below of the machine (states 1 to 5).
 - th_bird with everybody's C: `tools/playcheck.py --replays th_bird` "FAIL ... first difference at logic frame 2480"; `--only things` identical; `tools/culprit.py all --replay th_bird`: "culprit: reset_registers"
   (c/boot.c, sound's), with and without poison. Probably the time its writes take in the original (HDMA or an NMI between them); not examined.
+
+## Repaired on 2026-12-25: reads where nothing answers
+`tools/ccheck.py things --levels 36`: 16 FAIL before, "26 PASS, 169 FORCED, 309 THIN, 4 WEAK, 0 FAIL, 220 NODATA of 728 routines; 1 runs, 0 broken; 64350 comparisons" after. In invented calls only:
+- the laboratory's records (`lda $000n,y`; a number of hits for which the table has no record): the operand's high byte, 0, is what is read (`rec16()`, `rec8()` in c/things.h);
+- `push_x`, `push_y` ($B5F348, $B5F350; `adc $2A,x`, `adc $2E,x`): the operand itself;
+- `own()` (`lda [$6A],y`; map_secret_walk): the pointer's bank. With `$6C` = $9D or $9E (invented; the game has $FF) that byte is negative, which means "all places walked", and the original finishes the secret; the C read
+  something else and wrote none of `$0966`-`$096B`. Not an early way out. `tools/ccheck.py things --levels 36 --fuzz 60`: "27 PASS, 166 FORCED, 316 THIN, 2 WEAK, 0 FAIL, 217 NODATA of 728 routines; 1 runs,
+  0 broken; 106216 comparisons".

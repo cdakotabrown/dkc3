@@ -162,6 +162,9 @@ for the engine's. Each is `SAME_AS` its routine. Nothing else of the ranges is t
   the rows' masks of a banana box (`lda $EEC9,x`: $EE). After it: `tools/ccheck.py engine_programs --fuzz 60 --levels 35,58,48,40,47 --replays throw32,boss33,animal58`: "2 PASS ... 0 FAIL ... 161595
   comparisons"; kong_requests "0 FAIL" (level_left PASS, 4 calls); leave_by_reason "1 PASS ... 18432 comparisons"; world_bananas "6 PASS ... 212670 comparisons". The gap in the planted faults above is
   closed: the first read of the masks made into a read of the ROM is found over 12 levels and two replays (2 FAIL, 4 differences, plant6): from a box $44E0 pixels high on it reads the main memory behind the bank.
+- `hook_walls`, 12-25 afternoon: `ASSUME(WallBank == 0x00FD)`, proposed by kongs. `$18AF` is written at $BB9C90 only, a constant, in the routine that sets this hook ($BB9C75, the only place that writes $9FAF
+  to `$18B1`). `WallList` is not asked: the game has lists below $8000.
+- The fourth read where nothing answers: `take_upload_time()` (c/world_draw.c), see docs/world_pictures.md.
 
 ## Open
 $0781, $077F, $0771, $0773, $076F and $075E (upper bits); LevelFlags 0800; what `$1B57` picks; which game state $05E5 = 8 is.

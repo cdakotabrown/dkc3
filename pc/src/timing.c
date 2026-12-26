@@ -35,13 +35,23 @@ uint8_t fastrom;
 uint64_t frame_target;              /* enhanced: mclk of the next vblank */
 void (*frame_start_hook)(void);     /* line 0 of every frame (pclockstep's RAM pokes) */
 
-void apu_sync(void);
+void apu_sync(void), apu_sync_line(void);
+/* Parity: Mesen2 catches the sound CPU up at the start of line 225, to the clock of the line's start, and once more when its CPU is done with what it
+ * was doing there: the instruction, with the interrupt entry behind it if one is taken at its end, or one cycle of a wai (the fetch, each idle cycle).
+ * A DMA belongs to its instruction. Nothing in the game can tell: it only decides how far the sound CPU has got when somebody looks at its memory.
+ * The comparison (tools/pclockstep.py --apu, main.c APU_LOG in frontend_vblank) looks right behind the first one, where both sound CPUs stand at the
+ * same clock (dkc1's finding); the second one decides where the sound CPU stands in a saved state (0 to 4 of its cycles, more after a DMA). */
+uint8_t apu_sync_due;                       /* line 225 has begun, the second catch-up is to come (save states keep it) */
+static void unit_end(void)
+{
+    if (apu_sync_due) { apu_sync_due = 0; apu_sync(); }
+}
 
 static void vblank_start(int *nmi)
 {
     if (!(snes.ppureg[0] & 0x80)) snes.oam_addr = snes.oam_reload;
     if (!sw[SW_CYCLE_TIMING]) snes.nmi_flag = 1;        /* parity: at H=2 (EV_NMI_FLAG) */
-    if (sw[SW_CYCLE_TIMING]) apu_sync();                /* as Mesen's end-of-frame catch-up (any time is fine) */
+    if (sw[SW_CYCLE_TIMING]) { apu_sync_line(); apu_sync_due = 1; }     /* as Mesen's end-of-frame catch-up, to the line's start; the second one: unit_end() */
     frontend_vblank();                                  /* present + pace first, then latch fresh input */
     if (snes.nmitimen & 1) {                            /* auto-joypad read enabled */
         /* Mesen2: the read begins at the first multiple of 256 clocks after H=130 and is busy for 33 * 128 clocks */
@@ -88,6 +98,7 @@ void timing_set_mode(int cycle)
     } else {
         frame_target = mclk;
         next_event = mclk + 3 * (uint64_t)FRAME_MCLK;
+        apu_sync_due = 0;
     }
 }
 
@@ -106,12 +117,14 @@ static void sleep_until_interrupt(uint32_t next)
         int over = wai_over;
         tick(6);
         if (over) return;
+        unit_end();
         if (mclk > limit) cpu_fail("wai without an interrupt", next);
     }
 }
 void op_wai(uint32_t next)
 {
     if (bus_watch & 1) cpu_fail("wai inside a checked routine", next);
+    if (!nmi_ready) unit_end();             /* the wai's fetch is done; with an NMI seen in it, its entry comes first */
     if (resuming) resuming = 0;
     else if (logic_fresh) {
         logic_fresh = 0;
@@ -130,6 +143,7 @@ void op_wai(uint32_t next)
         nmi_ready = 0;
         wai_over = 0;
         snes_interrupt(next, 0xFFEA);
+        unit_end();
         sleep_until_interrupt(next);
         return;
     }
@@ -258,6 +272,7 @@ void timing_mid(void)
 
 int timing_event(uint32_t pc)
 {
+    if (!(nmi_ready | irq_ready)) unit_end();
     if (mclk >= next_event) {
         if (sw[SW_CYCLE_TIMING]) run_events();
         else whole_frame();
@@ -266,10 +281,10 @@ int timing_event(uint32_t pc)
      * RunOp). Seen where the game, gone astray, had the timer IRQ on with an empty handler: IRQ, `sei`, `rti`, IRQ again, and the NMI came in during an entry. */
     if (interrupt_entered) {
         interrupt_entered = 0;
-        if ((uint16_t)pc == interrupt_handler && mclk - interrupt_at <= 40) return 0;       /* 40: the memory refresh may lie between */
+        if ((uint16_t)pc == interrupt_handler && mclk - interrupt_at <= 40) { unit_end(); return 0; }       /* 40: the memory refresh may lie between */
     }
-    if (nmi_ready) { nmi_ready = 0; snes_interrupt(pc, 0xFFEA); return 1; }
-    if (irq_ready) { irq_ready = 0; snes_interrupt(pc, 0xFFEE); return 1; }
+    if (nmi_ready) { nmi_ready = 0; snes_interrupt(pc, 0xFFEA); unit_end(); return 1; }
+    if (irq_ready) { irq_ready = 0; snes_interrupt(pc, 0xFFEE); unit_end(); return 1; }
     return 0;
 }
 
@@ -357,4 +372,5 @@ static void run_events(void)
         }
     }
     next_event = beam_event < irq_at ? beam_event : irq_at;
+    if (apu_sync_due) next_event = 0;       /* the next instruction's EV() comes to timing_event() */
 }

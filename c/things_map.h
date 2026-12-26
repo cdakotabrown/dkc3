@@ -37,7 +37,7 @@ enum { FADE_OUT = 0x820F };
 #define BeforeY       W16(0xA224)
 enum { DOTS = 0xA228, DOT_LOOKS = 0xA248, TRAIL = 0xA258, TRAIL_STEP = 6, TRAIL_END = 0xA348 };
 
-static inline u16 own(u16 at) { return mem16(((u32)W8(0x6C) << 16 | Constants) + at); }        /* lda [$6A],y: the numbers of its kind */
+static inline u16 own(u16 at) { return word_after(ConstantsBank, ((u32)ConstantsBank << 16 | Constants) + (u32)at); }        /* lda [$6A],y: the numbers of its kind */
 static inline bool active(u16 o) { return o == ActiveKong; }
 static inline u16 signed_byte(u8 v) { return (s8)v; }
 /* sounds through the other entries of bank $B2 */

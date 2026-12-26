@@ -24,6 +24,9 @@ Object fields: +20 picture whose tiles are in VRAM, +22 the one drawn in this fr
 0 normal, $C000 not drawn, $8000 | n: 0 place on the screen, 1 shifted by +58 (x) and +59 (y), 2 two parts (palette of the second in +26 & 0E00), 3 ropes of 8 pixels at both sides, 4 composed from lists, 5 the row of things that were won or are carried ($0609, object $18E7), 6 a column,
 7 two parts with priority, 8 a ring, 9 a circle of 16, $A ropes of 16 pixels.
 
+The time is counted for the number $8000, too (none, of a set): its entry is read like any other, and with an address where nothing answers `lda [$28],y` and `adc [$28],y` ($B788B9, $B788BF) read the
+pointer's bank byte. The C took what the bus had held before (map_frame, `$1561` 00/0D, invented calls only; repaired in `take_upload_time()` on 2026-12-25).
+
 Oddities of the original, kept: a normal picture stands one pixel further left than its object; behind a sprite outside of the screen the next one is a pixel lower in one kind of list, and the last place is not counted;
 when the sprite table is full in the middle of a picture, tiles may be queued that do not belong to it; the words of a screen that stands still ($B785FC) are a list of sprites, and level $0F has two lists, the first one drawn by a call of the whole rest: with one of the screens that show a panel of 6 x 7 sprites behind the words (`$05E3` = $18-$1D, $24, $28) the panel would come twice (not seen in play; the C does it since 12-25, found with an invented screen number); way 7 takes palette 0E00 when it is mirrored; the upper half of byte 7 counts as upload time.
 

@@ -36,31 +36,32 @@ B285AB       6  open ; unknown/bank_F2 ;
 B285B1       2  HDMA table ; read/sound ; SendToApu $B2825E (sound)
 B285B3       1  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
 B285B4       1  HDMA table ; read/sound ; SendToApu $B2825E (sound)
-B285B5       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B285B5       3  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 B285B8       2  HDMA table ; read/sound ; SendToApu $B2825E (sound)
 B285BA       1  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
 B285BB      25  HDMA table ; read/sound ; SendToApu $B2825E (sound)
-B285D4       4  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B285D4       4  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 B285D8       2  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
-B285DA       2  HDMA table ; read/kernel ; $808006 (kernel)
+B285DA       2  HDMA table ; read/kernel ; EndFrameJ $808006 (kernel)
 B285DC       2  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
-B285DE       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B285DE       3  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 B285E1       2  HDMA table ; read/kernel ; func_808012 $808012 (kernel)
-B285E3       4  HDMA table ; read/kernel ; $808006 (kernel)
+B285E3       4  HDMA table ; read/kernel ; EndFrameJ $808006 (kernel)
 B285E7       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
-B285E8       4  HDMA table ; read/kernel ; $808006 (kernel)
+B285E8       4  HDMA table ; read/kernel ; EndFrameJ $808006 (kernel)
 B285EC       1  HDMA table ; read/kernel ; func_808021 $808021 (kernel)
-B285ED       5  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B285ED       2  HDMA table ; read/kernel ; EndFrame $808384 (kernel)
+B285EF       3  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 B285F2       2  HDMA table ; read/sound ; SendToApu $B2825E (sound)
 B285F4       1  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
 B285F5       1  HDMA table ; read/sound ; SendToApu $B2825E (sound)
-B285F6       1  HDMA table ; read/kernel ; $808006 (kernel)
-B285F7       2  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B285F6       1  HDMA table ; read/kernel ; EndFrameJ $808006 (kernel)
+B285F7       2  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 B285F9       3  HDMA table ; read/sound ; SendToApu $B2825E (sound)
 B285FC       1  HDMA table ; read/sound ; RunEffectQueueJ $B28015 (sound)
 B285FD       2  HDMA table ; read/sound ; SendToApu $B2825E (sound)
-B285FF       1  HDMA table ; read/kernel ; $808006 (kernel)
-B28600       3  HDMA table ; read/kernel ; ShowBrightness $808337 (kernel)
+B285FF       1  HDMA table ; read/kernel ; EndFrameJ $808006 (kernel)
+B28600       3  HDMA table ; read/kernel ; EndFrameSameSprites $808387 (kernel)
 B28603     414  code ; code/bank_B2 ; build/disasm.json
 B287A1       9  code, never seen running ; code/bank_B2 ; build/disasm.json
 B287AA      63  code ; code/bank_B2 ; build/disasm.json
@@ -144,13 +145,13 @@ B29EF8       2  open ; unknown/bank_F2 ;
 B29EFA     208  code, never seen running ; code/bank_B2 ; build/disasm.json
 B29FCA      10  table of routines ; code/tables ; build/disasm.json
 B29FD4     338  code, never seen running ; code/bank_B2 ; build/disasm.json
-B2A126    1243  data read by the code ; read/sound ; func_B294D3 $B294D3 (sound)
+B2A126    1243  data read by the code ; read/sound ; WriteEndLine $B294D3 (sound)
 B2A601       4  not read: zeros ; unknown/bank_F2 ; 
 B2A605    1217  open ; unknown/bank_F2 ; 
 B2AAC6      16  not read: zeros ; unknown/bank_F2 ; 
 B2AAD6    1288  open ; unknown/bank_F2 ; 
 B2AFDE     162  data read by the code ; read/sound ; func_B289D3 $B289D3 (sound)
-B2B080     162  data read by the code ; read/sound ; func_B293EF $B293EF (sound)
+B2B080     162  data read by the code ; read/sound ; FrameEndText $B293EF (sound)
 B2B122       3  code ; code/bank_B2 ; build/disasm.json
 B2B125      10  table of routines ; code/tables ; build/disasm.json
 B2B12F      11  code ; code/bank_B2 ; build/disasm.json

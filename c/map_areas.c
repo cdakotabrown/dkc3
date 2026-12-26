@@ -211,7 +211,8 @@ static void begin_camera(void)          /* $B4C4C1 */
     /* a Kong on the map (type $0304, $B2C08E) has the states 0 to 27 (c/things_map.c asks the same; bit 15 is taken off in map_frame()): with another one the jump through
        its table runs what is no code (seen invented: $FFFE, "brk executed at $B40007"). The other things' states are known to their own C only. */
     for (u16 kong = 0x0878; kong <= 0x08E6; kong += OBJECT_SIZE) ASSUME(OBJ_TYPE(kong) != 0x0304 || (OBJ_STATE(kong) & 0x7FFF) < 28);
-    run_objects_checked();              /* scene.h: the objects run once, what the makers have made among them (the Kongs live on from the screen before) */
+    ask_objects();                              /* scene.h */
+    original_from(0xBB85C1, RTL, 0xB4C510);     /* the objects run once, what the makers have made among them (the Kongs live on from the screen before) */
     W16(0x0496) = W16(0x049E);
     W16(0x0498) = W16(0x04A0);
     W16(0x0492) = W16(0x049A);

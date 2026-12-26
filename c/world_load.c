@@ -278,6 +278,9 @@ static bool pass_through_opening(u16 o, HookAnswer *left)
         W16(0x40) = W16(0x3E) + 0xA0;
         left->c = W16(0x3E) > 0xFF5F;
     }
+    /* The list's bank is a constant of the only code that sets this hook: $BB9C75 writes $9FAF to $18B1 and $00FD to $18AF (read_walls()). With another
+     * one (invented: $89) the openings are read where nothing answers. WallList itself is not asked: the game's own lists lie below $8000, too. */
+    ASSUME(WallBank == 0x00FD);
     W16(0x42) = WallList; W16(0x44) = WallBank;
     for (;; at += 4) {
         left->y = at;

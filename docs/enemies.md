@@ -3,7 +3,7 @@ C: c/enemies.h (calls into other areas, shared memory), c/enemies_shared.c (help
 125 types of object: enemies, platforms, buttons, the Koin, two bosses, parts of other areas' bosses, items, lines of text. How objects run, move and touch: docs/objects.md.
 
 Units as in docs/objects.md. How it was found: read from the code; what each type looks like was not compared with pictures, so all descriptions of what something is in the game are "probably"
-unless they follow from the code alone. Which routine was compared with what: docs/coverage.md.
+unless they follow from the code alone. What the checks see and do not see: docs/acceptance.md.
 
 ## How a type's routine works
 The loop enters it with Y = the object and X = A = state * 2. Almost all begin with `jmp (table,x)` and end with `jml [$04F5]`; many end by jumping to one of these:
@@ -259,6 +259,10 @@ the differences were gone (tried 2026-12-24), and the engine's C now refuses suc
 - `find_in_group` $B6F2E8: a place that names block $1FFF reads one byte behind low memory;
 - step 85 ($B6FE46): after the replacing the original's X is what the spawning left, not the object; the C always gave the object;
 - type 464 ($B6C6FC): the pointer of the Kongs' test at $1864 is asked for (`test_is_known()`) as everywhere else, in the states that use it.
+  Its prize's kind (+6C) is asked for, too (`win_prize()`, n < 6): the four spawn scripts of type 464 give 2, the twelve of type 468 give 0, and nobody else writes it. An invented $1203 made
+  the original jump through what lies behind the table $BBD4B7;
+- the pair ($B69945): whether the first jumper is away is asked of +5E of the object being run (`jsl IsAwayFar` leaves it in Y), not of the block in Y at the entry. In play it is the same block.
+Last result: "46 PASS, 126 FORCED, 214 THIN, 2 WEAK, 0 FAIL, 51 NODATA of 439 routines; 8 runs, 0 broken; 1053685 comparisons".
 
 ## What of the bank is not counted as C
 The 24 `jmp` of the table of entries at $B68003-$B68056 are C since 2026-12-25 (c/enemies_entries.c, each `SAME_AS` its routine). The first, $B68003, leads to the mask of a bit ($B6F359, in the middle of

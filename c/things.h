@@ -9,6 +9,10 @@
 /* ---- tables of the own banks. A pointer into them is 16 bits wide and read with the bank of the running code ---- */
 static inline u16 b5w(u16 a) { return mem16(0xB50000 | a); }
 static inline u8  b5b(u16 a) { return mem8(0xB50000 | a); }
+/* `lda $000n,y`: word or byte n of a record of bank $B5. The operand's high byte, 0, was the last on the bus: that is what is read where nothing answers (only
+ * records of invented numbers lie there) */
+static inline u16 rec16(u16 record, u16 n) { return word_after(0x00, 0xB50000 + (u32)record + n); }
+static inline u8  rec8(u16 record, u16 n)  { snes.open_bus = 0x00; return mem8(0xB50000 + (u32)record + n); }
 static inline u16 b2w(u16 a) { return mem16(0xB20000 | a); }
 static inline u8  b2b(u16 a) { return mem8(0xB20000 | a); }
 

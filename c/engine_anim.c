@@ -482,7 +482,7 @@ static u16 kind_constant(u16 o, u16 which)
     Pointer = OBJ_CONSTANTS(o);
     Pointer2 = W16(0x006C);
     ASSUME((u32)Pointer + which < 0xFFFF);
-    return mem16(((u32)W8(0x0044) << 16 | Pointer) + which);
+    return word_after(W8(0x0044), ((u32)W8(0x0044) << 16 | Pointer) + which);        /* lda [$42],y: the bank byte is the last on the bus */
 }
 NATIVE(0xB9A5F7, kind_constant, RTS, A | X | Y) { cpu.a = kind_constant(cpu.x, cpu.y); }
 

@@ -331,7 +331,7 @@ NATIVE(0xB8F35B, run_script, RTS, 0) { run_script(); }
 /* ---- the states ---- */
 
 NATIVE(0xB8F2BB, state_script_hidden, OBJ, 0) { y_is_this(); run_script(); }                                             /* 70 */
-NATIVE(0xB8F2C1, state_script_stand, OBJ, 0)  { y_is_this(); run_animation_keep_state(); run_script(); }                 /* 71 */
+NATIVE(0xB8F2C1, state_script_stand, OBJ, 0)  { y_is_this(); run_animation_before_step(); run_script(); }                 /* 71 */
 static void script_float(void)
 {
     approach_x_target(0x0B);
