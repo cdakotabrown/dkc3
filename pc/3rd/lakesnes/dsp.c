@@ -472,10 +472,16 @@ static void dsp_voiceStep3c(Dsp* dsp, int ch) {
   }
 }
 
+// front (dkc3): how often the chip's own sum of the voices went over its limit. Where it does, the whole is no longer the sum of its parts, and
+// the tune alone cannot be what the chip gives without the effects (tools/check_window.py, volumes). Counted only; not part of a state.
+unsigned dsp_overTheLimit;
+
 static void dsp_voiceOutput(Dsp* dsp, int ch, int side) {
   int amp = (dsp->outLatch * (int8_t) dsp->ram[(ch << 4) | side]) >> 7;
+  if(dsp->mainOut[side] + amp != clamp16(dsp->mainOut[side] + amp)) dsp_overTheLimit++;       // front (dkc3)
   dsp->mainOut[side] = clamp16(dsp->mainOut[side] + amp);
   if(dsp->eonLatch & (1 << ch)) {
+    if(dsp->echoOut[side] + amp != clamp16(dsp->echoOut[side] + amp)) dsp_overTheLimit++;     // front (dkc3)
     dsp->echoOut[side] = clamp16(dsp->echoOut[side] + amp);
   }
   if(dsp->split.voiceEffect & (1 << ch)) {

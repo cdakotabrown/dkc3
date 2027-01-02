@@ -88,6 +88,10 @@ extern uint8_t cycle_locked;                /* timing.c: a transfer ran in the c
 /* brk and cop as the CPU does them: K, the address behind the two bytes and P are pushed, then on through the vector (bus.c) */
 void op_soft_interrupt(const char *name, uint32_t pc, uint16_t next);
 #define OP_SOFT_INTERRUPT 1
+/* front: what this runtime keeps outside snes and cpu and the sisters' does not: early.c (less button delay) copies it with the machine and puts it back */
+extern uint8_t interrupt_entered; extern uint16_t interrupt_handler; extern uint64_t interrupt_at, product_read;       /* timing.c, bus.c */
+extern int joy_side;
+#define RUNTIME_EARLY_PARTS ONE(cycle_locked), ONE(interrupt_entered), ONE(interrupt_handler), ONE(interrupt_at), ONE(product_read), ONE(joy_side),
 extern uint8_t snes_pad2;             /* a pad is in port 2: set by the front end; 0 = none, as in the comparisons with Mesen2 */
 extern void (*joy_read_hook)(void);   /* called when the game reads JOY1L (replay mode) */
 

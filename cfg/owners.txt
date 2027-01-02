@@ -12,3 +12,5 @@ sound     c/sound*.c c/sound*.h c/boot*.c c/boot*.h c/screens*.c c/screens*.h
 items     c/items*.c c/items*.h
 anims     c/anims*.c c/anims*.h
 all       c/* pc/src/*
+front     pc/src/early.* pc/src/game_port.h pc/src/game_front.c pc/src/game_none.c pc/src/sdl_*.c pc/src/ui_*.c pc/src/ui_*.h pc/src/video_pixel.h pc/src/video_wide.h pc/src/assets_files.* tools/check_early.py tools/rumble_count.py docs/frontend.md docs/FROM_SISTERS.md
+start     packaging/* pc/src/assets*.c pc/src/assets*.h tools/check_start.py tools/asset_files.py tools/fuzz_assets.py

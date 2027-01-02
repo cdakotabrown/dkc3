@@ -6,6 +6,7 @@
 
 void rewind_open(size_t most_bytes);              /* 0 = keep nothing; also throws away what is there */
 void rewind_push(uint32_t resume_pc);             /* at a checkpoint: the state now */
+void rewind_jump(const uint8_t *state, size_t size);      /* the game is about to go on from this state: going back leads across the jump */
 void rewind_pad(const uint16_t joy[2]);           /* what the console has just read from the pads */
 
 /* Going back. The picture of a frame is only whole if the frame before it was drawn too (a checkpoint lies in the middle of the

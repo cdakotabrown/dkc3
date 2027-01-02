@@ -15,11 +15,9 @@
 #include "snes.h"
 #include "video.h"
 #include "video_beam.h"
-
-#define R(n) snes.ppureg[n]
-#define INLINE static inline __attribute__((always_inline))
-
-enum { MATHS = 0x80, PRIO = 0x0F };             /* a main pixel's flags: takes part in colour maths; priority, 0 = backdrop */
+#include "early.h"
+#include "video_pixel.h"
+#include "video_wide.h"
 
 typedef struct { uint16_t entry, vscroll, plane[4]; } Tile;     /* map entry; the vertical scroll it was fetched with; bit planes in pairs */
 
@@ -45,40 +43,28 @@ const size_t video_state_size = sizeof B;
 
 int ppu_mosaic_counter;                         /* lines left in the present mosaic block (savestate.c keeps it) */
 int video_on;
+int video_all_sprites, video_dropped;
+static struct { int n; uint8_t found[96]; } dropped;    /* on the present line: the sprites after the 32nd */
 static VideoPicture pic = {.w = 256};
 uint32_t *ppu_fb;                               /* the way before video.h: 256 x 224, or NULL */
 
 /* ---- tables ------------------------------------------------------------------------------------------ */
-static uint64_t spread[2][256];                 /* a plane's byte as eight pixels of 0/1, first pixel in the lowest byte; [1]: mirrored */
-static uint8_t level[16][32];                   /* 5 bits at a brightness -> 8 bits */
+uint64_t pixel_spread[2][256];                /* a plane's byte as eight pixels of 0/1, first pixel in the lowest byte; [1]: mirrored */
+uint8_t pixel_level[16][32];                /* 5 bits at a brightness -> 8 bits */
 static void tables(void)
 {
     for (int v = 0; v < 256; v++) for (int i = 0; i < 8; i++) {
-        spread[0][v] |= (uint64_t)(v >> (7 - i) & 1) << (8 * i);
-        spread[1][v] |= (uint64_t)(v >> i & 1) << (8 * i);
+        pixel_spread[0][v] |= (uint64_t)(v >> (7 - i) & 1) << (8 * i);
+        pixel_spread[1][v] |= (uint64_t)(v >> i & 1) << (8 * i);
     }
-    for (int b = 0; b < 16; b++) for (int v = 0; v < 32; v++) { int t = v * b / 15; level[b][v] = (uint8_t)(t << 3 | t >> 2); }
+    for (int b = 0; b < 16; b++) for (int v = 0; v < 32; v++) { int t = v * b / 15; pixel_level[b][v] = (uint8_t)(t << 3 | t >> 2); }
 }
-
-INLINE uint16_t vram16(unsigned word) { word &= 0x7FFF; return (uint16_t)(snes.vram[word * 2] | snes.vram[word * 2 + 1] << 8); }
-INLINE uint16_t color16(unsigned i) { return (uint16_t)(snes.cgram[i * 2] | snes.cgram[i * 2 + 1] << 8); }
 
 /* ---- sprites ------------------------------------------------------------------------------------------ */
-static const uint8_t OBJ_W[8][2] = {{8,16},{8,32},{8,64},{16,32},{16,64},{32,64},{16,32},{16,32}};
-static const uint8_t OBJ_H[8][2] = {{8,16},{8,32},{8,64},{16,32},{16,64},{32,64},{32,64},{32,32}};
-
-typedef struct { int x, y, w, h; } Obj;
-INLINE Obj obj_at(int i)
-{
-    uint8_t high = snes.oam[0x200 + (i >> 2)] >> ((i & 3) * 2);
-    int size = R(0x01) >> 5, large = high >> 1 & 1;
-    return (Obj){snes.oam[i * 4] - (high & 1 ? 256 : 0), snes.oam[i * 4 + 1], OBJ_W[size][large], OBJ_H[size][large]};
-}
-
 static void look_up_sprites(int from, int to)
 {
     if (from == 0) {
-        B.found_n = 0;
+        B.found_n = dropped.n = 0;
         B.first = R(0x03) & 0x80 ? snes.oam_addr >> 2 & 127 : 0;        /* $2103 bit 7: the addressed sprite is the first, and in front */
     }
     if (R(0x00) & 0x80) return;                                         /* blank: those whose turn it is are missed */
@@ -89,17 +75,25 @@ static void look_up_sprites(int from, int to)
         if ((uint8_t)(B.line - o.y) >= o.h) continue;
         if (o.x != -256 && o.x + o.w <= 0) continue;                    /* x = -256 is not seen but counts */
         if (B.found_n < 32) B.found[B.found_n++] = (uint8_t)i;
-        else if (video_stats_on) video_stats_sprites(33, 1, 0);
+        else {
+            dropped.found[dropped.n++] = (uint8_t)i;
+            video_dropped |= 1;
+            if (video_stats_on) video_stats_sprites(33, 1, 0);
+        }
     }
 }
+
+/* For the wide view: the same line without the counters, when they have to stand somewhere else (video_wide.h) */
+static uint8_t bare_color[2][256], bare_prio[2][256], counter[2][256], counters[2];     /* [B.now] as above; is it a counter's pixel; does the line have one */
+static int tile_is_counter;
 
 /* The last one found comes first; later tiles cover earlier ones, so a lower sprite number is in front, whatever its priority says: that is
  * compared with the layers only afterwards. After 34 tiles the line is over, and the lowest numbers lose theirs. Tiles beside the screen
  * are not fetched. */
-static void next_sprite_tile(void)
+static void next_sprite_tile(const uint8_t *found)
 {
-    const uint8_t *raw = &snes.oam[B.found[B.left - 1] * 4];
-    Obj o = obj_at(B.found[B.left - 1]);
+    const uint8_t *raw = &snes.oam[found[B.left - 1] * 4];
+    Obj o = obj_at(found[B.left - 1]);
     int columns = o.w / 8;
     if (B.column < 0) B.column = o.x <= -8 && o.x != -256 ? columns + o.x / 8 : columns;
     B.column--;
@@ -115,51 +109,61 @@ static void next_sprite_tile(void)
     B.tile_pal = attr >> 1 & 7;
     B.tile_prio = attr >> 4 & 3;
     B.have_tile = 1;
+    tile_is_counter = wide_extra ? wide_is_fixed(found[B.left - 1]) : 0;
     if (B.column == 0 || (o.x == -256 ? 0 : o.x) + k * 8 + 8 >= 256) { B.left--; B.column = -1; }
 }
 
 static void put_sprite_tile(void)
 {
     uint16_t lo = vram16(B.tile_addr), hi = vram16(B.tile_addr + 8u);
-    const uint64_t *s = spread[B.tile_flip];
+    const uint64_t *s = pixel_spread[B.tile_flip];
     uint64_t px = s[lo & 255] | s[lo >> 8] << 1 | s[hi & 255] << 2 | s[hi >> 8] << 3;
     uint8_t *color = B.obj_color[!B.now], *prio = B.obj_prio[!B.now];
+    if (wide_extra) {
+        uint64_t p = px;
+        if (tile_is_counter && px) counters[!B.now] = 1;
+        for (int x = B.tile_x; p; p >>= 8, x++) if ((p & 255) && x >= 0 && x < 256) {
+            counter[!B.now][x] = (uint8_t)tile_is_counter;
+            if (!tile_is_counter) { bare_color[!B.now][x] = (uint8_t)(B.tile_pal << 4 | (p & 15)); bare_prio[!B.now][x] = B.tile_prio; }
+        }
+    }
     for (int x = B.tile_x; px; px >>= 8, x++)
         if ((px & 255) && x >= 0 && x < 256) { color[x] = (uint8_t)(B.tile_pal << 4 | (px & 15)); prio[x] = B.tile_prio; }
 }
 
+static void fetch_at_once(const uint8_t *found)  /* what the console has no time for */
+{
+    while (B.left) {
+        next_sprite_tile(found);
+        if (R(0x00) & 0x80) continue;
+        if (vram16(B.tile_addr) | vram16(B.tile_addr + 8u)) video_dropped |= 2;
+        put_sprite_tile();
+    }
+    B.have_tile = 0;
+}
 static void fetch_sprites(int from, int to)     /* dots since 270 */
 {
     if (from == 0) {
         memset(B.obj_color[!B.now], 0, 256);
-        B.left = B.found_n;
+        if (wide_extra) { memset(bare_color[!B.now], 0, 256); memset(counter[!B.now], 0, 256); counters[!B.now] = 0; }
         B.column = -1;
+        if (video_all_sprites) { B.left = dropped.n; fetch_at_once(dropped.found); }          /* behind all others, so they come first */
+        B.left = B.found_n;
         B.have_tile = 0;
     }
     for (int d = from | 1; d <= to && (B.left || B.have_tile); d += 2) {
         if (B.have_tile && !(R(0x00) & 0x80)) put_sprite_tile();
         B.have_tile = 0;
-        if (B.left && d < 69) next_sprite_tile();
-        else if (B.left && video_stats_on && d >= 69) video_stats_sprites(0, 0, 1);
+        if (B.left && d < 69) next_sprite_tile(B.found);
+        else if (B.left && d >= 69) {
+            video_dropped |= 1;
+            if (video_stats_on) video_stats_sprites(0, 0, 1);
+            if (video_all_sprites) fetch_at_once(B.found);                                    /* the lowest numbers, in front of all others */
+        }
     }
 }
 
 /* ---- the tiles of the layers --------------------------------------------------------------------------- */
-/* For each mode and layer: bits per pixel; at which of a column's eight dots the map is read and at which the first pair of planes (the others
- * follow it); and the priorities of its tiles, without and with the map's priority bit. */
-typedef struct { uint8_t bpp, map, chr, lo, hi; } LayerMode;
-static const LayerMode LAYER[8][4] = {
-    {{2, 3, 7, 8, 11}, {2, 2, 6, 7, 10}, {2, 1, 5, 2, 5}, {2, 0, 4, 1, 4}},
-    {{4, 2, 6, 6, 9}, {4, 1, 4, 5, 8}, {2, 0, 3, 1, 3}},
-    {{4, 1, 6, 3, 7}, {4, 0, 4, 1, 5}},
-    {{8, 1, 4, 3, 7}, {4, 0, 2, 1, 5}},
-    {{8, 1, 4, 3, 7}, {2, 0, 3, 1, 5}},
-    {{4, 1, 4, 3, 7}, {2, 0, 2, 1, 5}},
-    {{4, 1, 4, 1, 5}},
-    {{0}},
-};
-static const uint8_t OBJ_PRIO[8][4] = {{3, 6, 9, 12}, {2, 4, 7, 10}, {2, 4, 6, 8}, {2, 4, 6, 8}, {2, 4, 6, 8}, {2, 4, 6, 8}, {2, 3, 4, 6}, {2, 4, 6, 7}};
-
 INLINE int is_hires(void) { int m = R(0x05) & 7; return m == 5 || m == 6; }
 INLINE unsigned mosaic_size(void) { return (R(0x06) >> 4) + 1u; }
 INLINE uint16_t layer_line(int l)               /* in a mosaic: the block's first line */
@@ -251,7 +255,7 @@ static void fetch_tiles(int from, int to)
 
 /* ---- windows --------------------------------------------------------------------------------------------- */
 /* Is each pixel inside layer k's window (0-3 the layers, 4 sprites, 5 colour)? Kept until a register changes. */
-static const uint8_t *window(int k)
+const uint8_t *beam_window(int k)
 {
     static uint8_t mask[6][256];
     static uint32_t made[6];                                            /* from these values; never 0 */
@@ -284,8 +288,8 @@ static Where where(int k, int need_sub)
 {
     static const uint8_t none[256];
     Where w = {R(0x2C) >> k & 1, (R(0x2D) >> k & 1) && need_sub, none, none};
-    if (w.main && (R(0x2E) >> k & 1)) w.hide_main = window(k);
-    if (w.sub && (R(0x2F) >> k & 1)) w.hide_sub = window(k);
+    if (w.main && (R(0x2E) >> k & 1)) w.hide_main = beam_window(k);
+    if (w.sub && (R(0x2F) >> k & 1)) w.hide_sub = beam_window(k);
     return w;
 }
 INLINE void put_main(const Where *w, int x, uint16_t color, int prio, int maths)
@@ -309,24 +313,6 @@ static void draw_sprites(int from, int to, const uint8_t prio[4], int need_sub)
         put_main(&w, x, c, prio[pr[x]], color[x] >= 64 ? maths : 0);    /* only palettes 4-7 take part in colour maths */
         put_sub(&w, x, c, prio[pr[x]]);
     }
-}
-
-INLINE uint16_t direct_color(int c, int pal)    /* $2130 bit 0, 8-bit layers: the pixel is the colour */
-{
-    return (uint16_t)((c & 7) << 2 | (pal & 1) << 1 | (c & 0x38) << 4 | (pal & 2) << 5 | (c & 0xC0) << 7 | (pal & 4) << 10);
-}
-INLINE uint16_t tile_color(int bpp, int base, int pal, int c, int direct)
-{
-    if (bpp == 8) return direct ? direct_color(c, pal) : color16((unsigned)c);
-    return color16((unsigned)(base + (pal << bpp) + c));
-}
-INLINE uint64_t pixels(const uint16_t *plane, int pairs, int flip)
-{
-    const uint64_t *s = spread[flip];
-    uint64_t v = s[plane[0] & 255] | s[plane[0] >> 8] << 1;
-    if (pairs > 1) v |= s[plane[1] & 255] << 2 | s[plane[1] >> 8] << 3;
-    if (pairs > 2) v |= s[plane[2] & 255] << 4 | s[plane[2] >> 8] << 5 | s[plane[3] & 255] << 6 | s[plane[3] >> 8] << 7;
-    return v;
 }
 
 INLINE void layer_pixels(int l, int from, int to, int bpp, const LayerMode *m, int base, int wide, int mosaic, const Where *w)
@@ -419,38 +405,12 @@ static void draw_mode7(int l, int from, int to, int need_sub)
 }
 
 /* ---- colour maths ------------------------------------------------------------------------------------------ */
-INLINE uint16_t add(uint16_t a, uint16_t b, int half)
-{
-    unsigned r = (a & 31u) + (b & 31u), g = (a >> 5 & 31u) + (b >> 5 & 31u), l = (a >> 10 & 31u) + (b >> 10 & 31u);
-    r >>= half; g >>= half; l >>= half;
-    return (uint16_t)((r > 31 ? 31 : r) | (g > 31 ? 31 : g) << 5 | (l > 31 ? 31 : l) << 10);
-}
-INLINE uint16_t subtract(uint16_t a, uint16_t b, int half)
-{
-    int r = (a & 31) - (b & 31), g = (a >> 5 & 31) - (b >> 5 & 31), l = (a >> 10 & 31) - (b >> 10 & 31);
-    return (uint16_t)((r < 0 ? 0 : r >> half) | (g < 0 ? 0 : g >> half) << 5 | (l < 0 ? 0 : l >> half) << 10);
-}
-
-/* one pixel: made black where the colour window says so, then the other screen's pixel (or the fixed colour) added or subtracted. Where the
- * sub screen is empty the fixed colour takes its place, and nothing is halved. */
-INLINE uint16_t maths(uint16_t c, uint16_t other, int flags, int sub_there, int inside, uint8_t sel, uint8_t op, uint16_t fixed)
-{
-    int half = op >> 6 & 1;
-    int black = sel >> 6, off = sel >> 4 & 3;                           /* 0 never, 1 outside the window, 2 inside, 3 always */
-    if (black == 3) c = 0;                                              /* halving stays on in this case only */
-    else if (black && inside == (black == 2)) { c = 0; half = 0; }
-    if (!(flags & MATHS) || off == 3 || (off && inside == (off == 2))) return c;
-    if (!(sel & 2)) other = fixed;
-    else if (!sub_there) { other = fixed; half = 0; }
-    return op & 0x80 ? subtract(c, other, half) : add(c, other, half);
-}
-
 static void color_maths(int from, int to, int hires)
 {
     uint8_t sel = R(0x30), op = R(0x31);
     uint16_t fixed = (uint16_t)(snes.fixed_r | snes.fixed_g << 5 | snes.fixed_b << 10);
     if (!(sel >> 6) && (!(op & 0x3F) || (sel & 0x30) == 0x30)) return;  /* never black, never maths */
-    const uint8_t *in = window(5);
+    const uint8_t *in = beam_window(5);
     if (!hires) {
         for (int x = from; x <= to; x++) B.main[x] = maths(B.main[x], B.sub[x], B.flags[x], B.sub_prio[x], in[x], sel, op, fixed);
         return;
@@ -464,9 +424,49 @@ static void color_maths(int from, int to, int hires)
 }
 
 /* ---- into the picture ---------------------------------------------------------------------------------------- */
-INLINE uint32_t rgb32(uint16_t c, const uint8_t *lv) { return 0xFF000000u | (uint32_t)lv[c & 31] << 16 | (uint32_t)lv[c >> 5 & 31] << 8 | lv[c >> 10 & 31]; }
-
 static void widen(uint32_t *row, int n) { for (int x = n - 1; x >= 0; x--) row[x * 2] = row[x * 2 + 1] = row[x]; }
+
+static void put_together(int from, int to, int mode, int hires)       /* the pixels of B.main and B.sub, before colour maths */
+{
+    int need_sub = hires || (R(0x30) & 2);
+    draw_sprites(from, to, OBJ_PRIO[mode], need_sub);
+    if (mode == 7) {
+        draw_mode7(0, from, to, need_sub);
+        if (R(0x33) & 0x40) draw_mode7(1, from, to, need_sub);
+    } else for (int l = 0; l < 4 && LAYER[mode][l].bpp; l++) draw_layer(l, from, to, mode, need_sub);
+    uint16_t back = color16(0);
+    uint8_t backflags = R(0x31) & 0x20 ? MATHS : 0;
+    for (int x = from; x <= to; x++) if (!(B.flags[x] & PRIO)) { B.main[x] = back; B.flags[x] = backflags; }
+    if (need_sub) for (int x = from; x <= to; x++) if (!B.sub_prio[x]) B.sub[x] = back;
+}
+
+static int any_counter(const uint8_t *c) { for (int x = 0; x < 256; x++) if (c[x]) return 1; return 0; }
+/* The line is over, but perhaps for its last pixel; for the wide view: what lies beside it, and what lies behind the counters */
+static void beside_and_behind(int to, int mode, int hires)
+{
+    /* (nothing to do if the console itself shows none of it: sprites off, or something stands in front of all of this line of it) */
+    int taken = counters[B.now] && any_counter(counter[B.now]);
+    if ((taken || wide_fixed_lands(B.line)) && ((R(0x2C) | R(0x2D)) & 0x10) && !hires && mode < 7 && !(R(0x00) & 0x80)) {
+        static uint8_t there[256], here[256];
+        static uint32_t with[256];
+        there[255] = 0;
+        for (int x = 0; x <= to; x++) {
+            int prio = OBJ_PRIO[mode][B.obj_prio[B.now][x]];     /* seen by itself, or mixed into the picture from the sub screen */
+            there[x] = (B.flags[x] & PRIO) == prio || (R(0x30) & 2 && B.sub_prio[x] == prio) ? counter[B.now][x] : 0;        /* which one: 1 + its number in OAM */
+        }
+        if (taken) { memcpy(B.obj_color[B.now], bare_color[B.now], 256); memcpy(B.obj_prio[B.now], bare_prio[B.now], 256); }
+        memset(here, 0, sizeof here);
+        wide_fixed_pixels(B.line, B.obj_color[B.now], B.obj_prio[B.now], here);
+        memset(B.flags, 0, sizeof B.flags);
+        memset(B.sub_prio, 0, sizeof B.sub_prio);
+        put_together(0, to, mode, 0);
+        color_maths(0, to, 0);
+        const uint8_t *lv = pixel_level[R(0x00) & 15];
+        for (int x = 0; x <= to; x++) with[x] = rgb32(B.main[x], lv);
+        wide_under_fixed(B.line, there, here, with);
+    }
+    wide_line(B.line);
+}
 
 static void draw_pixels(int from, int to)
 {
@@ -475,20 +475,9 @@ static void draw_pixels(int from, int to)
     if (R(0x00) & 0x80) {
         memset(B.main + from, 0, (size_t)(to - from + 1) * 2);
         memset(B.sub + from, 0, (size_t)(to - from + 1) * 2);
-    } else {
-        int need_sub = hires || (R(0x30) & 2);
-        draw_sprites(from, to, OBJ_PRIO[mode], need_sub);
-        if (mode == 7) {
-            draw_mode7(0, from, to, need_sub);
-            if (R(0x33) & 0x40) draw_mode7(1, from, to, need_sub);
-        } else for (int l = 0; l < 4 && LAYER[mode][l].bpp; l++) draw_layer(l, from, to, mode, need_sub);
-        uint16_t back = color16(0);
-        uint8_t backflags = R(0x31) & 0x20 ? MATHS : 0;
-        for (int x = from; x <= to; x++) if (!(B.flags[x] & PRIO)) { B.main[x] = back; B.flags[x] = backflags; }
-        if (need_sub) for (int x = from; x <= to; x++) if (!B.sub_prio[x]) B.sub[x] = back;
-    }
+    } else put_together(from, to, mode, hires);
     color_maths(from, to, hires);
-    const uint8_t *lv = level[R(0x00) & 15];
+    const uint8_t *lv = pixel_level[R(0x00) & 15];
     if (hires && pic.w == 256) {                                        /* the first hi-res line of the picture */
         pic.w = 512;
         for (int i = 0; i < y; i++) widen(pic.px[i], 256);
@@ -498,6 +487,8 @@ static void draw_pixels(int from, int to)
     else if (hires) for (int x = from; x <= to; x++) { row[x * 2] = rgb32(B.sub[x], lv); row[x * 2 + 1] = rgb32(B.main[x], lv); }
     else for (int x = from; x <= to; x++) row[x * 2] = row[x * 2 + 1] = rgb32(B.main[x], lv);
     pic.hires[y] |= hires != 0;
+    /* With many HDMA channels the first write for the next line comes one dot before the last pixel (the lantern's hold): what lies beside is drawn before it */
+    if (to >= 254 && from <= 254 && wide_extra) beside_and_behind(to, mode, hires);
 }
 
 /* ---- the beam ---------------------------------------------------------------------------------------------- */
@@ -559,7 +550,9 @@ void beam_line(int line)
     static int ready;
     if (!ready) { ready = 1; tables(); }
     beam_finish();
-    int wanted = video_on || ppu_fb;
+    if (line == 0) wide_frame_begins();
+    int wanted = (video_on && !early_covers) || ppu_fb;     /* early.c has drawn this one before */
+    if (line == 0) video_dropped = 0;           /* the sprites of line 1 are looked up here */
     if (line == 1) {
         ppu_mosaic_counter = R(0x06) & 15 ? (int)mosaic_size() + 1 : 0;
         pic.w = 256;

@@ -169,3 +169,79 @@ Picture png_read(Bytes file) {
     }
     return p;
 }
+
+/* ---- writing: the first start makes the files (assets_write.c). The packing is taken from ../dkc1/pc/src/assets_png.c (same author, same licence) ---- */
+typedef struct { Bytes *out; u32 bits; int count; } BitWriter;
+static void put_bits(BitWriter *w, u32 v, int n) {
+    w->bits |= v << w->count;
+    for (w->count += n; w->count >= 8; w->count -= 8, w->bits >>= 8) bytes_u8(w->out, w->bits & 255);
+}
+static void put_code(BitWriter *w, u32 v, int n) {       /* Huffman codes go highest bit first */
+    u32 r = 0;
+    for (int i = 0; i < n; i++) r |= (v >> i & 1) << (n - 1 - i);
+    put_bits(w, r, n);
+}
+static void put_symbol(BitWriter *w, int s) {            /* the fixed code */
+    if (s < 144) put_code(w, 0x30 + s, 8);
+    else if (s < 256) put_code(w, 0x190 + s - 144, 9);
+    else if (s < 280) put_code(w, s - 256, 7);
+    else put_code(w, 0xC0 + s - 280, 8);
+}
+/* a zlib stream: one block with the fixed code, matches found through chains of equal three-byte beginnings */
+static void zlib_pack(Bytes *out, const u8 *p, size_t n) {
+    enum { WINDOW = 32768, TRIES = 16 };
+    int32_t *head = assets_take(65536 * sizeof *head), *before = assets_take(WINDOW * sizeof *before);
+    memset(head, 0xFF, 65536 * sizeof *head);
+    bytes_u8(out, 0x78); bytes_u8(out, 0x9C);
+    BitWriter w = { .out = out };
+    put_bits(&w, 1, 1); put_bits(&w, 1, 2);
+#define HASH(i) ((u32)(p[i] | p[(i) + 1] << 8 | p[(i) + 2] << 16) * 2654435761u >> 16)
+    for (size_t i = 0; i < n; ) {
+        int best = 0, distance = 0;
+        if (i + 3 <= n) {
+            int32_t at = head[HASH(i)];
+            for (int t = 0; t < TRIES && best < 258 && at >= 0 && (int32_t)i - at < WINDOW; t++, at = before[at % WINDOW]) {
+                int l = 0;
+                while (l < 258 && i + l < n && p[at + l] == p[i + l]) l++;
+                if (l > best) { best = l; distance = (int)i - at; }
+            }
+        }
+        size_t step = best >= 3 ? (size_t)best : 1;
+        if (best >= 3) {
+            int a = 28, b = 29;
+            while (length_base[a] > best) a--;
+            while (distance_base[b] > distance) b--;
+            put_symbol(&w, 257 + a); put_bits(&w, best - length_base[a], length_bits[a]);
+            put_code(&w, b, 5); put_bits(&w, distance - distance_base[b], distance_bits[b]);
+        } else put_symbol(&w, p[i]);
+        for (; step--; i++)
+            if (i + 3 <= n) { u32 h = HASH(i); before[i % WINDOW] = head[h]; head[h] = (int32_t)i; }
+    }
+#undef HASH
+    put_symbol(&w, 256);
+    if (w.count) put_bits(&w, 0, 8 - w.count);
+    u32 a = 1, b = 0;
+    for (size_t i = 0; i < n; i++) { a = (a + p[i]) % 65521; b = (b + a) % 65521; }
+    for (int i = 3; i >= 0; i--) bytes_u8(out, (b << 16 | a) >> 8 * i & 255);
+}
+static void png_part(Bytes *out, const char *tag, const u8 *p, size_t n) {
+    u8 n4[4] = { n >> 24 & 255, n >> 16 & 255, n >> 8 & 255, n & 255 };
+    u32 c = crc32_more(crc32_more(0xFFFFFFFFu, (const u8 *)tag, 4), p, n) ^ 0xFFFFFFFFu;
+    u8 c4[4] = { c >> 24, c >> 16 & 255, c >> 8 & 255, c & 255 };
+    bytes_add(out, n4, 4); bytes_add(out, tag, 4); bytes_add(out, p, n); bytes_add(out, c4, 4);
+}
+/* dots: a number of the palette for each, row by row; palette: red, green, blue for each of `colours` */
+Bytes png_write(int width, int height, const u8 *dots, const u8 *palette, int colours) {
+    static const u8 magic[8] = { 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n' };
+    Bytes out = { 0 }, rows = { 0 }, packed = { 0 };
+    u8 head[13] = { width >> 24 & 255, width >> 16 & 255, width >> 8 & 255, width & 255, height >> 24 & 255, height >> 16 & 255, height >> 8 & 255, height & 255, 8, 3, 0, 0, 0 };
+    if (width < 1 || height < 1 || colours < 1 || colours > 256) assets_fail("a picture of %d x %d dots and %d colours cannot be written", width, height, colours);
+    bytes_add(&out, magic, 8);
+    png_part(&out, "IHDR", head, 13);
+    png_part(&out, "PLTE", palette, 3 * (size_t)colours);
+    for (int y = 0; y < height; y++) { bytes_u8(&rows, 0); bytes_add(&rows, dots + (size_t)y * width, (size_t)width); }
+    zlib_pack(&packed, rows.p, rows.n);
+    png_part(&out, "IDAT", packed.p, packed.n);
+    png_part(&out, "IEND", NULL, 0);
+    return out;
+}

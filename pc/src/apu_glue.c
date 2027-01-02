@@ -21,11 +21,11 @@
 #include "cpu.h"
 #include "snes.h"
 
-/* ---- THIS GAME'S PART (a sister game has another sound program: its own value here, 0 = no split of tune and effects) ----
- * Where the game's sound program notes, voice by voice, that an effect has the voice: $01E0 + voice, as in ../dkc2 (docs/runtime.md, "The sound chip against
- * Mesen2"). The front end has no separate volumes for tune and effects yet; while both are 1 (dsp->split) no sample changes. */
+/* ---- THIS GAME'S PART (a sister game has another sound program: its own value, 0 = no split of tune and effects) ----
+ * Where the game's sound program notes, voice by voice, that an effect has the voice (see apu_set_volumes below): game_port.h says it. */
+#include "game_port.h"
 #ifndef GAME_APU_EFFECT_FLAGS
-#define GAME_APU_EFFECT_FLAGS 0x01E0
+#define GAME_APU_EFFECT_FLAGS GAME_SPC_EFFECT_FLAGS
 #endif
 /* ---- end of this game's part ---- */
 
@@ -88,10 +88,55 @@ FIBER_ENTRY
     }
 }
 
+/* ---- for the test of the two volumes: one side silent at its source ----
+ * An independent truth for "effects 0" and "music 0". Whose note a voice plays is asked here not of the flags but of the sound program's channel, which is in X when it writes to KON
+ * (0-7 a song's, 8-15 an effect's: docs/sound.md, "Two volumes"); the voices of the other side get the volume registers 0 from the moment the chip keys them on. So the sound that
+ * comes out is the chip's own of one side, echo and all, without any of the arithmetic of dsp.c's split. Nothing of this runs in a play. */
+static int silent_side = -1;                            /* -1 off, 0 the tune's voices, 1 the effects' */
+static uint8_t note_side[8], voice_side[8], delay_before[8], real_volume[8][2], volume_written[8][2];
+static void silence(int v)
+{
+    for (int side = 0; side < 2; side++) apu->dsp->ram[v << 4 | side] = voice_side[v] == silent_side ? 0 : real_volume[v][side];
+}
+static unsigned witness[2][2], witness_odd;             /* front: [the channel's side][the flag's side] */
+static void tell_witness(void)
+{
+    printf("WITNESS notes %u: a song's %u, an effect's %u; flag and channel disagree in %u; the channel is not the voice's in %u\n", witness[0][0] + witness[0][1] + witness[1][0] + witness[1][1],
+           witness[0][0] + witness[0][1], witness[1][0] + witness[1][1], witness[0][1] + witness[1][0], witness_odd);
+}
+static void watched_write(void *mem, uint16_t adr, uint8_t val)
+{
+    if (adr == 0xF3 && apu->dspAdr == 0x4C) for (int v = 0; v < 8; v++) if (val >> v & 1) {
+        note_side[v] = apu->spc->x >= 8;
+        /* front: the two witnesses side by side at every note: the flag the split goes by, and the channel in X. <GAME>_SILENT_SIDE=-1 counts only */
+        witness[note_side[v]][apu->ram[(uint16_t)(apu->dsp->split.effectFlags + v)] != 0]++;
+        if (apu->spc->x > 15 || (apu->spc->x & 7) != v) witness_odd++;
+    }
+    apu_spcWrite(mem, adr, val);
+    if (adr == 0xF3 && apu->dspAdr < 0x80 && (apu->dspAdr & 15) < 2) { real_volume[apu->dspAdr >> 4][apu->dspAdr & 15] = val; volume_written[apu->dspAdr >> 4][apu->dspAdr & 15] = 1; silence(apu->dspAdr >> 4); }
+}
+static void watch_notes(void)
+{
+    for (int v = 0; v < 8; v++) {
+        uint8_t delay = apu->dsp->channel[v].startDelay;
+        if (delay == 5 && delay_before[v] != 5) { voice_side[v] = note_side[v]; silence(v); }
+        delay_before[v] = delay;
+    }
+}
+/* front (dkc3): the sound program must not see the silence: this game's reads the volumes back (seen: with the tune's voices silent a level loaded one picture sooner,
+ * probably the tune's fading out, which was over at once). What it reads is what it wrote. */
+static uint8_t watched_read(void *mem, uint16_t adr)
+{
+    uint8_t v = apu_spcRead(mem, adr), reg = apu->dspAdr & 0x7F;      /* the read itself always: it is a cycle of the sound CPU */
+    return adr == 0xF3 && (reg & 15) < 2 && volume_written[reg >> 4][reg & 15] ? real_volume[reg >> 4][reg & 15] : v;
+}
+void apu_silence_at_source(int side) { silent_side = side; apu->spc->write = watched_write; apu->spc->read = watched_read; atexit(tell_witness); }
+
 /* before every SPC cycle (LakeSnes's apu_cycle) */
 static void cycle_hook(Apu *a)
 {
     (void)a;
+    if (silent_side >= 0) watch_notes();
     while (spc_done >= spc_target) co_to_main();
     if (pend_mask && spc_done >= pend_at) {
         for (int p = 0; p < 4; p++) if (pend_mask & (1 << p)) apu->inPorts[p] = pend_val[p];
@@ -170,6 +215,12 @@ void apu_port_write(int p, uint8_t v)
         pend_at = spc_done + 1;
     }
 }
+
+/* Volumes for the tune and the effects, 0 to 1; both 1 = every sample as the chip makes it. The game's sound program has 16 channels for 8 voices and
+ * notes in one byte for each voice (GAME_SPC_EFFECT_FLAGS + voice, game_port.h) whether an effect has it; the chip looks there when a voice is keyed on
+ * (pc/3rd/lakesnes/dsp.c, "the tune and the effects apart"). Why that byte says for certain whose note it is: docs/sound.md, "Two volumes". */
+void apu_set_volumes(double tune, double effects) { apu->dsp->split.tune = tune; apu->dsp->split.effects = effects; }
+void apu_set_effect_flags(uint16_t address) { apu->dsp->split.effectFlags = address; }       /* for a test: eight bytes that are never 0 make every note an effect's */
 
 /* Copy the DSP output produced since the last call (up to max stereo frames); returns the frame count. */
 int apu_take_samples(int16_t *out, int max)

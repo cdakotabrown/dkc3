@@ -48,7 +48,7 @@ ifneq ($(filter pc window,$(MAKECMDGOALS)),)
 C_AREAS    := $(shell $(PY) tools/stage.py $(PCB) $(AREA))
 endif
 PC_HDRS    := $(wildcard $(PCB)/s/pc/src/*.h $(PCB)/s/c/*.h pc/3rd/lakesnes/*.h)
-PC_COMMON  := bus ppu timing apu_glue profile savestate run native $(notdir $(basename $(wildcard $(PCB)/s/pc/src/video*.c $(PCB)/s/pc/src/assets*.c)))
+PC_COMMON  := bus ppu timing early apu_glue profile savestate run native $(notdir $(basename $(wildcard $(PCB)/s/pc/src/video*.c $(PCB)/s/pc/src/assets*.c $(PCB)/s/pc/src/game_*.c)))
 PC_INC     := -I$(PCB)/s/pc/src -I$(PCB)/s/c -Ipc/3rd/lakesnes
 
 build/pc/gen/stamp: build/disasm.json tools/recomp.py
@@ -67,11 +67,14 @@ $(PCB)/obj/c_%.o: $(PCB)/s/c/%.c $(PC_HDRS)
 $(PCB)/obj/%.o: pc/3rd/lakesnes/%.c $(wildcard pc/3rd/lakesnes/*.h)
 	@mkdir -p $(@D)
 	$(PC_CC) $(PC_CFLAGS) -w $(PC_INC) -c -o $@ $<
-$(PCB)/dkc3_headless: $(foreach o,$(GEN) $(PC_COMMON) $(PC_LAKE) main $(C_AREAS:%=c_%),$(PCB)/obj/$(o).o)
-	$(PC_CC) -o $@ $^ -lm
+# start: HEADLESS_LDFLAGS is packaging/make_packages.py's (static, old glibc); packages.mk: packages, leak-check, audit, rom-check (docs/release.md)
+PC_MAIN    := $(notdir $(basename $(wildcard $(PCB)/s/pc/src/main*.c)))
+$(PCB)/dkc3_headless: $(foreach o,$(GEN) $(PC_COMMON) $(PC_LAKE) $(PC_MAIN) $(C_AREAS:%=c_%),$(PCB)/obj/$(o).o)
+	$(PC_CC) -o $@ $^ $(HEADLESS_LDFLAGS) -lm
 publish:
 	$(PY) tools/stage.py --publish $(AREA)
 -include pc/window.mk
+-include packaging/packages.mk
 .PHONY: pc publish
 pc: $(PCB)/dkc3_headless
 

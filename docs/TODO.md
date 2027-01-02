@@ -9,6 +9,26 @@ The closing run (all levels, seeds 3 and 4: "323 of 323 plays identical"; all re
 and the names of five routines whose C no play had called until then ($B9A5E3, $BED4B9, $BED843, $BEDECA, $80805A; docs/TRAPS.md). All five are now compared in real calls: over 253 replays "4 PASS, 0 FORCED, 1 THIN, 0 WEAK, 0 FAIL",
 and the thin one (kong_gets_into_gauge_barrel) passes in level 76.
 
+## Running since 2026-12-31, 17:36 (the user: go on, with agents; five at once)
+runs (the owed runs), checkers (the merge), front (front end, Enhanced features), wide (the wide view), start (first start from the ROM, packages). Each works in a private tree build/<part>/tree and hands over a diff;
+notes in build/handoff/<part>.md, common brief build/scratch/lead/brief_1231.md, addresses build/ROSTER.txt. The lead: merging, planted faults of its own; tools/check_bus.py from ../dkc1 is in and passes (docs/runtime.md).
+
+## State on 2027-01-01, 23:45 (the user: commit, push, stop the agents; nothing runs)
+Installed in the main tree and checked by the lead:
+- front (fast forward while held, retry, rumble, two volumes, no sprite limit, less button delay, comforts; docs/frontend.md). The lead's runs on the merged program: `tools/pclockstep.py` seed 2, levels 84, 7, end_cast, boss29:
+  "4 of 4 runs identical"; `--apu 1` boss33, level 113: "2 of 2 runs identical"; `tools/check_bus.py`: "check_bus: 4 of 4 parts pass". OPEN: check_window's frame_time and frame_pacing FAILED in every try of front's
+  at a load of 30 to 55 (frame_pacing ok on 12-31): run both on a quiet machine. The whole of check_window.py was run by front in parts only, never in one go, and not by the lead.
+- start (first start from the player's ROM, packaging/; docs/assets.md, docs/release.md). The lead's runs: `tools/check_start.py`: "check_start: PASS: 9 of 9 parts"; `tools/check_assets_load.py`: "check_assets_load: OK";
+  `tools/pclockstep.py --apu 1` seed 3, level 41, attract, level 125: "3 of 3 runs identical"; two faults planted by the lead in pc/src/assets_write.c: both found. Repair by the lead: tools/assets_extract.py makes touching
+  stretches of a file one place, so that pc/src/assets_table.h no longer depends on whether ../dkc2's ROM can be read (docs/TRAPS.md). The final packages are NOT built on this state.
+NOT installed; stopped in the middle, notes in build/handoff/<part>.md ("Round of 2027-01-01"), trees in build/<part>/:
+- wide: no install.diff yet; it was running check_wide.py over all levels and had just seen `early` report something in levels 26 to 28 (not looked at).
+- runs: build/runs/install.diff (repairs of c/: menu's two ASSUMEs, sound's invented calls, find_map_size) is NOT installed. On its build x11: closing run levels "328 of 328 plays identical", replays 257 of 260 (the three known);
+  `make test`: "38 checks: 37 PASS, 1 FAIL" (window, by the lead's merge under it; its repeat was not finished); planted faults: of 43, 23 found in real calls, 10 only in invented calls, 10 by neither (its docs/acceptance.md,
+  in its tree). Cut off: the TODO's scene/map/kernel/objects lists, sound with other seeds, `make test-long`.
+- checkers: no install.diff, no MERGED line; its queue (areas old against new, the sisters' versions) was cut off.
+Decision open (the user): front recommends to leave "no sprite limit" out of this game's menu (it changed no picture in anything played); it is in.
+
 ## Pick up here, in this order
 1. The closing run again on the present state (first point of the next section).
 2. The checkers' merge: go on from the candidate (section "With the sister projects").
@@ -45,7 +65,7 @@ and the thin one (kong_gets_into_gauge_barrel) passes in level 76.
 
 ## The program for players
 - [ ] The seven Enhanced features with the wide view, and the comforts, from ../dkc2.
-- [ ] First start that takes the data from the player's ROM.
+- [x] First start that takes the data from the player's ROM (2027-01-01, `tools/check_start.py`: "check_start: PASS: 9 of 9 parts", the lead's run).
 - [ ] Packages again on the final state; which kind may be passed on is the user's decision (docs/release.md).
 - [ ] A person plays it: display, sound by ear, controller, Windows. A fresh build first: the one handed out is older than the sound chip and the last C.
 

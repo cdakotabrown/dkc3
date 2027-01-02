@@ -16,6 +16,7 @@
 #include "snes.h"
 #include "native.h"
 #include "profile.h"
+#include "early.h"                    /* front: less button delay; every place below is marked `front: early.c` */
 
 #define LINE_MCLK 1364
 #define FRAME_MCLK (262 * LINE_MCLK)
@@ -44,20 +45,21 @@ void apu_sync(void), apu_sync_line(void);
 uint8_t apu_sync_due;                       /* line 225 has begun, the second catch-up is to come (save states keep it) */
 static void unit_end(void)
 {
-    if (apu_sync_due) { apu_sync_due = 0; apu_sync(); }
+    if (apu_sync_due) { apu_sync_due = 0; if (!early_running) apu_sync(); }      /* front: early.c */
 }
 
 static void vblank_start(int *nmi)
 {
     if (!(snes.ppureg[0] & 0x80)) snes.oam_addr = snes.oam_reload;
     if (!sw[SW_CYCLE_TIMING]) snes.nmi_flag = 1;        /* parity: at H=2 (EV_NMI_FLAG) */
-    if (sw[SW_CYCLE_TIMING]) { apu_sync_line(); apu_sync_due = 1; }     /* as Mesen's end-of-frame catch-up, to the line's start; the second one: unit_end() */
-    frontend_vblank();                                  /* present + pace first, then latch fresh input */
+    if (sw[SW_CYCLE_TIMING]) { if (!early_running) apu_sync_line(); apu_sync_due = 1; }     /* as Mesen's end-of-frame catch-up, to the line's start; the second one: unit_end() */
+    if (early_running) early_vblank();                  /* front: early.c: a copy that nobody sees or plays */
+    else { frontend_vblank(); early_shown(); }          /* present + pace first, then latch fresh input */
     if (snes.nmitimen & 1) {                            /* auto-joypad read enabled */
         /* Mesen2: the read begins at the first multiple of 256 clocks after H=130 and is busy for 33 * 128 clocks */
         snes.autojoy_start = (snes.line_start + 130 + 255) & ~255ull;
         snes.autojoy_end = sw[SW_CYCLE_TIMING] ? snes.autojoy_start + 4224 : 0;
-        frontend_joypad();
+        if (!early_running) frontend_joypad();      /* front: early.c */
     }
     if (snes.nmitimen & 0x80) *nmi = 1;
 }
@@ -110,10 +112,11 @@ void timing_set_mode(int cycle)
 void (*checkpoint_hook)(uint32_t resume_pc);
 uint8_t logic_fresh;                        /* the logic is done and nobody has waited yet */
 static int resuming;                        /* just loaded: this wai has had its checkpoint */
-static void sleep_until_interrupt(uint32_t next)
+void sleep_until_interrupt(uint32_t next)       /* front: early.c calls it for its copy (not static) */
 {
     uint64_t limit = mclk + 4 * (uint64_t)FRAME_MCLK;
     for (;;) {
+        if (early_due) early_run(next, 1);      /* front: early.c */
         int over = wai_over;
         tick(6);
         if (over) return;
@@ -125,6 +128,7 @@ void op_wai(uint32_t next)
 {
     if (bus_watch & 1) cpu_fail("wai inside a checked routine", next);
     if (!nmi_ready) unit_end();             /* the wai's fetch is done; with an NMI seen in it, its entry comes first */
+    if (early_due) { wai_over = 0; g_pc = next; early_run(next, 1); }      /* front: early.c */
     if (resuming) resuming = 0;
     else if (logic_fresh) {
         logic_fresh = 0;
@@ -148,8 +152,8 @@ void op_wai(uint32_t next)
         return;
     }
     wai_over = 0;
+    g_pc = next;                            /* an interrupt that is not masked is entered before the next instruction (front: set first: early.c copies g_pc inside the sleep) */
     sleep_until_interrupt(next);
-    g_pc = next;                            /* an interrupt that is not masked is entered before the next instruction */
 }
 
 /* after a state load (savestate.c): what the rest of hook_wait would have done, and if the state was taken
@@ -158,6 +162,7 @@ void timing_resume(int saved_cycle_timing)
 {
     if (saved_cycle_timing != sw[SW_CYCLE_TIMING]) timing_set_mode(sw[SW_CYCLE_TIMING]);
     resuming = 1;
+    early_forget();      /* front: early.c */
 }
 
 /* NTSC, non-interlaced: line 240 of every other frame is 4 clocks short (frames alternate 357368 and
@@ -172,8 +177,8 @@ static void run_events(void);
  * cycle's clocks, reckoned from its beginning. HDMA also gets in between two bytes of a DMA; then the DMA has done the waiting, HDMA adds its
  * clocks to the DMA's count, and a channel that both use is lost for the DMA.
  * nmi_lock: a DMA has been asked for and has not begun (the name is from the time when it only held the NMI back). */
-static uint8_t dma_active;                  /* channels of a DMA that are not done */
-static unsigned dma_clocks;                 /* since the DMA began, without the DRAM refresh */
+uint8_t dma_active;                         /* channels of a DMA that are not done (front: not static, early.c keeps both for its copy) */
+unsigned dma_clocks;                 /* since the DMA began, without the DRAM refresh */
 
 void timing_dma_start(uint8_t channels)
 {
@@ -272,6 +277,7 @@ void timing_mid(void)
 
 int timing_event(uint32_t pc)
 {
+    if (early_due) early_run(pc, 0);      /* front: early.c */
     if (!(nmi_ready | irq_ready)) unit_end();
     if (mclk >= next_event) {
         if (sw[SW_CYCLE_TIMING]) run_events();
@@ -328,14 +334,16 @@ static void run_events(void)
             irq_arm();
             if (snes.line == 0) {
                 snes.nmi_flag = 0;
-                if (frame_start_hook) frame_start_hook();
+                if (frame_start_hook && !early_running) frame_start_hook();      /* front: early.c */
                 ppu_frame_begin();
                 ev_kind = EV_HDMA_INIT;
                 beam_event = snes.line_start + 12 + (snes.line_start & 7);
                 break;
             }
+            if (snes.line == 224 && early_on && !early_running) early_due = 1;      /* front: early.c */
             if (snes.line <= 224) ppu_draw(snes.line);
             else if (snes.line == 225) {
+                early_due = 0;                          /* front: early.c: still set: one instruction since line 224, too late for a copy */
                 vblank_start(&nmi);
                 ev_kind = EV_NMI_FLAG;                  /* Mesen2: RDNMI at H=2, the NMI edge at H=6 */
                 beam_event = snes.line_start + 2;
@@ -372,5 +380,5 @@ static void run_events(void)
         }
     }
     next_event = beam_event < irq_at ? beam_event : irq_at;
-    if (apu_sync_due) next_event = 0;       /* the next instruction's EV() comes to timing_event() */
+    if (apu_sync_due | early_due) next_event = 0;       /* the next instruction's EV() comes to timing_event() */
 }

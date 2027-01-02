@@ -17,14 +17,20 @@ INNER_BY_KIND = {"packed tiles": "tiles", "packed pictures": "plain", "packed ma
 
 
 stats = {}
+recipes = {}        # file -> what the program must know to write it from the ROM (tools/asset_files.py -> pc/src/assets_table.h): forms, and for each tile or picture its line of colours; the lines as sets of the watch
+
+
+class Painted(list): pass                                 # the line of each tile, and .sets: the watch's set of colours of line 1, 2, ...
 
 
 def plan():
     """-> [(file, form, [(offset, bytes)], extra, contents of the files {name: bytes})] covering the ROM once"""
     entries, notes, c = assets_account.account()
     taken, out, names = bytearray(SIZE), [], set()
-    col = assets_colours.Colours()
+    col = assets_colours.Colours(ROM)
     stats.clear(); stats.update(plays=len(col.plays))
+    recipes.clear()
+    recipes[None] = col
 
     def tally(key, n=1): stats[key] = stats.get(key, 0) + n
 
@@ -35,6 +41,7 @@ def plan():
             if not sure or len(data) % 32: return None, None
             bits = 4
         lines, colours, known, full = col.paint(data, bits)
+        lines = Painted(lines); lines.sets = col.last
         tally("tiles of %d bits" % bits, len(data) // (8 * bits)); tally("tiles that are not empty", full); tally("tiles whose colours a play showed", known)
         tally("blocks of tiles of %d bits" % bits)
         return ("tiles" if bits == 4 else "tiles2"), (lines, colours)
@@ -61,6 +68,7 @@ def plan():
         if inner == "words" and len(data) % 2: inner = "plain"
         body, note = F.packed_write(ROM, a, form, inner, (lambda d, p=paint: p) if paint else None)
         add(name + ".json", "packed", [(o, n)], "", {name + ".json": note, name + F.INNER[inner][2]: body})
+        recipes[name + ".json"] = dict(packed=form, inner=inner, lines=paint[0] if paint else [], sets=paint[0].sets if paint else [])
 
     # the objects' pictures: a new sheet after 320 numbers, or when a 16th line of colours would be needed
     by_address = {}
@@ -87,6 +95,8 @@ def plan():
         for k in sorted(order): colours += col.rows(order[k], 4)
         png, js = F.pictures_write([x[2] for x in items], colours)
         add(name + ".json", "pictures", [(o, n) for o, n, _, _ in items], "", {name + ".json": js, name + ".png": png})
+        recipes[name + ".json"] = dict(lines=[x[2][4] for x in items], sets=[order[k] for k in sorted(order)])
+        assert sorted(order) == list(range(1, len(order) + 1))
 
     # texts: a file for each language
     for language in range(unpack.LANGUAGES):
@@ -112,24 +122,25 @@ def make():
 
     def single(o, n, kind, name):
         data = ROM[o:o + n]
-        if kind == "sound: sample": return ".wav", "sample", F.sample_write(data)
-        if kind == "colours" and n <= 512: return ".png", "colours", F.colours_write(data)
+        if kind == "sound: sample": return ".wav", "sample", F.sample_write(data), None
+        if kind == "colours" and n <= 512: return ".png", "colours", F.colours_write(data), None
         if kind in TILE_KINDS or kind == "picture: tiles":
             form, paint = tiles_form(data, kind == "picture: tiles")
-            if form: return ".png", form, F.tiles_write(data, paint, 4 if form == "tiles" else 2)
-            if n % 2 == 0: return ".txt", "words", F.words_write(data)     # no play showed it as tiles: probably a map of tiles
+            if form: return ".png", form, F.tiles_write(data, paint, 4 if form == "tiles" else 2), dict(lines=paint[0], sets=paint[0].sets)
+            if n % 2 == 0: return ".txt", "words", F.words_write(data), None   # no play showed it as tiles: probably a map of tiles
         raise F.Bad("no form")
 
     for o, n, kind, name, loader in entries:
         if not free(o, n): continue
         pieces = [(o + k, min(480, n - k)) for k in range(0, n, 480)] if kind == "colours" and n > 512 else [(o, n)]
         for po, pn in pieces:
-            try: ending, form, body = single(po, pn, kind, name)
+            try: ending, form, body, recipe = single(po, pn, kind, name)
             except F.Bad: continue
             if kind in ("colours",) or kind.startswith("sent to VRAM"): name2 = "%s/%06X" % ("palettes" if kind == "colours" else "tiles/sent", assets_account.address(po))
             else: name2 = name
             file = unique(name2, po, ending)
             add(file, form, [(po, pn)], "", {file: body})
+            if recipe: recipes[file] = recipe
 
     # tables and lists as text, everything else as it is: one file for each name, its stretches in the order of the ROM
     rest = {}
@@ -140,7 +151,10 @@ def make():
             end = at
             while end < o + n and not taken[end]: end += 1
             form = "hex" if kind in HEX_KINDS else "plain"
-            rest.setdefault((name + (".txt" if form == "hex" else ".bin"), form), []).append((at, end - at))
+            places = rest.setdefault((name + (".txt" if form == "hex" else ".bin"), form), [])
+            # stretches that touch are one place: how the accounting cuts a file's bytes (it cuts more when a sister's ROM is there to compare with) must not show in the list
+            if places and places[-1][0] + places[-1][1] == at: places[-1] = (places[-1][0], places[-1][1] + end - at)
+            else: places.append((at, end - at))
             at = end
     for (file, form), places in sorted(rest.items()):
         if file in names: file = file[:-4] + "_rest" + file[-4:]

@@ -14,3 +14,5 @@ The board ../dakotas-picks/docs/dkc-board.md and its rules (CLAUDE.md, "Sister p
 "Decision 7 of ../dkc2 is accepted for this game too: the sound chip goes in as the board's MERGED line says when it is there." That decision is about where the knowledge of the chip's timing comes from
 (../dkc2/docs/DECISIONS.md 7; pc/3rd/lakesnes/README.md there says it). Until the MERGED line is on the board nothing goes into the tree; then exactly that version, checked against this ROM first
 (build/handoff/soundchip_dkc3.md has our measurements of both candidates). Saved states of before are refused afterwards unless the merged format reads them.
+## 7. The rest is done by agents, five at once                                                  2026-12-31, by the user
+"alright keep working swarm it". The limit of five stands (no other number was given); Fable agents as in decision 4. The parts: docs/TODO.md. This answers TODO's open question whether the players' features are begun.

@@ -1,4 +1,4 @@
-/* A program that holds none of the game's code (tools/package.py, docs/release.md). Template: package.py fills in @HOOKS@ and writes the
+/* A program that holds none of the game's code (packaging/make_packages.py, docs/release.md). Template: make_packages.py fills in @HOOKS@ and writes the
  * result beside the generated files, as package_table.c. It is linked in place of game_table.c, game_NN.c and interp.c.
  *
  * No translated stretch exists here, so game_step() in pc/src/run.c finds nothing for any address and runs every instruction with the

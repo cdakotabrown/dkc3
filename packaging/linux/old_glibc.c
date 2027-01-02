@@ -1,6 +1,6 @@
 /* After ../dkc2/packaging/linux/old_glibc.c, which is after umihara-kawase/packaging/linux/old_glibc.c (same author, MIT). Lets a program linked on a new Linux run on older ones (glibc 2.34 and later: Ubuntu 22.04, Debian 12, Fedora 35...).
  * A few functions got new versions in glibc 2.35, 2.38 and 2.43, with the same behaviour for what is needed here. The linker sends
- * calls of them (-Wl,--wrap=, see tools/package.py) to these, which use the old versions. */
+ * calls of them (-Wl,--wrap=, see packaging/make_packages.py) to these, which use the old versions. */
 #if __STDC_VERSION__ > 201710L || defined(_GNU_SOURCE)
 #error "compile this file with -std=c11: otherwise strtol and sscanf here mean the new functions, and each wrapper calls itself for ever"
 #endif

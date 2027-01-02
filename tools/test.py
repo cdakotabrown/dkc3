@@ -46,7 +46,7 @@ C_SHORT = {"kernel": "--levels attract,58", "engine": "--levels 58", "kongs": "-
 C_LONG_REPLAYS = "areasa,placesa,talka,bear3sale,th_side,th_throws,m_save,m_codes,m_winner,boss29,boss33,boss35,end_cast,two_contest,exitpause,k_charge"
 REPLAY_SHORT = ["areasa", "m_save", "boss29", "two_team40"]
 LOCK_SHORT = "attract,level:27,level:58,areasa,m_save,m_options,boss29,two_team:40,par_anim3b:37,par_anim3b:40,m_lang2"      # the last three: what KNOWN plays with the C is identical here
-WINDOW_SHORT = "first_start rom_beside_program settings_restart pages_small menu_mouse menu_pad bindings two_players battery state_complete states_title damaged_states rewind_same as_headless"
+WINDOW_SHORT = "first_start old_copy rom_beside_program settings_restart pages_small menu_mouse menu_pad bindings two_players battery state_complete states_title damaged_states rewind_same as_headless"
 LEVEL_PIECES = [(0, 40), (41, 80), (81, 120), (121, 160)]
 # cfg/scenarios.json has "<name>:n" for these; the levels they were made for (docs/parity.md and the areas' documents)
 NUMBERS = {"fr_level": [29, 37, 80, 81, 100], "two_team": [40], "animal": [37, 41, 58, 69], "an_kong": [37], "an_animal": [37, 41, 56, 67, 69, 70, 73, 136, 158, 159],
@@ -142,8 +142,12 @@ def checks(long, o):
         Check("assets-extract", NPY + "tools/assets_check.py extract", 1800, want=r": OK$", lock="assets", program=False),
         Check("assets-wav", NPY + "tools/assets_check.py wav", 1800, want=r": OK$", lock="assets", program=False, needs=probe),
         Check("assets-load", NPY + "tools/check_assets_load.py --exe " + exe, 3600, want=r"OK$", lock="assets", needs=["build/assets/files/contents.txt"] + watched),
-        Check("packages-plant", NPY + "tools/package_check.py --plant", 600, want=r"^plants: (\d+) of \1 as they should be$", program=False),
-        Check("packages", NPY + "tools/package_check.py " + " ".join(packages), 1800, want=r"^leak check: nothing found$", program=False, needs=packages),
+        *[Check("bus-" + n, P + "tools/check_bus.py --only %s --exe %s" % (n, exe), 900, want=r"^check_bus: 1 of 1 parts pass$", emulator="maybe") for n in ("reads", "dma", "hdma", "latch")],
+        Check("start", NPY + "tools/check_start.py --exe %s%s" % (exe, "" if long else " --short --levels 58,26 --recordings attract,m_french"), 7200, want=r"^check_start: PASS: (\d+) of \1 parts$", lock="start",
+              needs=watched + replays(["attract", "m_french"])),     # the first start from the ROM, later starts from the folder alone (docs/assets.md)
+        Check("audit", NPY + "packaging/audit.py", 1800, line=r"^findings: ", want=r"^findings: (?!.*\b(ROM|GAME|TEXT|MEDIA|GAME FILE|PRIVATE) \d)", program=False, needs=watched),
+        Check("packages-plant", NPY + "packaging/leak_check.py --plant " + packages[0], 1800, want=r"^leak_check --plant: PASS: (\d+) of \1 as they should be$", program=False, needs=packages[:1] + watched),
+        Check("packages", NPY + "packaging/leak_check.py " + " ".join(packages), 1800, want=r"^leak_check: PASS: ", program=False, needs=packages + watched),
     ]
     if not long:
         c += [
@@ -216,7 +220,7 @@ def skip_reason(c, wait):
     for n in c.needs:
         if not os.path.exists(os.path.join(ROOT, n)): return "no " + n + (" (tools/pclockstep.py makes the recordings)" if n.startswith("build/lockstep/") else " (tools/assets_probe.py build)" if "probe" in n else
                                                                       " (tools/assets_extract.py)" if "assets/files" in n else " (tools/assets_map.py)" if "romwatch" in n else
-                                                                      " (the user's ROM of the sister project)" if n.startswith("../") else " (tools/package.py)")
+                                                                      " (the user's ROM of the sister project)" if n.startswith("../") else " (packaging/make_packages.py)")
     if c.emulator:
         if not os.path.exists(os.path.join(ROOT, "tools/src/Mesen2/bin/linux-x64/Release/Mesen")): return "no emulator (tools/setup.sh)"
         end = time.time() + wait

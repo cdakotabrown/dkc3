@@ -5,6 +5,7 @@
 #include "cpu.h"
 #include "snes.h"
 #include "native.h"
+#include "early.h"                   /* front: less button delay; the four places below are marked `front: early.c` */
 #include "video.h"
 #include "profile.h"
 
@@ -73,6 +74,7 @@ static void ppu_write(uint8_t reg, uint8_t v)
 {
     if (!bus_watch) ppu_before_write(reg, v);           /* the picture so far, with the old registers; not in the rehearsals of native.c, which wind the clock back */
     if (!reg && snes.ppureg[0] & 0x80 && snes.line == 225) snes.oam_addr = snes.oam_reload;     /* forced blank was on in the first line of vblank */
+    if (!reg && early_running) early_screen(v);      /* front: early.c */
     snes.ppureg[reg & 0x3F] = v;
     switch (reg) {
     case 0x02: snes.oam_reload = (snes.oam_reload & 0x200) | v << 1; snes.oam_addr = snes.oam_reload; break;
@@ -150,7 +152,8 @@ uint8_t bbus_read(uint8_t reg)
     if (reg >= 0x40 && reg < 0x80) {                    /* the real SPC700 (apu_glue.c) */
         uint8_t v;
         if (bus_port_read(&v, 0)) return v;
-        if (bus_watch & 4) v = !(reg & 3) && sound_echoed ? sound_echo : apu_port_peek(reg & 3);      /* a rehearsal with invented values must not drive the sound CPU ahead of the clock, which is set back afterwards */
+        if (early_running) { early_port_reads++; v = apu_port_peek(reg & 3); }     /* front: early.c's copy: the sound CPU hears and says nothing new */
+        else if (bus_watch & 4) v = !(reg & 3) && sound_echoed ? sound_echo : apu_port_peek(reg & 3);      /* a rehearsal with invented values must not drive the sound CPU ahead of the clock, which is set back afterwards */
         else v = apu_port_read(reg & 3);
         if (bus_watch & 1) bus_port_read(&v, 1);
         return v;
@@ -161,7 +164,8 @@ uint8_t bbus_read(uint8_t reg)
                  snes.oam_addr = (snes.oam_addr + 1) & 0x3FF; return snes.ppu1_bus = v; }
     case 0x34: case 0x35: case 0x36: return snes.ppu1_bus = ((int32_t)snes.m7[0] * (int8_t)(snes.m7[1] >> 8)) >> (8 * (reg - 0x34)) & 0xFF;
     case 0x37:                                          /* latch the beam position; the value is whatever the bus holds */
-        snes.hv_h = (uint16_t)((mclk - snes.line_start) >> 2); snes.hv_v = (uint16_t)snes.line; snes.hv_latched = 1;
+        { uint64_t h = mclk - snes.line_start; snes.hv_h = (uint16_t)((h <= 1292 ? h : h <= 1310 ? h - 2 : h - 4) >> 2); }      /* dots 323 and 327 are 6 clocks long, not 4 (Mesen2; found by ../dkc1's check_bus.py) */
+        snes.hv_v = (uint16_t)snes.line; snes.hv_latched = 1;
         break;
     case 0x39: { uint8_t v = snes.vram_latch & 0xFF; if (!(snes.vmain & 0x80)) { vram_prefetch(); vram_step(); } return snes.ppu1_bus = v; }
     case 0x3A: { uint8_t v = snes.vram_latch >> 8; if (snes.vmain & 0x80) { vram_prefetch(); vram_step(); } return snes.ppu1_bus = v; }
@@ -181,6 +185,7 @@ void bbus_write(uint8_t reg, uint8_t v)
 {
     if (reg < 0x40) { ppu_write(reg, v); return; }
     if (reg < 0x80) {                                  /* a rehearsal: the sound CPU must not hear it, by a DMA either (found by things: the game then waited for ever at $B28262) */
+        if (early_running) return;      /* front: early.c */
         if (!(bus_watch & 4)) apu_port_write(reg & 3, v);
         else if (!(reg & 3)) { sound_echo = v; sound_echoed = 1; }
         return;
@@ -256,7 +261,7 @@ static uint8_t hvbjoy(void)
 }
 
 static uint64_t product_read_watched = ~0ull >> 1;     /* the same inside the runs of a compared call, whose clock is wound back */
-static uint64_t product_read;           /* when $4217 was read last; the two halves of a 16-bit read are one CPU cycle apart, two instructions are more */
+uint64_t product_read;                  /* when $4217 was read last; the two halves of a 16-bit read are one CPU cycle apart, two instructions are more */
 
 /* $4000-$4FFF. Bits that a register does not have, and every address without one, give the bus's byte (for an absolute operand the address's upper byte:
  * `bit $4000` at $B49348 reads $40). A read here does not change that byte (Mesen2: "reading from the internal CPU bus does not update the external bus"). */
@@ -282,7 +287,8 @@ static uint8_t cpureg_read(uint16_t a)
     case 0x4216: return snes.rdmpy & 0xFF;
     case 0x4217: if (bus_watch) product_read_watched = mclk; else product_read = mclk; return snes.rdmpy >> 8;
     case 0x4218:
-        if (joy_read_hook) {
+        if (early_running) early_pads();      /* front: early.c */
+        else if (joy_read_hook) {
             if (!bus_watch) { joy_side = mclk - product_read <= 8; joy_read_hook(); }
             else native_pad_read(mclk - product_read_watched <= 8);        /* a compared call (native.c): one value of the replay for all its runs */
         }
@@ -422,7 +428,7 @@ void snes_interrupt(uint32_t pc, uint16_t vector)
     cpu.i = 1; cpu.dec = 0;
     cpu.k = 0;
     g_pc = rd16(vector);
-    extern uint8_t interrupt_entered; extern uint16_t interrupt_handler; extern uint64_t interrupt_at;     /* timing.c: its first instruction comes before the next interrupt */
+        /* timing.c: its first instruction comes before the next interrupt */
     interrupt_entered = 1; interrupt_handler = (uint16_t)g_pc; interrupt_at = mclk;
 }
 

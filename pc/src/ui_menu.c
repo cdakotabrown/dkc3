@@ -8,6 +8,7 @@
 #include <time.h>
 #include "ui_api.h"
 #include "settings.h"
+#include "ui_log.h"
 
 enum { INK = 0xFFF4F1E8, SOFT = 0xFFA8B6C4, FAINT = 0xFF8799AA, ACCENT = 0xFFFFB454, PANEL = 0xF2131F2C, ROW = 0xFF29435A, WELL = 0xFF0C151F, WARN = 0xFFFFD166 };
 #define U(n) ((n) * ui_unit)
@@ -40,8 +41,9 @@ static Row area(float x, float y, float w, float h) {
     return r;
 }
 static Row row(const char *label, const char *about) {
-    Row r = area(left_x, cursor_y, width, U(32));
-    cursor_y += U(34);
+    float step = page == PAGE_MAIN ? 31.5f : 34;      /* twelve entries: Quit should be seen without scrolling */
+    Row r = area(left_x, cursor_y, width, U(step - 2));
+    cursor_y += U(step);
     if (r.hot) { help = about; snprintf(focus_name, sizeof focus_name, "%s", label); }
     if (r.hot && r.seen) {
         ui_round(r.x, r.y, r.w, r.h, U(8), ROW);
@@ -159,12 +161,13 @@ static void answered(void) { if (asked_from == -1) open = false; else go(asked_f
 static int controls_player, controls_pad;             /* which list is shown */
 static void page_main(void) {
     if (item("Resume", "Back to the game.")) open = false;
+    if (play_can_retry() && item("Retry the level", "Back to where this attempt at the level began.")) { window_ask(ASKED_RETRY, 0); open = false; }
     if (item("Save state", "Keep this very moment, to come back to it at any time.")) go(PAGE_SAVE);
     if (item("Load state", "Go back to a moment you kept.")) go(PAGE_LOAD);
     if (item("Video", "Window, fullscreen, scaling.")) go(PAGE_VIDEO);
-    if (item("Sound", "Volume and delay.")) go(PAGE_SOUND);
+    if (item("Sound", GAME_VOLUMES ? "Volume, music and effects apart, and delay." : "Volume and delay.")) go(PAGE_SOUND);
     if (item("Controls", "Keys and controller buttons for two players.")) { controls_pad = input_last_was_pad(); go(PAGE_CONTROLS); }
-    if (item("Game", "Rewind, and what happens in the background.")) go(PAGE_GAME);
+    if (item("Game", GAME_RUMBLE ? "Saving by itself, rewind, fast forward, rumble, and what happens in the background." : "Saving by itself, rewind, fast forward, and what happens in the background.")) go(PAGE_GAME);
     if (item("Files", "Where your saves are, and where this program comes from.")) go(PAGE_FILES);
     if (item("Help", "The keys and buttons at a glance.")) go(PAGE_HELP);
     if (item("Reset", "Like switching the console off and on. What the game has saved is kept.")) ask(ASK_RESET, 0);
@@ -175,7 +178,7 @@ static void page_slots(bool saving) {
     int columns = width < U(400) ? 2 : width < U(520) ? 3 : 4;
     float gap = U(10), w = (width - gap * (columns - 1)) / columns, picture = w * 3 / 4, h = picture + U(44), top = cursor_y;
     slots_look();
-    int shown = saving ? SLOT_BEFORE : SLOTS;         /* the one that comes by itself cannot be written to */
+    int shown = saving ? SLOT_BEFORE : SLOTS;         /* those that come by themselves cannot be written to */
     int *f = &focus[page];
     bool moved = nav.left || nav.right || nav.up || nav.down;
     if (nav.left) *f = (*f + shown - 1) % shown;
@@ -227,15 +230,26 @@ static void page_video(void) {
     }
     setting(&settings.scaling);
     setting(&settings.square_pixels);
+    if (GAME_WIDE) setting(&settings.wide_view);
+    setting(&settings.all_sprites);
     setting(&settings.vsync);
+    setting(&settings.frame_pacing);
+    setting(&settings.fullscreen_rate);
+    note(pace_status(), SOFT);
 }
 static void page_sound(void) {
     setting(&settings.volume);
+    if (GAME_VOLUMES) { setting(&settings.music_volume); setting(&settings.effects_volume); }
     setting(&settings.latency);
 }
 static void page_game(void) {
+    setting(&settings.autosave);
     setting(&settings.rewind);
+    setting(&settings.fast_speed);
+    if (GAME_RUMBLE) setting(&settings.rumble);
     setting(&settings.pause_unfocused);
+    setting(&settings.timing_log);
+    setting(&settings.less_delay);
 }
 
 /* ---- controls ---- */
@@ -288,6 +302,7 @@ static void page_controls(void) {
     for (int a = 0; a < (controls_player ? ACT_GAME_COUNT : ACT_COUNT); a++) {
         if (a == 0) heading("THE GAME");
         if (a == ACT_GAME_COUNT) heading("THE PROGRAM");
+        if (!action_exists(a)) continue;
         bool waits = waiting_action == a;
         Row r = row(action_info[a].title, "Enter, then the new key or button. Delete takes it away.");
         label(&r, action_info[a].title, 0.5f);
@@ -305,17 +320,22 @@ static void page_controls(void) {
     if (item("Back to normal", "Set all keys and buttons of this player as they were at first.")) ask(ASK_KEYS, 0);
 }
 
+#if GAME_ASSETS
+#define ROM_NOTE "assets has the game's pictures, sounds and levels, made from your ROM: the program needs all of it, and the ROM no more."
+#else
+#define ROM_NOTE GAME_FILE ".sfc is a copy of your ROM, which the program needs at every start."
+#endif
 static void page_files(void) {
-    if (item("Open the folder with your files", "Saved states, what the game saves, the settings and the ROM's copy are in there.")) {
+    if (item("Open the folder with your files", GAME_ASSETS ? "Saved states, what the game saves, the settings and the game's pictures, sounds and levels are in there." : "Saved states, what the game saves and the settings are in there.")) {
         char url[1300];
         snprintf(url, sizeof url, "file://%s%s", *player_folder == '/' ? "" : "/", player_folder);
-        if (getenv("DKC3_NO_DIALOG") || SDL_OpenURL(url)) say("It is %s", player_folder);
+        if (getenv(GAME_ENV("NO_DIALOG")) || SDL_OpenURL(url)) say("It is %s", player_folder);
     }
     if (item("About", "Where this comes from.")) go(PAGE_ABOUT);
     heading("YOUR FILES ARE IN");
     note(player_folder, SOFT);
-    note("dkc3.srm is the cartridge's battery memory: the game's own saves. dkc3.srm.bak is how it was at the last start. "
-         "states has the saved states, dkc3.ini the settings.", FAINT);
+    note(GAME_FILE ".srm is the cartridge's battery memory: the game's own saves. " GAME_FILE ".srm.bak is how it was at the last start. "
+         "states has the saved states, screenshots the pictures you took, " GAME_FILE ".ini the settings. " ROM_NOTE, FAINT);
 }
 
 static void help_line(const char *what, const char *keys) {
@@ -345,6 +365,11 @@ static void page_help(void) {
     help_action("Quick save", ACT_QUICK_SAVE);
     help_action("Quick load", ACT_QUICK_LOAD);
     if (settings.rewind) help_action("Rewind (hold)", ACT_REWIND);
+    if (GAME_RETRY) help_action("Retry the level", ACT_RETRY);
+    help_action("Fast forward (hold)", ACT_FAST);
+    help_action("Freeze", ACT_FREEZE);
+    help_action("Next picture, when frozen", ACT_ADVANCE);
+    help_action("Screenshot", ACT_SCREENSHOT);
     help_action("Fullscreen", ACT_FULLSCREEN);
     help_action("Reset", ACT_RESET);
     heading("TWO PLAYERS");
@@ -352,22 +377,44 @@ static void page_help(void) {
     heading("SAVING");
     note("The game saves in its own way, as on the console, and this program writes that to a file at once. A saved state is a moment you keep "
          "yourself. Loading one never changes what the game has saved.", INK);
+    if (settings.autosave) note("By itself the program keeps the start of the last three levels, and the moment when you quit in the middle of a game: the next start offers "
+                                "to go on there. All of them are under Load state.", INK);
 }
 static void page_about(void) {
     if (item("Back", "")) { go(PAGE_FILES); return; }
     cursor_y += U(8);
-    note("Donkey Kong Country 3: Dixie Kong's Double Trouble! came out for the Super NES in 1996, by Rare and Nintendo. Its pictures, music and levels belong "
+    note(GAME_ABOUT " Its pictures, music and levels belong "
          "to their owners and come from your own cartridge; this program contains none of them.", INK);
     note("The program runs the game's own logic, translated from your ROM's code, with the timing of the console. It is not made or approved by the "
          "game's owners.", INK);
     note("Uses SDL2 (zlib licence) and LakeSnes for the sound chip (MIT licence). The lettering was drawn for this program.", SOFT);
 }
 
+static void page_welcome(void) {                       /* before the game: it was closed in the middle the last time */
+    float high = U(150), wide = high * THUMB_W / THUMB_H;
+    char text[120], when[48] = "";
+    slots_look();
+    Slot *s = &slots[SLOT_STOPPED];
+    time_t t = s->when;
+    strftime(when, sizeof when, "%Y-%m-%d  %H:%M", localtime(&t));
+    snprintf(text, sizeof text, "You quit in the middle of a game (%s). Go on from there?", when);
+    note(text, INK);
+    cursor_y += U(4);
+    if (s->picture) {
+        SDL_RenderCopy(renderer, s->picture, NULL, &(SDL_Rect){ lround(left_x + (width - wide) / 2), lround(cursor_y), lround(wide), lround(high) });
+        cursor_y += high + U(10);
+    }
+    if (item("Go on", "Right where you were.")) { window_ask(ASKED_LOAD, SLOT_STOPPED); open = false; }
+    if (item("Start from the title", "The other game stays under Load state, until you quit in the middle of a game again.")) open = false;
+}
+
 static void page_ask(void) {
     static const char *const text[] = { "Start over, as if the console was switched off and on? What the game has not saved will be gone.", "Quit? What the game has not saved will be gone, unless you save a state.",
                                         "Replace what is saved here?", "Remove this saved state?", "Set all keys and buttons of this player back to normal?" };
     static const char *const yes[] = { "Reset", "Quit", "Replace", "Remove", "Back to normal" };
-    note(text[question], INK);
+    int where = extra_where();
+    bool kept = question == ASK_QUIT && settings.autosave && (where == WHERE_LEVEL || where == WHERE_MAP);
+    note(kept ? "Quit? This moment is kept, and the next start offers to go on from here." : text[question], INK);
     cursor_y += U(10);
     if (item("No, go back", "")) { answered(); return; }
     if (!item(yes[question], "")) return;
@@ -385,10 +432,11 @@ static void page_ask(void) {
 /* ================================================ the frame around a page ================================================ */
 
 static const struct { const char *title; int back; } page_info[PAGE_COUNT] = {
-    [PAGE_MAIN] = { "Donkey Kong Country 3", -1 }, [PAGE_SAVE] = { "Save state", PAGE_MAIN }, [PAGE_LOAD] = { "Load state", PAGE_MAIN },
+    [PAGE_MAIN] = { GAME_NAME, -1 }, [PAGE_SAVE] = { "Save state", PAGE_MAIN }, [PAGE_LOAD] = { "Load state", PAGE_MAIN },
     [PAGE_VIDEO] = { "Video", PAGE_MAIN }, [PAGE_SOUND] = { "Sound", PAGE_MAIN }, [PAGE_CONTROLS] = { "Controls", PAGE_MAIN },
     [PAGE_GAME] = { "Game", PAGE_MAIN }, [PAGE_FILES] = { "Files", PAGE_MAIN }, [PAGE_HELP] = { "Help", PAGE_MAIN },
     [PAGE_ABOUT] = { "About", PAGE_FILES }, [PAGE_ASK] = { "One moment", -2 },
+    [PAGE_WELCOME] = { "Welcome back", -1 },
 };
 static void hints(float x, float y, float w) {
     char text[200];
@@ -417,7 +465,7 @@ static void for_device(char *to, size_t n, const char *from) {
 static void one_picture(void) {
     static void (*const draw[PAGE_COUNT])(void) = {
         [PAGE_MAIN] = page_main, [PAGE_VIDEO] = page_video, [PAGE_SOUND] = page_sound, [PAGE_CONTROLS] = page_controls, [PAGE_GAME] = page_game,
-        [PAGE_FILES] = page_files, [PAGE_HELP] = page_help, [PAGE_ABOUT] = page_about, [PAGE_ASK] = page_ask,
+        [PAGE_FILES] = page_files, [PAGE_HELP] = page_help, [PAGE_ABOUT] = page_about, [PAGE_ASK] = page_ask, [PAGE_WELCOME] = page_welcome,
     };
     int now = page;
     bool slots_page = page == PAGE_SAVE || page == PAGE_LOAD;
@@ -450,7 +498,7 @@ static void one_picture(void) {
         return;                                       /* drawn anew next time; this picture shows the empty frame for no longer than that */
     }
 
-    if (nav.help && waiting_action < 0 && page != PAGE_ASK) {
+    if (nav.help && waiting_action < 0 && page != PAGE_ASK && page != PAGE_WELCOME) {
         if (page == PAGE_HELP) open = false; else go(PAGE_HELP);
         return;
     }
@@ -502,7 +550,7 @@ void menu_run(int first) {
     asked_from = first == PAGE_HELP || first == PAGE_ASK ? -1 : PAGE_MAIN;
     question = ASK_RESET;
     focus[PAGE_ASK] = 0;
-    focus[PAGE_MAIN] = 0;
+    focus[PAGE_MAIN] = focus[PAGE_WELCOME] = 0;
     memset(scroll, 0, sizeof scroll);
     slots_read = false;
     keep_focus_visible = true;
@@ -544,6 +592,17 @@ static void barrel(float x, float y, float h) {       /* a barrel, drawn here fr
     }
 }
 
+void menu_busy(int done, int of) {                    /* the asset files are being written */
+    window_draw_game();
+    ui_fill(0, 0, ui_w, ui_h, 0xFF132433);
+    float w = fminf(U(420), ui_w - U(32)), x = (ui_w - w) / 2, y = ui_h / 2 - U(20);
+    ui_text(x, y - U(30), U(17), w, UI_CENTRE, INK, "Taking the pictures, sounds and levels out of your ROM");
+    ui_round(x, y + U(8), w, U(14), U(7), 0xFF29435A);
+    ui_round(x, y + U(8), w * done / of, U(14), U(7), ACCENT);
+    window_test_note("busy", "");
+    SDL_RenderPresent(renderer);
+}
+
 bool menu_start_screen(char *path, size_t n, const char *trouble) {
     bool chosen = false, gone = false;
     const char *remark = "";
@@ -558,17 +617,17 @@ bool menu_start_screen(char *path, size_t n, const char *trouble) {
         float w = fminf(U(560), ui_w - U(32)), x = (ui_w - w) / 2, y = fmaxf(U(10), ui_h / 2 - U(225));
         const char *text = *remark ? remark : trouble;
         if (y + U(150 + 134 + 100) + (*text ? ui_paragraph(0, 0, U(15), w - U(16), 0, text) : 0) > ui_h) {      /* a small window: rather the buttons than the picture */
-            ui_text(x, U(6), U(22), w, UI_CENTRE, 0xFFFFFFFF, "Donkey Kong Country 3");
+            ui_text(x, U(6), U(22), w, UI_CENTRE, 0xFFFFFFFF, GAME_NAME);
             y = U(44);
         } else {
             barrel(ui_w / 2.0f, y, U(88));
-            ui_text(x, y + U(98), U(26), w, UI_CENTRE, 0xFFFFFFFF, "Donkey Kong Country 3");
+            ui_text(x, y + U(98), U(26), w, UI_CENTRE, 0xFFFFFFFF, GAME_NAME);
             y += U(150);
         }
         ui_round(x, y, w, U(118), U(14), 0xFF3B566E);
         ui_round(x + U(2), y + U(2), w - U(4), U(114), U(12), 0xFF1A3144);
-        ui_text(x + U(8), y + U(18), U(19), w - U(16), UI_CENTRE, INK, "Drop your Donkey Kong Country 3");
-        ui_text(x + U(8), y + U(46), U(19), w - U(16), UI_CENTRE, INK, "(USA, version 1.0) ROM on this window");
+        ui_text(x + U(8), y + U(18), U(19), w - U(16), UI_CENTRE, INK, "Drop your " GAME_NAME);
+        ui_text(x + U(8), y + U(46), U(19), w - U(16), UI_CENTRE, INK, GAME_EDITION " ROM on this window");
         ui_text(x + U(8), y + U(82), U(14), w - U(16), UI_CENTRE, SOFT, "a .sfc or .smc file of 4 MiB, needed only this once");
         y += U(134);
         if (*text) y += ui_paragraph(x + U(8), y, U(15), w - U(16), WARN, text) + U(10);
@@ -584,7 +643,8 @@ bool menu_start_screen(char *path, size_t n, const char *trouble) {
             ui_text(bx, y + U(7), U(17), bw, UI_CENTRE, at == i ? 0xFF101A26 : INK, button[i]);
         }
         y += U(50);
-        ui_paragraph(x + U(8), y, U(13), w - U(16), FAINT, "A copy is kept with your saves, so that you are not asked again. Nothing is sent anywhere.");
+        ui_paragraph(x + U(8), y, U(13), w - U(16), FAINT, GAME_ASSETS ? "The program takes the pictures, sounds and levels out of it into a folder \"assets\". After that it does not need the ROM any more. Nothing is sent anywhere."
+                                                                           : "The program keeps a copy of it with your other files and reads it at every start. Nothing is sent anywhere.");
         mouse_clicked = mouse_moved = mouse_back = false;
         window_draw_message();
         window_test_note("start screen", button[at]);

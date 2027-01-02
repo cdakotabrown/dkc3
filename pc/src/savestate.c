@@ -11,7 +11,9 @@
 #include "dsp.h"
 #include "statehandler.h"
 
-#define MAGIC 0x33434B44u            /* "DKC3" */
+#include "game_port.h"
+#include "video_wide.h"
+#define MAGIC GAME_MAGIC             /* "DKC3": game_port.h */
 #define VERSION 4                    /* one more whenever the table below changes */
 
 /* what the runtime keeps outside cpu and snes */
@@ -99,6 +101,14 @@ static uint64_t value(const uint8_t *b, const void *field)
         b += (size_t)f->size * f->count;
     }
     return UINT64_MAX;
+}
+
+/* front (dkc3): where the battery memory lies in a state of this version (rewind.c) */
+uint8_t *state_battery(uint8_t *state)
+{
+    size_t at = HEAD;
+    for (const Field *f = fields; f < fields + FIELDS; at += (size_t)f->size * f->count, f++) if (f->at == snes.sram) return state + at;
+    return NULL;
 }
 
 const char *state_difference(const uint8_t *a, const uint8_t *b, size_t n)
@@ -269,6 +279,7 @@ static int load(const uint8_t *b, size_t n, int keep_battery)
     sh_free(sh);
     free(made);
     if (resume_kind == IN_WAI) timing_resume(timing);   /* the wai's own work is still to do */
+    wide_restart();                                     /* front: the wide view's notes about the time before do not hold (video_wide.h) */
     longjmp(top, 1);
 }
 int state_load(const uint8_t *b, size_t n) { return load(b, n, 0); }
@@ -304,6 +315,13 @@ static const char *gap(const char *what, const uint8_t *base, size_t from, size_
         at = end;
     }
     return NULL;
+}
+const char *state_field_names(void)                     /* front: for the test state_globals (from ../dkc1) */
+{
+    static char text[4096];
+    size_t n = 0;
+    for (const Field *f = fields; f < fields + FIELDS && n < sizeof text - 64; f++) n += (size_t)snprintf(text + n, sizeof text - n, "%s%s", n ? " " : "", f->name);
+    return text;
 }
 const char *state_unlisted(void)
 {

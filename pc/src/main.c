@@ -10,13 +10,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "cpu.h"
 #include "assets.h"
+#include "assets_files.h"
 #include "snes.h"
 #include "profile.h"
 #include "savestate.h"
 #include "native.h"
 #include "video.h"
+#include "early.h"                      /* front: tools/check_early.py, see "front:" below */
+#include "video_wide.h"
+#include "game_port.h"
 
 #ifdef PC_COVER
 uint8_t cover[0x400000];
@@ -159,16 +164,28 @@ static void stopped(int sig)
     _Exit(128 + sig);
 }
 static uint16_t w16_at(uint16_t a) { return snes.wram[a] | snes.wram[a + 1] << 8; }
+/* front: PEEK=a:n,a:n (hex:decimal), as in ../dkc1's main.c: "F <logic frame> <video frame> <hex>" of these bytes of WRAM after every logic frame, with any input.
+ * For tests that count in the game's memory, apart from the program, what a feature of the front end claims to see (tools/check_window.py, rumble). */
+static struct { unsigned a, n; } peek_at[64];
+static int peeks;
+static void peek(void)
+{
+    printf("F %lu %lu ", logic_frames, snes.frame);
+    for (int i = 0; i < peeks; i++) for (unsigned k = 0; k < peek_at[i].n; k++) printf("%02X", snes.wram[(peek_at[i].a + k) & 0x1FFFF]);
+    printf("\n");
+}
 void hook_logic_done(uint32_t pc)
 {
     (void)pc;
     if (!bus_watch) logic_last = snes.frame;
     if (bus_watch) return;                                   /* a call that native.c compares, not the game: the level's jump would be used up, a frame counted */
+    if (early_running) { int step = level_step; level_to_room(); level_step = step; wide_logic_done(); return; }      /* front: early.c's copy of the machine: nothing is counted or kept; it gets the level, too, but does not use it up */
     extern uint8_t logic_fresh;
     logic_fresh = 1;
     native_force();
     level_to_room();
     logic_frames++; logic_over = 1;
+    if (peeks && !replay) peek();                            /* front; with a recording after what the recording writes, as the window program's checkpoint sees it */
     /* tools/playcheck.py: the count of NMIs differs after a load, which takes less console time with C in place, and some light flickers by its lowest bit
      * ($7EA19A in levels 100 and 135). Both plays get the same count after each logic frame, so that all that hangs on it can be compared. */
     if (hash_every) { snes.wram[0x5A] = logic_frames; snes.wram[0x5B] = logic_frames >> 8; }
@@ -186,7 +203,7 @@ void hook_logic_done(uint32_t pc)
     }
     if (replay && logic_frames > replay_logic) { fflush(stdout); exit(0); }
     if (hash_every) {                           /* tools/playcheck.py, also with a replay: everything but the stack page */
-        if (logic_frames % hash_every) { if (replay) apply_lpokes(); return; }
+        if (logic_frames % hash_every) { if (replay) { apply_lpokes(); if (peeks) peek(); } return; }
         /* without $5A/$5B: the NMI counter also counts the NMIs during a load, and a load with C in place takes fewer of them. Nothing but the NMI handler reads it:
          * docs/kernel.md, "The NMI counter" */
         uint8_t page[0x100];
@@ -194,18 +211,121 @@ void hook_logic_done(uint32_t pc)
         page[0x5A] = page[0x5B] = 0;
         printf("LS %lu %08X %08X %08X %08X %08X %08X %08X\n", logic_frames, hash(page, 0, 0xFF), hash(snes.wram, 0x200, 0x1FFF), hash(snes.wram, 0x2000, 0x1FFFF),
                hash(snes.vram, 0, 0xFFFF), hash(snes.cgram, 0, 0x1FF), hash(snes.oam, 0, 0x21F), hash(snes.sram, 0, 0x7FF));
-        if (replay) apply_lpokes();
+        if (replay) { apply_lpokes(); if (peeks) peek(); }
     } else if (replay) {
         fingerprint();
         uint64_t at = mclk;                     /* the hook runs as the stz starts, like Mesen's exec callback */
         printf("TM %lu %d %lld %lu\n", logic_frames, snes.line, (long long)(at - snes.line_start), snes.frame);
         apply_lpokes();
+        if (peeks) peek();
     } else if (logic_frames % 60 == 0) fingerprint();
 }
 
 static void apu_show(void);
+/* front: taken from ../dkc1's main.c (there from ../dkc2), as it is. Never with --parity. EARLY=1 (or 2) switches "less button delay" on, 3 without early_go_on (early.h).
+ * PICTURES=1 prints at each vertical blank the picture a player would now be shown; MEMORY=1 a fingerprint of the whole machine and of the sound made; QUIET=n: no buttons from
+ * the n-th reading of the pads on; COST=1: processor time per picture; PRESS=n:hex: these buttons are held from the n-th on; ALL_SPRITES=1: without the console's limit of sprites. */
+/* ---- tools/check_early.py ---- */
+static int show_pictures, show_memory;
+static unsigned long pads_read, quiet_from = -1ul, press_from = -1ul;
+static unsigned press_what;
+static uint64_t mix(uint64_t h, const void *p, size_t n)
+{
+    const uint8_t *b = p;
+    for (; n >= 8; b += 8, n -= 8) { uint64_t v; memcpy(&v, b, 8); h = (h ^ v) * 0x9E3779B97F4A7C15ull; h ^= h >> 29; }
+    while (n--) h = (h ^ *b++) * 0x100000001B3ull;
+    return h;
+}
+static void press_buttons(void)
+{
+    if (++pads_read >= quiet_from) snes.joy[0] = snes.joy[1] = 0;
+    if (pads_read >= press_from) snes.joy[0] |= press_what;
+    if (pads_read == press_from) printf("PRESSED %lu %02X%02X %d\n", snes.frame, snes.wram[GAME_AT_FRAME + 1], snes.wram[GAME_AT_FRAME], game_where());     /* and what runs: game_port.h */
+    static uint16_t before[2];
+    if (show_pictures && memcmp(before, snes.joy, sizeof before)) printf("BUTTONS %lu %04X %04X\n", snes.frame, snes.joy[0], snes.joy[1]);
+    memcpy(before, snes.joy, sizeof before);
+}
+/* COST=1: the processor time this program needs from one vertical blank to the next, in microseconds, printed at the end */
+static unsigned *cost, cost_n;
+static int by_size(const void *a, const void *b) { unsigned x = *(const unsigned *)a, y = *(const unsigned *)b; return (x > y) - (x < y); }
+static void cost_report(void)
+{
+    double sum = 0;
+    if (cost_n < 101) return;
+    unsigned *c = cost + 100, n = cost_n - 100;         /* without the first ones: the program's pages come in */
+    for (unsigned i = 0; i < n; i++) sum += c[i];
+    qsort(c, n, sizeof *c, by_size);
+    printf("COST %u blanks: mean %.0f, median %u, 99 %% below %u, most %u microseconds; coming pictures %lu, none %lu\n", n, sum / n, c[n / 2], c[n - 1 - n / 100], c[n - 1], early_made, early_missed);
+}
+static void cost_note(void)
+{
+    static struct timespec before;
+    struct timespec now;
+    clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &now);
+    if (before.tv_sec | before.tv_nsec) {
+        if (!(cost_n & 4095) && !(cost = realloc(cost, (cost_n + 4096) * sizeof *cost))) exit(1);
+        cost[cost_n++] = (unsigned)((now.tv_sec - before.tv_sec) * 1000000 + (now.tv_nsec - before.tv_nsec) / 1000);
+    }
+    before = now;
+}
+static int show_cost;
+static void check_early(void)
+{
+    if (show_pictures) {
+        const VideoPicture *p = early_picture();
+        static int after;
+        if (pads_read >= press_from && ++after > 24) { fflush(stdout); exit(0); }
+        if (early_port_reads > 1000) printf("NOANSWER %lu\n", snes.frame);
+        if (level >= 0 && snes.wram[GAME_AT_LEVEL] == (level & 0xFF) && game_where() == WHERE_LEVEL) printf("INLEVEL %lu\n", snes.frame);
+        if (!logic_over) printf("LATE %lu\n", snes.frame);          /* loading, or the game lags */
+        if (video_dropped) printf("DROPPED %lu %d\n", snes.frame, video_dropped);      /* front: the console's limit of sprites was reached in this picture (1 sprites, 2 tiles) */
+        uint64_t h = 0;
+        if (p) for (int y = 0; y < VIDEO_H_LINES; y++) h = mix(h, p->px[y], (size_t)p->w * 4);
+        if (p) printf("PIC %lu %016llX", snes.frame, (unsigned long long)h); else printf("PIC %lu same", snes.frame);
+        if (p) {                                             /* what it looks like: the mean brightness of 16 x 14 blocks */
+            printf(" ");
+            for (int b = 0; b < 224; b++) {
+                unsigned sum = 0, w = (unsigned)p->w / 16;
+                for (int y = 0; y < 16; y++) for (unsigned x = 0; x < w; x++) {
+                    uint32_t c = p->px[b / 16 * 16 + y][(unsigned)b % 16 * w + x];
+                    sum += (c >> 16 & 255) + (c >> 8 & 255) + (c & 255);
+                }
+                printf("%02X", sum / (16 * w * 3));
+            }
+        }
+        if (p && show_pictures > 1) {
+            printf(" ");
+            for (int y = 0; y < VIDEO_H_LINES; y++) printf("%04X", (unsigned)(mix(0, p->px[y], (size_t)p->w * 4) >> 48));
+        }
+        printf("\n");
+        if (p && wide_extra) {                               /* and the wide one */
+            const WidePicture *q = early_wide_picture();
+            h = 0;
+            for (int y = 0; y < q->h; y++) h = mix(h, q->px[y], (size_t)q->w * 4);
+            printf("WIDE %lu %016llX\n", snes.frame, (unsigned long long)h);
+        }
+    }
+    if (show_memory) {
+        static int16_t sound[2 * 1024];
+        uint8_t *b;
+        int n = apu_take_samples(sound, 1024);
+        uint64_t s = mix(0, sound, (size_t)n * 4);
+        /* We are inside run_events() (timing.c), which works out next_event anew when it is done; until then the variable holds what is left of the
+         * last time. So the hash gets the value it stands for. */
+        extern uint64_t beam_event, irq_at;
+        uint64_t left = next_event;
+        next_event = beam_event < irq_at ? beam_event : irq_at;
+        size_t size = state_save(&b, 0);
+        next_event = left;
+        printf("MEM %lu %016llX %d %016llX\n", snes.frame, (unsigned long long)mix(0, b, size), n, (unsigned long long)s);
+        free(b);
+    }
+}
+
 void frontend_vblank(void)
 {
+    if (show_pictures | show_memory) check_early();        /* front */
+    if (show_cost) cost_note();
     apu_show();
     static int span;
     if (hash_every && (frame_by_wai || logic_over)) { waits++; counted = 1; } else counted = 0;
@@ -248,7 +368,7 @@ static void random_input(unsigned long frame)
 }
 /* tools/playcheck.py (HASH_EVERY): input and length count the times the game has waited for a frame, since a load takes less console time with readable C in place and may
  * end a video frame sooner */
-void frontend_joypad(void) { if (!hash_every) random_input(snes.frame); else if (counted) random_input(waits); }
+void frontend_joypad(void) { if (!hash_every) random_input(snes.frame); else if (counted) random_input(waits); if (!replay) press_buttons(); }      /* front: press_buttons */
 /* LEVEL (tools/lua/random_input.lua): the first time a game that is no demonstration ($0523) has loaded the map and is about to run it ($4E/$50 = $B4B179),
  * it goes to level n instead: $C0 = n, $4E/$50 = $808493, which loads a level. The map must have loaded: the sound of choosing a game (07 69) sends the sound driver astray 13 frames later unless the map's own sound data arrive first (docs/TRAPS.md). */
 /* 0, or the level to load first */
@@ -276,7 +396,9 @@ static void level_to_room(void)
     level_step = 2;
     go_to_level(level);
 }
-void hook_mode_change(void)
+static void mode_change(void);
+void hook_mode_change(void) { int step = level_step; mode_change(); if (early_running) level_step = step; }      /* front: early.c's copy does not use the level up */
+static void mode_change(void)
 {
     if (bus_watch) return;                                   /* a call that native.c compares, not the game: the level's jump would be used up, a frame counted */
     uint8_t *w = snes.wram;
@@ -397,32 +519,81 @@ static void replay_joy(void)
     if (joy_log) fputc(joy_side ? 's' : 'p', joy_log);
     if (replay_pads && joy_side) return;
     if (!joy_side) pad_reads++;
-    if (fscanf(replay, " J %x %x", &j1, &j2) == 2) { snes.joy[0] = j1; snes.joy[1] = j2; }
+    if (fscanf(replay, " J %x %x", &j1, &j2) == 2) { snes.joy[0] = j1; snes.joy[1] = j2; press_buttons(); }      /* front: press_buttons */
     else if (!feof(replay)) replay_unknown();
 }
 
+/* start: on Windows main()'s arguments come in the system's old code page, and the file functions of assets_files.c take UTF-8: a folder with a letter outside
+ * that page was "missing" (seen under Wine with a folder "dkc3 é": packaging/make_packages.py). The arguments are taken from the wide command line instead. */
+#ifdef _WIN32
+#include <windows.h>
+#include <shellapi.h>
+static char **utf8_arguments(int *argc, char **argv)
+{
+    int n = 0;
+    wchar_t **wide = CommandLineToArgvW(GetCommandLineW(), &n);
+    if (!wide || n != *argc) return argv;
+    char **out = calloc((size_t)n + 1, sizeof *out);
+    for (int i = 0; out && i < n; i++) {
+        int size = WideCharToMultiByte(CP_UTF8, 0, wide[i], -1, NULL, 0, NULL, NULL);
+        if (size <= 0 || !(out[i] = malloc((size_t)size)) || !WideCharToMultiByte(CP_UTF8, 0, wide[i], -1, out[i], size, NULL, NULL)) return argv;
+    }
+    return out ? out : argv;
+}
+#endif
+/* end of start */
+
 int main(int argc, char **argv)
 {
+#ifdef _WIN32
+    argv = utf8_arguments(&argc, argv);     /* start */
+#endif
     profile_init(&argc, argv, 0);           /* headless: parity unless asked otherwise */
-    if (argc < 2) { fprintf(stderr, "usage: %s [--parity|--enhanced] <rom.sfc or folder of asset files> [replay.txt]\n", argv[0]); return 1; }
+    if (argc < 2) { fprintf(stderr, "usage: %s [--parity|--enhanced] <rom.sfc or folder of asset files> [replay.txt]\n       %s --import <rom.sfc> <folder>\n", argv[0], argv[0]); return 1; }
     static uint8_t rom[0x400000];
     static char sram_hex[4097];             /* replay: "SRAM <hex>", the battery memory at the start */
-    if (assets_is_folder(argv[1])) {        /* a folder of asset files (tools/assets_extract.py) in place of the ROM: docs/runtime.md */
-        if (!assets_load(argv[1], rom)) { fprintf(stderr, "asset files: %s\n", assets_error()); return 1; }
+    /* start (after ../dkc1/pc/src/main.c): the game's data from a folder of asset files, or those files written from a ROM. With a ROM as before nothing of this runs.
+     *   dkc3_headless --import <rom.sfc> <folder>      writes the asset files (docs/assets.md), as the window program does at its first start
+     *   dkc3_headless --image <folder> <file>          for tools/check_start.py: the 4 MiB that the program makes of the asset files */
+    char why[1400];
+    int import = argc == 4 && !strcmp(argv[1], "--import");
+    int image = argc == 4 && !strcmp(argv[1], "--image");
+    if (import || image) argv++;
+    if (!import && folder_is_there(argv[1])) {
+        if (!assets_load(argv[1], rom, why, sizeof why)) { fprintf(stderr, "%s\n", why); return 1; }
+        assets_changed_text(why, sizeof why);
+        if (*why) fprintf(stderr, "%s\n", why);
     } else {
-        FILE *f = fopen(argv[1], "rb");
+        FILE *f = file_open(argv[1], "rb");
         if (!f) { perror(argv[1]); return 1; }
         size_t size = fread(rom, 1, sizeof rom, f);
+        uint8_t rest[513];
+        size_t more = import ? fread(rest, 1, sizeof rest, f) : 0;
         fclose(f);
-        if (size != sizeof rom) { fprintf(stderr, "expected a 4 MiB ROM without a copier header\n"); return 1; }
+        if (more == 512) { memmove(rom, rom + 512, sizeof rom - 512); memcpy(rom + sizeof rom - 512, rest, 512); }      /* a copier's header */
+        else if (more) size += more;
+        if (size != sizeof rom) { fprintf(stderr, import ? "%s is not the game: it has another size.\n" : "expected a 4 MiB ROM without a copier header\n", argv[1]); return 1; }
     }
+    if (image) {
+        FILE *f = file_open(argv[2], "wb");
+        if (!f || fwrite(rom, 1, sizeof rom, f) != sizeof rom || fclose(f)) { perror(argv[2]); return 1; }
+        return 0;
+    }
+    if (import) {                           /* only the ROM this program is for: what is written must be the game */
+        char sum[41];
+        sha1_text(rom, sizeof rom, sum);
+        if (strcmp(sum, GAME_ROM_SHA1)) { game_rom_trouble(rom, argv[1], why, sizeof why); fprintf(stderr, "%s\n", why); return 1; }
+        if (assets_install(rom, argv[2], why, sizeof why)) return 0;
+        fprintf(stderr, "%s\n", why); return 1;
+    }
+    /* end of start */
     if (getenv("ROM_OUT")) {                /* the 4 MiB the game will read, for tools/check_assets_load.py; the path must lie in an ignored folder */
         FILE *o = fopen(getenv("ROM_OUT"), "wb");
         if (!o || fwrite(rom, 1, sizeof rom, o) != sizeof rom || fclose(o)) { perror(getenv("ROM_OUT")); return 1; }
         return 0;
     }
     if (argc > 2) {
-        if (!(replay = fopen(argv[2], "r"))) { perror(argv[2]); return 1; }
+        if (!(replay = file_open(argv[2], "r"))) { perror(argv[2]); return 1; }      /* start: file_open, for a name that is not plain ASCII on Windows */
         if (fscanf(replay, "LOGIC %lu", &replay_logic) != 1) { fprintf(stderr, "bad replay file\n"); return 1; }
         if (fscanf(replay, " LEVEL %ld", &level) != 1) { fprintf(stderr, "bad replay file\n"); return 1; }
         while (npokes < 16 && fscanf(replay, " POKE %lu %x %x", &pokes[npokes].from, &pokes[npokes].addr, &pokes[npokes].val) == 3)
@@ -461,6 +632,21 @@ int main(int argc, char **argv)
     signal(SIGTERM, stopped);
     if (getenv("LEVEL_LOG")) atexit(level_log);
     if (getenv("FRAMES")) frames_max = strtoul(getenv("FRAMES"), NULL, 10);
+    if (!profile_parity) {                      /* front: tools/check_early.py; nothing of it exists in parity mode */
+        early_on = (getenv("EARLY") && atoi(getenv("EARLY")));
+        early_go_on = !early_on || atoi(getenv("EARLY")) != 3;
+        video_all_sprites = getenv("ALL_SPRITES") && atoi(getenv("ALL_SPRITES"));
+    }
+    for (char *p = getenv("PEEK"); p && peeks < 64 && sscanf(p, "%x:%u", &peek_at[peeks].a, &peek_at[peeks].n) == 2; ) {
+        peeks++;
+        if (!(p = strchr(p, ','))) break;
+        p++;
+    }
+    show_memory = getenv("MEMORY") != NULL;
+    if (getenv("COST")) { show_cost = video_on = 1; atexit(cost_report); }
+    if (getenv("PICTURES")) { video_on = 1; show_pictures = atoi(getenv("PICTURES")); }
+    if (getenv("QUIET")) quiet_from = strtoul(getenv("QUIET"), NULL, 10);
+    if (getenv("PRESS")) { char *p = getenv("PRESS"); press_from = strtoul(p, &p, 10); if (*p == ':') press_what = (unsigned)strtoul(p + 1, NULL, 16); }
     if (getenv("HASH_EVERY")) hash_every = strtoul(getenv("HASH_EVERY"), NULL, 10);
     if (getenv("DUMP_AT")) dump_at = atol(getenv("DUMP_AT"));
     if (getenv("APU_LOG")) apu_log = atol(getenv("APU_LOG"));
@@ -498,6 +684,12 @@ int main(int argc, char **argv)
     native_init();
     if (native_mode && sw[SW_CYCLE_TIMING]) { fprintf(stderr, "NATIVE needs --enhanced: readable C takes no console time\n"); return 1; }
     snes_init(rom, sizeof rom);
+    if (getenv("APU_VOLUMES")) {                /* front: APU_VOLUMES=music,effects in %: the two volumes of the window program, to show that nothing the console can read knows of them */
+        void apu_set_volumes(double tune, double effects);
+        double tune, effects;
+        if (sscanf(getenv("APU_VOLUMES"), "%lf,%lf", &tune, &effects) != 2) { fprintf(stderr, "APU_VOLUMES: two numbers with a comma\n"); return 2; }
+        apu_set_volumes(tune / 100, effects / 100);
+    }
     for (int i = 0; i < 2048 && *sram_hex; i++) sscanf(sram_hex + 2 * i, "%2hhx", &snes.sram[i]);
     timing_set_mode(sw[SW_CYCLE_TIMING]);
     game_top(rom[0xFFFC] | rom[0xFFFD] << 8);            /* the reset vector */

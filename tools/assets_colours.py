@@ -16,10 +16,20 @@ def rgb(word):
 
 
 class Colours:
-    def __init__(self):
+    def __init__(self, rom=None):
+        """rom: only sets of colours that lie in the ROM as they were seen count for the choice of colours, and `where` says at which offset: so a list
+        of places is enough to give a file its colours (pc/src/assets_table.h, tools/asset_files.py), and no colour stands in a tracked file.
+        A set that a fade or the game's arithmetic made is in no place of the ROM; a tile seen only so stays grey. How deep a block is (bits_of) is still
+        judged by everything that was seen."""
         seen, self.sets, self.plays = assets_map.load_colours()
-        self.by = {4: {}, 2: {}}
+        self.by, self.seen_at_all, self.where = {4: {}, 2: {}}, {4: set(), 2: set()}, {}
+        if rom is not None:
+            for c, raw in self.sets.items():
+                o = rom.find(raw) if raw else -1
+                if o >= 0: self.where[c] = o
         for (tile, bits, c), n in seen.items():
+            self.seen_at_all[bits].add(tile)
+            if rom is not None and c not in self.where: continue
             d = self.by[bits].setdefault(tile, {})
             d[c] = d.get(c, 0) + n
 
@@ -40,7 +50,7 @@ class Colours:
             size = 8 * bits
             if len(data) % size: continue
             full = [data[i:i + size] for i in range(0, len(data), size) if any(data[i:i + size])]
-            n = sum(zlib.crc32(t) in self.by[bits] for t in full)
+            n = sum(zlib.crc32(t) in self.seen_at_all[bits] for t in full)
             if bits == 4: full4 = len(full)
             if n > best[1]: best = (bits, n, len(full))
         return best if best[0] else (0, 0, full4)
@@ -57,6 +67,7 @@ class Colours:
         grey = GREY4 if bits == 4 else GREY2
         colours = list(grey)
         for c in sorted(line, key=line.get): colours += self.rows(c, bits)
+        self.last = sorted(line, key=line.get)
         return [line.get(c, 0) for c in sets], colours, sum(c in line for c in sets), sum(any(t) for t in tiles)
 
     def of_picture(self, tiles):

@@ -334,8 +334,9 @@ def contents(folder):
     """-> [(file, form, [(offset, bytes)], extra)]"""
     out = []
     lines = open(os.path.join(folder, "contents.txt")).read().splitlines()
-    if not lines or lines[0] != "dkc3 assets 1": raise Bad("contents.txt: not a list of this program")
+    if not lines or lines[0] not in ("dkc3 assets 1", "dkc3 assets 2"): raise Bad("contents.txt: not a list of this program")
     for line in lines[1:]:
+        if line.startswith(("#", "= ")): continue        # version 2, the program's own list (pc/src/assets.c): remarks, and what each file was when it was made
         f = line.split()
         if f[0] == "end":
             if int(f[1], 16) != zlib.crc32("\n".join(lines[:-1]).encode()): raise Bad("contents.txt is damaged")

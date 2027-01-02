@@ -196,3 +196,17 @@ The translated code asks for the C only at places that have a label. Five NATIVE
 ## A condition that hides the routine from the invented calls (lead, 2026-12-25)
 After `ASSUME(Tmp1E >= 0x8000)` the FAIL of $B38609 was gone in level 104, and so was every invented call that did anything ("0 changed something"): that level has no waterfall. A repair by ASSUME counts only with a run in which the routine
 really works (here levels 125 and 56: 1 PASS, 71 of 71 instructions).
+
+## Our own test code met the menu's HDMA (lead, 2026-12-31)
+Symptom: `tools/check_bus.py`, part dma: 132 bytes of video memory differ, scattered, two frames in; each half of the code alone was identical. Cause (from the cure and the look of the bytes, not traced instruction by
+instruction): the file menu's HDMA goes on while our code runs; when the code is long enough to leave the blank, HDMA changes a transfer's length and the picture goes on, and Mesen2 drops writes to video memory outside of the
+blank, which the program does not model (docs/TODO.md). Cure: `stz $420C` at the head. Code of our own switches off everything the game left running.
+
+## A copied build folder that is compiled anew (lead, 2026-12-31)
+`gen` and `obj` alone are not enough: the objects also hang on the staged headers in `s`. `cp -rp build/pc <folder>` (all of it, with its times): 1.4 s instead of more than two minutes.
+
+## The table of asset places came out differently where a sister's ROM could be read (2027-01-01)
+Symptom: `tools/check_start.py` in the main tree: "FAIL: 7 of 9 parts; failed: table, same", while the same files passed in a private tree two folders deeper.
+Cause: tools/assets_account.py compares unidentified bytes with ../dkc2's ROM when it is there and cuts them into more stretches; tools/assets_extract.py wrote one place for each stretch, so the list and pc/src/assets_table.h
+depended on the folder the tool ran in. Remedy: touching stretches of one file are one place (tools/assets_extract.py). What to do: a generated file that is checked in must come out the same in a checkout elsewhere;
+try the generator from a copy that cannot see the sisters. Also: `tools/asset_files.py` without `--check` WRITES pc/src/assets_table.h.

@@ -16,6 +16,7 @@ static bool pressed[ACT_COUNT], was_held[ACT_COUNT];
 static int chord_frames;
 static bool chord;                                    /* Select and Start are down together: not for the game */
 static bool last_was_pad, lost;
+static uint32_t used[PLAYERS];                        /* when this pad was last touched: with two players the last input may be the other one's */
 bool input_nav_mode;
 
 /* ---- controllers ---- */
@@ -147,7 +148,15 @@ void input_pads_used(void) {
     memset(tapped, 0, sizeof tapped);
     memset(pad_tapped, 0, sizeof pad_tapped);
 }
+void input_rumble(int player, int strength, int ms) {
+#if SDL_VERSION_ATLEAST(2, 0, 9)
+    if (pads[player]) SDL_GameControllerRumble(pads[player], (Uint16)(strength * 655), (Uint16)(strength * 655), (Uint32)ms);
+#else
+    (void)player; (void)strength; (void)ms;
+#endif
+}
 bool input_menu_chord(void) { return chord_frames >= 30; }
+void input_idle(void) { input_pad(0); input_pads_used(); }
 void input_release_all(void) {
     memset(down, 0, sizeof down);
     memset(tapped, 0, sizeof tapped);
@@ -270,6 +279,7 @@ static void button_down(const SDL_ControllerButtonEvent *e) {
     for (int p = 0; p < PLAYERS; p++) {
         if (!pads[p] || SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(pads[p])) != e->which) continue;
         int input = PAD_BUTTON(e->button);
+        used[p] = SDL_GetTicks() | 1;
         kept[p][input] = false;                       /* a new press, so it was let go in between */
         if (input_nav_mode && !capturing) continue;
         blocked[p][input] = false;
@@ -287,7 +297,7 @@ void input_event(const SDL_Event *e) {
             else if (k == SDL_SCANCODE_DELETE) capture_result = -2;
             else if (!capture_pad) capture_result = k;
         } else if (input_nav_mode) nav_key(&e->key);
-        else if (!e->key.repeat && !(k == SDL_SCANCODE_RETURN && e->key.keysym.mod & KMOD_ALT)) {
+        else if (!e->key.repeat && !((k == SDL_SCANCODE_RETURN || k == SDL_SCANCODE_TAB) && e->key.keysym.mod & KMOD_ALT)) {
             down[k] = tapped[k] = true;
             for (int a = ACT_GAME_COUNT; a < ACT_COUNT; a++) if (action_key(0, a, k)) pressed[a] = true;
         }
@@ -299,12 +309,16 @@ void input_event(const SDL_Event *e) {
         button_down(&e->cbutton);
         if (input_nav_mode && !capturing) nav_button(e->cbutton.button);
         break;
-    case SDL_CONTROLLERAXISMOTION: if (abs(e->caxis.value) > 16000) last_was_pad = true; break;
+    case SDL_CONTROLLERAXISMOTION:
+        if (abs(e->caxis.value) <= 16000) break;
+        last_was_pad = true;
+        for (int p = 0; p < PLAYERS; p++) if (pads[p] && SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(pads[p])) == e->caxis.which) used[p] = SDL_GetTicks() | 1;
+        break;
     case SDL_CONTROLLERDEVICEADDED: open_pad(e->cdevice.which); break;
     case SDL_JOYDEVICEADDED:
         if (!SDL_IsGameController(e->jdevice.which)) {
             const char *name = SDL_JoystickNameForIndex(e->jdevice.which);
-            say("%s is not a known controller: a gamecontrollerdb.txt beside the program can name it", name ? name : "This device");
+            say("%s is not a known controller, see docs/frontend.md", name ? name : "This device");
         }
         break;
     case SDL_CONTROLLERDEVICEREMOVED:
@@ -313,7 +327,8 @@ void input_event(const SDL_Event *e) {
             SDL_GameControllerClose(pads[p]);
             pads[p] = NULL;
             say("Player %d's controller is gone", p + 1);
-            lost |= last_was_pad && !input_nav_mode;
+            lost |= (last_was_pad || (used[p] && SDL_GetTicks() - used[p] < 20000)) && !input_nav_mode;
+            used[p] = 0;
         }
         for (int i = 0; i < SDL_NumJoysticks(); i++) open_pad(i);     /* a third one may take the place */
         break;

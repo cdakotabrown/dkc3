@@ -1,6 +1,6 @@
 /* What Windows shows about dkc3.exe, and its manifest. After ../dkc2/packaging/windows/dkc2.rc, which is after umihara-kawase/packaging/windows/umihara.rc (same author, MIT).
  * 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID, 24 = RT_MANIFEST. No icon in the file: the window draws its own (pc/src/sdl_main.c). */
-1 24 "package_windows.manifest"
+1 24 "dkc3.manifest"
 
 1 VERSIONINFO
 FILEVERSION 0,1,0,0

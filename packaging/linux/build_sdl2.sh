@@ -1,10 +1,10 @@
 #!/bin/sh
-# A static SDL2 for the Linux package, in build/scratch/release/sdl2-linux: tools/package_sdl2.sh [jobs]
+# A static SDL2 for the Linux package, in build/scratch/release/sdl2-linux: packaging/linux/build_sdl2.sh [jobs]
 # The system's libSDL2.a will not do: it wants X11, Wayland, PulseAudio and more as libraries the program then cannot start without.
 # SDL's own build loads them at run time if they are there. Source: SDL2 2.32.10 (zlib licence), downloaded and checked,
 # or the unpacked source in $SDL2_SRC. After ../dkc2/packaging/linux/build_sdl2.sh (same author, MIT).
 set -e
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 OUT=${SDL2_LINUX:-build/scratch/release/sdl2-linux}
 mkdir -p $OUT
 VERSION=2.32.10

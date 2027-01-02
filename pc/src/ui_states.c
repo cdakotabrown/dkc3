@@ -1,6 +1,6 @@
-/* The files of the saved states: states/<slot>.state. The machine itself is savestate.c.
+/* The files of the saved states: states/<slot>.state (slot_path). The machine itself is savestate.c.
  *
- *   0   "DKC3 state\r\n"           12 bytes
+ *   0   GAME_STATE_MAGIC          12 bytes
  *   12  version of this layout     u32, little-endian like all of it
  *   16  CRC-32 of all that follows u32
  *   20  bytes of the machine       u32
@@ -17,13 +17,15 @@
 #include "savestate.h"
 #include "ui_api.h"
 
-static const char magic[] = "DKC3 state\r\n";
+static const char magic[] = GAME_STATE_MAGIC;
 enum { MAGIC_SIZE = 12, VERSION = 1, PICTURE = 32, PICTURE_SIZE = THUMB_W * THUMB_H * 3, MACHINE = PICTURE + PICTURE_SIZE, MOST = 4 << 20 };
 
 const char *slot_name(int n) {
     static char text[24];
     if (n == SLOT_QUICK) return "Quick save";
     if (n == SLOT_BEFORE) return "Before loading";
+    if (n == SLOT_STOPPED) return "When you quit";
+    if (n >= SLOT_AUTO) return n == SLOT_AUTO ? "Latest level" : n == SLOT_AUTO + 1 ? "Level before" : "Two levels ago";
     snprintf(text, sizeof text, "Slot %d", n);
     return text;
 }
@@ -31,6 +33,8 @@ static char *slot_path(int n) {
     char name[64];
     if (n == SLOT_QUICK) strcpy(name, "states/quick.state");
     else if (n == SLOT_BEFORE) strcpy(name, "states/before-loading.state");
+    else if (n == SLOT_STOPPED) strcpy(name, "states/when-you-quit.state");
+    else if (n >= SLOT_AUTO) snprintf(name, sizeof name, "states/level-%d.state", n - SLOT_AUTO + 1);
     else snprintf(name, sizeof name, "states/slot-%d.state", n);
     return player_path(name);
 }
@@ -60,7 +64,7 @@ static void thumb(uint8_t *out) {                     /* the picture on the scre
             }
         }
 }
-static const char *save(int n, uint32_t resume_pc) {
+static const char *save_as(const char *path, bool wait, uint32_t resume_pc) {
     uint8_t *machine = NULL;
     size_t size = state_save(&machine, resume_pc);
     uint8_t *file = size ? malloc(MACHINE + size) : NULL;
@@ -73,17 +77,35 @@ static const char *save(int n, uint32_t resume_pc) {
     memcpy(file + MACHINE, machine, size);
     put(file + 16, crc32_of(file + 20, MACHINE - 20 + size), 4);
     folder_create(player_path("states"));
-    bool ok = player_write(slot_path(n), file, MACHINE + size);
+    bool ok = (wait ? player_write : player_write_soon)(path, file, MACHINE + size);
     free(machine); free(file);
     menu_slots_changed();
     return ok ? NULL : "The file cannot be written.";
 }
+static const char *save(int n, uint32_t resume_pc) { return save_as(slot_path(n), true, resume_pc); }
 bool state_save_slot(int n, uint32_t resume_pc) {
     const char *wrong = save(n, resume_pc);
     if (wrong) say("Not saved. %s", wrong); else say("Saved: %s", slot_name(n));
     return !wrong;
 }
 
+/* A level's start is not worth making the game wait for the disk: after a power cut the newest may be damaged, the others are not touched.
+ * The new one is written first and the others move on after that, so a full disk costs none of them. */
+bool state_autosave(int n, bool move_on, uint32_t resume_pc) {
+    char fresh[1200], from[1200];
+    if (n != SLOT_AUTO) return !save(n, resume_pc);
+    snprintf(fresh, sizeof fresh, "%s", player_path("states/level-new.state"));
+    if (save_as(fresh, false, resume_pc)) return false;
+    for (int i = SLOTS - 1; i > SLOT_AUTO && move_on; i--) {
+        snprintf(from, sizeof from, "%s", slot_path(i - 1));
+        if (file_exists(from)) file_rename(from, slot_path(i));
+    }
+    if (!file_rename(fresh, slot_path(n))) return false;
+    play_autosaved();
+    return true;
+}
+
+bool state_nothing_to_lose;                           /* only for the next load */
 void state_load_slot(int n, uint32_t resume_pc) {
     static uint8_t *file;                             /* loading does not return: freed the next time */
     size_t size;
@@ -92,16 +114,16 @@ void state_load_slot(int n, uint32_t resume_pc) {
     file = (uint8_t *)player_read(slot_path(n), MOST, &size);
     const char *wrong = file ? problem(file, size) : "The file cannot be read.";
     if (wrong) { say("Not loaded. %s", wrong); return; }
-    if (n != SLOT_BEFORE) {                           /* the wrong key must not cost anybody their game */
+    bool keep = n != SLOT_BEFORE && !state_nothing_to_lose;
+    state_nothing_to_lose = false;
+    if (keep) { /* the wrong key must not cost anybody their game */
         wrong = save(SLOT_BEFORE, resume_pc);
         if (wrong) fprintf(stderr, "the state before loading is not kept: %s\n", wrong);
     }
     rewind_open(0);                                   /* another history begins; a refused file leaves the old one alone */
     say("Loaded: %s", slot_name(n));
-    /* A state does not bring old saved games back: the battery memory stays the present one. So the game goes on as it did after the
-     * saving only while it does not read from the battery memory something written since (this game does: level 3, seed 1 of
-     * tools/check_window.py states_play, docs/runtime.md). DKC3_STATE_BATTERY, for tests: the battery memory of the state's moment, too. */
-    if (getenv("DKC3_STATE_BATTERY")) state_load(file + MACHINE, size - MACHINE);
+    /* for tests of recordings in which the game saves: the battery memory of the state's moment, so that the run goes on as it did */
+    if (getenv(GAME_ENV("STATE_BATTERY"))) state_load(file + MACHINE, size - MACHINE);
     state_load_keep_battery(file + MACHINE, size - MACHINE);
     say("Not loaded. The state is damaged.");
 }

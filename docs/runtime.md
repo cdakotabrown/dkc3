@@ -37,6 +37,11 @@ What was measured: docs/parity.md section 9 (a). The three places of the picture
 `$04:2CE9` gets 27 times the opcode behind `sty $420B`, and from `$04:2D04` on (an odd page, low digit 4) the picture chip's own byte, `$00`, which then is the bus's byte, too:
 these were the 229 bytes of VRAM that parity's trial had left.
 
+**Checked where the game never goes** (2026-12-31): `tools/check_bus.py`, from ../dkc1, runs 65816 code of our own in Mesen2 and in the program: reads where nothing answers, DMA and HDMA over the
+console's registers, and 160 looks a frame at the beam's place ($2137, $213C, $213D; this part is new here). First run: the beam's place was one dot too high behind clock 1292 of a line (dots 323 and 327 are 6 clocks
+long); repaired in pc/src/bus.c. No instruction decoded in this game reads $2137, $213C or $213D, so no earlier comparison is touched by it. Now: each of the four parts "check_bus: 1 of 1 parts pass".
+Planted faults: $420C open to a DMA, $213E not kept as the chip's last byte, the dots behind 327 one too high: all three found.
+
 ## Registers, as far as this repair touched them
 - `$43x0-$43xB` are `$FF` at power-on (Mesen2, console). `$43xF` is `$43xB` again; `$43xC-$43xE` are nothing.
 - `$4201` is kept (`snes.wrio`, `$FF` at power-on) and read back at `$4213`. The game writes `$4201` = `$FF` in reset_registers ($8081FB) and never reads `$4213`. Bit 7 does not gate the latch of `$2137` here: not modelled.

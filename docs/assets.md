@@ -1,7 +1,7 @@
 # The ROM's data: the map and the asset files
 
 State of 2026-12-25 (second round). Everything here is made from the user's ROM by the tools; nothing extracted is in git (`build/` is ignored). The packed forms: [compression.md](compression.md).
-The PC program does not read these files yet (see "Open").
+Since 2026-12-31 the PC program makes these files itself from the player's ROM at its first start and plays from them alone: [The first start](#the-first-start-the-program-makes-the-files-itself).
 
 ## Tools
 
@@ -157,4 +157,80 @@ It shows that the files hold the whole ROM, that each form reads back what it wr
 - Tile maps are words as text, the maps of levels too; not drawn as pictures.
 - Songs and effects are plain blocks of the sound driver's own code; 52 of 196 samples are one byte longer than whole BRR blocks, the byte is kept in the chunk.
 - A changed packed block or text must fit its place in the ROM (`build` refuses it otherwise); nothing moves data. No editor exists and none is planned.
-- The PC program does not read the files; a proposal is with the lead (it waits for the owner of pc/src).
+- (Done since: the PC program reads these files, and since 2026-12-31 makes them itself: next section.)
+
+## The first start: the program makes the files itself
+Part `start`, 2026-12-31. The player gives the program their ROM once. The program writes everything in it as the files above into a folder `assets` with the player's files,
+and from then on makes the 4 MiB the game reads from that folder alone: no ROM and no copy of it is kept (`GAME_ASSETS 1` in `pc/src/game_port.h`).
+
+### Which version won, and why (the lead's question: better version wins, hybrid allowed)
+A hybrid. Read on both sides: this project's catalogue (above) and ../dkc1's and ../dkc2's first start (`pc/src/assets.c`, `game_assets.c`, docs/assets.md there).
+- **The files are this game's own.** The sisters write a folder of checked pieces in which a changed file is "damaged". Here 1045 readable files exist already (pictures with colours from watched plays,
+  sounds as WAV, texts, maps as words), with a reader in C and packers whose result is the ROM's bytes, and a changed file is what they are for. Nothing of that is in the sisters' form.
+- **The frame is the sisters'.** Their order of events is tested against a killed program, a full disk and a closed folder: write into `assets.new`, every file to the disk, the list last,
+  read everything back and compare with the ROM, then rename; `assets_tidy` at the next start. Same names (`assets_there`, `assets_load`, `assets_older`, `assets_install`, `assets_tidy`, `assets_progress`),
+  so the shared front end (`sdl_main.c`: get_the_game) runs unchanged. `pc/src/assets_files.c/.h` are ../dkc1's files as they are (taken 2026-12-25 state, on 2026-12-31).
+- **What had to be new:** the way ROM -> files in C (`pc/src/assets_write.c`; until now only `tools/assets_extract.py` could do it), and a table that tells it what to write
+  (`pc/src/assets_table.h`, made by `tools/asset_files.py` from the same plan `tools/assets_extract.py` uses).
+
+### The table holds places, not contents
+`pc/src/assets_table.h` is tracked, so it may hold nothing of the game. For each file: name, form, how it is packed, and the places (offset, length) in the ROM; for the PNG files the line of colours
+each run of tiles or pictures is shown in, and **where in the ROM** each line's colours lie. No colour value, no checksum of any file, no bytes.
+For that, `tools/assets_colours.py` now keeps only sets of colours whose 15 (or 3) words stand in the ROM in a row; a set that a play mixed or faded has no place and its tiles stay grey.
+Cost, as printed by `tools/assets_extract.py` before and after: pictures whose colours a play showed 2351 -> 2299 of 2906, tiles 38749 -> 37537 of 43950; 1047 -> 1045 files.
+`tools/asset_files.py --check` says whether the table is what the plan gives today; `only_places()` there refuses a table with anything but names and numbers of the allowed kinds.
+
+### The list: contents.txt, version 2
+`dkc3 assets 2`, remarks with `#`, then the lines of version 1 (file, form, places) and for every file a line `= <file> <bytes> <CRC-32>`: what the file was when the program made it.
+These sums are in the player's folder only. The reader (`pc/src/assets_read.c`, the former assets.c) takes version 1 (a folder of `tools/assets_extract.py`) as before, without the `=` lines.
+
+### What happens to a file that is not as it was made (this game's rule; the sisters refuse)
+| the file | the program |
+|---|---|
+| missing, cannot be opened | does not start the game: "The file assets/<name> is missing." and asks for the ROM once more, which makes the folder again |
+| does not read in its form (no PNG, wrong size, a sound whose chunk does not fit, a word that is none, ...) | the same, "The file assets/<name> is damaged, or was changed in a way the game cannot use: <what>." |
+| reads, but is not the file of its `=` line | **is taken as it is.** The program says which files (`assets_changed_text`: the window's notice and its log, the headless program on stderr). This is the way to change a picture or a sound |
+| the list itself changed (its CRC) | refused: "The file assets/contents.txt is damaged" |
+| no file changed, and the whole is still not the ROM (SHA-1) | refused: "together they are not the game that was in the ROM" (someone changed a file and its `=` line together, or the list is not of this ROM) |
+| all unchanged, whole ROM, but the list is not the one this program writes | played, and the folder is written anew in today's forms (`assets_older`) |
+The ROM given again while changed files are there changes nothing: they are the player's.
+
+### Wrong files
+`game_rom_trouble()` (`pc/src/game_front.c`) reads only the cartridge's own header ($FFC0 name, $FFD9 country, $FFDB version; general documentation of the console): another game, the Japanese edition,
+another edition or version, the right game with changed bytes. A copier's header of 512 bytes is taken off. Nothing about other editions' bytes is known or kept: none of them was here to test with,
+so their sentences were tested with this ROM's header changed (open: a real ROM of another edition).
+
+### In the headless program
+`dkc3_headless --import <rom> <folder>` writes the files; `dkc3_headless <folder> [replay]` plays from them; `--image <folder> <file>` writes the 4 MiB made of them (for the check).
+
+### The checks
+`tools/check_start.py [--exe <headless>] [--jobs n] [--short] [part ...]`, after ../dkc1's; each part is a line:
+| part | what must hold |
+|---|---|
+| table | `pc/src/assets_table.h` is what `tools/asset_files.py` makes of today's plan, and holds names and numbers only |
+| same | the files `dkc3_headless --import` writes are those of `tools/assets_extract.py`: byte for byte, PNG by dots and colours (the two deflate differently); the list's lines equal |
+| image | `--image` of the written folder is the ROM (SHA-1), and the list's places cover every byte exactly once |
+| play | with the ROM hidden from the process (`unshare`, every file of baserom/ bound to /dev/null) the program plays from the folder what it plays from the ROM: every fingerprint of every logic frame and the sound chip's log, for levels 58, 41, 84, 7, 113, 26 (seed 1, 3400 frames) and the recordings attract, placesa, areasa, end_cast, m_french, m_save, boss29, each with the original's code (`--parity`) and with the readable C (`--enhanced`, NATIVE=1) |
+| spoiled | every file in turn: missing -> refused and named; one bit changed -> refused and named, or taken and named with the image changed only in that file's places |
+| together | every file in turn changed together with its `=` line (and the list's own sum): refused by its form, or by the sum of the whole, or the game is whole |
+| wrong | ten files that are not the ROM, each with its sentence (size, archive, another game, Japanese name, other country, other version, changed byte...); a copier's header is taken off |
+| older | a folder whose list is of version 1 (tools/assets_extract.py): the ROM again, no file called changed, a changed file taken in silence, a missing one named |
+| changed | a sheet of pictures with other dots, a sample with other sound: named by the program, the game's own memory the same in every frame, the picture / the sound chip's memory not |
+
+`tools/fuzz_assets.py build`, `run [seconds] [seed]`: files damaged at random (bits, cuts, pieces, numbers made huge or negative, a PNG's parts with their sums right), the reader and writer built with the
+address and undefined-behaviour sanitizers. Printed on 2027-01-01 after 15 minutes: "fuzz: 352 rounds, 30 kinds of files: 89 taken, 263 refused, 0 BAD"; with a planted fault in the PNG reader (`PLANT=1`) 2 BAD in 40 rounds.
+
+As printed on 2027-01-01 (the program on the front end's base of 2026-12-31 19:44): "check_start: PASS: 9 of 9 parts" (22 minutes, two processes).
+Each part was seen to fail, with faults planted in copies of the program: the table with a place moved, and with an array of numbers added (table); a sample written at twice its loudness (same); a place moved in the built-in table, a colour read with one bit more, the ROM
+opened beside the folder, a byte changed in memory (image); one bit of one sample wrong in a play only (play); a changed file not named, the check of a file's sum or of the list's sum taken out (spoiled); the sum of the whole taken
+out (together); any file of the right size taken, a copier's header taken off one byte short, countries mixed up (wrong); changed files named but the original's bytes used (changed, spoiled); every file of an old folder called
+changed (older). Of 19 faults 18 were found. Not found: a colour with bit 15 set is masked instead of refused; no colour of this ROM has the bit, so nothing reaches that line.
+
+In the window program (`tools/check_window.py`, the front end's; blocks marked `start:`): first_start (wrong files, eight kinds of damage named and repaired by the ROM, a changed file taken, named and kept),
+old_copy (new: a folder of a version until 2026-12-25 with its `dkc3.sfc`), first_start_quit, rom_beside_program, not_writable, killed (the program killed at the steps of the import), disk_full.
+
+### Open, found by the first start's checks
+- **Not every record of a sheet of pictures is a plain picture.** `sprites/pictures_40C9` holds number $4286 (head 2, 4, 6, 0, 0, 12, 16, 6), whose first three "places" are (1,4), (2,10), (0,0):
+  no places. With other dots in that record the game draws 5 sprites fewer from logic frame 1168 of level 58, seed 1 (OamPos $82 is $D0, not $E4; the image differs only inside the
+  sheet's places). So the drawing routine reads as something else what the sheet shows as dots. The round trip is exact all the same; what the record really is, and how many there are, is open
+  (found by halving the sheet, 2026-12-31; `tools/check_start.py changed` names such sheets and goes on to the next).

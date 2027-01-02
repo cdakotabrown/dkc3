@@ -101,6 +101,7 @@ void dsp_loadOldState(Dsp* dsp, StateHandler* sh); // libble: reads one (states 
 bool dsp_stateValid(const Dsp* dsp); // libble: nothing in a loaded state can make the DSP index outside its arrays
 void dsp_cycle(Dsp* dsp);            // libble: once per SPC cycle (it was once per 32)
 void dsp_splitClear(Dsp* dsp);
+extern unsigned dsp_overTheLimit;   // front (dkc3): see dsp.c
 uint8_t dsp_read(Dsp* dsp, uint8_t adr);
 void dsp_write(Dsp* dsp, uint8_t adr, uint8_t val);
 void dsp_getSamples(Dsp* dsp, int16_t* sampleData, int samplesPerFrame);
